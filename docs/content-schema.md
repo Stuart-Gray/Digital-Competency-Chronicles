@@ -10,7 +10,7 @@ After any change, check your work: open `tools/validate.html` on the live site (
 
 | File | What it holds |
 |---|---|
-| `ui.json` | Menus, buttons, settings, area names, achievements |
+| `ui.json` | Menus, buttons, settings, area names, achievements, and `links` (outside links, see [Outside links](#outside-links-uijson-links)) |
 | `hub.json` | The digital village: people, signs, gates, and the villagers' side quests (Framework dimensions 1 and 2) |
 | `area2.json` | Dungeon 2, the Temple of Traces (sheet 2: digital identity) |
 | `area1.json`, `area3.json` … `area7.json` | One per content area, added dungeon by dungeon |
@@ -451,6 +451,23 @@ with the four phrases under `state`; do not add totals, percentages or levels.
 
 `framework.json` lists the sheets, elements and dimensions in the Ministry's wording. Change it
 only to match the Ministry documents.
+
+## Outside links (`ui.json` `links`)
+
+`links` in `ui.json` holds web addresses the game opens in a new tab, one per language:
+
+```json
+"links": {
+  "feedback": { "en": "https://forms.cloud.microsoft/r/Uc4GFU46E9?lang=en-US", "fr": "https://forms.cloud.microsoft/r/Uc4GFU46E9?lang=fr-CA" }
+}
+```
+
+- `feedback` is the anonymous colleague feedback form (Microsoft Forms). The title screen shows it
+  as *Educator feedback* in the bottom-right corner, and the teacher dashboard shows it in its
+  footer. `?lang=en-US` / `?lang=fr-CA` open the form in that language. Remove `feedback` (or leave
+  it empty) to hide both links, for example after the pilot.
+- These are plain links: the game adds nothing about the player, their save or their progress, and
+  sends no referrer.
 
 ## Achievements (`ui.json`)
 

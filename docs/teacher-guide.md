@@ -190,6 +190,12 @@ No accounts, no tracking, nothing sent anywhere.
 **Teacher corner** (press and hold the button on the title screen) lets you clear one save or all
 saves on a device.
 
+**Educator feedback** (bottom-right of the title screen, and at the bottom of the dashboard) opens
+a short anonymous Microsoft Form in a new tab, in English or French. It asks about the content and
+scenarios, the language level for Cycle 2 and Cycle 3, and how the game plays. Every question is
+optional, and it does not collect names or email addresses. The game adds nothing about the
+player or their progress to the link. It is meant for teachers and consultants, not students.
+
 ## What is in the game so far
 
 | Where | Element | What students do | Ask afterwards |

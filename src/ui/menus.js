@@ -2,7 +2,7 @@
 // All words come from content/ui.json through ui().
 
 import { el, showScreen, showPanel, hidePanel } from './textLayer.js';
-import { ui, getLang } from '../systems/i18n.js';
+import { ui, uiLink, getLang } from '../systems/i18n.js';
 import * as save from '../systems/save.js';
 import * as speech from '../systems/speech.js';
 import { isTouchDevice } from '../systems/input.js';
@@ -43,7 +43,19 @@ export function titleScreen(go) {
     langRow,
     save.canSave() ? null : el('p', {}, ui('title.noSave')),
     holdButton(ui('title.teacher'), ui('title.teacherHold'), () => teacherScreen(go), 'corner left'),
+    feedbackLink(),
   );
+}
+
+/**
+ * Educator feedback: a plain link to the anonymous Microsoft Form (content/ui.json links.feedback),
+ * opened in a new tab. Nothing about the player or their save is added to the link.
+ */
+function feedbackLink() {
+  const href = uiLink('feedback');
+  if (!href) return null;
+  const help = ui('title.feedbackHelp');
+  return el('a', { class: 'btn small corner right', href, target: '_blank', rel: 'noopener noreferrer', referrerpolicy: 'no-referrer', title: help, 'aria-description': help, 'data-test': 'feedback' }, ui('title.feedback'));
 }
 
 /** A button that only acts after being held down (keeps students out of the teacher corner). */

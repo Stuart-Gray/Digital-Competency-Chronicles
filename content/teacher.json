@@ -82,6 +82,7 @@
       "privacy": {"en": "No accounts, nothing sent anywhere. Class lists stay in this browser, on this device, until you delete them.", "fr": "Aucun compte, rien n’est envoyé. Les listes de classe restent dans ce navigateur, sur cet appareil, jusqu’à ce que vous les supprimiez."},
       "toGame": {"en": "Open the game", "fr": "Ouvrir le jeu"},
       "toGuide": {"en": "Teacher guide", "fr": "Guide pédagogique"},
+      "toFeedback": {"en": "Share feedback on the game (anonymous form, opens in a new tab)", "fr": "Donner votre avis sur le jeu (formulaire anonyme, s’ouvre dans un nouvel onglet)"},
       "print": {"en": "Print this page", "fr": "Imprimer cette page"},
       "csv": {"en": "Save as a spreadsheet (CSV)", "fr": "Enregistrer en tableur (CSV)"},
       "backup": {"en": "Save a backup file of this class", "fr": "Enregistrer une copie de sauvegarde de cette classe"},

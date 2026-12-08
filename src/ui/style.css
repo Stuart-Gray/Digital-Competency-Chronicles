@@ -82,13 +82,14 @@ button, .btn {
   min-height: 44px; min-width: 44px;
   cursor: pointer; touch-action: manipulation;
 }
-button:hover { background: #fff; }
-button:active { transform: translateY(calc(var(--u) * 0.5)); box-shadow: 0 calc(var(--u) * 0.5) 0 var(--edge); }
-button:focus-visible, input:focus-visible { outline: calc(var(--u) * 1) solid var(--focus); outline-offset: calc(var(--u) * 0.5); }
+button:hover, a.btn:hover { background: #fff; }
+button:active, a.btn:active { transform: translateY(calc(var(--u) * 0.5)); box-shadow: 0 calc(var(--u) * 0.5) 0 var(--edge); }
+button:focus-visible, a.btn:focus-visible, input:focus-visible { outline: calc(var(--u) * 1) solid var(--focus); outline-offset: calc(var(--u) * 0.5); }
 button.primary { background: var(--accent); color: var(--accent-ink); }
 button.primary:hover { background: #4b77cc; }
 button[disabled] { opacity: .5; cursor: default; }
-button.small { padding: calc(var(--u) * 1) calc(var(--u) * 2.5); font-size: .8em; }
+button.small, .btn.small { padding: calc(var(--u) * 1) calc(var(--u) * 2.5); font-size: .8em; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 button.link { background: none; border: 0; box-shadow: none; text-decoration: underline; color: inherit; }
 
 /* ---------- full-screen menus (title, slots, settings) ---------- */
@@ -113,7 +114,7 @@ button.link { background: none; border: 0; box-shadow: none; text-decoration: un
 #screen p { margin: 0; max-width: 34em; }
 .menu { display: flex; flex-direction: column; gap: calc(var(--u) * 3); min-width: 45%; }
 .row { display: flex; gap: calc(var(--u) * 3); justify-content: center; flex-wrap: wrap; align-items: center; }
-.corner { position: absolute; bottom: calc(var(--u) * 3); }
+.corner { position: absolute; bottom: calc(var(--u) * 3); max-width: 24%; text-align: center; line-height: 1.25; }
 .corner.left { left: calc(var(--u) * 3); }
 .corner.right { right: calc(var(--u) * 3); }
 .hold { position: relative; overflow: hidden; }
@@ -368,10 +369,10 @@ body.rm button:active { transform: none; }
 body.hc { --ink: #000; --paper: #fff; --paper-2: #fff; --edge: #000; --accent: #000; --accent-ink: #ffe600; --gold: #ffe600; --good: #006400; --focus: #ffe600; }
 body.hc #game canvas { filter: contrast(1.3) saturate(1.25); }
 body.hc button, body.hc .btn { border-width: calc(var(--u) * 1.2); box-shadow: none; }
-body.hc button:hover { background: #ffe600; color: #000; }
+body.hc button:hover, body.hc a.btn:hover { background: #ffe600; color: #000; }
 body.hc button.primary, body.hc .bin-btn { background: #000; color: #ffe600; border-color: #ffe600; outline: calc(var(--u) * .6) solid #000; }
 body.hc button.primary:hover { background: #222; }
-body.hc button:focus-visible, body.hc input:focus-visible { outline: calc(var(--u) * 1.2) solid #000; outline-offset: 0; box-shadow: 0 0 0 calc(var(--u) * 2.2) #ffe600; }
+body.hc button:focus-visible, body.hc a.btn:focus-visible, body.hc input:focus-visible { outline: calc(var(--u) * 1.2) solid #000; outline-offset: 0; box-shadow: 0 0 0 calc(var(--u) * 2.2) #ffe600; }
 body.hc button[disabled] { opacity: 1; border-style: dashed; }
 body.hc button.link { color: inherit; text-decoration-thickness: 2px; }
 body.hc .seg button[aria-pressed="true"], body.hc .sort-item[aria-pressed="true"], body.hc .match-l[aria-pressed="true"], body.hc .avatar-pick[aria-pressed="true"] { background: #ffe600; color: #000; outline: calc(var(--u) * .8) solid #000; }

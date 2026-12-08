@@ -222,6 +222,12 @@ async function game(context, lang, tier, name) {
   await page.keyboard.press('Escape');
   await page.click('[data-test=quit]');
 
+  // Educator feedback: a plain link to the anonymous form, in the player's language, in a new tab.
+  const feedback = page.locator('[data-test=feedback]');
+  await feedback.waitFor();
+  check((await feedback.getAttribute('href')) === files.ui.links.feedback[lang], 'feedback link should match ui.json links.feedback for this language');
+  check((await feedback.getAttribute('target')) === '_blank' && /noopener/.test(await feedback.getAttribute('rel')) && /noreferrer/.test(await feedback.getAttribute('rel')), 'feedback link should open a new tab with noopener noreferrer');
+
   // Teacher corner: press and hold.
   const hold = page.locator('[data-test=teacher]');
   await hold.waitFor();
@@ -289,6 +295,9 @@ async function dashboard(context, lang, made) {
   await page.click('[data-test=first-class]');
   await page.fill('[data-test=class-name]', 'Groupe 401');
   await page.click('[data-test=class-save]');
+  const dashFeedback = page.locator('[data-test=dash-feedback]');
+  await dashFeedback.waitFor();
+  check((await dashFeedback.getAttribute('href')) === files.ui.links.feedback[lang] && (await dashFeedback.getAttribute('target')) === '_blank', 'dashboard feedback link');
 
   // Paste: the real code inside a sentence, plus a typo of it.
   await page.click('[data-test=add-codes]');

@@ -39,6 +39,11 @@ export function ui(path, vars) {
   return t(v, vars);
 }
 
+/** An outside link from content/ui.json "links", in the current language (empty if there is none). */
+export function uiLink(name) {
+  return t((state.ui.links || {})[name]);
+}
+
 /** Does this piece of content apply to the current tier? No "tiers" = every tier. */
 export function forTier(item, tier = state.tier) {
   return !item || !item.tiers || item.tiers.includes(tier);

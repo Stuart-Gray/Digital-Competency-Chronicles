@@ -156,6 +156,10 @@ contrast on and off, and fails if a card needs scrolling at the normal text size
   buttons and native dialogs; every state has a symbol, a colour and its words (the words are
   always in the page for screen readers); it follows the device's light or dark setting and
   prints in black and white.
+- **Educator feedback** on the title screen is a real link styled as a button (at least 44 px, visible
+  focus, works in high contrast). Its tooltip and `aria-description` say it opens an anonymous form
+  in a new tab. At *Larger* text the French label wraps onto more lines instead of covering the
+  language buttons.
 
 ## For developers
 

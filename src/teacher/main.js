@@ -114,9 +114,12 @@ function render() {
 }
 
 // The single-file preview build has no index.html beside it, so it shows no link back to the game.
+// The feedback link is a plain link to the anonymous form (ui.json links.feedback): nothing is added to it.
 function footer() {
+  const feedback = t((app.files.ui && app.files.ui.links || {}).feedback);
   return h('footer', {}, h('p', {}, tt('dash.privacy')),
-    h('p', {}, window.DCC_INLINE ? null : h('a', { href: './index.html' }, tt('dash.toGame')), window.DCC_INLINE ? null : ' · ', h('a', { href: (app.files.teacher.links || {}).guide || './docs/teacher-guide.md', target: '_blank', rel: 'noopener' }, tt('dash.toGuide'))));
+    h('p', {}, window.DCC_INLINE ? null : h('a', { href: './index.html' }, tt('dash.toGame')), window.DCC_INLINE ? null : ' · ', h('a', { href: (app.files.teacher.links || {}).guide || './docs/teacher-guide.md', target: '_blank', rel: 'noopener' }, tt('dash.toGuide')),
+      feedback ? ' · ' : null, feedback ? h('a', { href: feedback, target: '_blank', rel: 'noopener noreferrer', referrerpolicy: 'no-referrer', 'data-test': 'dash-feedback' }, tt('dash.toFeedback')) : null));
 }
 
 function moreMenu() {

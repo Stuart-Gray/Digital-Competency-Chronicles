@@ -13,6 +13,7 @@ A browser-based, top-down retro adventure game (Zelda-style) that guides Quebec 
 - **Live game:** https://stuart-gray.github.io/Digital-Competency-Chronicles/
 - **Teacher dashboard:** https://stuart-gray.github.io/Digital-Competency-Chronicles/teacher.html (press *Try a sample class* to look around; see the [teacher guide](docs/teacher-guide.md))
 - **Content checker:** https://stuart-gray.github.io/Digital-Competency-Chronicles/tools/validate.html
+- **Educator feedback:** https://forms.cloud.microsoft/r/Uc4GFU46E9 (anonymous, English and French; also the *Educator feedback* button on the title screen)
 
 **Status (6 Nov 2026): milestone 2, the Dungeon 2 slice.** Title → village → Dungeon 2 is playable from start to finish in English and French, for Cycle 2 and Cycle 3.
 

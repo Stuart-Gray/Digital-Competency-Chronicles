@@ -1,6 +1,9 @@
 {
   "schemaVersion": 1,
   "about": "Menus, buttons, settings, area names and achievements. Every text needs both en and fr. See docs/content-schema.md.",
+  "links": {
+    "feedback": {"en": "https://forms.cloud.microsoft/r/Uc4GFU46E9?lang=en-US", "fr": "https://forms.cloud.microsoft/r/Uc4GFU46E9?lang=fr-CA"}
+  },
   "strings": {
     "common": {
       "back": {"en": "Back", "fr": "Retour"},
@@ -15,6 +18,8 @@
       "settings": {"en": "Settings", "fr": "Réglages"},
       "teacher": {"en": "Teacher corner", "fr": "Coin enseignant"},
       "teacherHold": {"en": "Press and hold to open", "fr": "Garde le doigt appuyé pour ouvrir"},
+      "feedback": {"en": "Educator feedback", "fr": "Avis du personnel enseignant"},
+      "feedbackHelp": {"en": "Opens a short anonymous form in a new tab", "fr": "Ouvre un court formulaire anonyme dans un nouvel onglet"},
       "noSave": {"en": "This browser can't save your progress. You can still play!", "fr": "Ce navigateur ne peut pas sauvegarder ta progression. Tu peux quand même jouer!"}
     },
     "slots": {
