@@ -29,7 +29,7 @@ let failures = 0;
 const check = (ok, what) => { if (!ok) throw new Error(what); };
 
 const files = {};
-for (const n of ['ui', 'hub', 'area2', 'teacher', 'progress', 'framework']) files[n] = JSON.parse(await readFile(join(root, `content/${n}.json`), 'utf8'));
+for (const n of ['ui', 'hub', 'area2', 'area7', 'teacher', 'progress', 'framework']) files[n] = JSON.parse(await readFile(join(root, `content/${n}.json`), 'utf8'));
 const registry = files.progress.order;
 
 // ---------- 1. codes, without a browser ----------
@@ -108,7 +108,7 @@ async function talkThrough(page, max = 30) {
 async function game(context, lang, tier, name) {
   const page = await context.newPage();
   const problems = [];
-  page.on('console', (m) => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' || m.text().startsWith('Missing UI string')) problems.push('console: ' + m.text()); });
   page.on('pageerror', (e) => problems.push('page error: ' + e.message));
   if (process.env.PHASER_FILE && existsSync(process.env.PHASER_FILE)) {
     await page.route('**/cdn.jsdelivr.net/npm/phaser@*/**', (route) => route.fulfill({ path: process.env.PHASER_FILE, contentType: 'text/javascript' }));
@@ -243,6 +243,10 @@ async function game(context, lang, tier, name) {
   await page.click('[data-test=corner-reflect-false]');
   check((await page.evaluate(() => JSON.parse(localStorage.getItem('dcc.v1.settings')).reflections)) === false, 'thinking-time switch not saved');
   await page.click('[data-test=corner-reflect-true]');
+  // So is opening every gate (a class can start in any dungeon that is built).
+  await page.click('[data-test=corner-gates-true]');
+  check((await page.evaluate(() => JSON.parse(localStorage.getItem('dcc.v1.settings')).allGates)) === true, 'every-gate switch not saved');
+  await page.click('[data-test=corner-gates-false]');
   step('teacher corner checked');
 
   if (problems.length) throw new Error(problems.join('\n'));
@@ -282,7 +286,7 @@ async function waitingCheck(context, tier) {
 async function dashboard(context, lang, made) {
   const page = await context.newPage();
   const problems = [];
-  page.on('console', (m) => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' || m.text().startsWith('Missing UI string')) problems.push('console: ' + m.text()); });
   page.on('pageerror', (e) => problems.push('page error: ' + e.message));
   const step = (s) => console.log(`  [dashboard ${lang}] ${s}`);
   const T = (path) => path.split('.').reduce((o, k) => o[k], files.teacher.strings)[lang];

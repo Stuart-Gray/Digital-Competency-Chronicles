@@ -9,23 +9,30 @@
       "d2_photo", "d2_access", "d2_camera",
       "d2_boss1", "d2_boss2", "d2_boss3",
       "gus_parts", "gus_volume", "noor_board", "zoe_files", "fern_energy",
-      "sami_image", "sami_share", "pip_network", "bruno_notify", "rosa_voice"
+      "sami_image", "sami_share", "pip_network", "bruno_notify", "rosa_voice",
+      "d7_steps", "d7_path", "d7_loop",
+      "d7_predict", "d7_errors", "d7_fix",
+      "d7_keywords", "d7_media", "d7_credit",
+      "d7_boss1", "d7_boss2", "d7_boss3"
     ],
     "reflections": [
       "r_hub_fixit",
       "r_2a", "r_2b", "r_2c", "r_area2",
       "r_hub_sound", "r_hub_kind", "r_hub_files", "r_hub_green",
-      "r_hub_real", "r_hub_wifi", "r_hub_ding", "r_hub_voice"
+      "r_hub_real", "r_hub_wifi", "r_hub_ding", "r_hub_voice",
+      "r_7_program", "r_7_debug", "r_7_studio", "r_area7"
     ],
     "items": [
       "lantern", "piece_traces", "piece_keys", "piece_gallery", "badge_2",
-      "golden_feather"
+      "golden_feather",
+      "scroll", "piece_program", "piece_debug", "piece_studio", "badge_7"
     ],
     "achievements": [
       "first_steps", "first_fix", "meet_everyone", "lantern_lit", "secret_door",
       "wing_traces", "wing_keys", "wing_gallery", "clear_thinker", "area2_badge",
       "deep_thinker",
-      "good_helper", "village_friend", "duck_friend", "lantern_secret", "cat_nap"
+      "good_helper", "village_friend", "duck_friend", "lantern_secret", "cat_nap",
+      "scroll_ready", "wing_program", "wing_debug", "wing_studio", "area7_badge", "bolt_friend"
     ]
   }
 }

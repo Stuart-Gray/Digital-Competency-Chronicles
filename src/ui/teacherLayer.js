@@ -84,6 +84,9 @@ export function teacherScreen(go, { cycleLabel, fmtDate }) {
   });
   const on = state.settings.reflections !== false;
   const toggle = (value, label) => el('button', { class: 'small', 'aria-pressed': String(on === value), 'data-test': 'corner-reflect-' + value, onclick: () => { updateSettings({ reflections: value }); again(); } }, label);
+  // Every gate open: a teacher can start the class in any dungeon that is built (src/scenes/dungeons.js).
+  const gates = !!state.settings.allGates;
+  const gateToggle = (value, label) => el('button', { class: 'small', 'aria-pressed': String(gates === value), 'data-test': 'corner-gates-' + value, onclick: () => { updateSettings({ allGates: value }); again(); } }, label);
 
   showScreen(
     el('h2', {}, ui('teacher.title')),
@@ -92,6 +95,9 @@ export function teacherScreen(go, { cycleLabel, fmtDate }) {
     list.children.length ? [el('p', { class: 'legend' }, STATES.map((st) => el('span', {}, el('span', { 'aria-hidden': 'true' }, stateSymbol(st), ' '), tt('state.' + st)))), list] : el('p', {}, ui('teacher.noSlots')),
     el('div', { class: 'row seg', role: 'group', 'aria-label': tt('corner.reflections') },
       el('span', { class: 'label' }, tt('corner.reflections')), toggle(true, ui('common.on')), toggle(false, ui('common.off'))),
+    el('div', { class: 'row seg', role: 'group', 'aria-label': tt('corner.allGates') },
+      el('span', { class: 'label' }, tt('corner.allGates')), gateToggle(true, ui('common.on')), gateToggle(false, ui('common.off'))),
+    el('p', { class: 'legend' }, tt('corner.allGatesHelp')),
     el('div', { class: 'row' },
       list.children.length ? confirmBtn(ui('teacher.clearAll'), () => { save.clearAll(); again(); }) : null,
       el('button', { 'data-test': 'corner-back', onclick: () => go.title() }, ui('common.back'))),

@@ -6,7 +6,8 @@
 //   spawn    a place to start (name it, e.g. "from_village")
 //   npc      a person: npc (id in content), sprite (row in npcs.png)
 //   sign     something to read: dialogue (node id)
-//   gate     a gate to a content area: area, open, dialogue (node, optional)
+//   gate     a gate to a content area: area, dialogue (node when open), closedDialogue, openTile, closedTile.
+//            It is open when src/scenes/dungeons.js says so (gateOpen).
 //   talk     talking here talks to the target (across a counter)
 //   door     a door on the map: flag (opens when set; "a,b" = all of them), w, h, dialogue (when closed)
 //   chest    flag (set when opened), dialogue (node with a "give:" action)
@@ -15,6 +16,8 @@
 //   exit     walking onto it travels: to (scene), spawn (spawn name there)
 //   deco     changes a tile when a flag is set: tile, layer, ifFlag
 //   critter  an animal: kind (row in critters.png), move (roam, swim, flutter, still), range (tiles)
+// A person (npc) can also have route ("U2,R3": up 2 tiles, then right 3) and walkFlag: when the
+// flag is set, they walk that route and stay at its end (Bolt the robot in Dungeon 7).
 // Any object can have ifFlag / ifNotFlag (only there when a flag is / is not set)
 // and lantern (only seen and used in lantern light). Signs and critters can have "dialogues"
 // (a list of nodes, said in turn) and "label" (a name from the content file's "labels").
@@ -38,6 +41,7 @@ import * as quests from '../systems/quests.js';
 import * as progress from '../systems/progress.js';
 import * as reflect from '../systems/reflect.js';
 import { journalExtras } from '../ui/teacherLayer.js';
+import { gateOpen } from './dungeons.js';
 
 const SPEED = 72;
 const FACING = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] };
@@ -114,6 +118,7 @@ export default class World extends Phaser.Scene {
         s.anims.play(`${sheet === 'npcs' ? 'npc' : sheet}${o.props.sprite}-idle`);
         s.setDepth(o.y);
         o.sprite = s;
+        if (o.props.route && this.flagOn(o.props.walkFlag)) { o.walked = true; this.moveTo(o, this.routeEnd(o)); }
       } else if (o.type === 'critter') {
         this.makeCritter(o);
       } else if (o.type === 'trace' || (o.props.fx != null && o.type !== 'keystone')) {
@@ -275,10 +280,13 @@ export default class World extends Phaser.Scene {
       } else if (o.type === 'keystone') {
         const pressed = this.flagOn(o.props.flag) || (this.pressed && this.pressed[o.props.group] && this.pressed[o.props.group].includes(o));
         this.setTile(G, tx, ty, pressed ? 11 : 10);
+      } else if (o.type === 'gate' && o.props.openTile != null) {
+        this.setTile(S, tx, ty, this.gateIsOpen(o) ? o.props.openTile : o.props.closedTile);
       } else if (o.type === 'deco' && here) {
         this.setTile(o.props.layer === 'ground' ? G : S, tx, ty, o.props.tile);
       }
       if (o.type === 'npc') this.setQuestMark(o, here && !!quests.openFor(state.slot, o.props.npc));
+      if (o.type === 'npc' && o.props.route && !o.walked && here && this.flagOn(o.props.walkFlag)) { o.walked = true; this.walkRoute(o); }
     }
     this.buildHud();
   }
@@ -293,6 +301,50 @@ export default class World extends Phaser.Scene {
       o.mark.destroy();
       o.mark = null;
     }
+  }
+
+  /** Is this village gate open? (src/scenes/dungeons.js: by badge, or every gate when a teacher opens them). */
+  gateIsOpen(o) {
+    return gateOpen(o.props.area, state.slot.flags, state.settings);
+  }
+
+  // ---------- people who walk a route when a flag is set (Bolt the robot) ----------
+  /** The tile at the end of an npc's route, e.g. "U2,R3" from where they start. */
+  routeEnd(o) {
+    let tx = Math.floor(o.x / T), ty = Math.floor(o.y / T);
+    for (const [dx, dy, n] of this.routeLegs(o)) { tx += dx * n; ty += dy * n; }
+    return { tx, ty };
+  }
+
+  routeLegs(o) {
+    const D = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
+    return String(o.props.route).split(',').map((leg) => leg.trim()).filter(Boolean)
+      .map((leg) => [...(D[leg[0].toUpperCase()] || [0, 0]), Number(leg.slice(1)) || 1]);
+  }
+
+  /** Puts an npc on a tile at once (its picture, its body and where it can be talked to). */
+  moveTo(o, { tx, ty }) {
+    o.x = tx * T + T / 2; o.y = ty * T + T / 2;
+    if (o.sprite) { o.sprite.setPosition(o.x, o.y).setDepth(o.y); if (o.sprite.body) o.sprite.refreshBody(); }
+  }
+
+  /** Walks an npc along its route, one leg at a time (all at once with reduced motion). */
+  walkRoute(o) {
+    const end = this.routeEnd(o);
+    if (!o.sprite || a11y.reducedMotion()) { this.moveTo(o, end); this.unstick(); return; }
+    if (o.sprite.body) o.sprite.body.enable = false;
+    let tx = Math.floor(o.x / T), ty = Math.floor(o.y / T);
+    const points = this.routeLegs(o).map(([dx, dy, n]) => { tx += dx * n; ty += dy * n; return { x: tx * T + T / 2, y: ty * T + T / 2, n }; });
+    this.tweens.chain({
+      targets: o.sprite,
+      tweens: points.map((pt) => ({ x: pt.x, y: pt.y, duration: 260 * pt.n, onUpdate: () => o.sprite.setDepth(o.sprite.y) })),
+      onComplete: () => {
+        if (o.sprite.body) o.sprite.body.enable = true;
+        this.moveTo(o, end);
+        this.unstick();
+      },
+    });
+    o.x = end.tx * T + T / 2; o.y = end.ty * T + T / 2; // talk to them where they are going
   }
 
   // ---------- animals and other small life ----------
@@ -786,7 +838,8 @@ export default class World extends Phaser.Scene {
       await this.talk(this.nodeOf(o));
     } else if (o.type === 'gate') {
       const area = content.get('ui').areas[String(o.props.area)];
-      await this.talk(o.props.dialogue || (o.props.open ? 'gate_open' : 'gate_closed'), { area: t(area.title) });
+      const open = this.gateIsOpen(o);
+      await this.talk(open ? (o.props.dialogue || 'gate_open') : (o.props.closedDialogue || 'gate_closed'), { area: t(area.title) });
     } else if (o.type === 'chest') {
       if (slot.flags[o.props.flag]) await this.say(ui('world.chestEmpty'));
       else {

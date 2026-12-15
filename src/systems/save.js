@@ -60,6 +60,7 @@ const DEFAULT_SETTINGS = {
   arrowPad: false,
   // teacher corner
   reflections: true,          // thinking-time questions after a wing or a village task
+  allGates: false,            // open the gate of every dungeon that is built, so a class can start with any area
 };
 
 export function loadSettings() {

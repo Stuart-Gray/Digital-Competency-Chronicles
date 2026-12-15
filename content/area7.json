@@ -1,0 +1,2277 @@
+{
+  "schemaVersion": 1,
+  "about": "Dungeon 7, the Robot Foundry: sheet 7, Using available digital resources (elements 7a, 7b). Every text needs both en and fr, and every sentence a Cycle 2 (E2) and a Cycle 3 (E3) version. See docs/content-schema.md, docs/content-mapping.md and docs/cycle-language.md.",
+  "area": 7,
+  "title": {"en": "Using available digital resources", "fr": "Utiliser des ressources numériques proposées"},
+  "dcfDimensions": ["D7", "D10", "D12"],
+  "elements": {
+    "7a": {"en": "Integrate various multimodal elements into a production", "fr": "Intégrer différents éléments modaux dans une production"},
+    "7b": {"en": "Get started with computational thinking", "fr": "Initier à la pensée informatique"}
+  },
+  "npcs": {
+    "tink": {
+      "name": {"en": "Tink", "fr": "Tink"},
+      "dialogue": [
+        {"if": "area7_done", "node": "tink_done"},
+        {"if": "got_piece_studio", "node": "tink_final"},
+        {"if": "got_piece_debug", "node": "tink_to_studio"},
+        {"if": "got_piece_program", "node": "tink_to_den"},
+        {"if": "met_tink", "node": "tink_to_floor"},
+        {"node": "tink_intro"}
+      ]
+    },
+    "bolt": {
+      "name": {"en": "Bolt", "fr": "Bolt"},
+      "dialogue": [
+        {"if": "area7_done", "node": "bolt_done"},
+        {"if": "got_piece_studio", "node": "bolt_final"},
+        {"if": "got_piece_debug", "node": "bolt_studio"},
+        {"if": "d7_fix_done", "node": "bolt_den_after"},
+        {"if": "got_piece_program", "node": "bolt_den"},
+        {"if": "d7_path_done", "node": "bolt_floor_after"},
+        {"if": "met_tink", "node": "bolt_floor"},
+        {"node": "bolt_hello"}
+      ]
+    },
+    "rivet": {
+      "name": {"en": "Rivet", "fr": "Rivet"},
+      "dialogue": [
+        {"if": "opened_chest_program", "node": "rivet_bye"},
+        {"if": "d7_loop_done", "node": "rivet_chest"},
+        {"if": "d7_path_done", "node": "rivet_painter"},
+        {"if": "d7_steps_done", "node": "rivet_console"},
+        {"node": "rivet_intro"}
+      ]
+    },
+    "dot": {
+      "name": {"en": "Dot", "fr": "Dot"},
+      "dialogue": [
+        {"if": "opened_chest_debug", "node": "dot_bye"},
+        {"if": "d7_fix_done", "node": "dot_vault"},
+        {"if": "d7_errors_done", "node": "dot_fix"},
+        {"if": "d7_predict_done", "node": "dot_errors"},
+        {"node": "dot_intro"}
+      ]
+    },
+    "mira": {
+      "name": {"en": "Mira", "fr": "Mira"},
+      "dialogue": [
+        {"if": "opened_chest_studio", "node": "mira_bye"},
+        {"if": "d7_credit_done", "node": "mira_chest"},
+        {"if": "d7_media_done", "node": "mira_credit"},
+        {"if": "d7_keywords_done", "node": "mira_media"},
+        {"node": "mira_intro"}
+      ]
+    },
+    "copycat": {
+      "name": {"en": "The Copycat", "fr": "Le Copieur"},
+      "dialogue": [
+        {"if": "d7_boss2_done", "node": "copycat_round3"},
+        {"if": "d7_boss1_done", "node": "copycat_round2"},
+        {"if": "met_copycat", "node": "copycat_again"},
+        {"node": "copycat_intro"}
+      ]
+    }
+  },
+  "labels": {
+    "plaque": {"en": "Metal plaque", "fr": "Plaque de métal"},
+    "console": {"en": "Console", "fr": "Console"},
+    "poster": {"en": "Poster", "fr": "Affiche"},
+    "painter": {"en": "Painting robot", "fr": "Robot peintre"},
+    "board": {"en": "Board", "fr": "Tableau"},
+    "bench": {"en": "Workbench", "fr": "Établi"},
+    "computer": {"en": "Computer", "fr": "Ordinateur"},
+    "easel": {"en": "Easel", "fr": "Chevalet"},
+    "painting": {"en": "Painting", "fr": "Tableau"}
+  },
+  "dialogue": {
+    "tink_intro": [
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, {name}! My name is Tink, and I build robots here at the Robot Foundry.", "fr": "Salut, {name}! Je m’appelle Tink, et je construis des robots ici, à la fonderie des robots."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Robot Foundry, {name}. I'm Tink, the inventor in charge of this whole place.", "fr": "Bienvenue à la fonderie des robots, {name}. Je suis Tink, l’inventrice responsable de tout cet endroit."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "This is Bolt, my helper robot. Bolt always does EXACTLY what you tell him to do.", "fr": "Voici Bolt, mon robot assistant. Bolt fait toujours EXACTEMENT ce qu’on lui dit de faire."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "This is Bolt, my helper robot. He follows instructions exactly as they are written, which is wonderful and sometimes ridiculous.", "fr": "Voici Bolt, mon robot assistant. Il suit les instructions exactement comme elles sont écrites, ce qui est merveilleux et parfois ridicule."}
+      },
+      {"speaker": "tink", "tiers": ["E2"], "text": {"en": "Bolt, please give {name} a hand!", "fr": "Bolt, donne un coup de main à {name}, s’il te plaît!"}},
+      {"speaker": "tink", "tiers": ["E3"], "text": {"en": "Bolt, would you please give {name} a hand?", "fr": "Bolt, pourrais-tu donner un coup de main à {name}?"}},
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "I can't, because my hands are stuck on the ends of my arms.", "fr": "Non merci, je ne veux donner de coups à personne."}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "I'm afraid that is impossible, because my hands are permanently attached to my arms.", "fr": "J’ai bien peur que ce soit impossible, car je refuse de donner des coups à qui que ce soit."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "See what I mean? Oh, and we have a big problem. The Copycat came in here last night.", "fr": "Tu vois ce que je veux dire? Oh, et on a un gros problème. Le Copieur est entré ici cette nuit."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "You see what I mean? Unfortunately, we also have a serious problem, because last night the Copycat sneaked into the foundry.", "fr": "Tu vois ce que je veux dire? Malheureusement, on a aussi un grave problème, car cette nuit, le Copieur s’est faufilé dans la fonderie."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "He hid the three gears of the Creator Badge. Now the robots are all mixed up!", "fr": "Il a caché les trois engrenages de l’insigne de création. Maintenant, les robots sont tout mêlés!"}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "He hid the three gears of the Creator Badge, and without them, every robot here is confused.", "fr": "Il a caché les trois engrenages de l’insigne de création, et sans eux, tous les robots d’ici sont confus."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "Please take this scroll, because Bolt will do the steps you write on it.", "fr": "Prends ce parchemin, parce que Bolt fera les étapes que tu y écris."},
+        "action": "give:scroll"
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "Take this command scroll, because Bolt will carry out anything you write on it. Choose your instructions carefully.", "fr": "Prends ce parchemin de commandes, car Bolt fera tout ce que tu y écriras. Choisis bien tes instructions."},
+        "action": "give:scroll"
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "Start on the Program Floor, to the west, and Rivet will help you there.", "fr": "Commence par l’atelier des programmes, à l’ouest, et Rivet va t’aider là-bas."},
+        "action": "set:met_tink"
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "Begin on the Program Floor, to the west. Rivet, our programmer, is expecting you.", "fr": "Commence par l’atelier des programmes, à l’ouest. Rivet, notre programmeur, t’attend."},
+        "action": "set:met_tink"
+      }
+    ],
+    "tink_to_floor": [
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "The Program Floor is to the west, and Rivet is waiting for you there.", "fr": "L’atelier des programmes est à l’ouest, et Rivet t’attend là-bas."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "Head west to the Program Floor. Rivet will show you how programs work.", "fr": "Va à l’ouest, vers l’atelier des programmes. Rivet va te montrer comment fonctionnent les programmes."}
+      }
+    ],
+    "tink_to_den": [
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "You found the Program Gear! Now the Debug Den is open, just to the north.", "fr": "Tu as trouvé l’engrenage des programmes! Maintenant, le repaire des bogues est ouvert, juste au nord."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "You found the Program Gear, which is wonderful news! The door to the Debug Den, just north of here, has unlocked.", "fr": "Tu as trouvé l’engrenage des programmes, quelle merveilleuse nouvelle! La porte du repaire des bogues, juste au nord, s’est déverrouillée."}
+      }
+    ],
+    "tink_to_studio": [
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "You have two gears now! The Studio is open, just to the east.", "fr": "Tu as maintenant deux engrenages! Le studio est ouvert, juste à l’est."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "You already have two gears, so the Studio door to the east is open now. Mira creates amazing projects in there.", "fr": "Tu as déjà deux engrenages, alors la porte du studio, à l’est, est maintenant ouverte. Mira crée des projets incroyables là-dedans."}
+      }
+    ],
+    "tink_final": [
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "You have all three gears! The big door in the Studio is open, and the Copycat is behind it.", "fr": "Tu as les trois engrenages! La grande porte du studio est ouverte, et le Copieur est derrière."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "You recovered all three gears, so the enormous door at the back of the Studio has opened. The Copycat is hiding behind it.", "fr": "Tu as récupéré les trois engrenages, alors l’immense porte au fond du studio s’est ouverte. Le Copieur se cache derrière."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "He loves tricks, so use everything you learned today!", "fr": "Il adore les ruses, alors sers-toi de tout ce que tu as appris aujourd’hui!"}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "Expect a few tricks, and trust everything you've learned today.", "fr": "Attends-toi à quelques ruses, et fais confiance à tout ce que tu as appris aujourd’hui."}
+      }
+    ],
+    "tink_done": [
+      {
+        "speaker": "tink",
+        "tiers": ["E2"],
+        "text": {"en": "You did it, {name}! All the robots are working again. Step on a glowing circle when you want to go home.", "fr": "Tu as réussi, {name}! Tous les robots fonctionnent de nouveau. Marche sur un cercle lumineux quand tu veux rentrer."}
+      },
+      {
+        "speaker": "tink",
+        "tiers": ["E3"],
+        "text": {"en": "Congratulations, {name}, every robot in the foundry is working again. Whenever you're ready, step on a glowing circle to return to the village.", "fr": "Félicitations, {name}, tous les robots de la fonderie fonctionnent de nouveau. Quand tu seras prêt ou prête, marche sur un cercle lumineux pour retourner au village."}
+      }
+    ],
+    "bolt_hello": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "Beep, beep. I am waiting for someone to give me orders. I have been waiting for three hours.", "fr": "Bip, bip. J’attends que quelqu’un me donne des ordres. J’attends depuis trois heures."}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Beep boop, I have been standing in this exact spot for three hours. Nobody told me to sit down.", "fr": "Bip bop, je suis debout à cet endroit précis depuis trois heures. Personne ne m’a dit de m’asseoir."}
+      }
+    ],
+    "bolt_floor": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "Rivet said: \"Hop over to the Program Floor!\" So I hopped all the way here.", "fr": "Rivet m’a dit : « Fais un saut à l’atelier! » Alors j’ai sauté jusqu’ici, hop, hop, hop!"}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Rivet told me to \"jump at the chance.\" I have been searching for the chance for an hour, so I can jump on it.", "fr": "Rivet m’a dit de « sauter sur l’occasion ». Je cherche l’occasion depuis une heure pour pouvoir sauter dessus."}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "ifNot": "d7_path_done",
+        "text": {"en": "Write my path on the console, and I will follow it step by step.", "fr": "Écris mon chemin sur la console, et je vais le suivre étape par étape."}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "ifNot": "d7_path_done",
+        "text": {"en": "Program my path on the console, and I will follow every step precisely, even the wrong ones.", "fr": "Programme mon chemin sur la console, et je suivrai chaque étape avec précision, même les mauvaises."}
+      }
+    ],
+    "bolt_floor_after": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "I pressed the big button, and the door opened. That means I am a hero.", "fr": "J’ai appuyé sur le gros bouton, et la porte s’est ouverte. Ça veut dire que je suis un héros."}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "I followed your program and pressed the button. According to my calculations, I am now 100% hero.", "fr": "J’ai suivi ton programme et appuyé sur le bouton. Selon mes calculs, je suis maintenant un héros à 100 %."}
+      }
+    ],
+    "bolt_den": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "Dot says this room is full of bugs. I looked under every table, but I did not find any.", "fr": "Dot dit que cette salle est pleine de bogues. J’ai regardé sous chaque table, mais je n’ai trouvé aucun insecte."}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Dot claims this room is full of bugs. I checked under every table and found zero insects. I suspect she means program errors.", "fr": "Dot prétend que cette salle est pleine de bogues. J’ai vérifié sous chaque table et je n’ai trouvé aucun insecte. Je crois qu’elle parle d’erreurs de programme."}
+      }
+    ],
+    "bolt_den_after": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "I pressed the vault button. Pressing buttons is my best job.", "fr": "J’ai appuyé sur le bouton de la voûte. Appuyer sur des boutons, c’est mon meilleur travail."}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Pressing buttons is my favourite activity. It is also my only activity.", "fr": "Appuyer sur des boutons est mon activité préférée. C’est aussi ma seule activité."}
+      }
+    ],
+    "bolt_studio": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "Mira asked me to draw a cat, so I wrote the word C-A-T. Is that art?", "fr": "Mira m’a demandé de dessiner un chat, alors j’ai écrit le mot C-H-A-T. Est-ce de l’art?"}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Mira asked me to draw a cat, so I wrote C-A-T in very large letters. Apparently, that is not what she meant.", "fr": "Mira m’a demandé de dessiner un chat, alors j’ai écrit C-H-A-T en très grosses lettres. Apparemment, ce n’est pas ce qu’elle voulait dire."}
+      }
+    ],
+    "bolt_final": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "You found all three gears, and my wires feel warm and happy. Go to the big door!", "fr": "Tu as trouvé les trois engrenages, et mes fils sont tout chauds. Va vers la grande porte!"}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "All three gears are back! My circuits are humming with joy. The great door to the north is open now.", "fr": "Les trois engrenages sont revenus! Mes circuits bourdonnent de joie. La grande porte au nord est maintenant ouverte."}
+      }
+    ],
+    "bolt_done": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "You beat the Copycat, so I will do my happy dance. First, I wiggle. Then, I wiggle again!", "fr": "Tu as battu le Copieur, alors je fais ma danse de joie. D’abord, je me tortille. Ensuite, je me tortille encore!"}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "You defeated the Copycat, so I am performing my victory dance. It goes like this: wiggle, wiggle again, then repeat forever.", "fr": "Tu as vaincu le Copieur, alors je fais ma danse de victoire. Ça va comme ceci : je me tortille, je me tortille encore, puis je recommence pour toujours."}
+      }
+    ],
+    "rivet_intro": [
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, my name is Rivet, and I write programs for robots.", "fr": "Salut, je m’appelle Rivet, et j’écris des programmes pour les robots."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Hello there, I'm Rivet, and I write the programs that tell our robots what to do.", "fr": "Bonjour, je m’appelle Rivet, et j’écris les programmes qui disent à nos robots quoi faire."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "A program is a list of steps in order. Robots need steps that are very clear.", "fr": "Un programme, c’est une liste d’étapes dans l’ordre. Les robots ont besoin d’étapes très claires."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "A program is a sequence of instructions in a precise order. Robots can't guess, so every step has to be clear.", "fr": "Un programme est une suite d’instructions dans un ordre précis. Les robots ne peuvent pas deviner, alors chaque étape doit être claire."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "Bolt must take a book to the reading corner. Can you put his steps in order?", "fr": "Bolt doit aller porter un livre au coin lecture. Peux-tu placer ses étapes dans l’ordre?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d7_steps", "next": "rivet_steps_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Let's practise with a real task: Bolt has to bring the class tablet back to the charging cart. Can you put his instructions in order?", "fr": "Pratiquons avec une vraie tâche : Bolt doit rapporter la tablette de la classe au chariot de recharge. Peux-tu placer ses instructions dans l’ordre?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d7_steps", "next": "rivet_steps_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "rivet_steps_after": [
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "Bolt did it, because your steps were clear and in the right order!", "fr": "Bolt a réussi, parce que tes étapes étaient claires et dans le bon ordre!"}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Bolt did it perfectly, because every instruction was clear and in the right order.", "fr": "Bolt a parfaitement réussi, parce que chaque instruction était claire et dans le bon ordre."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "ifNot": "d7_path_done",
+        "text": {"en": "Now try the console by the wall. It sends a program to Bolt.", "fr": "Maintenant, essaie la console près du mur. Elle envoie un programme à Bolt."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "ifNot": "d7_path_done",
+        "text": {"en": "Next, try the console by the north wall. It sends your program straight to Bolt.", "fr": "Ensuite, essaie la console près du mur du nord. Elle envoie ton programme directement à Bolt."}
+      }
+    ],
+    "rivet_console": [
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "Use the console by the wall. Make a path for Bolt to the big button.", "fr": "Utilise la console près du mur. Fais un chemin pour Bolt jusqu’au gros bouton."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Use the console by the north wall. Program a path that takes Bolt all the way to the big button.", "fr": "Utilise la console près du mur du nord. Programme un chemin qui amène Bolt jusqu’au gros bouton."}
+      }
+    ],
+    "rivet_painter": [
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "Great path, the back door is open now! Go and look at the painting robot back there.", "fr": "Super chemin, la porte du fond est ouverte! Va regarder le robot peintre, là-bas."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Great path, the back door is open now! In the back room, a painting robot repeats the same moves again and again, so watch it closely.", "fr": "Super chemin, la porte du fond est maintenant ouverte! Dans la salle du fond, un robot peintre répète les mêmes gestes encore et encore, alors observe-le bien."}
+      }
+    ],
+    "painter": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d7_loop_done",
+        "text": {"en": "A painting robot is painting a long fence, one board at a time.", "fr": "Un robot peintre peint une longue clôture, une planche à la fois."},
+        "choices": [
+          {"text": {"en": "Watch it", "fr": "Regarder"}, "action": "puzzle:d7_loop", "next": "painter_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d7_loop_done",
+        "text": {"en": "A painting robot is drawing a big red square on the wall, one side at a time.", "fr": "Un robot peintre dessine un grand carré rouge sur le mur, un côté à la fois."},
+        "choices": [
+          {"text": {"en": "Watch it", "fr": "Regarder"}, "action": "puzzle:d7_loop", "next": "painter_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_loop_done",
+        "text": {"en": "The painting robot hums a happy song, because it loves its loop.", "fr": "Le robot peintre fredonne une chanson joyeuse, parce qu’il adore sa boucle."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_loop_done",
+        "text": {"en": "The painting robot hums happily. Thanks to its loop, it never forgets a step.", "fr": "Le robot peintre fredonne joyeusement. Grâce à sa boucle, il n’oublie jamais une étape."}
+      }
+    ],
+    "painter_after": [
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "Yes, and when steps repeat, we can use a loop. A loop tells the robot to do it again!", "fr": "Oui, et quand des étapes se répètent, on peut utiliser une boucle. Une boucle dit au robot de recommencer!"}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Exactly, and when a group of steps repeats, programmers use a loop instead of writing the same steps over and over.", "fr": "Exactement, et quand un groupe d’étapes se répète, on utilise une boucle au lieu d’écrire les mêmes étapes encore et encore."}
+      },
+      {"speaker": "rivet", "tiers": ["E2"], "text": {"en": "Look, a chest just appeared over by the wall!", "fr": "Regarde, un coffre vient d’apparaître près du mur!"}},
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Look over there, a chest just appeared by the west wall.", "fr": "Regarde là-bas, un coffre vient d’apparaître près du mur de l’ouest."}
+      }
+    ],
+    "rivet_chest": [
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "Go and open the chest, because I think a gear is inside.", "fr": "Va ouvrir le coffre, parce que je pense qu’il y a un engrenage dedans."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Go ahead and open the chest. I have a feeling the first gear is inside.", "fr": "Vas-y, ouvre le coffre. J’ai l’impression que le premier engrenage est dedans."}
+      }
+    ],
+    "rivet_bye": [
+      {
+        "speaker": "rivet",
+        "tiers": ["E2"],
+        "text": {"en": "Dot is waiting in the Debug Den. It's north of the big hall.", "fr": "Dot t’attend dans le repaire des bogues. C’est au nord de la grande salle."}
+      },
+      {
+        "speaker": "rivet",
+        "tiers": ["E3"],
+        "text": {"en": "Dot is waiting for you in the Debug Den, north of the main hall. She loves a good bug.", "fr": "Dot t’attend dans le repaire des bogues, au nord de la grande salle. Elle adore les bons bogues."}
+      }
+    ],
+    "console_path": [
+      {"tiers": ["E2"], "ifNot": "d7_steps_done", "text": {"en": "The console is asleep, so talk to Rivet first.", "fr": "La console dort, alors parle d’abord à Rivet."}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d7_steps_done",
+        "text": {"en": "The console is in sleep mode. Rivet probably knows how to wake it up.", "fr": "La console est en veille. Rivet sait sûrement comment la réveiller."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_steps_done",
+        "ifNot": "d7_path_done",
+        "text": {"en": "The console shows Bolt, some crates and a flag.", "fr": "La console montre Bolt, des caisses et un drapeau."},
+        "choices": [
+          {"text": {"en": "Program Bolt", "fr": "Programmer Bolt"}, "action": "puzzle:d7_path", "next": "path_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_steps_done",
+        "ifNot": "d7_path_done",
+        "text": {"en": "The console displays a map of the floor: Bolt, a few crates, some gears and a checkered flag.", "fr": "La console affiche un plan de l’atelier : Bolt, quelques caisses, des engrenages et un drapeau à damier."},
+        "choices": [
+          {"text": {"en": "Program Bolt", "fr": "Programmer Bolt"}, "action": "puzzle:d7_path", "next": "path_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_path_done",
+        "text": {"en": "The console says that the path is done, with a big smiley face.", "fr": "La console dit que le chemin est réussi, avec un gros bonhomme sourire."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_path_done",
+        "text": {"en": "The console displays a message in big green letters: PATH COMPLETE, ROBOT DELIGHTED.", "fr": "La console affiche un message en grosses lettres vertes : CHEMIN RÉUSSI, ROBOT RAVI."}
+      }
+    ],
+    "path_after": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "I got your program, and I am walking now. Beep, beep, beep!", "fr": "J’ai reçu ton programme, et je marche maintenant. Bip, bip, bip!"}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Your program has been received, and I am executing every step exactly as written.", "fr": "Ton programme est reçu, et j’exécute chaque étape exactement comme elle est écrite."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Bolt walks to the big button and presses it. Click, the back door opens!", "fr": "Bolt marche jusqu’au gros bouton et appuie dessus. Clic, la porte du fond s’ouvre!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Bolt marches to the big button and presses it firmly. With a click, the door to the back room slides open.", "fr": "Bolt marche jusqu’au gros bouton et appuie fermement dessus. Avec un clic, la porte de la salle du fond s’ouvre."}
+      }
+    ],
+    "floor_door_closed": [
+      {"tiers": ["E2"], "text": {"en": "A door to the back room. The big button will open it.", "fr": "Une porte vers la salle du fond. Le gros bouton va l’ouvrir."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door leads to the back room. It seems to be controlled by the big button on the floor.", "fr": "Cette porte mène à la salle du fond. Elle semble contrôlée par le gros bouton sur le plancher."}
+      }
+    ],
+    "chest_program": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Inside the chest: the orange Program Gear!", "fr": "Dans le coffre : l’engrenage orange des programmes!"},
+        "action": "give:piece_program"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you discover the orange Program Gear!", "fr": "Dans le coffre, tu découvres l’engrenage orange des programmes!"},
+        "action": "give:piece_program"
+      },
+      {"tiers": ["E2"], "text": {"en": "Far away in the foundry, you hear a door go click!", "fr": "Au loin dans la fonderie, tu entends une porte faire clic!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Somewhere in the foundry, a heavy door clicks open.", "fr": "Quelque part dans la fonderie, une lourde porte s’ouvre avec un clic."}
+      }
+    ],
+    "dot_intro": [
+      {
+        "speaker": "dot",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, my name is Dot, and I find bugs. A bug is a mistake in a program.", "fr": "Salut, je m’appelle Dot, et je trouve les bogues. Un bogue, c’est une erreur dans un programme."}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E3"],
+        "text": {"en": "Hi, I'm Dot, the foundry's debugger. A bug is a mistake in a program, and debugging means finding it and fixing it.", "fr": "Salut, je suis Dot, la spécialiste du débogage. Un bogue est une erreur dans un programme, et déboguer, c’est la trouver et la corriger."}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E2"],
+        "text": {"en": "First, pretend to be the robot in your head. Then, try the board to guess where it stops.", "fr": "D’abord, fais semblant d’être le robot dans ta tête. Ensuite, essaie le tableau pour deviner où il s’arrête."}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E3"],
+        "text": {"en": "Good debuggers predict what a program will do before they run it. Try the board on the wall.", "fr": "Les bons débogueurs prédisent ce que fera un programme avant de l’exécuter. Essaie le tableau sur le mur."}
+      }
+    ],
+    "dot_errors": [
+      {
+        "speaker": "dot",
+        "tiers": ["E2"],
+        "text": {"en": "That was a nice guess! Now, what helps when a program goes wrong? Look at the bench.", "fr": "C’était bien deviné! Maintenant, qu’est-ce qui aide quand un programme ne marche pas? Regarde l’établi."}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E3"],
+        "text": {"en": "That was a great prediction. Here's my next question: what should you do when a program fails? Sort the ideas on the workbench.", "fr": "C’était une belle prédiction. Voici ma prochaine question : que faire quand un programme échoue? Classe les idées sur l’établi."}
+      }
+    ],
+    "dot_fix": [
+      {
+        "speaker": "dot",
+        "tiers": ["E2"],
+        "text": {"en": "Mistakes help us learn. Now, use the console to fix a real bug!", "fr": "Les erreurs nous aident à apprendre. Maintenant, utilise la console pour corriger un vrai bogue!"}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E3"],
+        "text": {"en": "Errors are clues that help us learn. Now let's fix a real bug: use the console in the corner.", "fr": "Les erreurs sont des indices qui nous aident à apprendre. Maintenant, corrigeons un vrai bogue : utilise la console dans le coin."}
+      }
+    ],
+    "dot_vault": [
+      {
+        "speaker": "dot",
+        "tiers": ["E2"],
+        "text": {"en": "Bolt opened the vault! Go get the gear inside.", "fr": "Bolt a ouvert la voûte! Va chercher l’engrenage à l’intérieur."}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E3"],
+        "text": {"en": "Bolt pressed the button, and the vault is open. Go and get the gear inside!", "fr": "Bolt a appuyé sur le bouton, et la voûte est ouverte. Va chercher l’engrenage à l’intérieur!"}
+      }
+    ],
+    "dot_bye": [
+      {
+        "speaker": "dot",
+        "tiers": ["E2"],
+        "text": {"en": "Mira is in the Studio. It's east of the big hall.", "fr": "Mira est dans le studio. C’est à l’est de la grande salle."}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E3"],
+        "text": {"en": "Mira is waiting in the Studio, east of the main hall, so bring all your creativity.", "fr": "Mira t’attend dans le studio, à l’est de la grande salle, alors apporte toute ta créativité."}
+      }
+    ],
+    "predict_board": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d7_predict_done",
+        "text": {"en": "A board shows a robot and its program.", "fr": "Un tableau montre un robot et son programme."},
+        "choices": [
+          {"text": {"en": "Guess where it stops", "fr": "Deviner où il s’arrête"}, "action": "puzzle:d7_predict", "next": "predict_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d7_predict_done",
+        "text": {"en": "The board shows a robot program with a loop in it.", "fr": "Le tableau montre un programme de robot qui contient une boucle."},
+        "choices": [
+          {"text": {"en": "Guess where it stops", "fr": "Deviner où il s’arrête"}, "action": "puzzle:d7_predict", "next": "predict_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d7_predict_done", "text": {"en": "The board says that you made a good guess.", "fr": "Le tableau dit que tu as bien deviné."}},
+      {"tiers": ["E3"], "if": "d7_predict_done", "text": {"en": "The board flashes: PREDICTION CORRECT.", "fr": "Le tableau clignote : PRÉDICTION EXACTE."}}
+    ],
+    "predict_after": [
+      {
+        "speaker": "dot",
+        "tiers": ["E2"],
+        "text": {"en": "Yes, you followed each step in your head, like a real programmer!", "fr": "Oui, tu as suivi chaque étape dans ta tête, comme les programmeurs!"}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E3"],
+        "text": {"en": "That's correct, because you traced every step in your head, just like a real programmer.", "fr": "C’est exact, parce que tu as suivi chaque étape dans ta tête, comme une vraie programmeuse ou un vrai programmeur."}
+      }
+    ],
+    "bug_bench": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d7_predict_done",
+        "text": {"en": "A bench is covered in sticky notes, so talk to Dot first.", "fr": "Un établi est couvert de papillons adhésifs, alors parle d’abord à Dot."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d7_predict_done",
+        "text": {"en": "A workbench covered in sticky notes. Dot probably wants to explain them first.", "fr": "Un établi couvert de papillons adhésifs. Dot veut sûrement les expliquer d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_predict_done",
+        "ifNot": "d7_errors_done",
+        "text": {"en": "Sticky notes cover the bench. Each one gives an idea.", "fr": "Des papillons adhésifs couvrent l’établi. Chacun donne une idée."},
+        "choices": [
+          {"text": {"en": "Sort the notes", "fr": "Classer les papillons"}, "action": "puzzle:d7_errors", "next": "errors_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_predict_done",
+        "ifNot": "d7_errors_done",
+        "text": {"en": "Sticky notes cover the workbench. Each one suggests what to do when a program fails.", "fr": "Des papillons adhésifs couvrent l’établi. Chacun propose quoi faire quand un programme échoue."},
+        "choices": [
+          {"text": {"en": "Sort the notes", "fr": "Classer les papillons"}, "action": "puzzle:d7_errors", "next": "errors_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_errors_done",
+        "text": {"en": "The sticky notes are sorted, nice and neat.", "fr": "Les papillons adhésifs sont classés, bien en ordre."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_errors_done",
+        "text": {"en": "The sticky notes are neatly sorted into two groups.", "fr": "Les papillons adhésifs sont soigneusement classés en deux groupes."}
+      }
+    ],
+    "errors_after": [
+      {
+        "speaker": "dot",
+        "tiers": ["E2"],
+        "text": {"en": "That's right, a mistake is not bad. It shows us what we need to fix.", "fr": "C’est ça, une erreur, ce n’est pas grave. Elle nous montre ce qu’il faut corriger."}
+      },
+      {
+        "speaker": "dot",
+        "tiers": ["E3"],
+        "text": {"en": "Exactly, a mistake isn't a failure, because it shows you what to try next.", "fr": "Exactement, une erreur n’est pas un échec, parce qu’elle te montre quoi essayer ensuite."}
+      }
+    ],
+    "console_fix": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d7_errors_done",
+        "text": {"en": "The console says ERROR, so Dot wants to talk to you first.", "fr": "La console dit ERREUR, alors Dot veut d’abord te parler."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d7_errors_done",
+        "text": {"en": "The console keeps flashing the word ERROR. Dot should probably explain this one first.", "fr": "La console fait clignoter le mot ERREUR sans arrêt. Dot devrait sûrement t’expliquer ça d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_errors_done",
+        "ifNot": "d7_fix_done",
+        "text": {"en": "The console shows Bolt's program. One step is wrong!", "fr": "La console montre le programme de Bolt. Une étape est erronée!"},
+        "choices": [
+          {"text": {"en": "Find the bug", "fr": "Trouver le bogue"}, "action": "puzzle:d7_fix", "next": "fix_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_errors_done",
+        "ifNot": "d7_fix_done",
+        "text": {"en": "The console displays Bolt's program to reach the vault button, but one instruction is wrong.", "fr": "La console affiche le programme de Bolt pour atteindre le bouton de la voûte, mais une instruction est erronée."},
+        "choices": [
+          {"text": {"en": "Find the bug", "fr": "Trouver le bogue"}, "action": "puzzle:d7_fix", "next": "fix_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d7_fix_done", "text": {"en": "The console says that the bug is fixed!", "fr": "La console dit que le bogue est corrigé!"}},
+      {
+        "tiers": ["E3"],
+        "if": "d7_fix_done",
+        "text": {"en": "The console displays a cheerful message: BUG FIXED, NICE DEBUGGING.", "fr": "La console affiche un message joyeux : BOGUE CORRIGÉ, BEAU DÉBOGAGE."}
+      }
+    ],
+    "fix_after": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "The program is fixed, so I am walking to the button. Beep!", "fr": "Le programme est corrigé, alors je marche vers le bouton. Bip!"}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "I have received the corrected program, and I am proceeding to the vault button.", "fr": "J’ai reçu le programme corrigé, et je me dirige vers le bouton de la voûte."}
+      },
+      {"tiers": ["E2"], "text": {"en": "Bolt presses the button, and the vault door opens!", "fr": "Bolt appuie sur le bouton, et la porte de la voûte s’ouvre!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Bolt presses the button, and the heavy vault door rumbles open.", "fr": "Bolt appuie sur le bouton, et la lourde porte de la voûte s’ouvre en grondant."}
+      }
+    ],
+    "door_den_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This door is locked, and it has an orange gear shape on it.", "fr": "Cette porte est verrouillée, et elle a une forme d’engrenage orange."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door is locked, and in the middle there's an orange keyhole shaped like a gear.", "fr": "Cette porte est verrouillée, et au milieu, il y a une serrure orange en forme d’engrenage."}
+      }
+    ],
+    "vault_door_closed": [
+      {"tiers": ["E2"], "text": {"en": "This is a big vault door, and a button must open it.", "fr": "C’est une grosse porte de voûte, et un bouton doit l’ouvrir."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A heavy metal vault door. A button somewhere in the den must control it.", "fr": "Une lourde porte de voûte en métal. Un bouton, quelque part dans le repaire, doit la contrôler."}
+      }
+    ],
+    "chest_debug": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Inside the chest: the blue Debugging Gear!", "fr": "Dans le coffre : l’engrenage bleu du débogage!"},
+        "action": "give:piece_debug"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you discover the blue Debugging Gear!", "fr": "Dans le coffre, tu découvres l’engrenage bleu du débogage!"},
+        "action": "give:piece_debug"
+      },
+      {"tiers": ["E2"], "text": {"en": "Far away in the foundry, another door goes click!", "fr": "Au loin dans la fonderie, une autre porte fait clic!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Somewhere in the foundry, another door clicks open.", "fr": "Quelque part dans la fonderie, une autre porte s’ouvre avec un clic."}
+      }
+    ],
+    "mira_intro": [
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, my name is Mira, and I make stories with pictures and sounds.", "fr": "Salut, je m’appelle Mira, et je fais des histoires avec des images et des sons."}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "Hi, my name is Mira, and I create digital projects that combine words, pictures, sounds and animations.", "fr": "Salut, je m’appelle Mira, et je crée des projets numériques qui combinent des mots, des images, des sons et des animations."}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "My story is about a frog. Can you find a frog picture on the computer?", "fr": "Mon histoire parle d’une grenouille. Peux-tu trouver une image de grenouille à l’ordinateur?"}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "I'm preparing a science presentation about the water cycle. Could you search for images on the computer?", "fr": "Je prépare une présentation scientifique sur le cycle de l’eau. Pourrais-tu chercher des images à l’ordinateur?"}
+      }
+    ],
+    "search_pc": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d7_keywords_done",
+        "text": {"en": "A computer with a picture search.", "fr": "Un ordinateur avec une recherche d’images."},
+        "choices": [
+          {"text": {"en": "Search", "fr": "Chercher"}, "action": "puzzle:d7_keywords", "next": "keywords_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d7_keywords_done",
+        "text": {"en": "A computer that searches the school's picture library.", "fr": "Un ordinateur qui fait des recherches dans la banque d’images de l’école."},
+        "choices": [
+          {"text": {"en": "Search", "fr": "Chercher"}, "action": "puzzle:d7_keywords", "next": "keywords_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d7_keywords_done", "text": {"en": "The screen shows lots of good pictures.", "fr": "L’écran montre plein de bonnes images."}},
+      {"tiers": ["E3"], "if": "d7_keywords_done", "text": {"en": "The screen is full of useful results.", "fr": "L’écran est rempli de résultats utiles."}}
+    ],
+    "keywords_after": [
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "Perfect, good search words find the right pictures!", "fr": "Parfait, de bons mots de recherche trouvent les bonnes images!"}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "That's perfect, because precise keywords lead to useful images instead of random ones.", "fr": "C’est parfait, parce que des mots-clés précis mènent à des images utiles plutôt qu’à des images au hasard."}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "ifNot": "d7_media_done",
+        "text": {"en": "Now let's make my story on the easel.", "fr": "Maintenant, faisons mon histoire sur le chevalet."}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "ifNot": "d7_media_done",
+        "text": {"en": "Now let's assemble my presentation on the easel.", "fr": "Maintenant, assemblons ma présentation sur le chevalet."}
+      }
+    ],
+    "mira_media": [
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "Let's make my story on the easel, so come and see!", "fr": "Faisons mon histoire sur le chevalet, alors viens voir!"}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "Let's assemble my presentation on the easel. I need your eye for detail.", "fr": "Assemblons ma présentation sur le chevalet. J’ai besoin de ton sens du détail."}
+      }
+    ],
+    "easel_media": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d7_keywords_done",
+        "text": {"en": "The easel is empty, because Mira needs her pictures first.", "fr": "Le chevalet est vide, parce que Mira a d’abord besoin de ses images."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d7_keywords_done",
+        "text": {"en": "The easel is still empty, because Mira needs to find her images before she can start.", "fr": "Le chevalet est encore vide, parce que Mira doit trouver ses images avant de commencer."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_keywords_done",
+        "ifNot": "d7_media_done",
+        "text": {"en": "Mira's story is on the easel. Each part needs something.", "fr": "L’histoire de Mira est sur le chevalet. Chaque partie a besoin de quelque chose."},
+        "choices": [
+          {"text": {"en": "Help Mira", "fr": "Aider Mira"}, "action": "puzzle:d7_media", "next": "media_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_keywords_done",
+        "ifNot": "d7_media_done",
+        "text": {"en": "Mira's presentation is on the easel. Each slide needs the right kind of media.", "fr": "La présentation de Mira est sur le chevalet. Chaque diapositive a besoin du bon type de média."},
+        "choices": [
+          {"text": {"en": "Help Mira", "fr": "Aider Mira"}, "action": "puzzle:d7_media", "next": "media_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_media_done",
+        "text": {"en": "Mira's story fills the easel, and it looks great!", "fr": "L’histoire de Mira remplit le chevalet, et c’est superbe!"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_media_done",
+        "text": {"en": "Mira's finished presentation fills the easel, and it looks absolutely fantastic.", "fr": "La présentation terminée de Mira remplit le chevalet, et elle est vraiment fantastique."}
+      }
+    ],
+    "media_after": [
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "My story has pictures, sounds and moving parts now!", "fr": "Mon histoire a maintenant des images, des sons et des parties qui bougent!"}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "Now my presentation combines text, images, sound and animation. The animation really helps explain the process.", "fr": "Maintenant, ma présentation combine du texte, des images, du son et une animation. L’animation aide vraiment à expliquer le processus."}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "ifNot": "d7_credit_done",
+        "text": {"en": "Last thing: look at the credits board.", "fr": "Dernière chose : regarde le tableau des crédits."}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "ifNot": "d7_credit_done",
+        "text": {"en": "One last step: check the credits board by the door.", "fr": "Une dernière étape : vérifie le tableau des crédits près de la porte."}
+      }
+    ],
+    "mira_credit": [
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "Who made my pictures? Look at the credits board.", "fr": "Qui a fait mes images? Regarde le tableau des crédits."}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "Before I share my work, I need to decide which resources I'm allowed to use. The credits board is by the door.", "fr": "Avant de partager mon travail, je dois décider quelles ressources j’ai le droit d’utiliser. Le tableau des crédits est près de la porte."}
+      }
+    ],
+    "credits_board": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d7_media_done",
+        "text": {"en": "This board is for credits, but it's empty for now.", "fr": "Ce tableau est pour les crédits, mais il est vide pour l’instant."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d7_media_done",
+        "text": {"en": "This board will list who created each resource, but it's still empty.", "fr": "Ce tableau indiquera qui a créé chaque ressource, mais il est encore vide."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_media_done",
+        "ifNot": "d7_credit_done",
+        "text": {"en": "This is the credits board, and Mira needs one more picture.", "fr": "C’est le tableau des crédits, et Mira a besoin d’une dernière image."},
+        "choices": [
+          {"text": {"en": "Help Mira", "fr": "Aider Mira"}, "action": "puzzle:d7_credit", "next": "credit_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_media_done",
+        "ifNot": "d7_credit_done",
+        "text": {"en": "The credits board lists the resources Mira found for her presentation.", "fr": "Le tableau des crédits montre les ressources que Mira a trouvées pour sa présentation."},
+        "choices": [
+          {"text": {"en": "Help Mira", "fr": "Aider Mira"}, "action": "puzzle:d7_credit", "next": "credit_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d7_credit_done",
+        "text": {"en": "The board says: \"Thank you, Lina, for the frog drawing!\"", "fr": "Le tableau dit : « Merci, Lina, pour le dessin de grenouille! »"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d7_credit_done",
+        "text": {"en": "The board now lists every creator Mira borrowed from, with a thank-you note.", "fr": "Le tableau nomme maintenant chaque personne dont Mira a utilisé le travail, avec un mot de remerciement."}
+      }
+    ],
+    "credit_after": [
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "Thanks, now everyone who helped gets their name in my story!", "fr": "Merci, maintenant chaque personne qui m’a aidée a son nom dans mon histoire!"}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "Thank you, now every creator gets credit, and I only use what I'm allowed to use.", "fr": "Merci, maintenant chaque créatrice et chaque créateur reçoit le crédit, et j’utilise seulement ce que j’ai le droit d’utiliser."}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "Look, a chest just appeared, so go and open it!", "fr": "Regarde, un coffre vient d’apparaître, alors va l’ouvrir!"}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "Look, a chest just appeared in the corner, so go ahead and open it.", "fr": "Regarde, un coffre vient d’apparaître dans le coin, alors vas-y, ouvre-le."}
+      }
+    ],
+    "mira_chest": [
+      {"speaker": "mira", "tiers": ["E2"], "text": {"en": "Go and open the chest in the corner of the Studio!", "fr": "Va ouvrir le coffre dans le coin du studio!"}},
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "The chest in the corner appeared the moment we finished, and you've definitely earned whatever is inside.", "fr": "Le coffre dans le coin est apparu dès qu’on a fini, et tu as vraiment mérité ce qu’il contient."}
+      }
+    ],
+    "mira_bye": [
+      {
+        "speaker": "mira",
+        "tiers": ["E2"],
+        "text": {"en": "The Copycat copies everything. Don't let him fool you!", "fr": "Le Copieur copie tout. Ne te laisse pas avoir!"}
+      },
+      {
+        "speaker": "mira",
+        "tiers": ["E3"],
+        "text": {"en": "Watch out for the Copycat. He copies everyone's work and signs his own name on it.", "fr": "Méfie-toi du Copieur. Il copie le travail de tout le monde et signe son propre nom dessus."}
+      }
+    ],
+    "door_studio_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This door is locked, and it has a blue gear shape on it.", "fr": "Cette porte est verrouillée, et elle a une forme d’engrenage bleu."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door is locked, and in the middle there's a blue keyhole shaped like a gear.", "fr": "Cette porte est verrouillée, et au milieu, il y a une serrure bleue en forme d’engrenage."}
+      }
+    ],
+    "chest_studio": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the green Studio Gear!", "fr": "Dans le coffre : l’engrenage vert du studio!"}, "action": "give:piece_studio"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you discover the green Studio Gear!", "fr": "Dans le coffre, tu découvres l’engrenage vert du studio!"},
+        "action": "give:piece_studio"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "All three gears spin together. Far away, a big door opens.", "fr": "Les trois engrenages tournent ensemble. Au loin, une grande porte s’ouvre."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "All three gears spin together, and somewhere to the north, an enormous door rumbles open.", "fr": "Les trois engrenages tournent ensemble, et quelque part au nord, une immense porte s’ouvre en grondant."}
+      }
+    ],
+    "foundry_plaque": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A metal sign: \"Three rooms, three gears. Bring them together to open the last door.\"", "fr": "Une plaque de métal : « Trois salles, trois engrenages. Réunis-les pour ouvrir la dernière porte. »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A metal plaque reads: \"Three wings hide three gears. Unite them, and the final door will open.\"", "fr": "Une plaque de métal indique : « Trois ailes cachent trois engrenages. Réunis-les, et la dernière porte s’ouvrira. »"}
+      }
+    ],
+    "floor_poster": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A poster: \"Robots do EXACTLY what you say. Not what you mean!\"", "fr": "Une affiche : « Les robots font EXACTEMENT ce que tu dis. Pas ce que tu veux dire! »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A poster reads: \"Robots do EXACTLY what you tell them, not what you meant to tell them.\"", "fr": "Une affiche indique : « Les robots font EXACTEMENT ce que tu leur dis, pas ce que tu voulais leur dire. »"}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Under it, someone wrote: \"I told Bolt to take his time. He took the clock!\"", "fr": "Dessous, quelqu’un a écrit : « J’ai dit à Bolt de prendre son temps. Il a pris l’horloge! »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Below it, someone scribbled: \"I told Bolt to take his time. He walked off with the clock.\"", "fr": "Dessous, quelqu’un a griffonné : « J’ai dit à Bolt de prendre son temps. Il est parti avec l’horloge. »"}
+      }
+    ],
+    "den_poster": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A poster: \"Long ago, a real moth got stuck inside a computer. People called it a bug!\"", "fr": "Une affiche : « Il y a longtemps, un papillon de nuit s’est coincé dans un ordinateur. On l’a appelé un bogue! »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A poster reads: \"In 1947, a team found a real moth stuck inside a giant computer.\"", "fr": "Une affiche indique : « En 1947, une équipe a trouvé un vrai papillon de nuit coincé dans un ordinateur géant. »"}
+      },
+      {"tiers": ["E2"], "text": {"en": "Someone drew a smiling moth next to it.", "fr": "Quelqu’un a dessiné un papillon souriant à côté."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "They taped the moth into their notebook and wrote: \"First actual case of bug being found.\"", "fr": "L’équipe a collé le papillon dans son cahier et a écrit : « Premier vrai cas de bogue trouvé. »"}
+      }
+    ],
+    "copy_art1": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A painting of a smiling sun. It says: \"By the Copycat.\" Mira painted this sun!", "fr": "Une peinture d’un soleil souriant. On y lit : « Par le Copieur. » C’est Mira qui a peint ce soleil!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A painting of a smiling sun, signed \"The Copycat.\" Strangely, Mira painted the exact same sun last week.", "fr": "Une peinture d’un soleil souriant, signée « Le Copieur ». Étrangement, Mira a peint exactement le même soleil la semaine dernière."}
+      }
+    ],
+    "copy_art2": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Under this robot drawing, a sign says: \"100% mine, because I copied it myself!\"", "fr": "Sous ce dessin de robot, on lit : « 100 % à moi, parce que je l’ai copié moi-même! »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A drawing of a robot, labelled: \"Original work. It's original because I copied it myself.\"", "fr": "Un dessin de robot, avec l’étiquette : « Œuvre originale. C’est original parce que je l’ai copié moi-même. »"}
+      }
+    ],
+    "door_final_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A huge door with three gear shapes: orange, blue and green.", "fr": "Une immense porte avec trois formes d’engrenages : orange, bleu et vert."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "An enormous door decorated with three gear shapes: orange, blue and green.", "fr": "Une immense porte décorée de trois formes d’engrenages : orange, bleu et vert."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Behind it, someone hums a song. Only all three gears will open it.", "fr": "Derrière, quelqu’un fredonne une chanson. Seuls les trois engrenages réunis l’ouvriront."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Someone on the other side is humming a song that sounds suspiciously familiar. Only all three gears together will open it.", "fr": "De l’autre côté, quelqu’un fredonne une chanson étrangement familière. Seuls les trois engrenages réunis pourront l’ouvrir."}
+      }
+    ],
+    "copycat_intro": [
+      {
+        "speaker": "copycat",
+        "tiers": ["E2"],
+        "text": {"en": "Meow, I'm the Copycat! I copy everything, and then I say it's mine!", "fr": "Miaou, je suis le Copieur! Je copie tout, et ensuite je dis que c’est à moi!"},
+        "action": "set:met_copycat"
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "Well, well, I'm the famous Copycat. I copy the best ideas I can find and sign my own name on them, which is brilliant, don't you think?", "fr": "Tiens, tiens, je suis le célèbre Copieur. Je copie les meilleures idées que je trouve et je signe mon nom dessus, ce qui est génial, tu ne trouves pas?"},
+        "action": "set:met_copycat"
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E2"],
+        "text": {"en": "All this art is mine. Well, I copied it, but that's the same thing!", "fr": "Toutes ces œuvres sont à moi. Bon, je les ai copiées, mais c’est pareil!"}
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "Everything in this gallery is my work. Technically, other people made it, but I'm the one who copied it.", "fr": "Tout dans cette galerie est mon œuvre. Techniquement, d’autres l’ont faite, mais c’est moi qui l’ai copiée."}
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E2"],
+        "text": {"en": "Let's play a game. Can you beat my tricks?", "fr": "Jouons à un jeu. Peux-tu déjouer mes ruses?"},
+        "choices": [
+          {"text": {"en": "Bring it on!", "fr": "Allons-y!"}, "action": "puzzle:d7_boss1", "next": "copycat_round2"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "If you think you're so clever, let's see you get past my tricks.", "fr": "Si tu te crois si habile, voyons si tu peux déjouer mes ruses."},
+        "choices": [
+          {"text": {"en": "Bring it on!", "fr": "Allons-y!"}, "action": "puzzle:d7_boss1", "next": "copycat_round2"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      }
+    ],
+    "copycat_again": [
+      {
+        "speaker": "copycat",
+        "tiers": ["E2"],
+        "text": {"en": "So you came back! Are you ready for my tricks?", "fr": "Te revoilà! Es-tu prêt ou prête pour mes ruses?"},
+        "choices": [
+          {"text": {"en": "Bring it on!", "fr": "Allons-y!"}, "action": "puzzle:d7_boss1", "next": "copycat_round2"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "So you're back again? Fine, let's see whether you can handle my tricks this time.", "fr": "Alors, te revoilà? Très bien, voyons si tu peux déjouer mes ruses cette fois-ci."},
+        "choices": [
+          {"text": {"en": "Bring it on!", "fr": "Allons-y!"}, "action": "puzzle:d7_boss1", "next": "copycat_round2"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      }
+    ],
+    "copycat_round2": [
+      {
+        "speaker": "copycat",
+        "tiers": ["E2"],
+        "text": {"en": "Hmph, fine, here is my next trick for you.", "fr": "Hum, d’accord, voici ma prochaine ruse pour toi."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d7_boss2", "next": "copycat_round3"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "Hmph, that was just a lucky guess, and my next trick is much smarter.", "fr": "Hum, c’était juste un coup de chance, et ma prochaine ruse est beaucoup plus futée."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d7_boss2", "next": "copycat_round3"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      }
+    ],
+    "copycat_round3": [
+      {
+        "speaker": "copycat",
+        "tiers": ["E2"],
+        "text": {"en": "Grr, I have one last trick, and it is my very best!", "fr": "Grr, il me reste une dernière ruse, et c’est ma meilleure!"},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d7_boss3", "next": "copycat_end"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "Grr, you won't get past this one, because it's my masterpiece. Well, it's somebody's masterpiece, anyway.", "fr": "Grr, tu ne passeras pas celle-ci, parce que c’est mon chef-d’œuvre. Enfin, c’est le chef-d’œuvre de quelqu’un, en tout cas."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d7_boss3", "next": "copycat_end"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      }
+    ],
+    "copycat_end": [
+      {"speaker": "copycat", "tiers": ["E2"], "text": {"en": "Meow, you beat all of my tricks!", "fr": "Miaou, tu as déjoué toutes mes ruses!"}},
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "This is impossible, you saw through every single one of my tricks!", "fr": "C’est impossible, tu as déjoué chacune de mes ruses!"}
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E2"],
+        "text": {"en": "Maybe I can make my own art. And say who helped me.", "fr": "Je pourrais peut-être faire mes propres œuvres. Et dire qui m’a aidé."}
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "Maybe I'll try creating something of my own, and give credit whenever I borrow.", "fr": "Je vais peut-être essayer de créer quelque chose moi-même, et donner le crédit chaque fois que j’emprunte."}
+      },
+      {"tiers": ["E2"], "text": {"en": "The Copycat gives you a shining badge.", "fr": "Le Copieur te remet un insigne brillant."}, "action": "give:badge_7"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Copycat hands you a shining badge, looking a little embarrassed.", "fr": "Le Copieur te remet un insigne brillant, l’air un peu gêné."},
+        "action": "give:badge_7"
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E2"],
+        "text": {"en": "Remember: give clear steps, learn from mistakes and say who made it.", "fr": "Souviens-toi : donne des étapes claires, apprends de tes erreurs et dis qui l’a fait."}
+      },
+      {
+        "speaker": "copycat",
+        "tiers": ["E3"],
+        "text": {"en": "Remember: write precise instructions, learn from your errors, and always credit the creators.", "fr": "Souviens-toi : écris des instructions précises, apprends de tes erreurs et nomme toujours les créatrices et les créateurs."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Poof, the Copycat runs off to draw his own picture. Then Tink comes in.", "fr": "Pouf, le Copieur part en courant dessiner sa propre image. Puis, Tink arrive."},
+        "action": "set:area7_done"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "With a poof, the Copycat dashes off with a blank sheet of paper, and a moment later, Tink arrives.", "fr": "Dans un nuage de fumée, le Copieur file avec une feuille blanche, et un moment plus tard, Tink arrive."},
+        "action": "set:area7_done"
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "d7_steps_c2",
+      "family": "d7_steps",
+      "tiers": ["E2"],
+      "element": "7b",
+      "type": "sequence",
+      "application": {"en": "Create a sequence of simple, step-by-step instructions for a peer to complete a non-digital task, such as taking an object to a specific location in the classroom.", "fr": "Créer une suite d’instructions simples et ordonnées permettant à un pair de réaliser une tâche qui n’est pas numérique, par exemple aller porter un objet à un endroit précis dans la classe."},
+      "prompt": {"en": "Bolt must take a book to the reading corner. Put his steps in order.", "fr": "Bolt doit aller porter un livre au coin lecture. Place ses étapes dans l’ordre."},
+      "steps": [
+        {
+          "id": "pick",
+          "text": {"en": "Pick up the blue book from the table.", "fr": "Prends le livre bleu sur la table."},
+          "hint": {"en": "What does Bolt need in his hands before he walks?", "fr": "Qu’est-ce que Bolt doit avoir dans les mains avant de marcher?"}
+        },
+        {
+          "id": "walk",
+          "text": {"en": "Walk 4 steps to the door.", "fr": "Fais 4 pas jusqu’à la porte."},
+          "hint": {"en": "Bolt has the book. Where does he walk first?", "fr": "Bolt a le livre. Où marche-t-il en premier?"}
+        },
+        {
+          "id": "turn",
+          "text": {"en": "Turn left and walk to the reading corner.", "fr": "Tourne à gauche et marche jusqu’au coin lecture."},
+          "hint": {"en": "Bolt is at the door. Which way is the reading corner?", "fr": "Bolt est à la porte. De quel côté est le coin lecture?"}
+        },
+        {
+          "id": "put",
+          "text": {"en": "Put the book in the basket.", "fr": "Dépose le livre dans le panier."},
+          "hint": {"en": "This is the very last thing Bolt does.", "fr": "C’est la toute dernière chose que fait Bolt."}
+        }
+      ],
+      "success": {"en": "Bolt did it! Clear steps in the right order help a friend do a task.", "fr": "Bolt a réussi! Des étapes claires et dans l’ordre aident un ami à faire une tâche."},
+      "flag": "d7_steps_done",
+      "teacherNote": {"en": "Try it in class: a student gives step-by-step instructions to a partner to carry an object to a spot.", "fr": "À essayer en classe : un élève donne des instructions, étape par étape, à un partenaire pour aller porter un objet à un endroit."}
+    },
+    {
+      "id": "d7_steps_c3",
+      "family": "d7_steps",
+      "tiers": ["E3"],
+      "element": "7b",
+      "type": "sequence",
+      "application": {"en": "Create a sequence of simple, step-by-step instructions for a peer to complete a non-digital task, such as taking an object to a specific location in the classroom.", "fr": "Créer une suite d’instructions simples et ordonnées permettant à un pair de réaliser une tâche qui n’est pas numérique, par exemple aller porter un objet à un endroit précis dans la classe."},
+      "prompt": {"en": "Bolt has to return the class tablet to the charging cart. Put his instructions in a precise order.", "fr": "Bolt doit rapporter la tablette de la classe au chariot de recharge. Place ses instructions dans un ordre précis."},
+      "steps": [
+        {
+          "id": "save",
+          "text": {"en": "Save your work and close the app.", "fr": "Enregistre ton travail et ferme l’application."},
+          "hint": {"en": "Before the tablet goes anywhere, what should happen to the work on it?", "fr": "Avant de déplacer la tablette, que doit-il arriver au travail qui s’y trouve?"}
+        },
+        {
+          "id": "off",
+          "text": {"en": "Turn off the screen.", "fr": "Éteins l’écran."},
+          "hint": {"en": "Now that the app is closed, what can Bolt do to the screen before he walks?", "fr": "Maintenant que l’application est fermée, que peut faire Bolt avec l’écran avant de marcher?"}
+        },
+        {
+          "id": "carry",
+          "text": {"en": "Carry the tablet with two hands to the cart.", "fr": "Porte la tablette à deux mains jusqu’au chariot."},
+          "hint": {"en": "Now that the tablet is ready, how does it get to the cart safely?", "fr": "Maintenant que la tablette est prête, comment se rend-elle au chariot sans danger?"}
+        },
+        {
+          "id": "slot",
+          "text": {"en": "Slide it into the slot with your number.", "fr": "Glisse-la dans la fente qui porte ton numéro."},
+          "hint": {"en": "When Bolt reaches the cart, where exactly does the tablet go?", "fr": "Quand Bolt arrive au chariot, où exactement va la tablette?"}
+        },
+        {
+          "id": "plug",
+          "text": {"en": "Plug in its charger.", "fr": "Branche son chargeur."},
+          "hint": {"en": "Once the tablet is in its slot, what's the last step so it's ready tomorrow?", "fr": "Une fois la tablette dans sa fente, quelle est la dernière étape pour qu’elle soit prête demain?"}
+        }
+      ],
+      "success": {"en": "Precise instructions in a logical order let Bolt finish the task without guessing. That's what programmers aim for.", "fr": "Des instructions précises, dans un ordre logique, permettent à Bolt de finir la tâche sans deviner. C’est ce que visent les programmeurs."},
+      "flag": "d7_steps_done",
+      "teacherNote": {"en": "Try it in class: pairs write instructions for a classroom task, then a partner follows them exactly as written.", "fr": "À essayer en classe : en équipe de deux, les élèves écrivent les instructions d’une tâche de classe, puis un partenaire les suit exactement comme elles sont écrites."}
+    },
+    {
+      "id": "d7_path_c2",
+      "family": "d7_path",
+      "tiers": ["E2"],
+      "element": "7b",
+      "type": "program",
+      "application": {"en": "Anticipate the result of a series of instructions and modify the sequence, if necessary, to achieve the desired result. For example, drawing a red square.", "fr": "Anticiper le résultat d’une série d’instructions et modifier la séquence, si nécessaire, afin d’atteindre le résultat voulu, par exemple dessiner un carré rouge."},
+      "prompt": {"en": "Make a path for Bolt to the flag. Go around the crates!", "fr": "Fais un chemin pour Bolt jusqu’au drapeau. Contourne les caisses!"},
+      "mode": "build",
+      "grid": ["S.#..", "..#.G", "....#", "....."],
+      "facing": "right",
+      "commands": ["up", "down", "left", "right"],
+      "slots": 8,
+      "solution": {"main": ["down", "down", "right", "right", "right", "up", "right"]},
+      "hint": {"en": "Move your finger along the path first. Then add one arrow for each square.", "fr": "Suis d’abord le chemin avec ton doigt. Ensuite, ajoute une flèche par case."},
+      "hints": {
+        "wall": {"en": "Bump, Bolt hit a crate! Find a way to go around it.", "fr": "Bang, Bolt a frappé une caisse! Trouve un chemin pour la contourner."},
+        "short": {"en": "Bolt stopped before the flag. Count the squares again.", "fr": "Bolt s’est arrêté avant le drapeau. Compte les cases encore une fois."}
+      },
+      "success": {"en": "Bolt reached the flag! You planned the steps, tested them and fixed them.", "fr": "Bolt est arrivé au drapeau! Tu as planifié les étapes, tu les as testées et corrigées."},
+      "flag": "d7_path_done",
+      "teacherNote": {"en": "Ask: what did you change after your first try? Why?", "fr": "Demandez : qu’avez-vous changé après votre premier essai? Pourquoi?"}
+    },
+    {
+      "id": "d7_path_c3",
+      "family": "d7_path",
+      "tiers": ["E3"],
+      "element": "7b",
+      "type": "program",
+      "application": {"en": "Anticipate the result of a series of instructions and modify the sequence, if necessary, to achieve the desired result. For example, drawing a red square.", "fr": "Anticiper le résultat d’une série d’instructions et modifier la séquence, si nécessaire, afin d’atteindre le résultat voulu, par exemple dessiner un carré rouge."},
+      "prompt": {"en": "Program Bolt to collect all three gears and reach the flag. The gears form a staircase.", "fr": "Programme Bolt pour qu’il ramasse les trois engrenages et atteigne le drapeau. Les engrenages forment un escalier."},
+      "mode": "build",
+      "grid": ["S#...", ".*#..", "..*#.", "...*#", "....G"],
+      "facing": "right",
+      "commands": ["forward", "turnLeft", "turnRight"],
+      "loops": true,
+      "slots": 8,
+      "loopSlots": 4,
+      "loopTimes": 2,
+      "solution": {
+        "main": ["loop"],
+        "loop": {"times": 4, "steps": ["turnRight", "forward", "turnLeft", "forward"]}
+      },
+      "help": {"en": "Put the steps that repeat in the Loop row, choose how many times, then add the Loop to your program.", "fr": "Place les étapes qui se répètent dans la rangée Boucle, choisis combien de fois, puis ajoute la boucle à ton programme."},
+      "hint": {"en": "Find the steps for one stair, down one square and then right one square, and put them in the loop.", "fr": "Trouve les étapes d’une marche, une case vers le bas puis une case vers la droite, et place-les dans la boucle."},
+      "hints": {
+        "wall": {"en": "Bolt bumped into something, so check which way he faces before each Forward.", "fr": "Bolt a frappé quelque chose, alors vérifie de quel côté il regarde avant chaque Avancer."},
+        "short": {"en": "Bolt stopped before the flag. Does the loop repeat enough times?", "fr": "Bolt s’est arrêté avant le drapeau. La boucle se répète-t-elle assez de fois?"},
+        "gears": {"en": "Bolt reached the flag but missed a gear. Follow the staircase of gears instead.", "fr": "Bolt est arrivé au drapeau, mais il a oublié un engrenage. Suis plutôt l’escalier d’engrenages."}
+      },
+      "success": {"en": "Excellent work, because four short instructions in a loop follow the whole staircase. You tested, adjusted and reached the goal.", "fr": "Excellent travail, car quatre instructions courtes dans une boucle suivent tout l’escalier. Tu as testé, ajusté et atteint le but."},
+      "flag": "d7_path_done",
+      "teacherNote": {"en": "Ask: how did the loop make your program shorter? What did you change after testing?", "fr": "Demandez : comment la boucle a-t-elle raccourci votre programme? Qu’avez-vous changé après l’avoir testé?"}
+    },
+    {
+      "id": "d7_loop_c2",
+      "family": "d7_loop",
+      "tiers": ["E2"],
+      "element": "7b",
+      "type": "predict",
+      "application": {"en": "Watch an animation from a digital resource provided by the teacher and identify the actions or sequences that repeat.", "fr": "Observer une animation issue d’une ressource numérique proposée et repérer les actions ou séquences qui se répètent."},
+      "prompt": {"en": "Watch the painting robot paint the fence.", "fr": "Regarde le robot peintre peindre la clôture."},
+      "scene": [
+        {"icon": "brush", "text": {"en": "Paint one board, then take a step to the right.", "fr": "Peins une planche, puis fais un pas à droite."}},
+        {"icon": "brush", "text": {"en": "Paint one board, then take a step to the right.", "fr": "Peins une planche, puis fais un pas à droite."}},
+        {"icon": "brush", "text": {"en": "Paint one board, then take a step to the right.", "fr": "Peins une planche, puis fais un pas à droite."}}
+      ],
+      "question": {"en": "Which part repeats?", "fr": "Quelle partie se répète?"},
+      "options": [
+        {"text": {"en": "Paint one board, then step right.", "fr": "Peindre une planche, puis faire un pas à droite."}, "correct": true},
+        {
+          "text": {"en": "Step right, then step right again.", "fr": "Faire un pas à droite, puis encore un pas à droite."},
+          "hint": {"en": "Look again at what the robot does before each step.", "fr": "Regarde encore ce que fait le robot avant chaque pas."}
+        },
+        {
+          "text": {"en": "Paint the whole fence at once.", "fr": "Peindre toute la clôture d’un coup."},
+          "hint": {"en": "The robot paints one board at a time. What does it do after each board?", "fr": "Le robot peint une planche à la fois. Que fait-il après chaque planche?"}
+        }
+      ],
+      "success": {"en": "Yes, those two steps repeat. A loop can do them again and again.", "fr": "Oui, ces deux étapes se répètent. Une boucle peut les refaire encore et encore."},
+      "flag": "d7_loop_done",
+      "teacherNote": {"en": "Ask: what do you do again and again, like brushing your teeth or skipping rope?", "fr": "Demandez : qu’est-ce que vous faites encore et encore, comme vous brosser les dents ou sauter à la corde?"}
+    },
+    {
+      "id": "d7_loop_c3",
+      "family": "d7_loop",
+      "tiers": ["E3"],
+      "element": "7b",
+      "type": "predict",
+      "application": {"en": "Watch an animation from a digital resource provided by the teacher and identify the actions or sequences that repeat.", "fr": "Observer une animation issue d’une ressource numérique proposée et repérer les actions ou séquences qui se répètent."},
+      "prompt": {"en": "Watch the painting robot draw a red square on the wall.", "fr": "Observe le robot peintre dessiner un carré rouge sur le mur."},
+      "scene": [
+        {"icon": "brush", "text": {"en": "Move forward 3 squares, then turn right.", "fr": "Avance de 3 cases, puis tourne à droite."}},
+        {"icon": "brush", "text": {"en": "Move forward 3 squares, then turn right.", "fr": "Avance de 3 cases, puis tourne à droite."}},
+        {"icon": "brush", "text": {"en": "Move forward 3 squares, then turn right.", "fr": "Avance de 3 cases, puis tourne à droite."}},
+        {"icon": "brush", "text": {"en": "Move forward 3 squares, then turn right.", "fr": "Avance de 3 cases, puis tourne à droite."}}
+      ],
+      "question": {"en": "Which loop draws the same square with fewer instructions?", "fr": "Quelle boucle dessine le même carré avec moins d’instructions?"},
+      "options": [
+        {"text": {"en": "Repeat 4 times: forward 3, turn right.", "fr": "Répéter 4 fois : avancer de 3, tourner à droite."}, "correct": true},
+        {
+          "text": {"en": "Repeat 3 times: forward 4, turn right.", "fr": "Répéter 3 fois : avancer de 4, tourner à droite."},
+          "hint": {"en": "Count the sides of a square. How many times should the robot repeat?", "fr": "Compte les côtés d’un carré. Combien de fois le robot doit-il répéter?"}
+        },
+        {
+          "text": {"en": "Repeat 4 times: forward 3, turn left, turn right.", "fr": "Répéter 4 fois : avancer de 3, tourner à gauche, tourner à droite."},
+          "hint": {"en": "Turning left and then right cancels out. Would the robot ever turn a corner?", "fr": "Tourner à gauche puis à droite s’annule. Le robot tournerait-il un jour un coin?"}
+        },
+        {
+          "text": {"en": "Forward 12, then turn right.", "fr": "Avancer de 12, puis tourner à droite."},
+          "hint": {"en": "That draws one long straight line. Which instructions repeated in the animation?", "fr": "Ça dessine une longue ligne droite. Quelles instructions se répétaient dans l’animation?"}
+        }
+      ],
+      "success": {"en": "Exactly, the same two instructions repeat four times, so one loop draws the whole square.", "fr": "Exactement, les deux mêmes instructions se répètent quatre fois, alors une seule boucle dessine tout le carré."},
+      "flag": "d7_loop_done",
+      "teacherNote": {"en": "Ask: which loop would draw a triangle? Try it with a partner who walks the shape.", "fr": "Demandez : quelle boucle dessinerait un triangle? Essayez-le avec un partenaire qui marche la forme."}
+    },
+    {
+      "id": "d7_predict_c2",
+      "family": "d7_predict",
+      "tiers": ["E2"],
+      "element": "7b",
+      "type": "program",
+      "application": {"en": "Anticipate the result of a series of instructions and modify the sequence, if necessary, to achieve the desired result. For example, drawing a red square.", "fr": "Anticiper le résultat d’une série d’instructions et modifier la séquence, si nécessaire, afin d’atteindre le résultat voulu, par exemple dessiner un carré rouge."},
+      "prompt": {"en": "Read the program, then tap where the robot will stop.", "fr": "Lis le programme, puis touche la case où le robot va s’arrêter."},
+      "mode": "predict",
+      "grid": ["S....", "..#..", ".....", "....."],
+      "facing": "right",
+      "commands": ["up", "down", "left", "right"],
+      "program": {"main": ["right", "right", "right", "down", "down", "left"]},
+      "hint": {"en": "Follow the arrows one at a time with your finger.", "fr": "Suis les flèches une à la fois avec ton doigt."},
+      "success": {"en": "Right, you followed every step before the robot moved!", "fr": "Oui, tu as suivi chaque étape avant que le robot bouge!"},
+      "flag": "d7_predict_done",
+      "teacherNote": {"en": "Ask: how did you keep track of each step?", "fr": "Demandez : comment avez-vous suivi chaque étape?"}
+    },
+    {
+      "id": "d7_predict_c3",
+      "family": "d7_predict",
+      "tiers": ["E3"],
+      "element": "7b",
+      "type": "program",
+      "application": {"en": "Anticipate the result of a series of instructions and modify the sequence, if necessary, to achieve the desired result. For example, drawing a red square.", "fr": "Anticiper le résultat d’une série d’instructions et modifier la séquence, si nécessaire, afin d’atteindre le résultat voulu, par exemple dessiner un carré rouge."},
+      "prompt": {"en": "Read the program, including its loop. Predict where the robot will stop.", "fr": "Lis le programme, y compris sa boucle. Prédis où le robot va s’arrêter."},
+      "mode": "predict",
+      "grid": ["......", "......", ".#....", "......", "S....#"],
+      "facing": "right",
+      "commands": ["forward", "turnLeft", "turnRight"],
+      "loops": true,
+      "program": {
+        "main": ["loop", "turnLeft", "forward"],
+        "loop": {"times": 2, "steps": ["forward", "forward", "turnLeft", "forward", "turnRight"]}
+      },
+      "hint": {"en": "Follow the steps one at a time. Remember to do the loop steps twice, then the last two steps.", "fr": "Suis les étapes une à la fois. N’oublie pas de faire les étapes de la boucle deux fois, puis les deux dernières étapes."},
+      "success": {"en": "That's correct, because you traced the loop twice and kept track of where the robot faced after each turn.", "fr": "C’est exact, parce que tu as suivi la boucle deux fois en notant de quel côté le robot regardait après chaque virage."},
+      "flag": "d7_predict_done",
+      "teacherNote": {"en": "Ask: what was the hardest part to keep track of, the turns or the loop?", "fr": "Demandez : qu’est-ce qui était le plus difficile à suivre, les virages ou la boucle?"}
+    },
+    {
+      "id": "d7_errors_c2",
+      "family": "d7_errors",
+      "tiers": ["E2"],
+      "element": "7b",
+      "type": "sort",
+      "application": {"en": "Identify the incorrect instruction in a sequence when it does not produce the expected result.", "fr": "Identifier l’instruction erronée dans une séquence lorsque celle-ci ne permet pas d’obtenir le résultat attendu."},
+      "prompt": {"en": "Bolt's program did not work. Sort each card: does it help or not?", "fr": "Le programme de Bolt n’a pas marché. Classe chaque carte : est-ce que ça aide ou pas?"},
+      "bins": [
+        {"id": "helps", "icon": "star", "text": {"en": "This helps", "fr": "Ça aide"}},
+        {"id": "nohelp", "icon": "question", "text": {"en": "This does not help", "fr": "Ça n’aide pas"}}
+      ],
+      "items": [
+        {
+          "id": "look",
+          "icon": "eye",
+          "text": {"en": "Look at each step to find the mistake.", "fr": "Regarder chaque étape pour trouver l’erreur."},
+          "bin": "helps",
+          "hint": {"en": "Looking at each step shows where it went wrong.", "fr": "Regarder chaque étape montre où ça s’est mal passé."}
+        },
+        {
+          "id": "change",
+          "icon": "gear",
+          "text": {"en": "Change one step and try again.", "fr": "Changer une étape et essayer encore."},
+          "bin": "helps",
+          "hint": {"en": "Trying again after a change helps us learn.", "fr": "Essayer encore après un changement nous aide à apprendre."}
+        },
+        {
+          "id": "quit",
+          "icon": "trash",
+          "text": {"en": "Give up, because programs are too hard.", "fr": "Abandonner, parce que les programmes, c’est trop dur."},
+          "bin": "nohelp",
+          "hint": {"en": "Everyone makes mistakes, so is giving up a good idea?", "fr": "Tout le monde fait des erreurs, alors est-ce une bonne idée d’abandonner?"}
+        },
+        {
+          "id": "same",
+          "icon": "play",
+          "text": {"en": "Press Run again without changing anything.", "fr": "Appuyer encore sur Exécuter sans rien changer."},
+          "bin": "nohelp",
+          "hint": {"en": "The same steps will make the same mistake, so what could change?", "fr": "Les mêmes étapes vont faire la même erreur, alors qu’est-ce qui pourrait changer?"}
+        }
+      ],
+      "success": {"en": "Well done, a mistake shows us what to fix. Look, change one step and try again!", "fr": "Bravo, une erreur nous montre quoi corriger. Regarde, change une étape et essaie encore!"},
+      "flag": "d7_errors_done",
+      "teacherNote": {"en": "Ask: tell about a time a mistake helped you learn something.", "fr": "Demandez : racontez une fois où une erreur vous a aidés à apprendre quelque chose."}
+    },
+    {
+      "id": "d7_errors_c3",
+      "family": "d7_errors",
+      "tiers": ["E3"],
+      "element": "7b",
+      "type": "sort",
+      "application": {"en": "Identify the incorrect instruction in a sequence when it does not produce the expected result.", "fr": "Identifier l’instruction erronée dans une séquence lorsque celle-ci ne permet pas d’obtenir le résultat attendu."},
+      "prompt": {"en": "Bolt's program doesn't produce the expected result. Which strategies help you find and fix the problem?", "fr": "Le programme de Bolt ne donne pas le résultat attendu. Quelles stratégies t’aident à trouver et à corriger le problème?"},
+      "bins": [
+        {"id": "helps", "icon": "star", "text": {"en": "Helpful strategy", "fr": "Stratégie utile"}},
+        {"id": "nohelp", "icon": "question", "text": {"en": "Not helpful", "fr": "Pas utile"}}
+      ],
+      "items": [
+        {
+          "id": "trace",
+          "icon": "eye",
+          "text": {"en": "Run the program step by step to see where it goes wrong.", "fr": "Exécuter le programme étape par étape pour voir où ça se gâte."},
+          "bin": "helps",
+          "hint": {"en": "Watching each step shows exactly which instruction causes the problem.", "fr": "Observer chaque étape montre exactement quelle instruction cause le problème."}
+        },
+        {
+          "id": "one",
+          "icon": "gear",
+          "text": {"en": "Change one instruction, then test again.", "fr": "Changer une instruction, puis tester de nouveau."},
+          "bin": "helps",
+          "hint": {"en": "Changing one thing at a time tells you what made the difference.", "fr": "Changer une chose à la fois te dit ce qui a fait la différence."}
+        },
+        {
+          "id": "explain",
+          "icon": "chat",
+          "text": {"en": "Explain the program out loud to a classmate.", "fr": "Expliquer le programme à voix haute à un camarade."},
+          "bin": "helps",
+          "hint": {"en": "Explaining each step often reveals the mistake, even to yourself.", "fr": "Expliquer chaque étape révèle souvent l’erreur, même à soi-même."}
+        },
+        {
+          "id": "bad",
+          "icon": "face",
+          "text": {"en": "Decide that you're just bad at programming.", "fr": "Décider que tu es nul ou nulle en programmation."},
+          "bin": "nohelp",
+          "hint": {"en": "Every programmer makes errors, and they're part of learning, not a sign that you can't do it.", "fr": "Tous les programmeurs font des erreurs, et elles font partie de l’apprentissage, pas un signe d’échec."}
+        },
+        {
+          "id": "spam",
+          "icon": "play",
+          "text": {"en": "Keep pressing Run and hope it fixes itself.", "fr": "Appuyer sans arrêt sur Exécuter en espérant que ça se règle."},
+          "bin": "nohelp",
+          "hint": {"en": "The same instructions always give the same result. What needs to change?", "fr": "Les mêmes instructions donnent toujours le même résultat. Qu’est-ce qui doit changer?"}
+        },
+        {
+          "id": "random",
+          "icon": "trash",
+          "text": {"en": "Delete random steps until something happens.", "fr": "Effacer des étapes au hasard jusqu’à ce qu’il se passe quelque chose."},
+          "bin": "nohelp",
+          "hint": {"en": "Random changes hide the real problem. How could you find it on purpose?", "fr": "Les changements au hasard cachent le vrai problème. Comment le trouver exprès?"}
+        }
+      ],
+      "success": {"en": "Exactly, errors are clues: test step by step, change one thing at a time and explain your thinking.", "fr": "Exactement, les erreurs sont des indices : teste étape par étape, change une chose à la fois et explique ton raisonnement."},
+      "flag": "d7_errors_done",
+      "teacherNote": {"en": "Ask: how can a mistake help you learn or create something better?", "fr": "Demandez : comment une erreur peut-elle vous aider à apprendre ou à créer quelque chose de mieux?"}
+    },
+    {
+      "id": "d7_fix_c2",
+      "family": "d7_fix",
+      "tiers": ["E2"],
+      "element": "7b",
+      "type": "program",
+      "application": {"en": "Identify the incorrect instruction in a sequence when it does not produce the expected result.", "fr": "Identifier l’instruction erronée dans une séquence lorsque celle-ci ne permet pas d’obtenir le résultat attendu."},
+      "prompt": {"en": "Bolt bumps into a crate. Find the wrong step and fix it.", "fr": "Bolt frappe une caisse. Trouve l’étape erronée et corrige-la."},
+      "mode": "fix",
+      "grid": ["S....", ".#.#.", "...#G", "....."],
+      "facing": "right",
+      "commands": ["up", "down", "left", "right"],
+      "program": {"main": ["right", "right", "right", "down", "down", "down"]},
+      "solution": {"main": ["right", "right", "right", "right", "down", "down"]},
+      "hint": {"en": "Press Run and watch where Bolt goes wrong.", "fr": "Appuie sur Exécuter et regarde où Bolt se trompe."},
+      "hints": {
+        "wall": {"en": "Bump, Bolt hit the crate! Which arrow should that step be?", "fr": "Bang, Bolt a frappé la caisse! Quelle flèche faudrait-il à cette étape?"},
+        "short": {"en": "Bolt stopped before the flag. Look at the arrows again.", "fr": "Bolt s’est arrêté avant le drapeau. Regarde encore les flèches."}
+      },
+      "success": {"en": "You fixed the bug, because you found the one wrong step!", "fr": "Tu as corrigé le bogue, parce que tu as trouvé la seule étape erronée!"},
+      "flag": "d7_fix_done",
+      "teacherNote": {"en": "Ask: how did you find the wrong step?", "fr": "Demandez : comment avez-vous trouvé l’étape erronée?"}
+    },
+    {
+      "id": "d7_fix_c3",
+      "family": "d7_fix",
+      "tiers": ["E3"],
+      "element": "7b",
+      "type": "program",
+      "application": {"en": "Identify the incorrect instruction in a sequence when it does not produce the expected result.", "fr": "Identifier l’instruction erronée dans une séquence lorsque celle-ci ne permet pas d’obtenir le résultat attendu."},
+      "prompt": {"en": "Bolt's program should reach the flag, but it crashes. Find the incorrect instruction and replace it.", "fr": "Le programme de Bolt devrait atteindre le drapeau, mais il plante. Trouve l’instruction erronée et remplace-la."},
+      "mode": "fix",
+      "grid": ["S.#..", "...#.", "....#", "....G"],
+      "facing": "right",
+      "commands": ["forward", "turnLeft", "turnRight"],
+      "loops": true,
+      "program": {
+        "main": ["loop", "forward"],
+        "loop": {"times": 3, "steps": ["forward", "turnLeft", "forward", "turnLeft"]}
+      },
+      "solution": {
+        "main": ["loop", "forward"],
+        "loop": {"times": 3, "steps": ["forward", "turnRight", "forward", "turnLeft"]}
+      },
+      "hint": {"en": "Run it and watch closely. The bug is inside the loop, so it would happen on every repeat.", "fr": "Exécute-le et observe bien. Le bogue est dans la boucle, alors il se produirait à chaque répétition."},
+      "hints": {
+        "wall": {"en": "Bolt bumped right after a turn. Is that turn going the right way?", "fr": "Bolt a frappé juste après un virage. Ce virage va-t-il du bon côté?"},
+        "short": {"en": "Bolt stopped before the flag. Trace the loop one repeat at a time.", "fr": "Bolt s’est arrêté avant le drapeau. Suis la boucle une répétition à la fois."}
+      },
+      "success": {"en": "You fixed the bug! One wrong turn inside a loop breaks every repeat, so fixing it once fixes them all.", "fr": "Tu as corrigé le bogue! Un mauvais virage dans une boucle brise chaque répétition, alors le corriger une fois les corrige toutes."},
+      "flag": "d7_fix_done",
+      "teacherNote": {"en": "Ask: why can one small error have a big effect in a program?", "fr": "Demandez : pourquoi une petite erreur peut-elle avoir un grand effet dans un programme?"}
+    },
+    {
+      "id": "d7_keywords_c2",
+      "family": "d7_keywords",
+      "tiers": ["E2"],
+      "element": "7a",
+      "type": "choice",
+      "application": {"en": "Search for images using relevant keywords and incorporate them into a presentation to enhance it.", "fr": "Rechercher des images à l’aide de mots-clés pertinents et les intégrer dans une présentation pour la bonifier."},
+      "prompt": {"en": "Mira needs a picture of a frog in a pond for her story. Which words should she search?", "fr": "Mira a besoin d’une image de grenouille dans un étang pour son histoire. Quels mots devrait-elle chercher?"},
+      "options": [
+        {"icon": "search", "text": {"en": "frog in a pond", "fr": "grenouille dans un étang"}, "correct": true},
+        {
+          "icon": "search",
+          "text": {"en": "animal", "fr": "animal"},
+          "hint": {"en": "That will find cats, dogs and cows too! Which words say exactly what she needs?", "fr": "Ça va trouver aussi des chats, des chiens et des vaches! Quels mots disent exactement ce qu’elle veut?"}
+        },
+        {
+          "icon": "search",
+          "text": {"en": "my story", "fr": "mon histoire"},
+          "hint": {"en": "The computer doesn't know her story. Which words describe the picture?", "fr": "L’ordinateur ne connaît pas son histoire. Quels mots décrivent l’image?"}
+        }
+      ],
+      "success": {"en": "Yes, clear words help you find the right picture faster.", "fr": "Oui, des mots clairs t’aident à trouver plus vite la bonne image."},
+      "flag": "d7_keywords_done",
+      "teacherNote": {"en": "Ask: which words would you use to find a picture of your favourite animal?", "fr": "Demandez : quels mots utiliseriez-vous pour trouver une image de votre animal préféré?"}
+    },
+    {
+      "id": "d7_keywords_c3",
+      "family": "d7_keywords",
+      "tiers": ["E3"],
+      "element": "7a",
+      "type": "choice",
+      "application": {"en": "Search for images using relevant keywords and incorporate them into a presentation to enhance it.", "fr": "Rechercher des images à l’aide de mots-clés pertinents et les intégrer dans une présentation pour la bonifier."},
+      "prompt": {"en": "Mira needs an image that shows how the water cycle works for her presentation. Which keywords will give the most useful results?", "fr": "Pour sa présentation, Mira a besoin d’une image qui montre le fonctionnement du cycle de l’eau. Quels mots-clés donneront les résultats les plus utiles?"},
+      "options": [
+        {"icon": "search", "text": {"en": "water cycle diagram", "fr": "cycle de l’eau schéma"}, "correct": true},
+        {
+          "icon": "search",
+          "text": {"en": "water", "fr": "eau"},
+          "hint": {"en": "That finds swimming pools and glasses of water too. How could she be more precise?", "fr": "Ça trouve aussi des piscines et des verres d’eau. Comment pourrait-elle être plus précise?"}
+        },
+        {
+          "icon": "search",
+          "text": {"en": "cool science pictures", "fr": "belles images de science"},
+          "hint": {"en": "Those words are too vague. Which words name her exact topic?", "fr": "Ces mots sont trop vagues. Quels mots nomment son sujet exact?"}
+        },
+        {
+          "icon": "search",
+          "text": {"en": "how does the rain thing happen again", "fr": "comment marche la pluie déjà"},
+          "hint": {"en": "Full questions add extra words that don't help. Which few words are key?", "fr": "Une question complète ajoute des mots inutiles. Quels sont les quelques mots clés?"}
+        }
+      ],
+      "success": {"en": "Exactly, a few precise keywords that name the topic and the type of image give the most useful results.", "fr": "Exactement, quelques mots-clés précis qui nomment le sujet et le type d’image donnent les résultats les plus utiles."},
+      "flag": "d7_keywords_done",
+      "teacherNote": {"en": "Ask: how would you change your keywords if the first results weren't useful?", "fr": "Demandez : comment changeriez-vous vos mots-clés si les premiers résultats n’étaient pas utiles?"}
+    },
+    {
+      "id": "d7_media_c2",
+      "family": "d7_media",
+      "tiers": ["E2"],
+      "element": "7a",
+      "type": "match",
+      "application": {"en": "Integrate different multimodal elements into a narrative production: text, images or interactive content.", "fr": "Intégrer différents éléments modaux dans une production narrative : texte, images ou contenu interactifs."},
+      "prompt": {"en": "Help Mira make her frog story. Match each part to what it needs.", "fr": "Aide Mira à faire son histoire de grenouille. Associe chaque partie à ce qu’il lui faut."},
+      "leftTitle": {"en": "Part of the story", "fr": "Partie de l’histoire"},
+      "rightTitle": {"en": "What to add", "fr": "Quoi ajouter"},
+      "pairs": [
+        {
+          "id": "title",
+          "left": {"icon": "text", "text": {"en": "The name of the story: Fred the Frog", "fr": "Le titre de l’histoire : Fred la grenouille"}},
+          "right": {"text": {"en": "Big words on the first page", "fr": "De gros mots sur la première page"}},
+          "hint": {"en": "Where do we read the name of a story?", "fr": "Où lit-on le titre d’une histoire?"}
+        },
+        {
+          "id": "look",
+          "left": {"icon": "photo", "text": {"en": "Fred is small and green.", "fr": "Fred est petite et verte."}},
+          "right": {"text": {"en": "A picture of Fred", "fr": "Une image de Fred"}},
+          "hint": {"en": "How can readers see what Fred looks like?", "fr": "Comment voir à quoi ressemble Fred?"}
+        },
+        {
+          "id": "splash",
+          "left": {"icon": "music", "text": {"en": "Fred jumps into the pond with a big splash.", "fr": "Fred saute dans l’étang avec un gros plouf."}},
+          "right": {"text": {"en": "A splash sound", "fr": "Un bruit de plouf"}},
+          "hint": {"en": "A splash is a noise, so what lets us hear it?", "fr": "Un plouf est un bruit, alors qu’est-ce qui nous permet de l’entendre?"}
+        },
+        {
+          "id": "hop",
+          "left": {"icon": "film", "text": {"en": "Fred hops from leaf to leaf.", "fr": "Fred saute de feuille en feuille."}},
+          "right": {"text": {"en": "A little animation", "fr": "Une petite animation"}},
+          "hint": {"en": "Hopping is a movement. What can show things moving?", "fr": "Sauter, c’est un mouvement. Qu’est-ce qui peut montrer des choses qui bougent?"}
+        }
+      ],
+      "success": {"en": "Great job, words, pictures, sounds and animation make Mira's story come alive!", "fr": "Super, les mots, les images, les sons et l’animation donnent vie à l’histoire de Mira!"},
+      "flag": "d7_media_done",
+      "teacherNote": {"en": "Ask: what would you add to a story about your weekend: a picture, a sound or an animation?", "fr": "Demandez : qu’ajouteriez-vous à une histoire sur votre fin de semaine : une image, un son ou une animation?"}
+    },
+    {
+      "id": "d7_media_c3",
+      "family": "d7_media",
+      "tiers": ["E3"],
+      "element": "7a",
+      "type": "match",
+      "application": {"en": "Use animation as a multimodal element to support understanding of a process or concept.", "fr": "Utiliser l’animation comme élément modal pour soutenir la compréhension d’un processus ou d’une notion."},
+      "prompt": {"en": "Mira's presentation explains the water cycle. Match each slide to the element that would explain it best.", "fr": "La présentation de Mira explique le cycle de l’eau. Associe chaque diapositive à l’élément qui l’expliquerait le mieux."},
+      "leftTitle": {"en": "Slide", "fr": "Diapositive"},
+      "rightTitle": {"en": "Best element", "fr": "Meilleur élément"},
+      "pairs": [
+        {
+          "id": "process",
+          "left": {"icon": "film", "text": {"en": "How water evaporates, forms clouds and falls as rain", "fr": "Comment l’eau s’évapore, forme des nuages et retombe en pluie"}},
+          "right": {"text": {"en": "A short animation of the cycle", "fr": "Une courte animation du cycle"}},
+          "hint": {"en": "This slide shows a process that moves and changes. Which element can show change over time?", "fr": "Cette diapositive montre un processus qui bouge et change. Quel élément peut montrer un changement dans le temps?"}
+        },
+        {
+          "id": "cloud",
+          "left": {"icon": "photo", "text": {"en": "What a real rain cloud looks like", "fr": "À quoi ressemble un vrai nuage de pluie"}},
+          "right": {"text": {"en": "A photo from the school library", "fr": "Une photo de la banque d’images de l’école"}},
+          "hint": {"en": "To show what something really looks like, which element works best?", "fr": "Pour montrer à quoi ressemble vraiment une chose, quel élément est le meilleur?"}
+        },
+        {
+          "id": "data",
+          "left": {"icon": "chart", "text": {"en": "How much rain fell each month", "fr": "La quantité de pluie tombée chaque mois"}},
+          "right": {"text": {"en": "A chart", "fr": "Un diagramme"}},
+          "hint": {"en": "Comparing amounts month by month is easier with which element?", "fr": "Quel élément aide à comparer des quantités mois par mois?"}
+        },
+        {
+          "id": "storm",
+          "left": {"icon": "music", "text": {"en": "The sound of a thunderstorm", "fr": "Le bruit d’un orage"}},
+          "right": {"text": {"en": "A sound clip", "fr": "Un extrait sonore"}},
+          "hint": {"en": "Viewers can only experience a sound by hearing it.", "fr": "On ne peut vivre un son qu’en l’entendant."}
+        }
+      ],
+      "success": {"en": "Those were good choices, because the animation makes the process easy to understand and each element has a clear purpose.", "fr": "C’étaient de bons choix, parce que l’animation rend le processus facile à comprendre et que chaque élément a un but clair."},
+      "flag": "d7_media_done",
+      "teacherNote": {"en": "Ask: what other process could an animation help explain, in science or in math?", "fr": "Demandez : quel autre processus une animation pourrait-elle aider à expliquer, en science ou en mathématique?"}
+    },
+    {
+      "id": "d7_credit_c2",
+      "family": "d7_credit",
+      "tiers": ["E2"],
+      "element": "7a",
+      "type": "choice",
+      "application": {"en": "Select multimodal elements from available libraries or resources to enhance their production.", "fr": "Sélectionner des éléments modaux à partir de banques ou de ressources proposées afin d’enrichir sa production."},
+      "prompt": {"en": "Mira loves Lina's frog drawing. She wants to put it in her story. What should she do?", "fr": "Mira adore le dessin de grenouille de Lina. Elle veut le mettre dans son histoire. Que devrait-elle faire?"},
+      "options": [
+        {"text": {"en": "Ask Lina, and if she says yes, write: Drawing by Lina.", "fr": "Demander à Lina et, si elle dit oui, écrire : Dessin de Lina."}, "correct": true},
+        {
+          "text": {"en": "Just take it, because Lina is her friend.", "fr": "Le prendre, parce que Lina est son amie."},
+          "hint": {"en": "Lina made the drawing. What should Mira do first?", "fr": "C’est Lina qui a fait le dessin. Que devrait faire Mira d’abord?"}
+        },
+        {
+          "text": {"en": "Use it and write: Drawing by Mira.", "fr": "L’utiliser et écrire : Dessin de Mira."},
+          "hint": {"en": "Mira didn't draw it. Whose name goes on it?", "fr": "Mira ne l’a pas dessiné. Quel nom faut-il écrire?"}
+        }
+      ],
+      "success": {"en": "Yes, ask first and then say who made it. That's how we respect creators.", "fr": "Oui, on demande d’abord, puis on dit qui l’a fait. C’est comme ça qu’on respecte les créateurs."},
+      "flag": "d7_credit_done",
+      "teacherNote": {"en": "Ask: how do you feel when someone uses your work and says your name?", "fr": "Demandez : comment vous sentez-vous quand quelqu’un utilise votre travail et dit votre nom?"}
+    },
+    {
+      "id": "d7_credit_c3",
+      "family": "d7_credit",
+      "tiers": ["E3"],
+      "element": "7a",
+      "type": "sort",
+      "application": {"en": "Select multimodal elements from available libraries or resources to enhance their production.", "fr": "Sélectionner des éléments modaux à partir de banques ou de ressources proposées afin d’enrichir sa production."},
+      "prompt": {"en": "Mira found these resources for her presentation. Decide what she should do with each one.", "fr": "Mira a trouvé ces ressources pour sa présentation. Décide ce qu’elle devrait faire avec chacune."},
+      "bins": [
+        {"id": "credit", "icon": "cc", "text": {"en": "Use it and give credit", "fr": "L’utiliser et la créditer"}},
+        {"id": "ask", "icon": "question", "text": {"en": "Ask the creator first", "fr": "Demander d’abord à la personne"}},
+        {"id": "other", "icon": "search", "text": {"en": "Find something else", "fr": "Trouver autre chose"}}
+      ],
+      "items": [
+        {
+          "id": "ccby",
+          "icon": "cc",
+          "text": {"en": "A photo from the school library marked CC BY", "fr": "Une photo de la banque de l’école marquée CC BY"},
+          "bin": "credit",
+          "hint": {"en": "CC BY means anyone may use it, as long as they name the creator.", "fr": "CC BY veut dire qu’on peut l’utiliser, à condition de nommer qui l’a créée."}
+        },
+        {
+          "id": "pd",
+          "icon": "palette",
+          "text": {"en": "A very old painting in the public domain", "fr": "Une très vieille peinture du domaine public"},
+          "bin": "credit",
+          "hint": {"en": "Public domain works are free for everyone. Naming the artist is still a good habit.", "fr": "Les œuvres du domaine public sont libres pour tous. Nommer l’artiste reste une bonne habitude."}
+        },
+        {
+          "id": "ai",
+          "icon": "ai",
+          "text": {"en": "A picture she made with the class AI tool", "fr": "Une image qu’elle a créée avec l’outil d’IA de la classe"},
+          "bin": "credit",
+          "hint": {"en": "She may use it, but she should say that AI helped make it.", "fr": "Elle peut l’utiliser, mais elle devrait dire que l’IA a aidé à la créer."}
+        },
+        {
+          "id": "friend",
+          "icon": "brush",
+          "text": {"en": "A classmate's drawing of a storm", "fr": "Le dessin d’un orage fait par un camarade"},
+          "bin": "ask",
+          "hint": {"en": "Her classmate owns that drawing. What does Mira need before she uses it?", "fr": "Ce dessin appartient à son camarade. De quoi Mira a-t-elle besoin avant de l’utiliser?"}
+        },
+        {
+          "id": "song",
+          "icon": "music",
+          "text": {"en": "A popular song recorded from a streaming app", "fr": "Une chanson populaire tirée d’une application d’écoute"},
+          "bin": "other",
+          "hint": {"en": "Songs from streaming apps are protected. Free music from the school library would work.", "fr": "Les chansons des applications d’écoute sont protégées. La musique libre de l’école convient mieux."}
+        },
+        {
+          "id": "tv",
+          "icon": "screen",
+          "text": {"en": "A famous cartoon character from a TV show", "fr": "Un personnage célèbre d’une émission de télé"},
+          "bin": "other",
+          "hint": {"en": "TV characters belong to their studio. Mira can't simply ask the studio for permission.", "fr": "Les personnages de télé appartiennent à un grand studio. Mira ne peut pas simplement l’appeler."}
+        }
+      ],
+      "success": {"en": "Well done: check the licence, ask when it's someone's personal work, credit every creator, and say when AI helped.", "fr": "Bravo : vérifie la licence, demande la permission pour le travail de quelqu’un, nomme chaque créateur et dis quand l’IA a aidé."},
+      "flag": "d7_credit_done",
+      "teacherNote": {"en": "Ask: where can you find images and sounds you are allowed to use? How do you credit them?", "fr": "Demandez : où pouvez-vous trouver des images et des sons que vous avez le droit d’utiliser? Comment les créditer?"}
+    },
+    {
+      "id": "d7_boss1_c2",
+      "family": "d7_boss1",
+      "tiers": ["E2"],
+      "element": "7a",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Select multimodal elements from available libraries or resources to enhance their production.", "fr": "Sélectionner des éléments modaux à partir de banques ou de ressources proposées afin d’enrichir sa production."},
+      "prompt": {"en": "The Copycat holds up Mira's drawing. He wrote \"By the Copycat\" on it! What do you say?", "fr": "Le Copieur montre le dessin de Mira. Il a écrit « Par le Copieur » dessus! Que dis-tu?"},
+      "options": [
+        {"text": {"en": "Mira drew it, so her name goes on it.", "fr": "C’est Mira qui l’a dessiné, alors c’est son nom qui va dessus."}, "correct": true},
+        {
+          "text": {"en": "That's cool, so now it's yours.", "fr": "C’est cool, alors maintenant il est à toi."},
+          "hint": {"en": "Who really drew it?", "fr": "Qui l’a vraiment dessiné?"}
+        },
+        {
+          "text": {"en": "Write my name on it too.", "fr": "Écris aussi mon nom dessus."},
+          "hint": {"en": "Did you draw it? Only the person who made it signs it.", "fr": "L’as-tu dessiné? Seule la personne qui l’a fait le signe."}
+        }
+      ],
+      "success": {"en": "The Copycat's sign falls off! Mira's name goes back on her drawing.", "fr": "L’étiquette du Copieur tombe! Le nom de Mira retourne sur son dessin."},
+      "flag": "d7_boss1_done"
+    },
+    {
+      "id": "d7_boss1_c3",
+      "family": "d7_boss1",
+      "tiers": ["E3"],
+      "element": "7a",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Select multimodal elements from available libraries or resources to enhance their production.", "fr": "Sélectionner des éléments modaux à partir de banques ou de ressources proposées afin d’enrichir sa production."},
+      "prompt": {"en": "The Copycat took Mira's photo from the class blog, removed her name and used it in his project. \"It was online, so it's free!\"", "fr": "Le Copieur a pris la photo de Mira sur le blogue de la classe, a enlevé son nom et l’a mise dans son projet. « C’était en ligne, alors c’est gratuit! »"},
+      "options": [
+        {
+          "text": {"en": "Being online doesn't make it free. Ask Mira and give her credit.", "fr": "Être en ligne ne la rend pas libre. Demande à Mira et nomme-la."},
+          "correct": true
+        },
+        {
+          "text": {"en": "True, anything on the Internet is free to use.", "fr": "C’est vrai, tout ce qui est sur Internet est libre."},
+          "hint": {"en": "Someone made every picture online. What do creators deserve?", "fr": "Chaque image en ligne a été créée par quelqu’un. Que méritent les créateurs?"}
+        },
+        {
+          "text": {"en": "It's fine if he changes the colours a little.", "fr": "C’est correct s’il change un peu les couleurs."},
+          "hint": {"en": "Changing the colours doesn't make it his. Whose photo is it still?", "fr": "Changer les couleurs n’en fait pas sa photo. À qui est-elle encore?"}
+        },
+        {
+          "text": {"en": "Credit only matters for famous artists.", "fr": "Le crédit compte seulement pour les artistes célèbres."},
+          "hint": {"en": "Every creator deserves credit, classmates included.", "fr": "Chaque créateur mérite le crédit, les camarades aussi."}
+        }
+      ],
+      "success": {"en": "The Copycat's stolen label crumbles! Mira's name returns to her photo, right where it belongs.", "fr": "L’étiquette volée du Copieur s’effrite! Le nom de Mira retourne sur sa photo, là où il doit être."},
+      "flag": "d7_boss1_done"
+    },
+    {
+      "id": "d7_boss2_c2",
+      "family": "d7_boss2",
+      "tiers": ["E2"],
+      "element": "7b",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Identify the incorrect instruction in a sequence when it does not produce the expected result.", "fr": "Identifier l’instruction erronée dans une séquence lorsque celle-ci ne permet pas d’obtenir le résultat attendu."},
+      "prompt": {"en": "The Copycat copied your program. In his room, Bolt bumps into a box! What should he do?", "fr": "Le Copieur a copié ton programme. Dans sa salle, Bolt frappe une boîte! Que devrait-il faire?"},
+      "options": [
+        {"text": {"en": "Find the wrong step and fix it.", "fr": "Trouver l’étape erronée et la corriger."}, "correct": true},
+        {
+          "text": {"en": "Throw the program away.", "fr": "Jeter le programme."},
+          "hint": {"en": "Most of the steps work, so maybe only one step is wrong.", "fr": "La plupart des étapes marchent, alors une seule est peut-être erronée."}
+        },
+        {
+          "text": {"en": "Run it again the same way.", "fr": "L’exécuter encore de la même façon."},
+          "hint": {"en": "The same steps will make the same bump, so what could change?", "fr": "Les mêmes étapes vont faire le même bang, alors qu’est-ce qui pourrait changer?"}
+        }
+      ],
+      "success": {"en": "Bolt walks around the box, because a mistake just shows what to fix.", "fr": "Bolt contourne la boîte, parce qu’une erreur montre seulement quoi corriger."},
+      "flag": "d7_boss2_done"
+    },
+    {
+      "id": "d7_boss2_c3",
+      "family": "d7_boss2",
+      "tiers": ["E3"],
+      "element": "7b",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Identify the incorrect instruction in a sequence when it does not produce the expected result.", "fr": "Identifier l’instruction erronée dans une séquence lorsque celle-ci ne permet pas d’obtenir le résultat attendu."},
+      "prompt": {"en": "The Copycat copied your program into his own room, but Bolt crashed into a wall, so the Copycat shouts that programs are useless. What do you say?", "fr": "Le Copieur a copié ton programme dans sa salle, mais Bolt a foncé dans un mur, alors le Copieur crie que les programmes ne servent à rien. Que réponds-tu?"},
+      "options": [
+        {
+          "text": {"en": "Test it step by step: this room is different, so change the steps that don't fit.", "fr": "Teste-le étape par étape : la salle est différente, change les étapes qui ne vont pas."},
+          "correct": true
+        },
+        {
+          "text": {"en": "He's right, because a program that worked once should work everywhere.", "fr": "Il a raison, car un programme qui a marché une fois devrait marcher partout."},
+          "hint": {"en": "The room changed, so the instructions may need to change too.", "fr": "La salle a changé, alors les instructions doivent peut-être changer aussi."}
+        },
+        {
+          "text": {"en": "Copy a longer program from someone else.", "fr": "Copier un programme plus long de quelqu’un d’autre."},
+          "hint": {"en": "Another copy won't fit this room either. How could he find the problem?", "fr": "Une autre copie ne conviendra pas mieux. Comment pourrait-il trouver le problème?"}
+        },
+        {
+          "text": {"en": "Never try programming again.", "fr": "Ne plus jamais essayer de programmer."},
+          "hint": {"en": "Errors are part of learning. What could he try instead?", "fr": "Les erreurs font partie de l’apprentissage. Que pourrait-il essayer à la place?"}
+        }
+      ],
+      "success": {"en": "Bolt adjusts two steps and glides around the wall. Errors aren't failures; they show what to change.", "fr": "Bolt ajuste deux étapes et contourne le mur. Les erreurs ne sont pas des échecs : elles montrent quoi changer."},
+      "flag": "d7_boss2_done"
+    },
+    {
+      "id": "d7_boss3_c2",
+      "family": "d7_boss3",
+      "tiers": ["E2"],
+      "element": "7a",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Select multimodal elements from available libraries or resources to enhance their production.", "fr": "Sélectionner des éléments modaux à partir de banques ou de ressources proposées afin d’enrichir sa production."},
+      "prompt": {"en": "The Copycat copied a frog picture from a website. He says nobody will know. What should he do?", "fr": "Le Copieur a copié une image de grenouille sur un site Web. Il dit que personne ne le saura. Que devrait-il faire?"},
+      "options": [
+        {
+          "text": {"en": "Use a picture from the class library and say who made it.", "fr": "Prendre une image de la banque de la classe et dire qui l’a faite."},
+          "correct": true
+        },
+        {
+          "text": {"en": "Keep it, because nobody will know.", "fr": "La garder, parce que personne ne le saura."},
+          "hint": {"en": "Someone made that picture. Is it fair to take it?", "fr": "Quelqu’un a fait cette image. Est-ce juste de la prendre?"}
+        },
+        {
+          "text": {"en": "Cut off the artist's name.", "fr": "Couper le nom de l’artiste."},
+          "hint": {"en": "Hiding who made it is even worse. Where could he find a picture he may use?", "fr": "Cacher qui l’a faite, c’est encore pire. Où trouver une image qu’il peut utiliser?"}
+        }
+      ],
+      "success": {"en": "The Copycat's copy fades away! Pictures we are allowed to use, with names, make the best stories.", "fr": "La copie du Copieur s’efface! Les images qu’on a le droit d’utiliser, avec leurs noms, font les meilleures histoires."},
+      "flag": "d7_boss3_done"
+    },
+    {
+      "id": "d7_boss3_c3",
+      "family": "d7_boss3",
+      "tiers": ["E3"],
+      "element": "7a",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Select multimodal elements from available libraries or resources to enhance their production.", "fr": "Sélectionner des éléments modaux à partir de banques ou de ressources proposées afin d’enrichir sa production."},
+      "prompt": {"en": "The Copycat asked an AI tool for \"a drawing exactly like Mira's\" and now calls it his original work. What should you tell him?", "fr": "Le Copieur a demandé à un outil d’IA « un dessin exactement comme celui de Mira » et dit maintenant que c’est son œuvre originale. Que devrais-tu lui dire?"},
+      "options": [
+        {
+          "text": {"en": "Be inspired by Mira, but create your own idea, and say that AI helped.", "fr": "Inspire-toi de Mira, mais crée ta propre idée, et dis que l’IA t’a aidé."},
+          "correct": true
+        },
+        {
+          "text": {"en": "It's original, because a computer made it.", "fr": "C’est original, parce qu’un ordinateur l’a fait."},
+          "hint": {"en": "He asked the AI to copy Mira's work on purpose. Is that really new?", "fr": "Il a demandé exprès à l’IA de copier le travail de Mira. Est-ce vraiment nouveau?"}
+        },
+        {
+          "text": {"en": "It's fine as long as Mira never sees it.", "fr": "C’est correct tant que Mira ne le voit pas."},
+          "hint": {"en": "Hiding it doesn't make it fair. What would make the work truly his?", "fr": "Le cacher ne le rend pas juste. Qu’est-ce qui rendrait l’œuvre vraiment la sienne?"}
+        },
+        {
+          "text": {"en": "AI pictures never need to be mentioned.", "fr": "Les images d’IA n’ont jamais besoin d’être mentionnées."},
+          "hint": {"en": "People should know when AI helped create something. What should he say?", "fr": "Les gens devraient savoir quand l’IA a aidé à créer quelque chose. Que devrait-il dire?"}
+        }
+      ],
+      "success": {"en": "The copy dissolves, because inspiration is welcome but copying isn't, and honest creators say when AI helped.", "fr": "La copie se dissout, parce que l’inspiration est bienvenue mais la copie non, et les créateurs honnêtes disent quand l’IA a aidé."},
+      "flag": "d7_boss3_done"
+    }
+  ],
+  "items": {
+    "scroll": {
+      "kind": "item",
+      "fx": 16,
+      "achievement": "scroll_ready",
+      "name": {"en": "Command Scroll", "fr": "Parchemin des commandes"},
+      "desc": {"en": "Bolt does every step you write on it.", "fr": "Bolt fait chaque étape que tu y écris."}
+    },
+    "piece_program": {
+      "kind": "piece",
+      "fx": 17,
+      "achievement": "wing_program",
+      "wing": ["d7_steps", "d7_path", "d7_loop"],
+      "name": {"en": "Program Gear", "fr": "Engrenage des programmes"},
+      "desc": {"en": "An orange gear of the Creator Badge.", "fr": "Un engrenage orange de l’insigne de création."}
+    },
+    "piece_debug": {
+      "kind": "piece",
+      "fx": 18,
+      "achievement": "wing_debug",
+      "wing": ["d7_predict", "d7_errors", "d7_fix"],
+      "name": {"en": "Debugging Gear", "fr": "Engrenage du débogage"},
+      "desc": {"en": "A blue gear of the Creator Badge.", "fr": "Un engrenage bleu de l’insigne de création."}
+    },
+    "piece_studio": {
+      "kind": "piece",
+      "fx": 19,
+      "achievement": "wing_studio",
+      "wing": ["d7_keywords", "d7_media", "d7_credit"],
+      "name": {"en": "Studio Gear", "fr": "Engrenage du studio"},
+      "desc": {"en": "A green gear of the Creator Badge.", "fr": "Un engrenage vert de l’insigne de création."}
+    },
+    "badge_7": {
+      "kind": "badge",
+      "fx": 20,
+      "achievement": "area7_badge",
+      "name": {"en": "Creator Badge", "fr": "Insigne de création"},
+      "desc": {"en": "You gave clear steps, learned from mistakes and respected creators.", "fr": "Tu as donné des étapes claires, appris de tes erreurs et respecté les créateurs."}
+    }
+  },
+  "teacher": {
+    "before": [
+      {"en": "Have you ever given someone instructions? What happened?", "fr": "Avez-vous déjà donné des instructions à quelqu’un? Que s’est-il passé?"},
+      {"en": "What does it mean to give credit to someone for their work?", "fr": "Que veut dire nommer quelqu’un pour son travail, lui donner le crédit?"}
+    ],
+    "after": [
+      {"en": "Why do robots need such precise instructions?", "fr": "Pourquoi les robots ont-ils besoin d’instructions si précises?"},
+      {"en": "Tell about a mistake that helped you learn something.", "fr": "Racontez une erreur qui vous a aidés à apprendre quelque chose."},
+      {"en": "Where can you find pictures and sounds you are allowed to use? How do you say who made them?", "fr": "Où pouvez-vous trouver des images et des sons que vous avez le droit d’utiliser? Comment dire qui les a créés?"}
+    ],
+    "lookFors": {
+      "7a": [
+        {"en": "Chooses search words that describe exactly the image they need.", "fr": "Choisit des mots de recherche qui décrivent exactement l’image voulue."},
+        {"en": "Chooses a picture, sound or animation that fits the purpose of each part of a project.", "fr": "Choisit une image, un son ou une animation qui convient au but de chaque partie d’un projet."},
+        {"en": "Names the creator of a resource, asks permission when needed and says when AI helped.", "fr": "Nomme la personne qui a créé une ressource, demande la permission au besoin et dit quand l’IA a aidé."}
+      ],
+      "7b": [
+        {"en": "Gives a partner clear, ordered steps for a task in the classroom.", "fr": "Donne à un partenaire des étapes claires et ordonnées pour une tâche en classe."},
+        {"en": "Spots the actions that repeat and describes them as a loop.", "fr": "Repère les actions qui se répètent et les décrit comme une boucle."},
+        {"en": "Predicts what a sequence of instructions will do, then finds and fixes the step that goes wrong.", "fr": "Prédit le résultat d’une suite d’instructions, puis trouve et corrige l’étape erronée."},
+        {"en": "Treats an error as a clue and tries again with a change.", "fr": "Voit une erreur comme un indice et essaie de nouveau avec un changement."}
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "id": "r_7_program_c2",
+      "family": "r_7_program",
+      "tiers": ["E2"],
+      "element": "7b",
+      "after": "got_piece_program",
+      "prompt": {"en": "Bolt followed your steps. When do you give steps to someone in real life?", "fr": "Bolt a suivi tes étapes. Quand donnes-tu des étapes à quelqu’un dans la vraie vie?"},
+      "options": [
+        {"id": "a", "text": {"en": "When I show a friend how to play a game.", "fr": "Quand je montre à un ami comment jouer à un jeu."}},
+        {"id": "b", "text": {"en": "When I help at home, like with a recipe.", "fr": "Quand j’aide à la maison, par exemple avec une recette."}},
+        {"id": "c", "text": {"en": "When I tell someone the way to a place.", "fr": "Quand j’explique à quelqu’un le chemin vers un endroit."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_7_program_c3",
+      "family": "r_7_program",
+      "tiers": ["E3"],
+      "element": "7b",
+      "after": "got_piece_program",
+      "prompt": {"en": "Programs need precise steps in the right order. Where could precise instructions help you outside the game?", "fr": "Les programmes ont besoin d’étapes précises dans le bon ordre. Où des instructions précises pourraient-elles t’aider en dehors du jeu?"},
+      "options": [
+        {"id": "a", "text": {"en": "Explaining the rules of a game to a younger student.", "fr": "Pour expliquer les règles d’un jeu à un élève plus jeune."}},
+        {"id": "b", "text": {"en": "Writing the steps of a science experiment.", "fr": "Pour écrire les étapes d’une expérience scientifique."}},
+        {"id": "c", "text": {"en": "Giving directions to a place in the school.", "fr": "Pour indiquer le chemin vers un endroit de l’école."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_7_debug_c2",
+      "family": "r_7_debug",
+      "tiers": ["E2"],
+      "element": "7b",
+      "after": "got_piece_debug",
+      "prompt": {"en": "When something you make doesn't work, what will you do?", "fr": "Quand quelque chose que tu fais ne marche pas, que feras-tu?"},
+      "options": [
+        {"id": "a", "text": {"en": "Look at each step to find the problem.", "fr": "Regarder chaque étape pour trouver le problème."}},
+        {"id": "b", "text": {"en": "Change one thing and try again.", "fr": "Changer une chose et essayer encore."}},
+        {"id": "c", "text": {"en": "Ask a friend to look with me.", "fr": "Demander à un ami de regarder avec moi."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_7_debug_c3",
+      "family": "r_7_debug",
+      "tiers": ["E3"],
+      "element": "7b",
+      "after": "got_piece_debug",
+      "prompt": {"en": "Errors are part of learning. What will you do the next time your work doesn't turn out as you expected?", "fr": "Les erreurs font partie de l’apprentissage. Que feras-tu la prochaine fois que ton travail ne donnera pas le résultat attendu?"},
+      "options": [
+        {"id": "a", "text": {"en": "Test it step by step to find where it goes wrong.", "fr": "Le tester étape par étape pour trouver où ça se gâte."}},
+        {"id": "b", "text": {"en": "Change one thing at a time, then test again.", "fr": "Changer une chose à la fois, puis tester de nouveau."}},
+        {"id": "c", "text": {"en": "Remember that every expert makes mistakes.", "fr": "Me rappeler que tous les experts font des erreurs."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_7_studio_c2",
+      "family": "r_7_studio",
+      "tiers": ["E2"],
+      "element": "7a",
+      "after": "got_piece_studio",
+      "prompt": {"en": "Your story can have words, pictures and sounds. What would you add to your next story?", "fr": "Ton histoire peut avoir des mots, des images et des sons. Qu’ajouterais-tu à ta prochaine histoire?"},
+      "options": [
+        {"id": "a", "text": {"en": "A picture I drew myself.", "fr": "Une image que j’ai dessinée moi-même."}},
+        {"id": "b", "text": {"en": "A sound or some music.", "fr": "Un son ou de la musique."}},
+        {"id": "c", "text": {"en": "A little animation.", "fr": "Une petite animation."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_7_studio_c3",
+      "family": "r_7_studio",
+      "tiers": ["E3"],
+      "element": "7a",
+      "after": "got_piece_studio",
+      "prompt": {"en": "Before you use a picture or a song in your next project, what will you check?", "fr": "Avant d’utiliser une image ou une chanson dans ton prochain projet, que vérifieras-tu?"},
+      "options": [
+        {"id": "a", "text": {"en": "Who made it, so I can give credit.", "fr": "Qui l’a créée, pour pouvoir la créditer."}},
+        {"id": "b", "text": {"en": "Whether I'm allowed to use it.", "fr": "Si j’ai le droit de l’utiliser."}},
+        {"id": "c", "text": {"en": "Whether it really helps explain my idea.", "fr": "Si elle aide vraiment à expliquer mon idée."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area7_c2",
+      "family": "r_area7",
+      "tiers": ["E2"],
+      "after": "area7_done",
+      "prompt": {"en": "You beat the Copycat! What will you remember most?", "fr": "Tu as battu le Copieur! De quoi te souviendras-tu le plus?"},
+      "options": [
+        {"id": "a", "text": {"en": "Robots need clear steps in order.", "fr": "Les robots ont besoin d’étapes claires, dans l’ordre."}},
+        {"id": "b", "text": {"en": "Mistakes help me learn.", "fr": "Les erreurs m’aident à apprendre."}},
+        {"id": "c", "text": {"en": "I always say who made a picture or a sound.", "fr": "Je dis toujours qui a fait une image ou un son."}},
+        {"id": "d", "text": {"en": "I can make my own art instead of copying.", "fr": "Je peux faire mes propres œuvres au lieu de copier."}}
+      ]
+    },
+    {
+      "id": "r_area7_c3",
+      "family": "r_area7",
+      "tiers": ["E3"],
+      "after": "area7_done",
+      "prompt": {"en": "You earned the Creator Badge! Which idea will you use in your next digital project?", "fr": "Tu as gagné l’insigne de création! Quelle idée vas-tu utiliser dans ton prochain projet numérique?"},
+      "options": [
+        {"id": "a", "text": {"en": "Plan precise steps before I start.", "fr": "Planifier des étapes précises avant de commencer."}},
+        {"id": "b", "text": {"en": "Treat mistakes as clues and keep improving.", "fr": "Voir les erreurs comme des indices et continuer à m’améliorer."}},
+        {"id": "c", "text": {"en": "Choose media that really explain my idea.", "fr": "Choisir des médias qui expliquent vraiment mon idée."}},
+        {"id": "d", "text": {"en": "Get inspired, create my own work and credit others.", "fr": "M’inspirer, créer mon propre travail et nommer les autres."}}
+      ]
+    }
+  ]
+}

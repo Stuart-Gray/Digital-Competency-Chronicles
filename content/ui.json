@@ -139,6 +139,58 @@
       "spot": {
         "help": {"en": "Tap the parts of the picture that give away personal information.", "fr": "Touche les parties de l’image qui révèlent des informations personnelles."},
         "found": {"en": "Clues found: {n} of {total}", "fr": "Indices trouvés : {n} sur {total}"}
+      },
+      "program": {
+        "grid": {"en": "The robot's floor", "fr": "Le plancher du robot"},
+        "program": {"en": "Program", "fr": "Programme"},
+        "loop": {"en": "Loop", "fr": "Boucle"},
+        "repeat": {"en": "Repeat {n} times", "fr": "Répéter {n} fois"},
+        "more": {"en": "One more time", "fr": "Une fois de plus"},
+        "fewer": {"en": "One less time", "fr": "Une fois de moins"},
+        "commands": {"en": "Commands", "fr": "Commandes"},
+        "run": {"en": "Run", "fr": "Exécuter"},
+        "clear": {"en": "Clear", "fr": "Effacer"},
+        "reset": {"en": "Start again", "fr": "Recommencer"},
+        "empty": {"en": "Add some commands first.", "fr": "Ajoute d’abord des commandes."},
+        "full": {"en": "That row is full.", "fr": "Cette rangée est pleine."},
+        "pickStep": {"en": "First tap the step you want to change.", "fr": "Touche d’abord l’étape que tu veux changer."},
+        "slot": {"en": "Step {n}: {cmd}", "fr": "Étape {n} : {cmd}"},
+        "slotEmpty": {"en": "Step {n}: empty", "fr": "Étape {n} : vide"},
+        "help": {
+          "build": {"en": "Tap the commands to build a program, then press Run.", "fr": "Touche les commandes pour créer un programme, puis appuie sur Exécuter."},
+          "fix": {"en": "Tap the wrong step, then tap the command that should be there.", "fr": "Touche l’étape erronée, puis la commande qui devrait être là."},
+          "predict": {"en": "Tap the square where the robot will stop.", "fr": "Touche la case où le robot va s’arrêter."}
+        },
+        "cmd": {
+          "up": {"en": "Up", "fr": "Haut"},
+          "down": {"en": "Down", "fr": "Bas"},
+          "left": {"en": "Left", "fr": "Gauche"},
+          "right": {"en": "Right", "fr": "Droite"},
+          "forward": {"en": "Forward", "fr": "Avancer"},
+          "turnLeft": {"en": "Turn left", "fr": "Tourner à gauche"},
+          "turnRight": {"en": "Turn right", "fr": "Tourner à droite"},
+          "loop": {"en": "Loop", "fr": "Boucle"}
+        },
+        "cell": {
+          "robot": {"en": "the robot", "fr": "le robot"},
+          "goal": {"en": "the goal", "fr": "l’arrivée"},
+          "crate": {"en": "a crate", "fr": "une caisse"},
+          "gear": {"en": "a gear", "fr": "un engrenage"},
+          "floor": {"en": "floor", "fr": "plancher"},
+          "where": {"en": "Row {row}, square {col}: {what}", "fr": "Rangée {row}, case {col} : {what}"}
+        },
+        "facing": {
+          "up": {"en": "The robot faces up.", "fr": "Le robot regarde vers le haut."},
+          "down": {"en": "The robot faces down.", "fr": "Le robot regarde vers le bas."},
+          "left": {"en": "The robot faces left.", "fr": "Le robot regarde vers la gauche."},
+          "right": {"en": "The robot faces right.", "fr": "Le robot regarde vers la droite."}
+        },
+        "say": {
+          "moved": {"en": "{cmd}.", "fr": "{cmd}."},
+          "bump": {"en": "Bump! The robot stopped.", "fr": "Bang! Le robot s’est arrêté."},
+          "gear": {"en": "Got a gear!", "fr": "Un engrenage de plus!"},
+          "stopped": {"en": "The robot stopped at row {row}, square {col}.", "fr": "Le robot s’est arrêté à la rangée {row}, case {col}."}
+        }
       }
     },
     "touch": {
@@ -150,6 +202,9 @@
     },
     "area2": {
       "place": {"en": "Temple of Traces", "fr": "Temple des traces"}
+    },
+    "area7": {
+      "place": {"en": "Robot Foundry", "fr": "Fonderie des robots"}
     },
     "world": {
       "chestEmpty": {"en": "The chest is empty.", "fr": "Le coffre est vide."}
@@ -294,6 +349,30 @@
     "cat_nap": {
       "name": {"en": "Cat nap", "fr": "Sieste de chat"},
       "desc": {"en": "You found where Pixel the cat sleeps.", "fr": "Tu as trouvé l’endroit où dort le chat Pixel."}
+    },
+    "scroll_ready": {
+      "name": {"en": "Ready to program", "fr": "Prêt à programmer"},
+      "desc": {"en": "Tink gave you the Command Scroll.", "fr": "Tink t’a confié le parchemin des commandes."}
+    },
+    "wing_program": {
+      "name": {"en": "Step by step", "fr": "Étape par étape"},
+      "desc": {"en": "You planned programs on the Program Floor.", "fr": "Tu as planifié des programmes dans l’atelier des programmes."}
+    },
+    "wing_debug": {
+      "name": {"en": "Bug hunter", "fr": "Chasseur ou chasseuse de bogues"},
+      "desc": {"en": "You found and fixed the bugs in the Debug Den.", "fr": "Tu as trouvé et corrigé les bogues du repaire des bogues."}
+    },
+    "wing_studio": {
+      "name": {"en": "Studio star", "fr": "Vedette du studio"},
+      "desc": {"en": "You helped Mira build a project with pictures, sounds and credits.", "fr": "Tu as aidé Mira à créer un projet avec des images, des sons et des sources."}
+    },
+    "area7_badge": {
+      "name": {"en": "Creator Badge", "fr": "Insigne de création"},
+      "desc": {"en": "You showed the Copycat how to create, test and give credit.", "fr": "Tu as montré au Copieur comment créer, tester et citer ses sources."}
+    },
+    "bolt_friend": {
+      "name": {"en": "Robot pal", "fr": "Ami ou amie des robots"},
+      "desc": {"en": "Bolt moved into the village, and you became friends.", "fr": "Bolt s’est installé au village, et vous êtes devenus amis."}
     }
   }
 }

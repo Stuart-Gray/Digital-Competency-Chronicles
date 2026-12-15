@@ -45,7 +45,7 @@ const SIZES = QUICK ? ['normal'] : ['normal', 'large', 'larger'];
 const FONTS = ['default', 'dyslexia'];
 const CONTRAST = [false, true];
 const LANGS = ['en', 'fr'];
-const FILES = ['hub', 'area2'];
+const FILES = ['hub', 'area2', 'area7'];
 
 const allow = JSON.parse(await readFile(join(root, 'tests/cards-allow.json'), 'utf8')).allow || {};
 
@@ -69,10 +69,11 @@ const browser = await chromium.launch();
 // per card: the most it overflowed (in CSS pixels), and at which step.
 async function measureAll({ lang, settings, files, only, shots }) {
   const mod = (p) => import(new URL(p, location.href).href);
-  const [puzzle, i18n, content, layer, reflect] = await Promise.all([
+  const [puzzle, i18n, content, layer, reflect, programPuzzle, robot] = await Promise.all([
     mod('src/systems/puzzle.js'), mod('src/systems/i18n.js'), mod('src/systems/content.js'),
-    mod('src/ui/textLayer.js'), mod('src/systems/reflect.js'),
+    mod('src/ui/textLayer.js'), mod('src/systems/reflect.js'), mod('src/systems/programPuzzle.js'), mod('src/systems/robot.js'),
   ]);
+  programPuzzle.timing.step = 0; // the robot walks at once, so a card is measured after each run
   i18n.setLang(lang);
   layer.applySettings({ textSpeed: 'instant', voice: 'off', ...settings });
   const tick = () => new Promise((r) => setTimeout(r, 0));
@@ -162,6 +163,45 @@ async function measureAll({ lang, settings, files, only, shots }) {
       await probe(row, 'start');
       for (const s of p.spots.filter((x) => !x.clue)) { await click(`[data-spot="${s.id}"]`); await probe(row, 'hint'); }
       for (const s of p.spots.filter((x) => x.clue)) { await click(`[data-spot="${s.id}"]`); await probe(row, 'found'); }
+      await probe(row, 'solved');
+    },
+    async program(p, row) {
+      const mode = p.mode || 'build';
+      // Waits for the robot to finish walking (and the hint or the solved message to show).
+      const settle = async () => { for (let i = 0; i < 200 && panel.querySelector('.prog .step.now, [data-test=program-run][disabled]'); i++) await new Promise((r) => setTimeout(r, 10)); await tick(); await frame(); };
+      await probe(row, 'start');
+      if (mode === 'predict') {
+        const end = robot.run(p.grid, p.program, p.facing || 'right').end;
+        const wrong = [...panel.querySelectorAll('[data-cell]')].find((b) => b.dataset.cell !== `${end.x},${end.y}`);
+        await click(wrong); await probe(row, 'hint');
+        await click(`[data-cell="${end.x},${end.y}"]`);
+        await new Promise((r) => setTimeout(r, 200)); await settle();
+        await probe(row, 'solved');
+        return;
+      }
+      await click('[data-test=program-run]'); await settle(); await probe(row, mode === 'build' ? 'empty' : 'hint');
+      if (mode === 'fix') {
+        const [where] = robot.differences(p.program, p.solution);
+        const [, rowName, i] = where.match(/^(main|loop)\[(\d+)\]$/);
+        await click('[data-cmd]'); await probe(row, 'pick first');
+        await click(`[data-slot="${rowName}:${i}"]`); await probe(row, 'picked');
+        await click(`[data-cmd="${(rowName === 'loop' ? p.solution.loop.steps : p.solution.main)[+i]}"]`);
+      } else {
+        // A first try that stops short (one command), for the hint; then the full solution.
+        await click(`[data-cmd="${p.solution.main.find((c) => c !== 'loop') || p.solution.loop.steps[0]}"]`);
+        await click('[data-test=program-run]'); await settle(); await probe(row, 'hint');
+        await click('[data-test=program-reset]');
+        const sol = p.solution;
+        if (sol.loop) {
+          await click('[data-row=loop]');
+          for (const c of sol.loop.steps) await click(`[data-cmd="${c}"]`);
+          for (let n = p.loopTimes || 2; n < sol.loop.times; n++) await click('[data-test=loop-more]');
+          await click('[data-row=main]');
+        }
+        for (const c of sol.main) await click(`[data-cmd="${c}"]`);
+        await probe(row, 'built');
+      }
+      await click('[data-test=program-run]'); await settle();
       await probe(row, 'solved');
     },
     async sequence(p, row) {
@@ -273,7 +313,7 @@ for (const vp of VIEWPORTS) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
   const page = await context.newPage();
   const problems = [];
-  page.on('console', (m) => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' || m.text().startsWith('Missing UI string')) problems.push('console: ' + m.text()); });
   page.on('pageerror', (e) => problems.push('page error: ' + e.message));
   if (process.env.PHASER_FILE && existsSync(process.env.PHASER_FILE)) {
     await page.route('**/cdn.jsdelivr.net/npm/phaser@*/**', (route) => route.fulfill({ path: process.env.PHASER_FILE, contentType: 'text/javascript' }));

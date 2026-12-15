@@ -7,17 +7,19 @@ Add a line here whenever an asset is added or replaced.
 |---|---|---|
 | `tiles/village.png` | Drawn for this project by `tools/art/make_placeholder_art.py` (placeholder art, 2026) | CC0 1.0 (public domain) |
 | `sprites/hero.png` | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
-| `sprites/npcs.png` | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
+| `sprites/npcs.png` (includes Tink, Rivet, Dot, Mira, the Copycat and Bolt the robot) | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
 | `sprites/hero_parts.png` (the avatar maker's parts: head, six outfits, wheelchair, eight hairstyles, five hats and head coverings, glasses; drawn in marker colours that the game swaps for the player's colours) | Drawn for this project by `tools/art/make_hero_parts.py` | CC0 1.0 |
 | `tiles/hub.png` (the village tiles: the `village.png` tiles plus landmarks, garden, bakery, mail stall, hidden grove) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `sprites/villagers.png` (Gus, Noor, Zoé, Fern, Pip, Sami, Bruno) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `sprites/critters.png` (ducks, Pixel the cat, chickens, butterflies, a pigeon) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `../maps/hub.tmj` | Built for this project by `tools/art/make_hub_map.py`; editable in Tiled | CC0 1.0 |
 | `tiles/dungeon.png` | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
-| `sprites/fx.png` (traces, lantern, badge pieces) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
-| `sprites/icons.png` (puzzle card icons) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
+| `sprites/fx.png` (traces, lantern, badge pieces, the command scroll and the three gears) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
+| `sprites/icons.png` (puzzle card icons, including the robot commands) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `pictures/*.png` (puzzle pictures; no words in them, text is laid over from `/content`) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `../maps/area2.tmj` | Built for this project by `tools/art/make_area2_map.py`; editable in Tiled | CC0 1.0 |
+| `tiles/foundry.png` (Dungeon 7, the Robot Foundry: the dungeon tiles recoloured, plus conveyors, gear walls, buttons, workbenches, crates, consoles, a robot dock) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
+| `../maps/area7.tmj` | Built for this project by `tools/art/make_area7_map.py`; editable in Tiled | CC0 1.0 |
 | `fonts/atkinson-hyperlegible-*.woff2` | Atkinson Hyperlegible by the Braille Institute of America, via Fontsource (`@fontsource/atkinson-hyperlegible` 5.x) | SIL OFL 1.1 (`fonts/OFL-AtkinsonHyperlegible.txt`) |
 | `fonts/press-start-2p-*.woff2` | Press Start 2P by CodeMan38, via Fontsource (`@fontsource/press-start-2p` 5.3.0) | SIL OFL 1.1 (`fonts/OFL-PressStart2P.txt`) |
 | `fonts/opendyslexic-latin-*-normal.woff2` (Dyslexia-friendly letter style) | OpenDyslexic by Abbie Gonzalez, via Fontsource (`@fontsource/opendyslexic` 5.3.0) | SIL OFL 1.1 (`fonts/OFL-OpenDyslexic.txt`) |
@@ -31,7 +33,7 @@ us change colours and tiles quickly. The final art direction is still open (deci
 teacher review, milestone 4). No art is copied from, or made to imitate, any commercial game.
 
 Audio: no audio files. The background music is played live by `src/systems/music.js`
-(Web Audio) from the notes in `content/music.json`. All three songs ("Chronicles Overture",
-"Market Waltz", "Lantern in the Dark") are original compositions written for this project in
+(Web Audio) from the notes in `content/music.json`. All four songs ("Chronicles Overture",
+"Market Waltz", "Lantern in the Dark", "Gears in Motion") are original compositions written for this project in
 2026, in the style of 8-bit console music but not based on any existing tune. Licence: CC BY 4.0,
 like the rest of `/content`.

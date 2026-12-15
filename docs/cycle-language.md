@@ -75,6 +75,9 @@ English reading grade and French LIX for each area, from `node tools/language.mj
 | Village | Cycle 2 only | Grade 1.7, LIX 31.6 | Grade 1.4, LIX 29.5 |
 | Village | Cycle 3 only | Grade 2.9, LIX 34.4 | Grade 4.0, LIX 34.9 |
 | Village | Both (labels and names only) | Grade 1.3, LIX 28.1 | 36 labels |
+| Dungeon 7 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.5, LIX 28.1 |
+| Dungeon 7 | Cycle 3 only | | Grade 4.2, LIX 35.9 |
+| Dungeon 7 | Both (labels and names only) | | 28 labels |
 
 What changed in Dungeon 2 for Cycle 3: richer words (reveal, identify, reputation, permission, reasonable),
 hints that give a reason before the question ("The comment mentions a street and a routine. What could a stranger
@@ -95,3 +98,12 @@ richer words, and lean on dry humour and irony ("Two quacks in a row, which is p
 are labels: names, quest titles, item names and button words. Because short story lines read lower than
 puzzle text, the whole-file Cycle 3 grade dropped a little (village 4.0, Dungeon 2 4.2); both stay inside
 the Grade 4 to 5 target.
+
+Dungeon 7, the Robot Foundry (15 Dec 2026), was the first dungeon written to this standard from the start:
+every sentence, including Bolt's jokes, the posters and the Copycat's lines, has a Cycle 2 and a Cycle 3
+version. The first draft read too easy (Cycle 2 Grade 0.7, Cycle 3 Grade 3.5): robot talk is full of
+one-word cheers ("Bump!", "Exactly!") and two-word commands. What fixed it: join a cheer to the sentence
+after it with a comma ("Exactly, the same two instructions repeat four times"), write commands as full
+sentences in the painting robot's scene ("Move forward 3 squares, then turn right."), and give Cycle 2
+lines one more idea with "and", "so" or "because" while staying under 14 words.
+

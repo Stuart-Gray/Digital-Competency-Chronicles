@@ -4,9 +4,10 @@
 //
 // Errors must be fixed. Warnings are advice (for example two puzzles of the same type in a row).
 
-export const PUZZLE_TYPES = ['choice', 'sort', 'spot', 'sequence', 'match', 'predict', 'cocreate'];
+export const PUZZLE_TYPES = ['choice', 'sort', 'spot', 'sequence', 'match', 'predict', 'program', 'cocreate'];
 export const KNOWN_TIERS = ['E2', 'E3', 'S1', 'S2', 'S3'];
 import { parseLine } from './music.js';
+import * as robot from './robot.js';
 
 export const ELEMENTS = ['1a', '1b', '1c', '2a', '2b', '2c', '3a', '3b', '4a', '4b', '5a', '6a', '6b', '7a', '7b'];
 export const DIMENSIONS = Array.from({ length: 12 }, (_, i) => 'D' + (i + 1));
@@ -89,6 +90,7 @@ function checkPuzzle(p, where, errors) {
       if (!isText(pr.hint)) errors.push(`${w}: needs a "hint" for a wrong pairing`);
     });
   }
+  if (p.type === 'program') checkProgram(p, where, errors);
   if (p.type === 'spot') {
     if (!p.picture) errors.push(`${where}: a spot puzzle needs a "picture"`);
     if (!isText(p.pictureAlt)) errors.push(`${where}: a spot puzzle needs "pictureAlt" (what the picture shows, for screen readers)`);
@@ -102,6 +104,53 @@ function checkPuzzle(p, where, errors) {
       if (!s.clue && !isText(s.hint)) errors.push(`${w}: a spot that is not a clue needs a "hint"`);
     });
   }
+}
+
+/** A robot puzzle (src/systems/robot.js): the grid must be sound and the puzzle solvable. */
+function checkProgram(p, where, errors) {
+  const mode = p.mode || 'build';
+  if (!['build', 'fix', 'predict'].includes(mode)) { errors.push(`${where}: "mode" must be build, fix or predict`); return; }
+  if (!Array.isArray(p.grid) || !p.grid.length || p.grid.some((r) => typeof r !== 'string')) { errors.push(`${where}: "grid" must be a list of rows (strings)`); return; }
+  if (p.grid.some((r) => r.length !== p.grid[0].length)) errors.push(`${where}: every row of "grid" must be the same length`);
+  if (p.grid.some((r) => /[^SG#*.]/.test(r))) errors.push(`${where}: "grid" can only use S G # * and .`);
+  const g = robot.parseGrid(p.grid);
+  if (!g.start) { errors.push(`${where}: "grid" needs an S (where the robot starts)`); return; }
+  if (!g.goal && mode !== 'predict') errors.push(`${where}: "grid" needs a G (the goal)`);
+  if (g.w > 7 || g.h > 6) errors.push(`${where}: "grid" is ${g.w} x ${g.h}; keep it to 7 x 6 so the card fits`);
+  const commands = p.commands || ['up', 'down', 'left', 'right'];
+  for (const c of commands) if (!robot.COMMANDS.includes(c)) errors.push(`${where}: unknown command "${c}" (use ${robot.COMMANDS.join(', ')})`);
+  if (p.facing && !['up', 'down', 'left', 'right'].includes(p.facing)) errors.push(`${where}: "facing" must be up, down, left or right`);
+  const okProgram = (prog, name) => {
+    if (!prog || !Array.isArray(prog.main)) { errors.push(`${where}: "${name}" must be { "main": [...] } (and an optional "loop": { "times", "steps" })`); return false; }
+    const all = [...prog.main, ...((prog.loop || {}).steps || [])];
+    for (const c of all) if (c !== 'loop' && !robot.COMMANDS.includes(c)) { errors.push(`${where}: "${name}" uses unknown command "${c}"`); return false; }
+    if (prog.main.includes('loop') && !(prog.loop && Array.isArray(prog.loop.steps) && prog.loop.times >= 2)) { errors.push(`${where}: "${name}" uses "loop" but has no "loop": { "times" (2 or more), "steps" }`); return false; }
+    if (((prog.loop || {}).steps || []).includes('loop')) { errors.push(`${where}: a loop cannot hold another loop`); return false; }
+    return true;
+  };
+  const facing = p.facing || 'right';
+  if (mode === 'build') {
+    if (!okProgram(p.solution, 'solution')) return;
+    const r = robot.run(p.grid, p.solution, facing);
+    if (r.outcome !== 'goal') errors.push(`${where}: "solution" does not reach the goal (${r.outcome})`);
+    if (p.solution.main.length > (p.slots || 8)) errors.push(`${where}: "solution" needs more than "slots" (${p.slots || 8}) steps`);
+    if (p.solution.loop && !p.loops) errors.push(`${where}: "solution" uses a loop but "loops" is not true`);
+    if (p.solution.loop && p.solution.loop.steps.length > (p.loopSlots || 4)) errors.push(`${where}: the loop in "solution" is longer than "loopSlots"`);
+    const extra = [...p.solution.main, ...((p.solution.loop || {}).steps || [])].filter((c) => c !== 'loop' && !commands.includes(c));
+    if (extra.length) errors.push(`${where}: "solution" uses commands the player does not have: ${extra.join(', ')}`);
+  } else {
+    if (!okProgram(p.program, 'program')) return;
+    const r = robot.run(p.grid, p.program, facing);
+    if (mode === 'fix') {
+      if (r.outcome === 'goal') errors.push(`${where}: in a fix puzzle the "program" must NOT reach the goal (it has a wrong step)`);
+      if (!okProgram(p.solution, 'solution')) return;
+      if (robot.run(p.grid, p.solution, facing).outcome !== 'goal') errors.push(`${where}: "solution" does not reach the goal`);
+      const diff = robot.differences(p.program, p.solution);
+      if (diff.length !== 1 || diff[0] === 'times') errors.push(`${where}: "solution" must change exactly one step of "program" (found ${diff.join(', ') || 'none'})`);
+    }
+    if (mode === 'predict' && r.outcome === 'wall') errors.push(`${where}: in a predict puzzle the robot should not bump into anything`);
+  }
+  if (!isText(p.hint) && !Object.values(p.hints || {}).some(isText)) errors.push(`${where}: a program puzzle needs a "hint" (or "hints" by outcome: wall, short, gears)`);
 }
 
 const MUSIC_CHANNELS = ['pulse1', 'pulse2', 'triangle', 'noise'];
@@ -275,6 +324,8 @@ function checkLengths(files, warnings) {
       long(where, 'prompt', p.prompt, L.prompt);
       long(where, 'success', p.success, L.success);
       long(where, 'hint', p.hint, L.hint);
+      for (const h of Object.values(p.hints || {})) long(where, 'hint', h, L.hint);
+      long(where, 'help line', p.help, L.hint);
       long(where, 'question', p.question, L.question);
       many(where, 'answers', p.options, L.optionCount);
       for (const o of p.options || []) { long(where, 'answer', o.text, L.option); long(where, 'hint', o.hint, L.hint); }

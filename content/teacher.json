@@ -56,7 +56,9 @@
       "intro": {"en": "Saves on this device. Each one can show a progress code for the teacher dashboard.", "fr": "Parties sauvegardées sur cet appareil. Chacune peut afficher un code de progression pour le tableau de bord."},
       "dashboard": {"en": "Open the teacher dashboard", "fr": "Ouvrir le tableau de bord enseignant"},
       "code": {"en": "Progress code", "fr": "Code de progression"},
-      "reflections": {"en": "Thinking-time questions", "fr": "Questions de réflexion"}
+      "reflections": {"en": "Thinking-time questions", "fr": "Questions de réflexion"},
+      "allGates": {"en": "Every gate open", "fr": "Toutes les portes ouvertes"},
+      "allGatesHelp": {"en": "On: students can enter any dungeon that is ready, without finishing the ones before it.", "fr": "Activé : les élèves peuvent entrer dans n’importe quel donjon prêt, sans terminer les précédents."}
     },
     "dash": {
       "title": {"en": "Teacher dashboard", "fr": "Tableau de bord enseignant"},

@@ -8,7 +8,7 @@ Everything here is drawn by this script, so the output is ours to license
 Needs Pillow (pip install pillow). Writes:
     assets/tiles/village.png      16x16 tiles, 8 per row (index list below)
     assets/sprites/hero.png       4 avatar rows x 12 frames (down, up, left, right x 3)
-    assets/sprites/npcs.png       4 NPC rows x 2 idle frames
+    assets/sprites/npcs.png       NPC rows (NPCS) x 2 idle frames
 """
 import os
 import random
@@ -448,7 +448,56 @@ NPCS = [  # rows of npcs.png: the "sprite" property on the map picks a row
     dict(H="e0b440", S="f2c8a0", E="1d1b26", C="2a9d8f", D="1d7268", P="4a4a5a", B="2a2a34", A="d77a6a"),  # 6 Kai (Vault of Keys)
     dict(H="1d1b26", S="d9a77c", E="1d1b26", C="ffffff", D="c9c9d6", P="c0453b", B="2a2a34", A="9c5a4a"),  # 7 Nova (Window Gallery)
     dict(H="3a2b5c", S="f2c8a0", E="ffe680", C="3a2b5c", D="241a3a", P="241a3a", B="1d1b26", A="7a3a8a", mask=True),  # 8 Mask Merchant
+    # Dungeon 7, the Robot Foundry
+    dict(H="e8783a", S="f2c8a0", E="1d1b26", C="e8e8f0", D="b8b8c8", P="45506a", B="2a2a34", A="d77a6a", G="3ab0e8", goggles=True),  # 9 Tink (inventor)
+    dict(H="2a1a10", S="8d5a3a", E="1d1b26", C="e8783a", D="b85a2a", P="3a64b8", B="2a2a34", A="6a3a2a"),  # 10 Rivet (Program Floor)
+    dict(H="7a3a8a", S="f6d6b8", E="1d1b26", C="2a9d8f", D="1d7268", P="4a4a5a", B="2a2a34", A="d77a6a", G="1d1b26", phones=True),  # 11 Dot (Debug Den)
+    dict(H="1d1b26", S="c68c5e", E="1d1b26", C="e0b440", D="b8902a", P="5a2a6a", B="2a2a34", A="9c5a4a", G="c0453b", beret=True),  # 12 Mira (Studio)
+    dict(cat=True),    # 13 the Copycat
+    dict(robot=True),  # 14 Bolt the robot
 ]
+
+# The Copycat: a grey cat in a striped shirt and a beret (it thinks it is an artist)
+CAT = [
+    "................",
+    "....RRRRRRR.....",
+    "...RRRRRRRRR....",
+    "....F......F....",
+    "...FFF....FFF...",
+    "...FFFFFFFFFF...",
+    "...FFEFFFFEFF...",
+    "..WFFFFNNFFFFW..",
+    "...FFFFFMFFFF...",
+    "....FFFFFFFF....",
+    "...FCCCCCCCCF...",
+    "...FWWWWWWWWF...",
+    "....CCCCCCCC....",
+    "....FFF..FFF....",
+    "....FFF..FFF..T.",
+    "..............TT",
+]
+CAT_COLOURS = dict(R="c0453b", F="9a9aa6", E="ffe680", W="ffffff", N="f27aa8", M="1d1b26", C="1d1b26", T="9a9aa6")
+
+# Bolt: a friendly box robot on little wheels, with an antenna
+ROBOT = [
+    ".......AA.......",
+    ".......LL.......",
+    "....GGGGGGGG....",
+    "....GSSSSSSG....",
+    "....GSESSESG....",
+    "....GSSSSSSG....",
+    "....GSSMMSSG....",
+    ".....GGGGGG.....",
+    "...HGGGGGGGGH...",
+    "...HGBBYYBBGH...",
+    "...HGBBBBBBGH...",
+    "....GGGGGGGG....",
+    "....KK....KK....",
+    "...KKKK..KKKK...",
+    "....KK....KK....",
+    "................",
+]
+ROBOT_COLOURS = dict(A="c0453b", L="6c6e78", G="a9abb5", S="a8d4ff", E="1d1b26", M="3a64b8", H="6c6e78", B="8d8f99", Y="ffe680", K="1d1b26")
 
 
 def palette(d):
@@ -467,6 +516,27 @@ def masked(rows):
         if r[2][x] == "H" or r[3][x] == "H":
             pass
     r[3][3] = "H"; r[3][12] = "H"; r[4][3] = "H"; r[4][12] = "H"; r[5][3] = "H"; r[5][12] = "H"
+    return ["".join(x) for x in r]
+
+
+def accessorised(rows, n):
+    """Small extras drawn over a person: goggles, headphones or a beret (letter G)."""
+    r = [list(x) for x in rows]
+    if n.get("goggles"):
+        for x in range(4, 12):
+            if r[5][x] in "SE":
+                r[5][x] = "G"
+        r[5][6] = "E"; r[5][9] = "E"
+    if n.get("phones"):
+        for y in (4, 5, 6):
+            r[y][3] = "G"; r[y][12] = "G"
+        for x in range(4, 12):
+            r[2][x] = "G"
+    if n.get("beret"):
+        for x in range(3, 12):
+            r[1][x] = "G"
+        for x in range(4, 13):
+            r[2][x] = "G"
     return ["".join(x) for x in r]
 
 
@@ -493,6 +563,12 @@ def build_npcs():
         if n.get("mask"):
             c["M"] = hexc("e0b440")
             base = masked(DOWN)
+        elif n.get("cat"):
+            c, base = palette(CAT_COLOURS), CAT
+        elif n.get("robot"):
+            c, base = palette(ROBOT_COLOURS), ROBOT
+        else:
+            base = accessorised(DOWN, n)
         a = draw(base, c)
         b = Image.new("RGBA", (T, T), (0, 0, 0, 0))
         b.paste(draw(base[1:] + ["................"], c), (0, 0))  # a little bob

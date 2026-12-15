@@ -2,7 +2,8 @@
 // There is no score and no fail state: a wrong try shows a hint and the player tries again.
 // Hints used are counted quietly for the teacher view.
 //
-// Built: choice, sequence, sort, match, spot, predict. Still to come: cocreate (Area 5).
+// Built: choice, sequence, sort, match, spot, predict, program (src/systems/programPuzzle.js).
+// Still to come: compose (Area 6), cocreate (Area 5).
 // See docs/content-schema.md for the data each type needs.
 //
 // Every card is laid out to fit one screen without scrolling (src/ui/cardFit.js). For that to
@@ -13,6 +14,7 @@
 import * as layer from '../ui/textLayer.js';
 import { t, ui } from './i18n.js';
 import { iconStyle, asset } from '../ui/art.js';
+import { renderProgram } from './programPuzzle.js';
 
 const el = layer.el;
 const TYPES = {};
@@ -399,3 +401,6 @@ register('sequence', (p, api) => {
 
   draw();
 });
+
+// ---------- program: a helper robot on a grid (src/systems/programPuzzle.js) ----------
+register('program', renderProgram);

@@ -13,7 +13,8 @@ After any change, check your work: open `tools/validate.html` on the live site (
 | `ui.json` | Menus, buttons, settings, area names, achievements, and `links` (outside links, see [Outside links](#outside-links-uijson-links)) |
 | `hub.json` | The digital village: people, signs, gates, and the villagers' side quests (Framework dimensions 1 and 2) |
 | `area2.json` | Dungeon 2, the Temple of Traces (sheet 2: digital identity) |
-| `area1.json`, `area3.json` … `area7.json` | One per content area, added dungeon by dungeon |
+| `area7.json` | Dungeon 7, the Robot Foundry (sheet 7: computational thinking and multimodal productions) |
+| `area1.json`, `area3.json` … `area6.json` | One per content area, added dungeon by dungeon (see [Adding a dungeon](#adding-a-dungeon)) |
 | `music.json` | Background music: the notes of each song (see [Music](#music-musicjson)) |
 | `teacher.json` | Words for the teacher layer: thinking-time cards, progress codes, the teacher corner and the teacher dashboard (see [Teacher layer](#teacher-layer)) |
 | `progress.json` | The order that progress codes use. **Add at the end only** (see [Progress codes](#progress-codes-progressjson)) |
@@ -257,6 +258,36 @@ instruction line under the picture (for example "Find 3 clues that the picture i
   { "id": "number", "clue": true, "x": 59, "y": 52, "w": 14, "h": 15, "name": { … }, "why": { … } },
   { "id": "dog", "clue": false, "x": 16, "y": 75, "w": 18, "h": 20, "name": { … }, "hint": { … } }
 ]
+```
+
+**`program`**: program a little robot on a grid (sheet 7b). The grid is a list of rows, one
+character per square: `S` where the robot starts, `G` the goal (a flag), `#` a crate, `*` a gear to
+pick up on the way (every gear is needed), `.` floor. At most 7 x 6. `mode` is one of:
+
+- `build` (default): the player taps commands into the program, presses Run, watches, and adjusts.
+  Give a `solution` (the checker makes sure it reaches the goal), `slots` (program length, default
+  8) and, with `"loops": true`, a Loop row (`loopSlots`, default 4; `loopTimes`, the starting repeat
+  count, 2 to 6).
+- `fix`: `program` has exactly one wrong instruction. The player taps it, then taps the command
+  that should be there. Give the corrected `solution`: the checker makes sure it differs from
+  `program` in exactly one step and reaches the goal.
+- `predict`: the player reads `program` and taps the square where the robot will stop. No goal
+  needed; the robot must not bump into anything.
+
+`commands` are the buttons the player gets: `up`, `down`, `left`, `right` (move one square that
+way), or `forward`, `turnLeft`, `turnRight` (from the robot's point of view, with `facing`, the
+way it looks at the start, default `right`). A program is `{ "main": [...], "loop": { "times": 3,
+"steps": [...] } }`; `"loop"` in `main` runs the loop. `hint` is said after a run that fails;
+`hints` can give one per outcome: `wall` (bumped into a crate or the edge), `short` (stopped
+somewhere else) and `gears` (reached the flag but missed a gear). `help` replaces the usual
+instruction line. The robot and the checker share one simulator, `src/systems/robot.js`.
+
+```json
+"type": "program", "mode": "build",
+"grid": ["S.#..", "..#.G", "....#", "....."], "facing": "right",
+"commands": ["up", "down", "left", "right"], "slots": 8,
+"solution": { "main": ["down", "down", "right", "right", "right", "up", "right"] },
+"hint": { … }, "hints": { "wall": { … }, "short": { … } }
 ```
 
 ### Type still to come
@@ -565,9 +596,9 @@ Maps are Tiled files (`.tmj`) in `/maps`. Objects on the `objects` layer:
 | Type | Properties | What it is |
 |---|---|---|
 | `spawn` | | Where a new player starts |
-| `npc` | `npc` (id in content), `sprite` (row in `npcs.png`), `sheet` (`villagers` to use a row of `villagers.png` instead) | A person |
+| `npc` | `npc` (id in content), `sprite` (row in `npcs.png`), `sheet` (`villagers` to use a row of `villagers.png` instead), `route` and `walkFlag` (optional, see below) | A person |
 | `sign` | `dialogue` (node id), or `dialogues` (several node ids, comma-separated: one each time, in turn), `label` (id in `labels`) | Something to read or look at |
-| `gate` | `area` (1 to 7), `open` (true/false) | A gate to a content area |
+| `gate` | `area` (1 to 7), `openTile`, `closedTile`, `dialogue` (said when open; default `gate_open`), `closedDialogue` (default `gate_closed`) | A gate to a content area. It is open when `src/scenes/dungeons.js` says so: the dungeon is built and its `opensAfter` flag is set, or the teacher turned on *Every gate open* |
 | `talk` | `target` (another object's name) | Talking here talks to the target (e.g. across a counter) |
 | `door` | `flag` (opens when set; `a,b` means all of them), `w`, `h`, `dialogue` (said when closed), `closed`, `closedTop` (tiles) | A door that opens with the story |
 | `chest` | `flag` (set when opened), `dialogue` (usually with a `give:` action), `closedTile`, `openTile` (optional tile numbers) | A treasure chest |
@@ -580,9 +611,31 @@ Maps are Tiled files (`.tmj`) in `/maps`. Objects on the `objects` layer:
 Any object can also have `ifFlag` / `ifNotFlag` (only there when a flag is or is not set) and
 `lantern: true` (only seen and used inside the lantern's light). A `spawn` can have `facing`.
 
+An `npc` with `route` (moves in tiles, like `"R5,U3"`: right 5, then up 3) and `walkFlag` walks
+that route once, the moment the flag is set (Bolt walking to a button after a program is solved),
+and stands at the end of it from then on. With *Reduce motion* on, it is there at once.
+
 The village uses the tileset `assets/tiles/hub.png` (the first 25 tiles are the same as
 `village.png`; the rest are drawn by `tools/art/make_village_art.py`, which also draws the
 villagers and the animals).
 
-Tiles with the `collides` property block walking. The maps are made by `tools/art/make_hub_map.py`
-and `tools/art/make_area2_map.py`; once someone edits a map in Tiled, stop running its script.
+Tiles with the `collides` property block walking. The maps are made by `tools/art/make_hub_map.py`,
+`tools/art/make_area2_map.py` and `tools/art/make_area7_map.py`; once someone edits a map in Tiled,
+stop running its script. Dungeon 7 uses its own tileset, `assets/tiles/foundry.png` (the 25 dungeon
+tiles in foundry colours, plus conveyors, gear walls, buttons, workbenches, crates and consoles).
+
+### Adding a dungeon
+
+Every dungeon shares one scene class (`src/scenes/Dungeon.js`). To add one:
+
+1. Add a line to `DUNGEONS` in `src/scenes/dungeons.js`: area number, scene key (`Dungeon1`),
+   content file, map, tileset, music, `dark` (lantern darkness), the intro node played on the first
+   visit, and `opensAfter` (the flag that opens its village gate, for example `area7_done`).
+2. Add the content file (`content/area1.json`) to `src/systems/contentFiles.js`, the map to
+   `/maps`, the tileset to `assets/tiles/` (and to `tools/build-artifact.mjs`), and
+   `strings.area1.place` (the place name) to `ui.json`.
+3. In `tools/art/make_hub_map.py`, give the gate its `dialogue` / `closedDialogue`, and add a
+   `from_dungeon1` spawn in front of it.
+4. Append the new puzzle families, reflections, items and achievements to the end of
+   `progress.json`, and add the file to `FILES` in `tests/cards.mjs`.
+

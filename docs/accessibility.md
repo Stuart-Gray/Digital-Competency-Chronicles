@@ -95,6 +95,11 @@ contrast on and off, and fails if a card needs scrolling at the normal text size
 - **No time pressure.** Nothing is timed. Puzzles have no fail state and no score: a wrong try
   shows a hint, and *Leave for now* is always there.
 - **Pause anywhere** with Escape or the Menu button. The game saves by itself.
+- **Robot programs** (Dungeon 7) are buttons and words, not drag and drop: every command, program
+  step and square is a button with a spoken name ("Step 3: Turn right", "Row 2, square 4: a crate"),
+  and after a run the screen reader hears each move and where the robot stopped. Commands have an
+  icon and a word. With *Reduce motion* the robot steps without sliding, and Bolt's walk to a button
+  in the dungeon happens at once.
 - **Colour is never the only signal.** Hints show a **?**, solved puzzles a **✓**, notes an **i**;
   the selected option in Settings has a **✓**; found clues get a **✓**; steps in the right place are
   numbered with a **✓**; a tap that can't be reached shows a red **X** (not just a red ring); paired

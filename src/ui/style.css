@@ -468,3 +468,75 @@ body.hc .card.pz .bin-list li { border-width: calc(var(--u) * .6); }
 .card .more-below { position: sticky; bottom: calc(var(--u) * -2); height: 0; margin-top: calc(var(--u) * -2.5); align-self: flex-end; pointer-events: none; z-index: 2; }
 .card .more-below span { position: absolute; bottom: 0; right: 0; background: var(--ink); color: var(--paper); border-radius: calc(var(--u) * 3); padding: 0 calc(var(--u) * 3); font-size: .8em; line-height: 1.5; animation: bob .8s infinite alternate; }
 body.hc .card .more-below span { background: #000; color: #ffe600; outline: calc(var(--u) * .6) solid #ffe600; }
+
+/* ---------- program cards: a helper robot on a grid (src/systems/programPuzzle.js) ----------
+   Every size comes from the card's own --u, so the card can be made a little smaller to fit. */
+.card.pz .body.prog { display: grid; grid-template-columns: auto 1fr; gap: calc(var(--u) * 4); align-items: start; }
+.prog-left { display: flex; flex-direction: column; gap: calc(var(--u) * 1.5); align-items: center; }
+.prog-grid {
+  position: relative; display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell)); grid-template-rows: repeat(var(--rows), var(--cell));
+  border: calc(var(--u) * 1) solid var(--ink); border-radius: calc(var(--u) * 1.5);
+  background: #cfd6e4; --icon: calc(var(--cell) * .72);
+}
+.prog-grid .cell {
+  display: flex; align-items: center; justify-content: center; padding: 0; min-height: 0; margin: 0;
+  border: 0; border-right: calc(var(--u) * .4) solid #a9b3c7; border-bottom: calc(var(--u) * .4) solid #a9b3c7;
+  border-radius: 0; background: transparent; box-shadow: none; color: inherit;
+}
+.prog-grid .cell.crate { background: #b9a27a; }
+.prog-grid .cell.goal { background: #fff3c4; }
+.prog-grid .cell.trail::after { content: ""; width: 26%; height: 26%; border-radius: 50%; background: var(--accent); opacity: .55; position: absolute; }
+.prog-grid .cell { position: relative; }
+.prog-grid .cell.got .icon { opacity: .25; }
+.prog-grid .cell.bump { outline: calc(var(--u) * .8) solid #c0453b; outline-offset: calc(var(--u) * -.8); }
+.prog-grid button.cell:hover, .prog-grid button.cell:focus-visible { background: rgba(255, 216, 74, .55); }
+.prog-grid button.cell.tried { background: repeating-linear-gradient(45deg, #f1d0cc, #f1d0cc 4px, #fff 4px, #fff 8px); }
+.prog-grid button.cell.picked { background: var(--gold); }
+.prog-grid .bot {
+  position: absolute; width: var(--cell); height: var(--cell); display: flex; align-items: center; justify-content: center;
+  pointer-events: none; transition: left .3s ease-in-out, top .3s ease-in-out; z-index: 1;
+}
+body.rm .prog-grid .bot { transition: none; }
+.prog-grid .bot .facing {
+  position: absolute; width: 0; height: 0;
+  border-left: calc(var(--u) * 2) solid transparent; border-right: calc(var(--u) * 2) solid transparent;
+  border-bottom: calc(var(--u) * 2.6) solid #c0453b;
+  top: calc(var(--u) * -.6); left: calc(50% - var(--u) * 2); transform-origin: 50% calc(var(--cell) / 2 + var(--u) * .6);
+}
+.prog-grid .bot[data-facing="right"] .facing { transform: rotate(90deg); }
+.prog-grid .bot[data-facing="down"] .facing { transform: rotate(180deg); }
+.prog-grid .bot[data-facing="left"] .facing { transform: rotate(270deg); }
+.prog-grid .bot.bumped .icon { animation: bump .25s ease-out 2; }
+body.rm .prog-grid .bot.bumped .icon { animation: none; }
+@keyframes bump { 50% { transform: translateX(calc(var(--u) * 1)); } }
+.prog-facing { margin: 0; font-size: .8em; display: flex; gap: calc(var(--u) * 1); align-items: center; }
+.prog-facing .icon { --icon: calc(var(--u) * 6); }
+
+.prog-side { display: flex; flex-direction: column; gap: calc(var(--u) * 1.5); min-width: 0; }
+.prog-head { display: flex; align-items: center; gap: calc(var(--u) * 2); flex-wrap: wrap; }
+.prog-head h3 { display: flex; align-items: center; gap: calc(var(--u) * 1); }
+.prog-head .icon { --icon: calc(var(--u) * 6); }
+.card.pz .prog-head .row-head { font-size: .8em; text-transform: uppercase; letter-spacing: .04em; background: var(--paper-2); }
+.card.pz .prog-head.target .row-head, .card.pz .prog-head .row-head[aria-pressed="true"] { background: var(--gold); outline: calc(var(--u) * .6) solid var(--edge); }
+.prog-head .times { font-size: .85em; font-weight: 700; }
+.prog-head .stepper { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.5); }
+.card.pz .prog-head .stepper button { padding: 0 calc(var(--u) * 2.2); font-weight: 700; }
+.prog-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1); }
+.card.pz .prog-row .step {
+  width: calc(var(--u) * 13); height: calc(var(--u) * 13); padding: 0; justify-content: center;
+  --icon: calc(var(--u) * 9); background: #fff;
+}
+.card.pz .prog-row .step.empty { background: transparent; border-style: dashed; box-shadow: none; opacity: .75; }
+.card.pz .prog-row .step.empty .n { font-size: .7em; opacity: .7; }
+.card.pz .prog-row .step.is-loop { background: #e6eefc; }
+.card.pz .prog-row .step[aria-pressed="true"] { background: var(--gold); outline: calc(var(--u) * .75) solid var(--edge); }
+.card.pz .prog-row .step.now { background: #e3f4dc; outline: calc(var(--u) * .9) solid var(--good); }
+.card.pz .prog-row .step:disabled { opacity: 1; }
+.prog-palette { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.5); margin-top: calc(var(--u) * 1); }
+.card.pz .prog-palette .cmd { --icon: calc(var(--u) * 7); padding: calc(var(--u) * 1) calc(var(--u) * 2.5) calc(var(--u) * 1) calc(var(--u) * 1.5); font-size: .85em; }
+body.hc .prog-grid { background: #fff; }
+body.hc .prog-grid .cell { border-color: #000; }
+body.hc .prog-grid .cell.crate { background: #555; }
+body.hc .prog-grid .cell.goal { background: #ffe600; }
+body.hc .card.pz .prog-row .step.now { outline-color: #000; background: #ffe600; }

@@ -4,8 +4,9 @@ import * as content from '../systems/content.js';
 import { setUiStrings } from '../systems/i18n.js';
 import * as music from '../systems/music.js';
 import * as avatar from '../systems/avatar.js';
+import { DUNGEONS, tilesKey } from './dungeons.js';
 
-const NPC_ROWS = 9; // rows in assets/sprites/npcs.png
+const NPC_ROWS = 15; // rows in assets/sprites/npcs.png
 const VILLAGER_ROWS = 7; // rows in assets/sprites/villagers.png (the people who move in as the village grows)
 const CRITTER_ROWS = 6; // rows in assets/sprites/critters.png (animals), 4 frames each
 
@@ -27,9 +28,10 @@ export default class Preload extends Phaser.Scene {
       else this.load.json('content-' + name, `content/${name}.json`);
     }
     this.load.tilemapTiledJSON('hub', file('maps/hub.tmj'));
-    this.load.tilemapTiledJSON('area2', file('maps/area2.tmj'));
     this.load.image('tiles', file('assets/tiles/hub.png'));
-    this.load.image('dungeon-tiles', file('assets/tiles/dungeon.png'));
+    // Each dungeon's map and tileset (src/scenes/dungeons.js)
+    for (const d of DUNGEONS) this.load.tilemapTiledJSON(d.map, file(`maps/${d.map}.tmj`));
+    for (const ts of new Set(DUNGEONS.map((d) => d.tileset))) this.load.image(tilesKey(ts), file(`assets/tiles/${ts}.png`));
     this.load.spritesheet('fx', file('assets/sprites/fx.png'), { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet('hero', file('assets/sprites/hero.png'), { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet('npcs', file('assets/sprites/npcs.png'), { frameWidth: 16, frameHeight: 16 });

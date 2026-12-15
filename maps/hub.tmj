@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 141,
+ "nextobjectid": 143,
  "properties": [
   {
    "name": "note",
@@ -1860,7 +1860,7 @@
     14,
     14,
     14,
-    16,
+    15,
     14,
     14,
     14,
@@ -2960,9 +2960,14 @@
        "value": 1
       },
       {
-       "name": "open",
-       "type": "bool",
-       "value": false
+       "name": "openTile",
+       "type": "int",
+       "value": 15
+      },
+      {
+       "name": "closedTile",
+       "type": "int",
+       "value": 14
       }
      ]
     },
@@ -2984,9 +2989,14 @@
        "value": 2
       },
       {
-       "name": "open",
-       "type": "bool",
-       "value": true
+       "name": "openTile",
+       "type": "int",
+       "value": 15
+      },
+      {
+       "name": "closedTile",
+       "type": "int",
+       "value": 14
       },
       {
        "name": "dialogue",
@@ -3013,9 +3023,14 @@
        "value": 3
       },
       {
-       "name": "open",
-       "type": "bool",
-       "value": false
+       "name": "openTile",
+       "type": "int",
+       "value": 15
+      },
+      {
+       "name": "closedTile",
+       "type": "int",
+       "value": 14
       }
      ]
     },
@@ -3037,9 +3052,14 @@
        "value": 4
       },
       {
-       "name": "open",
-       "type": "bool",
-       "value": false
+       "name": "openTile",
+       "type": "int",
+       "value": 15
+      },
+      {
+       "name": "closedTile",
+       "type": "int",
+       "value": 14
       }
      ]
     },
@@ -3061,9 +3081,14 @@
        "value": 5
       },
       {
-       "name": "open",
-       "type": "bool",
-       "value": false
+       "name": "openTile",
+       "type": "int",
+       "value": 15
+      },
+      {
+       "name": "closedTile",
+       "type": "int",
+       "value": 14
       }
      ]
     },
@@ -3085,9 +3110,14 @@
        "value": 6
       },
       {
-       "name": "open",
-       "type": "bool",
-       "value": false
+       "name": "openTile",
+       "type": "int",
+       "value": 15
+      },
+      {
+       "name": "closedTile",
+       "type": "int",
+       "value": 14
       }
      ]
     },
@@ -3109,9 +3139,24 @@
        "value": 7
       },
       {
-       "name": "open",
-       "type": "bool",
-       "value": false
+       "name": "openTile",
+       "type": "int",
+       "value": 15
+      },
+      {
+       "name": "closedTile",
+       "type": "int",
+       "value": 14
+      },
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "gate7_open"
+      },
+      {
+       "name": "closedDialogue",
+       "type": "string",
+       "value": "gate7_closed"
       }
      ]
     },
@@ -6865,6 +6910,25 @@
     },
     {
      "id": 138,
+     "name": "from_dungeon7",
+     "type": "spawn",
+     "x": 568.0,
+     "y": 88.0,
+     "point": true,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 139,
      "name": "guide",
      "type": "npc",
      "x": 344.0,
@@ -6893,7 +6957,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 140,
      "name": "kid",
      "type": "npc",
      "x": 216.0,
@@ -6922,7 +6986,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 141,
      "name": "elder",
      "type": "npc",
      "x": 232.0,
@@ -6947,6 +7011,35 @@
        "name": "dialogue",
        "type": "string",
        "value": "elder_pond"
+      }
+     ]
+    },
+    {
+     "id": 142,
+     "name": "bolt",
+     "type": "npc",
+     "x": 392.0,
+     "y": 184.0,
+     "point": true,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "bolt"
+      },
+      {
+       "name": "sprite",
+       "type": "int",
+       "value": 14
+      },
+      {
+       "name": "ifFlag",
+       "type": "string",
+       "value": "saw_bolt_visit"
       }
      ]
     }

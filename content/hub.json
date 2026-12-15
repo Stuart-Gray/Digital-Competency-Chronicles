@@ -87,6 +87,15 @@
         {"node": "bruno_intro"}
       ]
     }
+,
+    "bolt": {
+      "name": {"en": "Bolt", "fr": "Bolt"},
+      "dialogue": [
+        {"if": "bolt_joke_2", "node": "bolt_village_3"},
+        {"if": "bolt_joke_1", "node": "bolt_village_2"},
+        {"node": "bolt_village_1"}
+      ]
+    }
   },
   "dialogue": {
     "hub_welcome": [
@@ -543,6 +552,130 @@
           },
           {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
         ]
+      }
+    ],
+    "gate7_open": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear machines inside.", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des machines à l’intérieur."},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon7:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear gears clanking inside. Would you like to step through?", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des engrenages cliqueter à l’intérieur. Veux-tu la traverser?"},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon7:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      }
+    ],
+    "gate7_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's locked for now. Finish the Temple of Traces first.", "fr": "La porte vers : {area}. Elle est verrouillée pour l’instant. Termine d’abord le temple des traces."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's sealed for now, but it will open once you finish the Temple of Traces.", "fr": "La porte vers : {area}. Elle est scellée pour l’instant, mais elle s’ouvrira quand tu auras terminé le temple des traces."}
+      }
+    ],
+    "gate7_news": [
+      {"tiers": ["E2"], "text": {"en": "Clank, clank! Far away, you hear a big gate open.", "fr": "Clang, clang! Au loin, tu entends une grande porte s’ouvrir."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A loud clanking sound echoes across the village, as if a giant machine just woke up.", "fr": "Un grand bruit métallique résonne dans le village, comme si une machine géante venait de se réveiller."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate at the far right of the wall is open now. It goes to the Robot Foundry!", "fr": "La porte tout à droite du mur est ouverte maintenant. Elle mène à la fonderie des robots!"},
+        "action": "set:saw_gate7"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate at the far right end of the wall has opened, and it leads to the Robot Foundry.", "fr": "La porte tout au bout du mur, à droite, s’est ouverte, et elle mène à la fonderie des robots."},
+        "action": "set:saw_gate7"
+      }
+    ],
+    "bolt_visit": [
+      {"tiers": ["E2"], "text": {"en": "Beep, beep! Bolt the robot follows you into the village.", "fr": "Bip, bip! Bolt le robot te suit jusqu’au village."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Beep, beep! Someone has followed you all the way from the Robot Foundry.", "fr": "Bip, bip! Quelqu’un t’a suivi ou suivie depuis la fonderie des robots."}
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "Tink said I can live here now. I will help everyone, step by step!", "fr": "Tink a dit que je peux habiter ici. Je vais aider tout le monde, étape par étape!"},
+        "action": "set:saw_bolt_visit"
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Tink says I may live in the village now. I promise to help everyone, one precise step at a time.", "fr": "Tink dit que je peux maintenant habiter au village. Je promets d’aider tout le monde, une étape précise à la fois."},
+        "action": "set:saw_bolt_visit"
+      }
+    ],
+    "bolt_village_1": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "Ada told me to water the flowers. I gave each flower a glass of water!", "fr": "Ada m’a demandé d’arroser les fleurs. J’ai donné un verre d’eau à chaque fleur!"},
+        "action": "set:bolt_joke_1"
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Ada asked me to water the flowers, so I served each one a glass of water. Strangely, none of them drank it.", "fr": "Ada m’a demandé d’arroser les fleurs, alors j’ai servi un verre d’eau à chacune. Étrangement, aucune ne l’a bu."},
+        "action": "set:bolt_joke_1"
+      }
+    ],
+    "bolt_village_2": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "Mika said I have my head in the clouds. But my head is right here!", "fr": "Mika a dit que je suis dans la lune. Pourtant, je suis ici, au village!"},
+        "action": "set:bolt_joke_2"
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "Mika says I have my head in the clouds. I checked twice, and my head is firmly attached to my neck.", "fr": "Mika dit que je suis dans la lune. J’ai vérifié deux fois, et je suis bel et bien ici, au village."},
+        "action": "set:bolt_joke_2"
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "You talk to me a lot. That means we are friends!", "fr": "Tu me parles souvent. Ça veut dire qu’on est amis!"},
+        "action": "achieve:bolt_friend"
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "You visit me often, which my circuits have calculated to mean that we are friends.", "fr": "Tu me rends souvent visite, alors mes circuits ont calculé que nous sommes amis."},
+        "action": "achieve:bolt_friend"
+      }
+    ],
+    "bolt_village_3": [
+      {
+        "speaker": "bolt",
+        "tiers": ["E2"],
+        "text": {"en": "I made a new program: say hello, then do it again. Hello! Hello! Hello!", "fr": "J’ai fait un nouveau programme : dire bonjour, puis recommencer. Bonjour! Bonjour! Bonjour!"},
+        "action": "unset:bolt_joke_1"
+      },
+      {
+        "speaker": "bolt",
+        "tiers": ["E3"],
+        "text": {"en": "I wrote myself a loop that says hello forever. Hello! Hello! Hmm, I forgot to write how to stop.", "fr": "Je me suis écrit une boucle qui dit bonjour pour toujours. Bonjour! Bonjour! Hum, j’ai oublié d’écrire comment arrêter."},
+        "action": "unset:bolt_joke_1"
+      },
+      {"tiers": ["E2"], "text": {"en": "Bolt finally stops. Phew!", "fr": "Bolt finit par s’arrêter. Ouf!"}, "action": "unset:bolt_joke_2"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "After a while, Bolt finds the off switch. Phew!", "fr": "Après un moment, Bolt trouve l’interrupteur. Ouf!"},
+        "action": "unset:bolt_joke_2"
       }
     ],
     "village_grew": [
@@ -3141,6 +3274,9 @@
     {"if": "got_piece_gallery", "seen": "saw_grow_4", "node": "grow_4", "quest": "q_wifi"},
     {"if": "area2_done", "seen": "saw_grow_5", "node": "grow_5", "quest": "q_ding"},
     {"if": "area2_done", "seen": "saw_grow_6", "node": "grow_6", "quest": "q_voice"}
+,
+    {"if": "saw_village_grow", "seen": "saw_gate7", "node": "gate7_news"},
+    {"if": "area7_done", "seen": "saw_bolt_visit", "node": "bolt_visit"}
   ],
   "quests": {
     "q_fixit": {

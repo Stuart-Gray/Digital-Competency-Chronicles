@@ -38,27 +38,30 @@ if (SHOTS) await mkdir(SHOTS, { recursive: true });
 
 const hub = JSON.parse(await readFile(join(root, 'content/hub.json'), 'utf8'));
 const area2 = JSON.parse(await readFile(join(root, 'content/area2.json'), 'utf8'));
+const area7 = JSON.parse(await readFile(join(root, 'content/area7.json'), 'utf8'));
+const robot = await import('../src/systems/robot.js');
 const browser = await chromium.launch();
 let failures = 0;
 
 async function newPage(lang, opts = {}) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, ...opts });
+  const { settings, ...ctx } = opts;
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, ...ctx });
   const page = await context.newPage();
   const problems = [];
-  page.on('console', (m) => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' || m.text().startsWith('Missing UI string')) problems.push('console: ' + m.text()); });
   page.on('pageerror', (e) => problems.push('page error: ' + e.message));
   if (process.env.PHASER_FILE && existsSync(process.env.PHASER_FILE)) {
     await page.route('**/cdn.jsdelivr.net/npm/phaser@*/**', (route) => route.fulfill({ path: process.env.PHASER_FILE, contentType: 'text/javascript' }));
   }
-  await page.addInitScript((l) => {
+  await page.addInitScript(([l, extra]) => {
     if (!sessionStorage.getItem('smoke')) {
       localStorage.clear();
       // Thinking-time cards are off here so they cannot open in the middle of a scripted walk;
       // tests/teacher.mjs tests them.
-      localStorage.setItem('dcc.v1.settings', JSON.stringify({ lang: l, textSpeed: 'fast', reflections: false }));
+      localStorage.setItem('dcc.v1.settings', JSON.stringify({ lang: l, textSpeed: 'fast', reflections: false, ...extra }));
       sessionStorage.setItem('smoke', '1');
     }
-  }, lang);
+  }, [lang, opts.settings || {}]);
   return { context, page, problems };
 }
 
@@ -543,7 +546,7 @@ async function avatarCheck() {
 async function solvePuzzle(page, tier, problems) {
   const card = page.locator('#panel [data-puzzle]');
   const id = await card.getAttribute('data-puzzle');
-  const p = area2.puzzles.find((x) => x.id === id) || hub.puzzles.find((x) => x.id === id);
+  const p = [area2, area7, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
   if (!p) throw new Error('unknown puzzle on screen: ' + id);
   if (p.tiers && !p.tiers.includes(tier)) throw new Error(`${id} is not written for ${tier}`);
   const hint = () => page.locator('#panel .feedback:not(.good):not(.note)').waitFor({ timeout: 2000 });
@@ -583,6 +586,39 @@ async function solvePuzzle(page, tier, problems) {
     const placed = await page.locator('[data-placed]').count();
     for (const sid of order.slice(placed)) await page.click(`[data-step=${sid}]`);
     await page.click('[data-test=sequence-check]');
+  } else if (p.type === 'program') {
+    // The robot walks: wait for its run to end (a hint, or the puzzle solved).
+    const ran = () => page.locator('#panel .feedback:not(.good):not(.note)').waitFor({ timeout: 15000 });
+    const mode = p.mode || 'build';
+    if (mode === 'predict') {
+      const end = robot.run(p.grid, p.program, p.facing || 'right').end;
+      await page.locator(`#panel [data-cell]:not([data-cell="${end.x},${end.y}"])`).first().click();
+      await hint();
+      await page.click(`#panel [data-cell="${end.x},${end.y}"]`);
+    } else if (mode === 'fix') {
+      await page.click('[data-test=program-run]');
+      await ran();
+      const [where] = robot.differences(p.program, p.solution);
+      const [, row, i] = where.match(/^(main|loop)\[(\d+)\]$/);
+      await page.click(`[data-slot="${row}:${i}"]`);
+      await page.click(`[data-cmd="${(row === 'loop' ? p.solution.loop.steps : p.solution.main)[+i]}"]`);
+      await page.click('[data-test=program-run]');
+    } else {
+      await page.click(`[data-cmd="${p.solution.main.find((c) => c !== 'loop') || p.solution.loop.steps[0]}"]`);
+      await page.click('[data-test=program-run]');
+      await ran();
+      await page.click('[data-test=program-reset]');
+      const sol = p.solution;
+      if (sol.loop) {
+        await page.click('[data-row=loop]');
+        for (const c of sol.loop.steps) await page.click(`[data-cmd="${c}"]`);
+        for (let n = p.loopTimes || 2; n < sol.loop.times; n++) await page.click('[data-test=loop-more]');
+        await page.click('[data-row=main]');
+      }
+      for (const c of sol.main) await page.click(`[data-cmd="${c}"]`);
+      await page.click('[data-test=program-run]');
+    }
+    await page.locator('[data-test=puzzle-continue]').waitFor({ timeout: 15000 });
   } else {
     throw new Error('test does not know puzzle type ' + p.type);
   }
@@ -796,10 +832,124 @@ async function dungeon(lang, tier) {
   }
 }
 
+/** Dungeon 7, the Robot Foundry, played from the village with every gate open (teacher corner). */
+async function foundry(lang, tier) {
+  const { context, page, problems } = await newPage(lang, { settings: { allGates: true } });
+  const step = (s) => console.log(`  [foundry ${lang}/${tier}] ${s}`);
+  const solved = [];
+  const flags = () => page.evaluate(() => window.DCC.debug.flags());
+  const go = async (name) => {
+    const ok = await page.evaluate((n) => window.DCC.debug.goTo(n), name);
+    if (!ok) throw new Error('could not stand by ' + name);
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Space');
+    await converse(page, tier, solved, problems);
+  };
+  const need = async (flag) => { if (!(await flags())[flag]) throw new Error('flag not set: ' + flag); };
+  try {
+    await page.goto(base);
+    await page.locator('[data-test=play]').waitFor({ timeout: 15000 });
+    await page.click('[data-test=play]');
+    await page.click('[data-test=slot-0]');
+    await page.click('[data-test=avatar-3]');
+    await page.click('[data-test=look-done]');
+    await page.click('[data-test=skip-name]');
+    await page.click(`[data-test=cycle-${tier}]`);
+    await page.waitForFunction(() => window.DCC && window.DCC.debug.scene === 'Hub', null, { timeout: 10000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await go('gate7');
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Dungeon7', null, { timeout: 5000 });
+    await page.waitForFunction(() => window.DCC.music().playing === 'foundry', null, { timeout: 5000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await need('got_scroll');
+    await need('met_tink');
+    await shot(page, `f-${lang}-${tier}-1-hall`);
+    step('entered the foundry, got the scroll');
+
+    // Program Floor (7b)
+    await go('rivet_a');
+    await need('d7_steps_done');
+    await go('console_path');
+    await need('d7_path_done');
+    await page.waitForTimeout(2500); // Bolt walks to the button
+    await go('painter');
+    await need('d7_loop_done');
+    await shot(page, `f-${lang}-${tier}-2-floor`);
+    await go('chest_program');
+    await need('got_piece_program');
+    step('Program Floor done');
+
+    // Debug Den (7b)
+    await go('dot');
+    await go('predict_board');
+    await need('d7_predict_done');
+    await go('bug_bench');
+    await need('d7_errors_done');
+    await go('console_fix');
+    await need('d7_fix_done');
+    await page.waitForTimeout(1500);
+    await shot(page, `f-${lang}-${tier}-3-den`);
+    await go('chest_debug');
+    await need('got_piece_debug');
+    step('Debug Den done');
+
+    // Studio (7a)
+    await go('mira');
+    await go('search_pc');
+    await need('d7_keywords_done');
+    await go('easel');
+    await need('d7_media_done');
+    await go('credits_board');
+    await need('d7_credit_done');
+    await shot(page, `f-${lang}-${tier}-4-studio`);
+    await go('chest_studio');
+    await need('got_piece_studio');
+    step('Studio done');
+
+    // The Copycat's gallery
+    await go('copycat');
+    await need('area7_done');
+    const slot = await page.evaluate(() => window.DCC.debug.slot());
+    if (!slot.items.includes('badge_7')) throw new Error('no badge');
+    const missing = area7.puzzles.filter((p) => p.tiers.includes(tier)).map((p) => p.id).filter((id) => !slot.puzzles[id]);
+    if (missing.length) throw new Error('puzzles not solved: ' + missing.join(', '));
+    for (const el of ['7a', '7b']) if (!slot.hints[el]) throw new Error('hints not counted for ' + el);
+    for (const a of ['scroll_ready', 'wing_program', 'wing_debug', 'wing_studio', 'area7_badge']) if (!slot.achievements[a]) throw new Error('missing achievement ' + a);
+    await go('tink_end');
+    await shot(page, `f-${lang}-${tier}-5-gallery`);
+    step(`gallery done, ${solved.length} puzzles solved`);
+
+    // Home: Bolt moves into the village
+    await page.evaluate(() => window.DCC.debug.walkTo('exit_c'));
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Hub', null, { timeout: 5000 });
+    await page.waitForTimeout(800);
+    await converse(page, tier, solved, problems);
+    await need('saw_bolt_visit');
+    await go('bolt');
+    await go('bolt');
+    if (!(await page.evaluate(() => window.DCC.debug.slot())).achievements.bolt_friend) throw new Error('missing achievement bolt_friend');
+    await go('bolt');
+    if ((await flags()).bolt_joke_1) throw new Error("Bolt's jokes should start again after the third one");
+    step('Bolt lives in the village');
+
+    if (problems.length) throw new Error(problems.join('\n'));
+    console.log(`PASS foundry ${lang}/${tier}`);
+  } catch (e) {
+    failures++;
+    console.error(`FAIL foundry ${lang}/${tier}: ${e.message}`);
+    if (problems.length) console.error(problems.join('\n'));
+    await shot(page, `f-${lang}-${tier}-fail`);
+  } finally {
+    await context.close();
+  }
+}
+
 // SMOKE_ONLY=dungeon runs just the dungeon play-throughs, and SMOKE_ONE=1 only the first of those
 // (faster while fixing a bug there); SMOKE_ONLY=touch runs just the tablet check, SMOKE_ONLY=a11y
 // just the accessibility options, SMOKE_ONLY=avatar just the avatar maker, SMOKE_ONLY=village just
-// the village start (Théo, Gus, Noor, the well)
+// the village start (Théo, Gus, Noor, the well), SMOKE_ONLY=foundry just Dungeon 7
 const only = process.env.SMOKE_ONLY;
 if (only === 'touch') {
   await touchCheck();
@@ -807,6 +957,8 @@ if (only === 'touch') {
   await a11yCheck();
 } else if (only === 'avatar') {
   await avatarCheck();
+} else if (only === 'foundry') {
+  for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await foundry(lang, tier);
 } else if (only === 'village') {
   await run('en', 'E3');
   await run('fr', 'E2');
@@ -819,6 +971,7 @@ if (only !== 'dungeon') {
   await avatarCheck();
 }
 for (const [lang, tier] of (process.env.SMOKE_ONE ? [['en','E2']] : [['en', 'E2'], ['en', 'E3'], ['fr', 'E2'], ['fr', 'E3']])) await dungeon(lang, tier);
+if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await foundry(lang, tier);
 }
 await browser.close();
 server.close();

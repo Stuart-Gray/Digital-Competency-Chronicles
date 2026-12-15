@@ -7,6 +7,7 @@ after changing something:
 
 Needs Pillow. Writes:
     assets/tiles/dungeon.png      16x16 dungeon tiles, 8 per row (index list in TILES)
+    assets/tiles/foundry.png      the Robot Foundry (Dungeon 7): the same tiles recoloured, then FOUNDRY_EXTRA
     assets/sprites/fx.png         16x16 world sprites: traces, key stones, lantern, pieces
     assets/sprites/icons.png      16x16 icons used in puzzle cards (names in ICONS)
     assets/pictures/*.png         pictures for "spot" and "predict" puzzles (no words in
@@ -390,6 +391,44 @@ def fx_duck_tracks():
     return im
 
 
+def fx_scroll():
+    """The Command Scroll: a rolled-up paper with arrows on it."""
+    im = tile()
+    rect(im, 3, 3, 12, 12, P["f1"]); rect(im, 2, 2, 13, 3, P["f2"]); rect(im, 2, 12, 13, 13, P["f2"])
+    for (x, y) in [(5, 6), (6, 5), (6, 6), (6, 7), (7, 6)]:
+        put(im, x, y, P["bl"])
+    for (x, y) in [(10, 8), (9, 9), (10, 9), (11, 9), (10, 10)]:
+        put(im, x, y, P["ro"])
+    rect(im, 5, 10, 8, 10, P["r3"])
+    return outline(im)
+
+
+def gear(im, cx, cy, r, c, hole=None):
+    for a in range(8):
+        import math
+        x = cx + math.cos(a * math.pi / 4) * (r + 1.2)
+        y = cy + math.sin(a * math.pi / 4) * (r + 1.2)
+        rect(im, int(round(x - 1)), int(round(y - 1)), int(round(x)), int(round(y)), c)
+    circle(im, cx, cy, r, c)
+    if hole:
+        circle(im, cx, cy, max(1, r / 2.6), hole)
+
+
+def fx_gear_piece(i):
+    """One third of the Digital Resources Badge, as a gear."""
+    im = tile()
+    colours = [hexc("e8783a"), hexc("3ab0e8"), hexc("6ad04a")]
+    gear(im, 7.5, 7.5, 4.6, colours[i % 3], (0, 0, 0, 0))
+    return outline(im)
+
+
+def fx_badge7():
+    im = tile()
+    circle(im, 7.5, 7.5, 6.5, D["rg"]); circle(im, 7.5, 7.5, 5, hexc("2c4670"))
+    gear(im, 7.5, 7.5, 2.6, D["glow"], hexc("2c4670"))
+    return outline(im)
+
+
 FX = [
     ("traces1", lambda: fx_footprints(1)),   # 0
     ("traces2", lambda: fx_footprints(2)),   # 1
@@ -407,6 +446,12 @@ FX = [
     ("quest_mark", fx_quest_mark),           # 13
     ("feather", fx_feather),                 # 14
     ("duck_tracks", fx_duck_tracks),         # 15
+    # Dungeon 7, the Robot Foundry
+    ("scroll", fx_scroll),                   # 16
+    ("gear0", lambda: fx_gear_piece(0)),     # 17
+    ("gear1", lambda: fx_gear_piece(1)),     # 18
+    ("gear2", lambda: fx_gear_piece(2)),     # 19
+    ("badge7", fx_badge7),                   # 20
 ]
 
 
@@ -703,6 +748,141 @@ def i_text():
     return outline(im)
 
 
+def i_robot():
+    """Bolt: a friendly box robot with an antenna."""
+    im = ic()
+    rect(im, 7, 0, 8, 2, P["r3"]); put(im, 7, 0, P["ro"]); put(im, 8, 0, P["ro"])
+    rect(im, 3, 3, 12, 9, P["r2"]); rect(im, 4, 4, 11, 8, P["w4"])
+    rect(im, 5, 5, 6, 6, P["k"]); rect(im, 9, 5, 10, 6, P["k"]); rect(im, 6, 8, 9, 8, P["bl"])
+    rect(im, 4, 10, 11, 14, P["r2"]); rect(im, 6, 11, 9, 12, P["ye"])
+    rect(im, 2, 10, 3, 13, P["r3"]); rect(im, 12, 10, 13, 13, P["r3"])
+    rect(im, 4, 15, 6, 15, P["k"]); rect(im, 9, 15, 11, 15, P["k"])
+    return outline(im)
+
+
+def i_arrow(way):
+    """A thick arrow (drawn pointing up, then turned)."""
+    im = ic()
+    ImageDraw.Draw(im).polygon([(7.5, 1), (14, 8), (10, 8), (10, 14), (5, 14), (5, 8), (1, 8)], fill=P["bl"])
+    rect(im, 6, 8, 9, 13, P["bL"])
+    turn = {"up": None, "right": Image.ROTATE_270, "down": Image.ROTATE_180, "left": Image.ROTATE_90}[way]
+    if turn is not None:
+        im = im.transpose(turn)
+    return outline(im)
+
+
+def i_forward():
+    """Go forward: a green arrow with motion lines."""
+    im = ic()
+    ImageDraw.Draw(im).polygon([(7.5, 1), (14, 8), (10, 8), (10, 14), (5, 14), (5, 8), (1, 8)], fill=P["g2"])
+    rect(im, 6, 8, 9, 13, P["g4"])
+    return outline(im)
+
+
+def i_turn(right):
+    """Turn on the spot: an arrow that goes up, then bends to the side."""
+    im = ic()
+    rect(im, 3, 7, 6, 14, P["ye"]); rect(im, 3, 5, 10, 8, P["ye"]); rect(im, 4, 6, 9, 7, P["gd"])
+    ImageDraw.Draw(im).polygon([(10, 1), (15, 6.5), (10, 12)], fill=P["ye"])
+    if not right:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    return outline(im)
+
+
+def i_repeat():
+    """A loop: two arrows chasing each other in a circle."""
+    im = ic()
+    d = ImageDraw.Draw(im)
+    d.arc([1, 1, 14, 14], 200, 340, fill=hexc("7a3a8a"), width=2)
+    d.arc([1, 1, 14, 14], 20, 160, fill=hexc("7a3a8a"), width=2)
+    d.polygon([(12, 1), (15, 5), (10, 6)], fill=hexc("7a3a8a"))
+    d.polygon([(3, 14), (0, 10), (5, 9)], fill=hexc("7a3a8a"))
+    return outline(im)
+
+
+def i_crate():
+    im = ic()
+    rect(im, 1, 1, 14, 14, P["wd"]); rect(im, 2, 2, 13, 13, P["d1"])
+    for i in range(12):
+        put(im, 2 + i, 2 + i, P["wd"]); put(im, 13 - i, 2 + i, P["wd"])
+    rect(im, 1, 1, 14, 1, P["wD"]); rect(im, 1, 14, 14, 14, P["wD"])
+    return outline(im)
+
+
+def i_gear():
+    im = ic(); gear(im, 7.5, 7.5, 4.6, P["r2"], (0, 0, 0, 0)); return outline(im)
+
+
+def i_goal():
+    """The goal: a checkered flag on a pole."""
+    im = ic()
+    rect(im, 3, 1, 3, 15, P["wD"])
+    for y in range(2, 9):
+        for x in range(4, 14):
+            put(im, x, y, P["k"] if ((x // 2) + (y // 2)) % 2 == 0 else P["wh"])
+    return outline(im)
+
+
+def i_brush():
+    im = ic()
+    for i in range(8):
+        rect(im, 8 + i // 2, 7 - i, 9 + i // 2, 7 - i, P["wd"])
+    rect(im, 5, 8, 9, 10, P["r2"])
+    ImageDraw.Draw(im).polygon([(2, 15), (4, 10), (8, 11), (6, 14)], fill=P["ro"])
+    return outline(im)
+
+
+def i_music():
+    im = ic()
+    rect(im, 6, 2, 6, 11, P["k"]); rect(im, 12, 1, 12, 9, P["k"]); rect(im, 6, 1, 12, 2, P["k"])
+    circle(im, 4.5, 11.5, 2, P["bl"]); circle(im, 10.5, 9.5, 2, P["bl"])
+    return outline(im)
+
+
+def i_film():
+    """An animation: a strip of film frames."""
+    im = ic()
+    rect(im, 1, 3, 14, 12, P["k"])
+    for x in range(2, 14, 3):
+        put(im, x, 4, P["wh"]); put(im, x, 11, P["wh"])
+    rect(im, 2, 6, 6, 9, P["w4"]); rect(im, 9, 6, 13, 9, P["w4"])
+    put(im, 4, 7, P["ro"]); put(im, 11, 8, P["ro"])
+    return outline(im)
+
+
+def i_search():
+    im = ic()
+    circle(im, 6, 6, 4.8, P["k"]); circle(im, 6, 6, 3.3, P["w4"])
+    for i in range(5):
+        rect(im, 9 + i, 9 + i, 10 + i, 10 + i, P["wd"])
+    return outline(im)
+
+
+def i_cc():
+    """A credit badge: a round seal with a little ribbon."""
+    im = ic()
+    circle(im, 7.5, 6.5, 5.5, P["gd"]); circle(im, 7.5, 6.5, 3.8, P["ye"])
+    ImageDraw.Draw(im).polygon([(4, 10), (6, 15), (7.5, 12), (9, 15), (11, 10)], fill=P["ro"])
+    put(im, 7, 6, P["wd"]); put(im, 8, 6, P["wd"]); put(im, 7, 7, P["wd"])
+    return outline(im)
+
+
+def i_ai():
+    """A picture made with AI: a frame with a sparkle."""
+    im = ic()
+    rect(im, 1, 4, 11, 14, P["wh"]); rect(im, 2, 5, 10, 13, P["w4"]); rect(im, 2, 10, 10, 13, P["g2"])
+    for (x, y) in [(12, 0), (12, 1), (12, 2), (12, 3), (12, 4), (10, 2), (11, 2), (13, 2), (14, 2)]:
+        put(im, x, y, P["gd"])
+    return outline(im)
+
+
+def i_chart():
+    im = ic()
+    rect(im, 1, 14, 14, 14, P["k"]); rect(im, 1, 1, 1, 14, P["k"])
+    rect(im, 3, 9, 5, 13, P["bl"]); rect(im, 7, 5, 9, 13, P["ro"]); rect(im, 11, 7, 13, 13, P["g2"])
+    return outline(im)
+
+
 ICONS = [
     ("post", i_post), ("like", i_like), ("comment", i_comment), ("photo", i_photo),
     ("game", i_game), ("house", i_house), ("cake", i_cake), ("star", i_star),
@@ -719,6 +899,12 @@ ICONS = [
     ("mouse", i_mouse), ("screen", i_screen), ("touchpad", i_touchpad), ("plug", i_plug),
     ("leaf", i_leaf), ("bell", i_bell), ("play", i_play), ("bread", i_bread),
     ("plane", i_plane), ("text", i_text),
+    # Dungeon 7, the Robot Foundry: the robot, its commands, and making things
+    ("robot", i_robot), ("up", lambda: i_arrow("up")), ("down", lambda: i_arrow("down")), ("left", lambda: i_arrow("left")),
+    ("right", lambda: i_arrow("right")), ("forward", i_forward), ("turnleft", lambda: i_turn(False)), ("turnright", lambda: i_turn(True)),
+    ("repeat", i_repeat), ("crate", i_crate), ("gear", i_gear), ("goal", i_goal),
+    ("brush", i_brush), ("music", i_music), ("film", i_film), ("search", i_search),
+    ("cc", i_cc), ("ai", i_ai), ("chart", i_chart),
 ]
 
 
@@ -933,9 +1119,133 @@ def build_pictures():
     return paths
 
 
+# ---------------------------------------------------------------- the Robot Foundry (Dungeon 7)
+# Same tile numbers as dungeon.png (0-24, recoloured to steel and teal), then foundry pieces.
+FOUNDRY_COLOURS = {
+    "f1": hexc("6a7384"), "f2": hexc("5c6476"), "f3": hexc("7a8496"),
+    "wt": hexc("232a36"), "wT": hexc("323b4a"),
+    "b1": hexc("56637a"), "b2": hexc("45506a"), "b3": hexc("6e7c96"),
+    "ru": hexc("2a7a7a"), "rU": hexc("3aa0a0"), "rg": hexc("e8a33a"),
+    "pl": hexc("8a8f9c"), "pL": hexc("a3a8b4"), "pD": hexc("6c717e"),
+    "vt": hexc("3a6a5a"), "vT": hexc("4a8a72"), "vD": hexc("2c5044"),
+}
+
+
+def f_conveyor():
+    im = tile(lambda x, y: hexc("2f3440"))
+    for y in (0, 15):
+        rect(im, 0, y, 15, y, hexc("1d212a"))
+    for x in range(1, 16, 4):
+        rect(im, x, 2, x + 1, 13, hexc("454c5c"))
+    return im
+
+
+def f_gear_wall():
+    im = bricks()
+    gear(im, 7.5, 7.5, 4, D["rg"], D["b2"])
+    return im
+
+
+def f_button(pressed=False):
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 2, 4, 13, 13, hexc("e0b440")); rect(top, 3, 5, 12, 12, hexc("2f3440"))
+    if pressed:
+        circle(top, 7.5, 9, 3, hexc("2f6b2c")); circle(top, 7.5, 9, 1.5, hexc("6ad04a"))
+    else:
+        circle(top, 7.5, 7.5, 3.5, hexc("8f2e28")); circle(top, 7.5, 7, 3, hexc("c0453b")); put(top, 6, 6, P["wh"])
+    outline(top)
+    return over(im, top)
+
+
+def f_workbench():
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 5, 14, 8, P["wd"]); rect(top, 2, 9, 3, 15, P["wD"]); rect(top, 12, 9, 13, 15, P["wD"])
+    rect(top, 3, 3, 6, 4, P["r2"]); rect(top, 9, 2, 10, 4, P["ro"]); rect(top, 11, 3, 13, 4, P["ye"])
+    outline(top)
+    return over(im, top)
+
+
+def f_crate():
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 2, 14, 15, P["wd"]); rect(top, 2, 3, 13, 14, P["d1"])
+    for i in range(11):
+        put(top, 2 + i, 3 + i, P["wd"]); put(top, 13 - i, 3 + i, P["wd"])
+    outline(top)
+    return over(im, top)
+
+
+def f_console():
+    """A robot console: a screen on a stand, where Bolt's programs are written."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 6, 11, 9, 15, P["r3"]); rect(top, 3, 14, 12, 15, P["r3"])
+    rect(top, 1, 1, 14, 11, P["k"]); rect(top, 2, 2, 13, 10, hexc("1d4a3a"))
+    for (x, y) in [(4, 4), (5, 4), (6, 4), (4, 6), (5, 6), (8, 6), (9, 6), (4, 8), (5, 8), (6, 8), (7, 8)]:
+        put(top, x, y, hexc("6ad04a"))
+    outline(top)
+    return over(im, top)
+
+
+def f_grid_floor():
+    im = tile(lambda x, y: D["f1"])
+    rect(im, 0, 0, 15, 0, hexc("e0b440")); rect(im, 0, 0, 0, 15, hexc("e0b440"))
+    return im
+
+
+def f_pipes():
+    im = bricks()
+    rect(im, 0, 4, 15, 6, hexc("8a8f9c")); rect(im, 0, 5, 15, 5, hexc("a3a8b4"))
+    rect(im, 10, 6, 12, 15, hexc("8a8f9c")); rect(im, 11, 6, 11, 15, hexc("a3a8b4"))
+    put(im, 4, 4, P["ro"]); put(im, 4, 6, P["ro"])
+    return im
+
+
+def f_bot_dock():
+    """Where Bolt charges: a glowing pad."""
+    im = floor()
+    circle(im, 7.5, 7.5, 6, hexc("2f3440")); circle(im, 7.5, 7.5, 4.5, hexc("3ab0e8")); circle(im, 7.5, 7.5, 2.5, hexc("a8e8ff"))
+    return im
+
+
+FOUNDRY_EXTRA = [
+    ("conveyor", f_conveyor, False),       # 25
+    ("gear_wall", f_gear_wall, True),      # 26
+    ("button", f_button, False),           # 27
+    ("button_down", lambda: f_button(True), False),  # 28
+    ("workbench", f_workbench, True),      # 29
+    ("crate", f_crate, True),              # 30
+    ("console", f_console, True),          # 31
+    ("grid_floor", f_grid_floor, False),   # 32
+    ("pipes", f_pipes, True),              # 33
+    ("bot_dock", f_bot_dock, False),       # 34
+]
+
+
+def build_foundry():
+    """assets/tiles/foundry.png: the dungeon tiles recoloured, then the foundry's own pieces."""
+    saved = dict(D)
+    D.update(FOUNDRY_COLOURS)
+    try:
+        allt = TILES + FOUNDRY_EXTRA
+        cols = 8
+        rows = (len(allt) + cols - 1) // cols
+        sheet = Image.new("RGBA", (cols * T, rows * T), (0, 0, 0, 0))
+        for i, (_, fn, _) in enumerate(allt):
+            sheet.paste(fn(), ((i % cols) * T, (i // cols) * T))
+    finally:
+        D.clear(); D.update(saved)
+    path = os.path.join(ROOT, "assets", "tiles", "foundry.png")
+    sheet.save(path)
+    return path
+
+
 if __name__ == "__main__":
-    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures()]:
+    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry()]:
         print("wrote", os.path.relpath(p, ROOT))
     print("dungeon tiles:", ", ".join(f"{i}={n}" for i, (n, _, _) in enumerate(TILES)))
     print("colliding:", [i for i, (_, _, c) in enumerate(TILES) if c])
     print("fx:", ", ".join(f"{i}={n}" for i, (n, _) in enumerate(FX)))
+    print("foundry tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(FOUNDRY_EXTRA)))

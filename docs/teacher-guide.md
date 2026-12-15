@@ -205,6 +205,10 @@ player or their progress to the link. It is meant for teachers and consultants, 
 | Temple of Traces, Vault of Keys (one session) | 2b Understand personal information | Sort what is personal information; decide what to do when a stranger asks for it; sort easy- and hard-to-guess passwords | What words in a message make you think "this might be a trick"? How can a password be hard to guess but easy to remember? |
 | Temple of Traces, Window Gallery (one session) | 2c Understand online privacy protection | Find the clues in a photo (Cycle 3: a photo changed by an AI filter); decide which app requests to allow or ask about; notice a camera and mic still on after a call | Does changing a photo with AI make it safe to share? How can we tell if a camera or microphone is on? |
 | Temple of Traces, Mask Hall | 2a, 2b, 2c review | Answer the Mask Merchant's three tricks | What is one thing you would never share online? Why? |
+| Robot Foundry, Program Floor (one session) | 7b Get started with computational thinking | Put Bolt the robot's steps in order to carry a book (Cycle 3: return the class tablet); program a path to the flag (Cycle 3: with turns and a loop); spot what repeats in a painting robot's animation (Cycle 3: the loop that draws a red square) | Give a partner steps to carry an object somewhere in the class. What did you have to say more clearly? |
+| Robot Foundry, Debug Den (one session) | 7b Get started with computational thinking | Predict where a program stops; sort helpful and unhelpful ways to react when a program fails; find and fix the one wrong instruction | Tell about a mistake that helped you learn something. How did you find the wrong step? |
+| Robot Foundry, Studio (one session) | 7a Integrate various multimodal elements into a production | Choose search words for a picture; match each part of a story (Cycle 3: a water-cycle presentation) with a picture, a sound, an animation or a title; decide how to use someone else's work (Cycle 3: Creative Commons, public domain, AI pictures) | Where can we find pictures and sounds we are allowed to use? How do we say who made them? |
+| Robot Foundry, Copycat Gallery | 7a, 7b review | Answer the Copycat's three tricks: credit, learning from an error, copying versus being inspired | What is the difference between being inspired by someone and copying them? |
 
 ### Helping the villagers (side quests)
 
@@ -228,8 +232,17 @@ anyone who needs help, and the village board lists who is asking. The journal ke
 | Bruno (bakery, after the badge) | D1, 1c Understand the factors that influence digital habits | Choose what helps when a game keeps dinging (Cycle 3: sort what pulls our attention and what helps) | What pulls you back to a game or a video? What could you do about it? |
 | Rosa (pond, after the badge) | D2, 3b Understand the basic features of digital tools | Match what Rosa wants to do with the right helper: text-to-speech, voice dictation, bigger text | Which helpers on our class devices have you tried? When could they help you? |
 
-Each wing fits a 10 to 15 minute session and ends with a badge piece; the game saves and resumes
-inside the temple. After each wing, and after each villager is helped, the student gets one
+Each wing fits a 10 to 15 minute session and ends with a badge piece (a gear, in the Robot
+Foundry); the game saves and resumes inside a dungeon. The Robot Foundry gate opens after the
+Temple of Traces. To start a class in the Robot Foundry right away, open the **Teacher corner**
+on the title screen and turn on **Every gate open**: on that device, every dungeon that is
+ready can be entered without finishing the ones before it.
+
+The Robot Foundry follows the WQSB Progression for sheet 7: Cycle 2 programs with arrows and
+spots what repeats; Cycle 3 programs from the robot's point of view (forward, turn left, turn
+right), uses a loop with a repeat count, and debugs an error inside a loop. Unplugged versions
+work well before or after: students give each other step-by-step instructions to carry an object
+to a spot in the class, then look for the step that went wrong. After each wing, and after each villager is helped, the student gets one
 thinking-time question about that element.
 
 The same discussion questions, the before and after prompts for each sheet, and the look-fors by
