@@ -226,6 +226,16 @@
         "results": {"en": "Results: {n}", "fr": "Résultats : {n}"},
         "noResults": {"en": "Nothing found.", "fr": "Aucun résultat."},
         "inFolder": {"en": "in {folder}", "fr": "dans {folder}"}
+      },
+      "settings": {
+        "help": {"en": "Tap a choice in each setting, then press Apply.", "fr": "Touche un choix pour chaque réglage, puis appuie sur Appliquer."},
+        "apply": {"en": "Apply", "fr": "Appliquer"},
+        "device": {"en": "The device", "fr": "L’appareil"},
+        "panel": {"en": "Quick settings", "fr": "Réglages rapides"},
+        "battery": {"en": "Battery {n}%", "fr": "Pile {n} %"},
+        "reading": {"en": "Reading aloud", "fr": "Lecture à voix haute"},
+        "listening": {"en": "Listening", "fr": "J’écoute"},
+        "captionSample": {"en": "The words of the video show here.", "fr": "Les mots de la vidéo s’affichent ici."}
       }
     },
     "touch": {
@@ -252,6 +262,9 @@
     },
     "area4": {
       "place": {"en": "Great Archive", "fr": "Grandes Archives"}
+    },
+    "area3": {
+      "place": {"en": "Gadget Workshop", "fr": "Atelier des gadgets"}
     },
     "world": {
       "chestEmpty": {"en": "The chest is empty.", "fr": "Le coffre est vide."},
@@ -533,6 +546,38 @@
     "dragon_pal": {
       "name": {"en": "Dragon pal", "fr": "Ami du dragon"},
       "desc": {"en": "You helped the Clutter Dragon name its party invitation.", "fr": "Tu as aidé le Dragon du Fouillis à nommer son invitation à la fête."}
+    },
+    "glove_ready": {
+      "name": {"en": "Handy helper", "fr": "Main habile"},
+      "desc": {"en": "Nadia gave you the Settings Glove.", "fr": "Nadia t’a confié le gant des réglages."}
+    },
+    "wing_hardware": {
+      "name": {"en": "Parts expert", "fr": "Expert des pièces"},
+      "desc": {"en": "You helped Felix with devices, speakers and parts.", "fr": "Tu as aidé Félix avec les appareils, les haut-parleurs et les pièces."}
+    },
+    "wing_icons": {
+      "name": {"en": "Icon reader", "fr": "Lecteur d’icônes"},
+      "desc": {"en": "You helped Amara read icons and use the browser.", "fr": "Tu as aidé Amara à lire les icônes et à utiliser le navigateur."}
+    },
+    "wing_helpers": {
+      "name": {"en": "Helper finder", "fr": "Chercheur d’aides"},
+      "desc": {"en": "You helped Sol sign in and pick the right helper tools.", "fr": "Tu as aidé Sol à se connecter et à choisir les bons outils d’aide."}
+    },
+    "area3_badge": {
+      "name": {"en": "Gadget Badge", "fr": "Insigne des gadgets"},
+      "desc": {"en": "You helped the Glitch Gremlin fix its messy settings.", "fr": "Tu as aidé le Gremlin du Bogue à réparer ses réglages en désordre."}
+    },
+    "bright_idea": {
+      "name": {"en": "Bright idea", "fr": "Idée lumineuse"},
+      "desc": {"en": "You turned up the brightness to light the workshop.", "fr": "Tu as monté la luminosité pour éclairer l’atelier."}
+    },
+    "tiny_reader": {
+      "name": {"en": "Tiny reader", "fr": "Lecteur minuscule"},
+      "desc": {"en": "Zoom helped you read the tiny plaque.", "fr": "Le zoom t’a aidé à lire la petite plaque."}
+    },
+    "gremlin_pal": {
+      "name": {"en": "Gremlin pal", "fr": "Ami du gremlin"},
+      "desc": {"en": "You helped the Glitch Gremlin save Pip's tablet battery.", "fr": "Tu as aidé le Gremlin du Bogue à sauver la pile de la tablette de Pip."}
     }
   }
 }

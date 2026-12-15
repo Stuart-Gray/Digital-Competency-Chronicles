@@ -62,8 +62,8 @@ function center(o) {
 export default class World extends Phaser.Scene {
   /**
    * opts = { file: content file, map: tilemap key, tileset: [name in map, texture key],
-   *          place: ui string for the HUD, dark: draw darkness and light,
-   *          music: song id from content/music.json }
+   *          place: ui string for the HUD, dark: draw darkness and light (lightAfter: a flag that
+   *          switches the lights on), music: song id from content/music.json }
    */
   constructor(key, opts) {
     super(key);
@@ -188,6 +188,7 @@ export default class World extends Phaser.Scene {
     window.DCC.debug.marks = () => this.objects.filter((o) => o.mark && o.mark.visible).map((o) => o.name);
     window.DCC.debug.here = () => this.objects.filter((o) => o.active && o.name).map((o) => o.name);
     window.DCC.debug.critters = () => this.critters.filter((c) => c.sprite.visible).length;
+    window.DCC.debug.dark = () => !!(this.dark && this.dark.visible); // is the darkness drawn?
     window.DCC.debug.settled = () => !this.arrivalDue && !this.arriving && !layer.isBusy(); // no arrival scene is on its way
 
     this.onArrive();
@@ -507,7 +508,13 @@ export default class World extends Phaser.Scene {
   }
 
   updateLight() {
-    if (this.dark) {
+    // lightAfter: once that flag is set the lights are on, so the darkness goes (Dungeon 3)
+    if (this.dark && this.opts.lightAfter) {
+      const on = !!state.slot.flags[this.opts.lightAfter];
+      this.dark.setVisible(!on);
+      if (on) this.glow.setVisible(false);
+    }
+    if (this.dark && this.dark.visible) {
       const lantern = this.hasLantern();
       this.dark.setTexture((lantern ? 'dark-lantern' : 'dark-small') + (a11y.highContrast() ? '-hc' : ''));
       const cam = this.cameras.main;

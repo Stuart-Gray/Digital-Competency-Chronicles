@@ -12,6 +12,7 @@ Needs Pillow. Writes:
     assets/tiles/lighthouse.png   the Lighthouse Post (Dungeon 6): the same tiles recoloured, then LIGHTHOUSE_EXTRA
     assets/tiles/treehouse.png    the Treehouse Studio (Dungeon 5): the same tiles recoloured, then TREEHOUSE_EXTRA
     assets/tiles/archive.png      the Great Archive (Dungeon 4): the same tiles recoloured, then ARCHIVE_EXTRA
+    assets/tiles/workshop.png     the Gadget Workshop (Dungeon 3): the same tiles recoloured, then WORKSHOP_EXTRA
     assets/sprites/fx.png         16x16 world sprites: traces, key stones, lantern, pieces
     assets/sprites/icons.png      16x16 icons used in puzzle cards (names in ICONS)
     assets/pictures/*.png         pictures for "spot" and "predict" puzzles (no words in
@@ -578,6 +579,36 @@ def fx_glint():
     return outline(im)
 
 
+def fx_glove():
+    """The Settings Glove: an orange work glove with a little panel of switches on the back."""
+    im = tile()
+    for x in (3, 5, 7, 9):
+        rect(im, x, 1, x + 1, 6, hexc("e8783a"))
+    rect(im, 3, 5, 11, 12, hexc("e8783a")); rect(im, 11, 6, 13, 9, hexc("e8783a"))
+    rect(im, 4, 13, 10, 14, hexc("b85a2a"))
+    rect(im, 5, 7, 9, 10, P["r3"]); put(im, 6, 8, P["ye"]); put(im, 8, 8, hexc("8ff0ff")); put(im, 6, 9, P["g2"]); put(im, 8, 9, P["pk"])
+    return outline(im)
+
+
+def fx_cog(i):
+    """A golden cog with a coloured centre (one per wing): a piece of the Gadget Badge."""
+    im = tile()
+    d = ImageDraw.Draw(im)
+    for (x, y) in [(7, 1), (7, 12), (1, 7), (12, 7), (3, 3), (11, 3), (3, 11), (11, 11)]:
+        rect(im, x, y, x + 1, y + 1, P["ye"]) if (x, y) in [(7, 1), (7, 12), (1, 7), (12, 7)] else rect(im, x, y, x + 1, y + 1, P["gd"])
+    circle(im, 7.5, 7.5, 5, P["ye"]); circle(im, 7.5, 7.5, 2.6, hexc(["e8783a", "3a64b8", "8a4ab0"][i]))
+    put(im, 7, 7, P["wh"])
+    return outline(im)
+
+
+def fx_badge3():
+    """The Gadget Badge: a glowing switch in a gold ring."""
+    im = tile()
+    circle(im, 7.5, 7.5, 6.5, D["rg"]); circle(im, 7.5, 7.5, 5, hexc("1e3a4a"))
+    rect(im, 4, 6, 11, 9, P["wh"]); rect(im, 8, 5, 11, 10, P["g2"]); put(im, 9, 7, P["wh"])
+    return outline(im)
+
+
 FX = [
     ("traces1", lambda: fx_footprints(1)),   # 0
     ("traces2", lambda: fx_footprints(2)),   # 1
@@ -627,6 +658,12 @@ FX = [
     ("bookmark2", lambda: fx_bookmark(2)),   # 40
     ("badge4", fx_badge4),                   # 41
     ("glint", fx_glint),                     # 42
+    # Dungeon 3, the Gadget Workshop
+    ("glove", fx_glove),                     # 43
+    ("cog0", lambda: fx_cog(0)),             # 44
+    ("cog1", lambda: fx_cog(1)),             # 45
+    ("cog2", lambda: fx_cog(2)),             # 46
+    ("badge3", fx_badge3),                   # 47
 ]
 
 
@@ -1032,6 +1069,140 @@ def i_cloud():
     return outline(im)
 
 
+def i_sun():
+    im = ic(); circle(im, 7.5, 7.5, 3.5, P["ye"])
+    for (x, y) in [(7, 0), (7, 14), (0, 7), (14, 7), (2, 2), (12, 2), (2, 12), (12, 12)]:
+        rect(im, x, y, x + 1, y + 1, P["ye"])
+    return outline(im)
+
+
+def i_power():
+    im = ic(); d = ImageDraw.Draw(im)
+    d.arc([2, 3, 13, 14], 300, 240, fill=P["g2"], width=2); rect(im, 7, 1, 8, 8, P["g2"]); return outline(im)
+
+
+def i_download():
+    im = ic(); rect(im, 6, 1, 9, 7, P["w2"]); ImageDraw.Draw(im).polygon([(3, 7), (12, 7), (7.5, 11.5)], fill=P["w2"])
+    rect(im, 2, 13, 13, 14, P["r2"]); return outline(im)
+
+
+def i_upload():
+    im = ic(); rect(im, 6, 6, 9, 11, P["g2"]); ImageDraw.Draw(im).polygon([(3, 6), (12, 6), (7.5, 1.5)], fill=P["g2"])
+    rect(im, 2, 13, 13, 14, P["r2"]); return outline(im)
+
+
+def i_reload():
+    im = ic(); d = ImageDraw.Draw(im)
+    d.arc([2, 2, 13, 13], 40, 340, fill=P["w2"], width=2)
+    d.polygon([(10, 1), (14, 5), (9, 6)], fill=P["w2"]); return outline(im)
+
+
+def i_back():
+    im = ic(); rect(im, 6, 6, 13, 9, P["w2"]); ImageDraw.Draw(im).polygon([(6, 2), (6, 13), (1, 7.5)], fill=P["w2"]); return outline(im)
+
+
+def i_zoom():
+    im = ic(); circle(im, 6, 6, 4.8, P["k"]); circle(im, 6, 6, 3.3, P["wh"])
+    rect(im, 4, 6, 8, 6, P["g2"]); rect(im, 6, 4, 6, 8, P["g2"])
+    for i in range(5):
+        rect(im, 9 + i, 9 + i, 10 + i, 10 + i, P["wd"])
+    return outline(im)
+
+
+def i_headphones():
+    im = ic(); d = ImageDraw.Draw(im)
+    d.arc([2, 1, 13, 14], 180, 360, fill=P["r3"], width=2)
+    rect(im, 1, 8, 4, 13, P["pk"]); rect(im, 11, 8, 14, 13, P["pk"]); return outline(im)
+
+
+def i_usb():
+    im = ic(); rect(im, 4, 1, 11, 7, P["r1"]); rect(im, 5, 2, 6, 3, P["k"]); rect(im, 9, 2, 10, 3, P["k"])
+    rect(im, 3, 7, 12, 14, P["w2"]); return outline(im)
+
+
+def i_hdmi():
+    im = ic(); ImageDraw.Draw(im).polygon([(1, 4), (14, 4), (14, 9), (11, 12), (4, 12), (1, 9)], fill=P["r3"])
+    rect(im, 3, 6, 12, 8, P["k"]); return outline(im)
+
+
+def i_laptop():
+    im = ic(); rect(im, 3, 2, 12, 9, P["r3"]); rect(im, 4, 3, 11, 8, P["w2"]); rect(im, 1, 10, 14, 12, P["r2"]); rect(im, 6, 11, 9, 11, P["r3"]); return outline(im)
+
+
+def i_desktop():
+    im = ic(); rect(im, 0, 1, 11, 9, P["r3"]); rect(im, 1, 2, 10, 8, P["w4"]); rect(im, 5, 10, 6, 11, P["r3"]); rect(im, 2, 12, 9, 12, P["r3"])
+    rect(im, 12, 3, 15, 13, P["r2"]); put(im, 13, 5, P["g2"]); return outline(im)
+
+
+def i_whiteboard():
+    im = ic(); rect(im, 0, 1, 15, 11, P["r3"]); rect(im, 1, 2, 14, 10, P["wh"])
+    rect(im, 3, 4, 8, 4, P["w2"]); rect(im, 3, 6, 11, 6, P["ro"]); rect(im, 3, 8, 6, 8, P["g2"]); rect(im, 4, 12, 5, 14, P["r3"]); rect(im, 10, 12, 11, 14, P["r3"]); return outline(im)
+
+
+def i_bold():
+    im = ic(); rect(im, 3, 2, 5, 13, P["k"]); rect(im, 3, 2, 10, 4, P["k"]); rect(im, 3, 7, 10, 8, P["k"]); rect(im, 3, 11, 11, 13, P["k"])
+    rect(im, 10, 4, 11, 7, P["k"]); rect(im, 11, 8, 12, 11, P["k"]); return outline(im)
+
+
+def i_bigtext():
+    im = ic(); ImageDraw.Draw(im).polygon([(1, 14), (5, 2), (7, 2), (11, 14), (9, 14), (6, 5), (3, 14)], fill=P["k"])
+    rect(im, 3, 10, 9, 11, P["k"]); rect(im, 11, 3, 15, 4, P["g2"]); rect(im, 12, 1, 13, 6, P["g2"]); return outline(im)
+
+
+def i_bullets():
+    im = ic()
+    for y in (2, 7, 12):
+        rect(im, 1, y, 3, y + 2, P["ro"]); rect(im, 5, y + 1, 14, y + 1, P["k"])
+    return outline(im)
+
+
+def i_spell():
+    im = ic(); rect(im, 1, 2, 3, 7, P["k"]); rect(im, 5, 2, 7, 7, P["k"]); rect(im, 9, 2, 11, 7, P["k"])
+    rect(im, 2, 3, 2, 4, P["wh"]); rect(im, 6, 3, 6, 4, P["wh"])
+    for i in range(4):
+        put(im, 4 + i, 10 + i, P["g2"]); put(im, 4 + i, 11 + i, P["g2"])
+    for i in range(6):
+        put(im, 8 + i, 13 - i, P["g2"]); put(im, 8 + i, 12 - i, P["g2"])
+    return outline(im)
+
+
+def i_center():
+    im = ic()
+    for (y, a, b) in [(2, 2, 13), (5, 4, 11), (8, 1, 14), (11, 5, 10), (14, 3, 12)]:
+        rect(im, a, y, b, y, P["k"])
+    return outline(im)
+
+
+def i_translate():
+    im = ic(); rect(im, 0, 1, 8, 9, P["w2"]); rect(im, 7, 6, 15, 14, P["g2"])
+    rect(im, 3, 3, 5, 3, P["wh"]); rect(im, 4, 3, 4, 7, P["wh"]); rect(im, 10, 9, 12, 9, P["wh"]); rect(im, 10, 11, 12, 11, P["wh"]); rect(im, 10, 9, 10, 12, P["wh"]); return outline(im)
+
+
+def i_undo():
+    im = ic(); d = ImageDraw.Draw(im)
+    d.arc([3, 3, 15, 15], 180, 450, fill=P["w2"], width=2)
+    d.polygon([(0, 9), (6, 9), (3, 5)], fill=P["w2"]); return outline(im)
+
+
+def i_copy():
+    im = ic(); rect(im, 1, 1, 9, 10, P["w4"]); rect(im, 5, 5, 14, 14, P["wh"])
+    for y in (8, 10, 12):
+        rect(im, 7, y, 12, y, P["r1"])
+    return outline(im)
+
+
+def i_save():
+    im = ic(); rect(im, 1, 1, 14, 14, P["w2"]); rect(im, 4, 1, 11, 5, P["wh"]); rect(im, 9, 2, 10, 4, P["w2"]); rect(im, 3, 8, 12, 14, P["wh"]); return outline(im)
+
+
+def i_glove():
+    im = ic()
+    for x in (3, 5, 7, 9):
+        rect(im, x, 1, x + 1, 6, hexc("e8783a"))
+    rect(im, 3, 5, 11, 13, hexc("e8783a")); rect(im, 11, 6, 13, 9, hexc("e8783a")); rect(im, 5, 8, 9, 10, P["r3"]); put(im, 6, 9, P["ye"]); put(im, 8, 9, P["g2"])
+    return outline(im)
+
+
 def i_search():
     im = ic()
     circle(im, 6, 6, 4.8, P["k"]); circle(im, 6, 6, 3.3, P["w4"])
@@ -1262,6 +1433,13 @@ ICONS = [
     ("bus", i_bus),
     # Dungeon 4, the Great Archive
     ("cloud", i_cloud),
+    # Dungeon 3, the Gadget Workshop
+    ("sun", i_sun), ("power", i_power), ("download", i_download), ("upload", i_upload),
+    ("reload", i_reload), ("back", i_back), ("zoom", i_zoom), ("headphones", i_headphones),
+    ("usb", i_usb), ("hdmi", i_hdmi), ("laptop", i_laptop), ("desktop", i_desktop),
+    ("whiteboard", i_whiteboard), ("bold", i_bold), ("bigtext", i_bigtext), ("bullets", i_bullets),
+    ("spell", i_spell), ("center", i_center), ("translate", i_translate), ("undo", i_undo),
+    ("copy", i_copy), ("save", i_save), ("glove", i_glove),
 ]
 
 
@@ -2396,8 +2574,264 @@ def build_archive():
     return path
 
 
+# ---------------------------------------------------------------- Dungeon 3: the Gadget Workshop
+WORKSHOP_COLOURS = {
+    "f1": hexc("6a7684"), "f2": hexc("5e6a78"), "f3": hexc("76828f"),
+    "wt": hexc("1e2a30"), "wT": hexc("2a3a42"),
+    "b1": hexc("3e6a70"), "b2": hexc("325a60"), "b3": hexc("4e7c82"),
+    "ru": hexc("c86a2a"), "rU": hexc("e0884a"), "rg": hexc("e0b440"),
+    "pl": hexc("a48a5e"), "pL": hexc("bca06e"), "pD": hexc("806a46"),
+    "vt": hexc("7c8a92"), "vT": hexc("88969e"), "vD": hexc("6c7a82"),
+}
+SCREEN, SCREEN2 = hexc("8fd0ff"), hexc("bfe8ff")
+METAL, METAL2 = hexc("b8b8c8"), hexc("8d8f99")
+
+
+def ws_bench_base(im, top):
+    rect(top, 0, 8, 15, 10, P["wd"]); rect(top, 1, 11, 2, 15, P["wD"]); rect(top, 13, 11, 14, 15, P["wD"])
+
+
+def ws_gadget_shelf():
+    """A wall shelf of gadgets: a tablet, headphones, a mouse and a charger."""
+    im = bricks()
+    for y0 in (6, 13):
+        rect(im, 0, y0, 15, y0 + 1, P["wd"])
+    rect(im, 1, 1, 5, 5, P["k"]); rect(im, 2, 2, 4, 4, SCREEN)
+    rect(im, 8, 2, 12, 2, P["r3"]); rect(im, 7, 3, 8, 5, P["pk"]); rect(im, 12, 3, 13, 5, P["pk"])
+    rect(im, 2, 9, 4, 12, METAL); rect(im, 3, 8, 3, 8, P["r3"])
+    rect(im, 9, 10, 12, 12, P["r2"]); rect(im, 10, 8, 10, 9, METAL2); rect(im, 11, 8, 11, 9, METAL2)
+    return im
+
+
+def ws_workbench():
+    """A workbench with a screwdriver, screws and a little robot arm."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    ws_bench_base(im, top)
+    rect(top, 2, 6, 7, 6, P["ro"]); rect(top, 8, 6, 10, 6, METAL)
+    for x in (12, 14):
+        put(top, x, 6, METAL2)
+    rect(top, 3, 2, 4, 7, METAL2); rect(top, 4, 2, 8, 3, METAL2); put(top, 8, 4, P["ye"])
+    outline(top)
+    return over(im, top)
+
+
+def ws_gadget_bench():
+    """The Gadget Bench: an open laptop showing its ports, on a bench."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    ws_bench_base(im, top)
+    rect(top, 3, 1, 12, 6, P["r3"]); rect(top, 4, 2, 11, 5, SCREEN)
+    rect(top, 2, 7, 13, 8, METAL); put(top, 2, 7, P["k"]); put(top, 13, 7, P["k"])
+    outline(top)
+    return over(im, top)
+
+
+def ws_speaker():
+    """A huge loud speaker (blasts music until it is muted)."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 2, 0, 13, 15, P["r3"]); rect(top, 3, 1, 12, 14, hexc("3a3a48"))
+    circle(top, 7.5, 4, 2.2, METAL2); circle(top, 7.5, 4, 1, P["k"])
+    circle(top, 7.5, 10.5, 3.8, METAL2); circle(top, 7.5, 10.5, 2.2, P["k"]); put(top, 7, 10, METAL)
+    outline(top)
+    return over(im, top)
+
+
+def ws_icon_frame(kind):
+    """A framed icon on the gallery wall (a folder, a gear or a trash can)."""
+    im = bricks()
+    rect(im, 2, 2, 13, 13, D["rg"]); rect(im, 3, 3, 12, 12, P["wh"])
+    if kind == 0:
+        rect(im, 4, 5, 7, 6, P["gd"]); rect(im, 4, 6, 11, 10, P["ye"])
+    elif kind == 1:
+        circle(im, 7.5, 7.5, 3.5, METAL2); circle(im, 7.5, 7.5, 1.4, P["wh"])
+        for (x, y) in [(7, 3), (7, 11), (3, 7), (11, 7)]:
+            rect(im, x, y, x + 1, y + 1, METAL2)
+    else:
+        rect(im, 5, 5, 10, 11, METAL2); rect(im, 4, 4, 11, 4, P["r3"]); rect(im, 7, 3, 8, 3, P["r3"])
+        for x in (6, 8):
+            rect(im, x, 6, x, 10, P["r3"])
+    return im
+
+
+def ws_plaque(zoomed=False):
+    """A brass plaque: the writing is tiny (dots), or zoomed (big letters)."""
+    im = bricks()
+    rect(im, 1, 3, 14, 12, D["rg"]); rect(im, 2, 4, 13, 11, hexc("f2e2a8"))
+    if zoomed:
+        rect(im, 3, 5, 4, 10, P["k"]); rect(im, 3, 5, 6, 6, P["k"]); rect(im, 3, 7, 5, 8, P["k"])
+        rect(im, 8, 5, 9, 10, P["k"]); rect(im, 8, 9, 12, 10, P["k"])
+    else:
+        for y in (5, 7, 9):
+            for x in range(3, 13, 2):
+                put(im, x, y, P["r3"])
+    return im
+
+
+def ws_browser_screen():
+    """A big wall screen with a browser: back, forward and reload buttons on top."""
+    im = bricks()
+    rect(im, 1, 1, 14, 13, P["k"]); rect(im, 2, 2, 13, 4, METAL); rect(im, 2, 5, 13, 12, P["wh"])
+    put(im, 3, 3, P["r3"]); put(im, 5, 3, P["r3"]); put(im, 7, 3, P["g2"])
+    rect(im, 9, 3, 12, 3, P["wh"])
+    rect(im, 3, 7, 10, 7, P["w2"]); rect(im, 3, 9, 12, 9, P["r1"]); rect(im, 3, 11, 8, 11, P["r1"])
+    return im
+
+
+def ws_kiosk(on=False):
+    """A helper kiosk: a screen on a stand that can read signs aloud (on: sound waves)."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 6, 9, 9, 15, METAL2); rect(top, 4, 14, 11, 15, P["r3"])
+    rect(top, 2, 1, 13, 9, P["r3"]); rect(top, 3, 2, 12, 8, SCREEN if on else hexc("4a5a6a"))
+    rect(top, 4, 4, 5, 6, P["r2"]); ImageDraw.Draw(top).polygon([(5, 4), (8, 2), (8, 8), (5, 6)], fill=P["r2"])
+    if on:
+        for (x, y0, y1) in [(10, 4, 6), (11, 3, 7)]:
+            rect(top, x, y0, x, y1, P["wh"])
+    outline(top)
+    return over(im, top)
+
+
+def ws_signin_pad():
+    """The sign-in terminal: a screen with a person and a password line."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    ws_bench_base(im, top)
+    rect(top, 3, 0, 12, 7, P["r3"]); rect(top, 4, 1, 11, 6, SCREEN2)
+    circle(top, 7.5, 2.6, 1.2, P["w2"]); rect(top, 6, 4, 9, 4, P["w2"]); rect(top, 5, 5, 10, 5, P["wh"])
+    outline(top)
+    return over(im, top)
+
+
+def ws_ai_desk():
+    """A writing desk whose screen sparkles with an AI suggestion."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    ws_bench_base(im, top)
+    rect(top, 2, 0, 13, 7, P["r3"]); rect(top, 3, 1, 12, 6, P["wh"])
+    rect(top, 4, 2, 9, 2, P["r1"]); rect(top, 4, 4, 8, 4, hexc("c8a0e8")); put(top, 11, 3, hexc("8a4ab0")); put(top, 10, 4, hexc("c8a0e8")); put(top, 11, 5, hexc("8a4ab0"))
+    outline(top)
+    return over(im, top)
+
+
+def ws_device_table():
+    """A table with a tablet, a laptop and a phone side by side."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    ws_bench_base(im, top)
+    rect(top, 1, 3, 5, 7, P["k"]); rect(top, 2, 4, 4, 6, SCREEN)
+    rect(top, 7, 2, 13, 6, P["r3"]); rect(top, 8, 3, 12, 5, SCREEN2); rect(top, 6, 7, 14, 7, METAL)
+    outline(top)
+    return over(im, top)
+
+
+def ws_control_panel(fixed=False):
+    """The Glitch Gremlin's control panel: blinking red lights (fixed: all green)."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 0, 2, 15, 13, P["r3"]); rect(top, 1, 3, 14, 12, hexc("3a3a48"))
+    r = random.Random(9)
+    for y in (4, 7, 10):
+        for x in (2, 5, 8, 11):
+            c = P["g2"] if fixed else r.choice([P["ro"], P["ye"], P["ro"], hexc("8ff0ff")])
+            rect(top, x, y, x + 1, y + 1, c)
+    rect(top, 2, 14, 3, 15, P["r3"]); rect(top, 12, 14, 13, 15, P["r3"])
+    outline(top)
+    return over(im, top)
+
+
+def ws_cables():
+    """Floor with coloured cables running across (walkable)."""
+    im = floor()
+    for (y, c) in [(5, "e8783a"), (10, "3a64b8")]:
+        for x in range(16):
+            put(im, x, y + (1 if (x // 4) % 2 else 0), hexc(c))
+    return im
+
+
+def ws_gear_door(open_=False):
+    """The Control Room door: a big gear with three cog slots (open: the room's floor)."""
+    if open_:
+        im = tile(lambda x, y: D["vt"])
+        rect(im, 0, 0, 15, 0, D["rg"]); rect(im, 0, 15, 15, 15, D["rg"])
+        return im
+    im = bricks()
+    circle(im, 7.5, 8, 7.2, P["k"]); circle(im, 7.5, 8, 6.2, METAL2); circle(im, 7.5, 8, 4.5, METAL)
+    for x in (4, 7, 10):
+        circle(im, x + 0.5, 8, 1.2, P["k"])
+    return im
+
+
+def ws_parts_bin():
+    """A bin full of spare parts: keys, wheels and wires."""
+    r = random.Random(23)
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 6, 14, 15, hexc("c86a2a")); rect(top, 1, 6, 14, 7, hexc("e0884a"))
+    for _ in range(9):
+        x, y = r.randint(2, 12), r.randint(2, 6)
+        rect(top, x, y, x + 1, y + 1, r.choice([METAL, METAL2, P["ro"], hexc("3a64b8"), P["ye"]]))
+    outline(top)
+    return over(im, top)
+
+
+def ws_tool_rack():
+    """A pegboard of tools on the wall."""
+    im = tile(lambda x, y: hexc("c8a06a") if (x + y) % 4 else hexc("b8905a"))
+    rect(im, 2, 2, 3, 10, P["ro"]); rect(im, 2, 11, 3, 13, METAL2)
+    rect(im, 6, 2, 7, 12, METAL2); rect(im, 5, 2, 8, 3, METAL2)
+    rect(im, 11, 3, 12, 13, P["r3"]); rect(im, 10, 2, 13, 4, METAL)
+    rect(im, 0, 15, 15, 15, P["wd"])
+    return im
+
+
+WORKSHOP_EXTRA = [
+    ("gadget_shelf", ws_gadget_shelf, True),        # 25
+    ("workbench", ws_workbench, True),              # 26
+    ("gadget_bench", ws_gadget_bench, True),        # 27
+    ("speaker", ws_speaker, True),                  # 28
+    ("icon_frame_folder", lambda: ws_icon_frame(0), True),  # 29
+    ("icon_frame_gear", lambda: ws_icon_frame(1), True),    # 30
+    ("icon_frame_trash", lambda: ws_icon_frame(2), True),   # 31
+    ("plaque", ws_plaque, True),                    # 32
+    ("plaque_zoomed", lambda: ws_plaque(True), True),  # 33
+    ("browser_screen", ws_browser_screen, True),    # 34
+    ("kiosk", ws_kiosk, True),                      # 35
+    ("kiosk_on", lambda: ws_kiosk(True), True),     # 36
+    ("signin_pad", ws_signin_pad, True),            # 37
+    ("ai_desk", ws_ai_desk, True),                  # 38
+    ("device_table", ws_device_table, True),        # 39
+    ("control_panel", ws_control_panel, True),      # 40
+    ("control_panel_fixed", lambda: ws_control_panel(True), True),  # 41
+    ("cables", ws_cables, False),                   # 42
+    ("gear_door", ws_gear_door, True),              # 43
+    ("gear_door_open", lambda: ws_gear_door(True), False),  # 44
+    ("parts_bin", ws_parts_bin, True),              # 45
+    ("tool_rack", ws_tool_rack, True),              # 46
+]
+
+
+def build_workshop():
+    """assets/tiles/workshop.png: the dungeon tiles recoloured, then the Gadget Workshop's own pieces."""
+    saved = dict(D)
+    D.update(WORKSHOP_COLOURS)
+    try:
+        allt = TILES + WORKSHOP_EXTRA
+        cols = 8
+        rows = (len(allt) + cols - 1) // cols
+        sheet = Image.new("RGBA", (cols * T, rows * T), (0, 0, 0, 0))
+        for i, (_, fn, _) in enumerate(allt):
+            sheet.paste(fn(), ((i % cols) * T, (i // cols) * T))
+    finally:
+        D.clear(); D.update(saved)
+    path = os.path.join(ROOT, "assets", "tiles", "workshop.png")
+    sheet.save(path)
+    return path
+
+
 if __name__ == "__main__":
-    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade(), build_lighthouse(), build_treehouse(), build_archive()]:
+    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade(), build_lighthouse(), build_treehouse(), build_archive(), build_workshop()]:
         print("wrote", os.path.relpath(p, ROOT))
     print("dungeon tiles:", ", ".join(f"{i}={n}" for i, (n, _, _) in enumerate(TILES)))
     print("colliding:", [i for i, (_, _, c) in enumerate(TILES) if c])
@@ -2407,3 +2841,4 @@ if __name__ == "__main__":
     print("lighthouse tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(LIGHTHOUSE_EXTRA)))
     print("treehouse tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(TREEHOUSE_EXTRA)))
     print("archive tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(ARCHIVE_EXTRA)))
+    print("workshop tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(WORKSHOP_EXTRA)))

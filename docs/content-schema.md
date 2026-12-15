@@ -187,6 +187,10 @@ fit. As a guide, in either language:
 | A search word (`files`, search), at most 4 words | 28 characters |
 | A name to save under (`files`, save) | 34 characters |
 | What is being saved (`files`, `save.text`) | 90 characters |
+| A setting's name (`settings`), at most 4 settings | 22 characters |
+| A choice in a setting (`settings`), at most 3 per setting | 24 characters |
+| The pretend screen's words (`settings`, `screen`) | 110 characters |
+| A caption (`settings`, `caption`) | 48 characters |
 
 French runs about a fifth longer than English, so write the French first when a card is full.
 `node tools/validate.mjs` warns when a text is over these limits. The real check is
@@ -389,6 +393,39 @@ the same size whichever folder is open, so the card never jumps.
   { "id": "untitled", "text": { … }, "hint": { … } }
 ],
 "target": "science", "folderHint": { … }
+```
+
+**`settings`**: the Settings Glove (sheet 3). A pretend `device` (`laptop` or `tablet`) shows a
+status bar (battery, Wi-Fi, sound, and moon, lock and charging marks when they are on) and a screen
+with `screen` words; beside it, one row of buttons per setting in `controls` (at most 4). Each
+setting has an `id`, a `label`, an `icon` and a `kind` that says what it changes on the pretend
+device:
+
+| `kind` | Values (`value` of each choice) |
+|---|---|
+| `volume` | `mute`, `low`, `mid`, `high` (the speaker icon and its bars) |
+| `brightness` | `low`, `mid`, `high` (the screen dims) |
+| `zoom` | `normal`, `big` (the screen's words grow) |
+| `wifi`, `readAloud`, `dictation`, `captions`, `charger`, `lock`, `focus` | `on`, `off` (the choice's `id` when it has no `value`) |
+
+Each setting has 2 or 3 `options` (`id`, `text`, `value`, optional `icon`): at least one
+`correct`, at most one `start` (where it begins; otherwise the first), and every wrong one needs a
+`hint`. At least one setting must start wrong. `battery` (0 to 100, default 100) is shown in the
+status bar, `caption` is the line shown when captions are on, and `applyLabel` can rename the
+**Apply** button. Every tap changes the pretend device at once. Apply checks the settings from the
+top: right ones lock in with a ✓, and the first wrong one is crossed out with its hint.
+
+```json
+"type": "settings", "device": "laptop", "battery": 8,
+"screen": { … }, "caption": { … },
+"controls": [
+  { "id": "wifi", "kind": "wifi", "icon": "wifi", "label": { … }, "options": [
+    { "id": "off", "text": { … }, "start": true, "hint": { … } },
+    { "id": "on", "text": { … }, "correct": true } ] },
+  { "id": "volume", "kind": "volume", "icon": "speaker", "label": { … }, "options": [
+    { "id": "max", "value": "high", "text": { … }, "start": true, "hint": { … } },
+    { "id": "mid", "value": "mid", "text": { … }, "correct": true } ] }
+]
 ```
 
 ### Variety rule
@@ -750,12 +787,23 @@ the round vault door closed and open), and its map is made by `tools/art/make_ar
 Sorting Chest, the name board and the hoard work like a signal lamp (a `sign` plus a `deco` with
 `ifFlag`); the round vault is a 4-tile `door`.
 
+Dungeon 3 uses `assets/tiles/workshop.png` (the dungeon tiles in teal brick and steel, plus gadget
+shelves, workbenches, the Gadget Bench, the noisy speaker, three icon frames, the tiny plaque small
+and zoomed, the big browser screen, the helper kiosk off and on, the sign-in pad, the robot desk,
+the device table, control panels blinking and fixed, floor cables you can walk over, the gear door
+closed and open, a parts bin and a tool rack), and its map is made by `tools/art/make_area3_map.py`.
+The workshop is `dark` with `lightAfter: "glove_bright"`: the lights come on for good once Nadia's
+brightness question is answered. The noisy speakers are a 2-tile `door` with `ring: true` (like
+Dungeon 1's bells) that opens with `d3_mute_done`; the plaques, the kiosk and the control panels
+work like a signal lamp; the gear door is a 4-tile `door`.
+
 ### Adding a dungeon
 
 Every dungeon shares one scene class (`src/scenes/Dungeon.js`). To add one:
 
 1. Add a line to `DUNGEONS` in `src/scenes/dungeons.js`: area number, scene key (`Dungeon1`),
-   content file, map, tileset, music, `dark` (lantern darkness), the intro node played on the first
+   content file, map, tileset, music, `dark` (lantern darkness; with `lightAfter`, a flag that turns
+   the lights on for good, as the brightness switch does in Dungeon 3), the intro node played on the first
    visit, and `opensAfter` (the flag that opens its village gate, for example `area7_done`).
 2. Add the content file (`content/area1.json`) to `src/systems/contentFiles.js`, the map to
    `/maps`, the tileset to `assets/tiles/` (and to `tools/build-artifact.mjs`), and

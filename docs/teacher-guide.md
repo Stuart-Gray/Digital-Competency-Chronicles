@@ -225,6 +225,10 @@ player or their progress to the link. It is meant for teachers and consultants, 
 | Great Archive, Search Stacks (one session) | 4a Develop organizational skills | Find the class song with the folder tree (Cycle 3: the newest version of a report); choose where to save a story to open it on another tablet (Cycle 3: put the steps in order, from school to home, with cloud storage); search for a poem with the right word (Cycle 3: narrow hundreds of files with a precise keyword) | When do you use the folders, and when do you use search? Where does your work go when you save it on our class devices? |
 | Great Archive, Help Desk Tower (one session) | 4b Apply troubleshooting strategies | Predict what ten fast taps do to a loading video (Cycle 3: sort problems to try alone first or bring to an adult right away); choose the tutorial that fits Amira's problem (Cycle 3: search the Help Centre with precise words); match each friend's problem with a classmate who knows how | What do you try first when something doesn't work? Who in our class is an expert in what? |
 | Great Archive, the Dragon's Hoard | 4a, 4b review | Help the Clutter Dragon: rename "untitled (37)" (Cycle 3: build the name part by part), sort its hoard into folders like binders, and choose the next step when its app is still stuck | How would you organize our class's folders? What do you tell the teacher when you ask for help? |
+| Gadget Workshop, Hardware Hall (one session) | 3a Understand digital tools and hardware components | Choose the device for a nature walk (Cycle 3: match five devices with the job each does best); mute a speaker with the Settings Glove (Cycle 3: a medium volume so Felix can still hear his tutorial); sort the parts that take in what you do and the parts that show or play for you (Cycle 3: input, output and ports) | Which device would you choose for a field trip, and why? Point to the camera, the microphone and the ports on our devices. |
+| Gadget Workshop, Icon Gallery (one session) | 3b Understand the basic features of digital tools | Match everyday icons with what they do (Cycle 3: system icons such as power, download, upload and charging); zoom in to read a tiny plaque (Cycle 3: order the shortcuts to zoom, copy, paste and save); choose the back arrow (Cycle 3: predict the page after Back, Back, Forward) | Which icons look the same on our tablets and laptops? Which keyboard shortcut would save you the most time? |
+| Gadget Workshop, Helper Wing (one session) | 3b Understand the basic features of digital tools | Put the steps for the class tablet in order, from signing in to signing out (Cycle 3: what to do on a shared laptop when the bell rings); set up a kiosk to read a sign aloud for a younger visitor (Cycle 3: without disturbing others, with bigger text); sort tools that use AI (Cycle 3: what to do with an AI writing suggestion) | Which helper features do we have on our devices? When would you use read aloud or dictation? How do you know a tool uses AI? |
+| Gadget Workshop, the Control Room | 3a, 3b review | Help the Glitch Gremlin: fix a tablet for a class video (Cycle 3: read the status bar, then add captions and the charger before a presentation), match formatting buttons with their jobs on a poster, and save a poem before the battery runs out (Cycle 3: find a downloaded song in Downloads) | What do you check on a device before you start? What does each formatting button do for your reader? |
 
 ### Helping the villagers (side quests)
 
@@ -304,6 +308,19 @@ results, or choose a name and a folder before pressing Save. It pairs well with 
 afterwards, have students save a file with a meaningful name in the right folder and ask a
 classmate to find it. The Search Lens also reveals a hidden shelf for curious explorers. The Great
 Archive gate opens after the Treehouse Studio.
+
+The Gadget Workshop follows the WQSB Progression for sheet 3. Status indicators (battery, network,
+volume), muting and adjusting the sound, signing in and out with the school account, common icons,
+assistive features, word-processing features and noticing AI in everyday tools are full in Cycle 2.
+Adjusting brightness and volume with quick settings, naming the parts of a laptop and what each
+does, using back, forward and reload in a browser, system icons and finding a downloaded file are
+guided in Cycle 2 and full in Cycle 3. Checking what an AI feature suggests is a Cycle 3 idea. The
+new **Settings Glove** card shows a pretend laptop or tablet with its status bar, next to
+quick-settings buttons: every tap changes the pretend device right away (the screen dims, the words
+grow, captions appear), and Apply checks the settings. It pairs well with your own devices:
+afterwards, have students find the same settings in their quick-settings panel. The workshop starts
+dark until students find the brightness switch, and the noisy speakers pull them toward the
+Hardware Hall. The Gadget Workshop gate opens after the Great Archive.
 
 The same discussion questions, the before and after prompts for each sheet, and the look-fors by
 element are in the dashboard's **Prompts and look-fors** view, in English and French, for Cycle 2

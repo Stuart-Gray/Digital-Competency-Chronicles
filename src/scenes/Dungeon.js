@@ -10,7 +10,7 @@ export function makeDungeon(d) {
     constructor() {
       super(d.key, {
         file: d.file, map: d.map, tileset: [d.tileset, tilesKey(d.tileset)], place: `area${d.area}.place`,
-        dark: !!d.dark, music: d.music, area: d.area,
+        dark: !!d.dark, lightAfter: d.lightAfter, music: d.music, area: d.area,
       });
     }
 

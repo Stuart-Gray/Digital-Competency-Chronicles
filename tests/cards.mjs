@@ -45,7 +45,7 @@ const SIZES = QUICK ? ['normal'] : ['normal', 'large', 'larger'];
 const FONTS = ['default', 'dyslexia'];
 const CONTRAST = [false, true];
 const LANGS = ['en', 'fr'];
-const FILES = ['hub', 'area2', 'area7', 'area1', 'area6', 'area5', 'area4'];
+const FILES = ['hub', 'area2', 'area7', 'area1', 'area6', 'area5', 'area4', 'area3'];
 
 const allow = JSON.parse(await readFile(join(root, 'tests/cards-allow.json'), 'utf8')).allow || {};
 
@@ -182,6 +182,27 @@ async function measureAll({ lang, settings, files, only, shots }) {
       for (const part of open) await choose(part, part.options.find((o) => o.correct));
       await probe(row, 'built');
       await click('[data-test=compose-send]');
+      await probe(row, 'solved');
+    },
+    async settings(p, row) {
+      // Each Apply shows the hint of the first wrong setting and crosses that choice out, and right
+      // settings lock in. So: every setting on a wrong choice not tried yet, Apply, until none is left.
+      await probe(row, 'start');
+      const chip = (c, o) => panel.querySelector(`[data-control="${c.id}"][data-option="${o.id}"]`);
+      const choose = async (c, o) => { const b = chip(c, o); if (b && !b.disabled && b.getAttribute('aria-pressed') !== 'true') await click(b); };
+      for (let n = 0; n < 20; n++) {
+        let any = false;
+        for (const c of p.controls) {
+          const w = c.options.find((o) => !o.correct && chip(c, o) && !chip(c, o).disabled);
+          if (w) any = true;
+          await choose(c, w || c.options.find((o) => o.correct));
+        }
+        if (!any) break;
+        await click('[data-test=settings-apply]'); await probe(row, 'hint');
+      }
+      for (const c of p.controls) await choose(c, c.options.find((o) => o.correct));
+      await probe(row, 'set');
+      await click('[data-test=settings-apply]');
       await probe(row, 'solved');
     },
     async cocreate(p, row) {

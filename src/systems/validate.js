@@ -4,10 +4,11 @@
 //
 // Errors must be fixed. Warnings are advice (for example two puzzles of the same type in a row).
 
-export const PUZZLE_TYPES = ['choice', 'sort', 'spot', 'sequence', 'match', 'predict', 'program', 'compose', 'cocreate', 'files'];
+export const PUZZLE_TYPES = ['choice', 'sort', 'spot', 'sequence', 'match', 'predict', 'program', 'compose', 'cocreate', 'files', 'settings'];
 export const KNOWN_TIERS = ['E2', 'E3', 'S1', 'S2', 'S3'];
 import { parseLine } from './music.js';
 import * as robot from './robot.js';
+import { SETTING_KINDS } from './settingKinds.js';
 
 export const ELEMENTS = ['1a', '1b', '1c', '2a', '2b', '2c', '3a', '3b', '4a', '4b', '5a', '6a', '6b', '7a', '7b'];
 export const DIMENSIONS = Array.from({ length: 12 }, (_, i) => 'D' + (i + 1));
@@ -94,6 +95,7 @@ function checkPuzzle(p, where, errors, npcIds) {
   if (p.type === 'compose') checkCompose(p, where, errors);
   if (p.type === 'cocreate') checkCocreate(p, where, errors, npcIds);
   if (p.type === 'files') checkFiles(p, where, errors);
+  if (p.type === 'settings') checkSettings(p, where, errors);
   if (p.type === 'spot') {
     if (!p.picture) errors.push(`${where}: a spot puzzle needs a "picture"`);
     if (!isText(p.pictureAlt)) errors.push(`${where}: a spot puzzle needs "pictureAlt" (what the picture shows, for screen readers)`);
@@ -184,6 +186,41 @@ function checkCompose(p, where, errors) {
     });
   });
   if (!choosable) errors.push(`${where}: at least one part needs "options" to choose from`);
+}
+
+/**
+ * A device's quick settings (src/systems/settingsPuzzle.js): rows of choices, each with a right
+ * answer; the device must not already be set right when the card opens.
+ */
+function checkSettings(p, where, errors) {
+  const controls = p.controls;
+  if (!Array.isArray(controls) || !controls.length) { errors.push(`${where}: a settings puzzle needs "controls"`); return; }
+  if (p.device && !['laptop', 'tablet'].includes(p.device)) errors.push(`${where}: "device" must be laptop or tablet`);
+  if (p.battery != null && !(Number.isInteger(p.battery) && p.battery >= 0 && p.battery <= 100)) errors.push(`${where}: "battery" must be a whole number from 0 to 100`);
+  const ids = new Set();
+  let wrongAtStart = 0;
+  controls.forEach((c, i) => {
+    const w = `${where}.controls[${i}]`;
+    if (!c.id || !isText(c.label)) errors.push(`${w}: needs "id" and "label"`);
+    if (ids.has(c.id)) errors.push(`${w}: "id" ${c.id} is used twice`);
+    ids.add(c.id);
+    if (c.kind && !SETTING_KINDS[c.kind]) errors.push(`${w}: "kind" must be one of ${Object.keys(SETTING_KINDS).join(', ')}`);
+    if (!Array.isArray(c.options) || c.options.length < 2 || c.options.length > 4) { errors.push(`${w}: give 2 to 4 "options"`); return; }
+    if (!c.options.some((o) => o.correct)) errors.push(`${w}: at least one option needs "correct": true`);
+    if (c.options.filter((o) => o.start).length > 1) errors.push(`${w}: only one option can be the "start"`);
+    const start = c.options.find((o) => o.start) || c.options[0];
+    if (!start.correct) wrongAtStart++;
+    const oids = new Set();
+    c.options.forEach((o, j) => {
+      const ow = `${w}.options[${j}]`;
+      if (!o.id || !isText(o.text)) errors.push(`${ow}: needs "id" and "text"`);
+      if (oids.has(o.id)) errors.push(`${ow}: "id" ${o.id} is used twice in this setting`);
+      oids.add(o.id);
+      if (c.kind && SETTING_KINDS[c.kind] && !SETTING_KINDS[c.kind].includes(o.value || o.id)) errors.push(`${ow}: "value" (or "id") must be one of ${SETTING_KINDS[c.kind].join(', ')} for a ${c.kind} setting`);
+      if (!o.correct && !isText(o.hint)) errors.push(`${ow}: a wrong option needs a "hint"`);
+    });
+  });
+  if (!wrongAtStart) errors.push(`${where}: every setting already starts on a right option, so there is nothing to change`);
 }
 
 /**
@@ -461,6 +498,7 @@ export const FIT_LIMITS = {
   partLabel: 24, partOption: 70, partCount: 6, partOptions: 3,
   piece: 80, pieceCount: 7, move: 110, turnOption: 80, turnOptions: 3, turnCount: 3,
   fileName: 40, folderCount: 6, filesPerFolder: 5, searchWord: 28, searchWords: 4, saveName: 34, saveText: 90,
+  controlLabel: 22, controlOption: 24, controlCount: 4, controlOptions: 3, screen: 110,
 };
 
 function checkLengths(files, warnings) {
@@ -518,6 +556,16 @@ function checkLengths(files, warnings) {
         for (const n of p.names || []) { long(where, 'name', n.text, L.saveName); long(where, 'hint', n.hint, L.hint); }
         long(where, 'what is saved', p.save && p.save.text, L.saveText);
         long(where, 'hint', p.folderHint, L.hint);
+      }
+      if (p.type === 'settings') {
+        many(where, 'settings', p.controls, L.controlCount);
+        long(where, 'screen words', p.screen, L.screen);
+        long(where, 'caption', p.caption, L.controlOption * 2);
+        for (const c of p.controls || []) {
+          long(where, 'setting name', c.label, L.controlLabel);
+          many(where, `choices in setting ${c.id}`, c.options, L.controlOptions);
+          for (const o of c.options || []) { long(where, 'choice', o.text, L.controlOption); long(where, 'hint', o.hint, L.hint); }
+        }
       }
       many(where, 'pairs', p.pairs, L.pairCount);
       for (const pr of p.pairs || []) {

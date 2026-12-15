@@ -8,6 +8,7 @@
 //   tileset     the tileset's name inside the map; its picture is assets/tiles/<tileset>.png
 //   music       a song id from content/music.json
 //   dark        draw darkness around the player (the lantern's light)
+//   lightAfter  with dark: the story flag that switches the lights on for good (Dungeon 3's brightness)
 //   intro       { node, unless }: said on arrival until the "unless" flag is set
 //   opensAfter  the story flag that opens this dungeon's gate in the village (none = open from the start).
 //               Teachers can open every gate at once in the teacher corner.
@@ -22,6 +23,7 @@ export const DUNGEONS = [
   { area: 6, key: 'Dungeon6', file: 'area6', map: 'area6', tileset: 'lighthouse', music: 'lighthouse', intro: { node: 'marisol_intro', unless: 'met_marisol' }, opensAfter: 'area1_done' },
   { area: 5, key: 'Dungeon5', file: 'area5', map: 'area5', tileset: 'treehouse', music: 'treehouse', intro: { node: 'hazel_intro', unless: 'met_hazel' }, opensAfter: 'area6_done' },
   { area: 4, key: 'Dungeon4', file: 'area4', map: 'area4', tileset: 'archive', music: 'archive', intro: { node: 'oona_intro', unless: 'met_oona' }, opensAfter: 'area5_done' },
+  { area: 3, key: 'Dungeon3', file: 'area3', map: 'area3', tileset: 'workshop', music: 'workshop', dark: true, lightAfter: 'glove_bright', intro: { node: 'nadia_intro', unless: 'met_nadia' }, opensAfter: 'area4_done' },
 ];
 
 /** The texture key a tileset picture is loaded under. */

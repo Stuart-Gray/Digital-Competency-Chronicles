@@ -1,0 +1,2469 @@
+{
+  "schemaVersion": 1,
+  "about": "Dungeon 3, the Gadget Workshop: sheet 3, Understanding one's digital environment (elements 3a and 3b). Every text needs both en and fr, and every sentence a Cycle 2 (E2) and a Cycle 3 (E3) version. The new \"settings\" puzzle type is the Settings Glove. See docs/content-schema.md, docs/content-mapping.md and docs/cycle-language.md.",
+  "area": 3,
+  "title": {"en": "Understanding one's digital environment", "fr": "Comprendre son environnement numérique"},
+  "dcfDimensions": ["D2", "D3", "D8"],
+  "elements": {
+    "3a": {"en": "Understand digital tools and hardware components", "fr": "Comprendre les outils numériques et les composantes matérielles"},
+    "3b": {"en": "Understand the basic features of digital tools", "fr": "Comprendre les fonctionnalités de base d’outils numériques"}
+  },
+  "npcs": {
+    "nadia": {
+      "name": {"en": "Nadia", "fr": "Nadia"},
+      "dialogue": [
+        {"if": "area3_done", "node": "nadia_done"},
+        {"if": "got_piece_helpers", "node": "nadia_final"},
+        {"if": "got_piece_icons", "node": "nadia_to_helper"},
+        {"if": "got_piece_hardware", "node": "nadia_to_gallery"},
+        {"if": "glove_bright", "node": "nadia_to_hall"},
+        {"if": "met_nadia", "node": "nadia_bright"},
+        {"node": "nadia_intro"}
+      ]
+    },
+    "felix": {
+      "name": {"en": "Felix", "fr": "Félix"},
+      "dialogue": [
+        {"if": "opened_chest_hardware", "node": "felix_bye"},
+        {"if": "d3_parts_done", "node": "felix_chest"},
+        {"if": "d3_mute_done", "node": "felix_bench"},
+        {"if": "d3_compare_done", "node": "felix_speakers"},
+        {"node": "felix_intro"}
+      ]
+    },
+    "amara": {
+      "name": {"en": "Amara", "fr": "Amara"},
+      "dialogue": [
+        {"if": "opened_chest_icons", "node": "amara_bye"},
+        {"if": "d3_browser_done", "node": "amara_chest"},
+        {"if": "d3_zoom_done", "node": "amara_browser"},
+        {"if": "d3_icons_done", "node": "amara_plaque"},
+        {"node": "amara_intro"}
+      ]
+    },
+    "sol": {
+      "name": {"en": "Sol", "fr": "Sol"},
+      "dialogue": [
+        {"if": "area3_done", "node": "sol_done"},
+        {"if": "opened_chest_helpers", "node": "sol_bye"},
+        {"if": "d3_ai_done", "node": "sol_chest"},
+        {"if": "d3_helpers_done", "node": "sol_ai"},
+        {"if": "d3_signin_done", "node": "sol_kiosk"},
+        {"node": "sol_intro"}
+      ]
+    },
+    "gremlin": {"name": {"en": "Glitch Gremlin", "fr": "Gremlin du Bogue"}, "dialogue": [{"if": "met_gremlin", "node": "gremlin_again"}, {"node": "gremlin_intro"}]}
+  },
+  "labels": {
+    "board": {"en": "Notice board", "fr": "Tableau d’affichage"},
+    "plaque": {"en": "Tiny plaque", "fr": "Petite plaque"},
+    "parts": {"en": "Parts bin", "fr": "Bac à pièces"},
+    "tools": {"en": "Tool rack", "fr": "Support à outils"},
+    "devices": {"en": "Device table", "fr": "Table des appareils"},
+    "speaker": {"en": "Noisy speaker", "fr": "Haut-parleur bruyant"},
+    "bench": {"en": "Gadget bench", "fr": "Établi des gadgets"},
+    "frame": {"en": "Icon frame", "fr": "Cadre d’icône"},
+    "browser": {"en": "Big browser", "fr": "Grand navigateur"},
+    "signin": {"en": "Sign-in pad", "fr": "Borne de connexion"},
+    "kiosk": {"en": "Helper kiosk", "fr": "Borne d’aide"},
+    "poster": {"en": "Helper poster", "fr": "Affiche des aides"},
+    "aidesk": {"en": "Robot desk", "fr": "Bureau du robot"},
+    "panel": {"en": "Control panel", "fr": "Panneau de contrôle"},
+    "bed": {"en": "The gremlin's bed", "fr": "Le lit du gremlin"}
+  },
+  "dialogue": {
+    "nadia_intro": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Oh! Hello, {name}! I'm Nadia, and it's terribly dark in here!", "fr": "Oh! Bonjour, {name}! Je suis Nadia, et il fait terriblement noir ici!"}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Oh! Hello, {name}. I apologize for the darkness. I'm Nadia, and I manage the Gadget Workshop.", "fr": "Oh! Bonjour, {name}. Excuse-moi pour l’obscurité. Je suis Nadia, et je dirige l’Atelier des gadgets."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Welcome to the Gadget Workshop, where we repair and build all kinds of gadgets.", "fr": "Bienvenue à l’Atelier des gadgets, où on répare et construit toutes sortes de gadgets."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Usually, this place is full of light, music and inventions that almost function properly.", "fr": "D’habitude, cet endroit est plein de lumière, de musique et d’inventions qui fonctionnent presque."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "But the Glitch Gremlin came, and it messed up all our settings!", "fr": "Mais le Gremlin du Bogue est venu, et il a mêlé tous nos réglages!"}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Unfortunately, the Glitch Gremlin sneaked in yesterday evening and scrambled every setting in the building.", "fr": "Malheureusement, le Gremlin du Bogue s’est faufilé ici hier soir et a mélangé chaque réglage du bâtiment."}
+      },
+      {"speaker": "nadia", "tiers": ["E2"], "text": {"en": "It turned the lights way down, so now we can't see anything!", "fr": "Il a baissé les lumières, alors maintenant, on ne voit plus rien!"}},
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "It even reduced our brightness to zero. I've collided with the coat rack three times already.", "fr": "Il a même réduit notre luminosité à zéro. Je me suis cognée contre le porte-manteau trois fois déjà."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Take my Settings Glove, because its switches change things all around you.", "fr": "Prends mon gant des réglages, parce que ses interrupteurs changent les choses autour de toi."},
+        "action": "give:settings_glove"
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Here, take my Settings Glove. Each switch on it changes a setting in the workshop, just like the quick settings on a device.", "fr": "Tiens, prends mon gant des réglages. Chaque interrupteur change un réglage de l’atelier, comme les réglages rapides d’un appareil."},
+        "action": "give:settings_glove"
+      },
+      {"speaker": "nadia", "tiers": ["E2"], "text": {"en": "Now, which switch makes it brighter?", "fr": "Maintenant, quel interrupteur rend la pièce plus claire?"}, "action": "set:met_nadia"},
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Now, which switch on the glove will restore the light?", "fr": "Maintenant, quel interrupteur du gant va ramener la lumière?"},
+        "action": "set:met_nadia"
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Try one!", "fr": "Essaie-en un!"},
+        "choices": [
+          {"text": {"en": "The sun switch", "fr": "L’interrupteur soleil"}, "next": "nadia_bright_yes"},
+          {"text": {"en": "The speaker switch", "fr": "L’interrupteur haut-parleur"}, "next": "nadia_bright_speaker"},
+          {"text": {"en": "The Wi-Fi switch", "fr": "L’interrupteur Wi-Fi"}, "next": "nadia_bright_wifi"}
+        ]
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Go ahead, experiment with one.", "fr": "Vas-y, essaie-en un."},
+        "choices": [
+          {"text": {"en": "The sun switch", "fr": "L’interrupteur soleil"}, "next": "nadia_bright_yes"},
+          {"text": {"en": "The speaker switch", "fr": "L’interrupteur haut-parleur"}, "next": "nadia_bright_speaker"},
+          {"text": {"en": "The Wi-Fi switch", "fr": "L’interrupteur Wi-Fi"}, "next": "nadia_bright_wifi"}
+        ]
+      }
+    ],
+    "nadia_bright": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "It's still very dark in here! Which switch makes everything brighter?", "fr": "Il fait encore très noir ici! Quel interrupteur rend tout plus clair?"},
+        "choices": [
+          {"text": {"en": "The sun switch", "fr": "L’interrupteur soleil"}, "next": "nadia_bright_yes"},
+          {"text": {"en": "The speaker switch", "fr": "L’interrupteur haut-parleur"}, "next": "nadia_bright_speaker"},
+          {"text": {"en": "The Wi-Fi switch", "fr": "L’interrupteur Wi-Fi"}, "next": "nadia_bright_wifi"}
+        ]
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "It's still completely dark in here. Which switch on the glove will restore the light?", "fr": "Il fait encore complètement noir ici. Quel interrupteur du gant va ramener la lumière?"},
+        "choices": [
+          {"text": {"en": "The sun switch", "fr": "L’interrupteur soleil"}, "next": "nadia_bright_yes"},
+          {"text": {"en": "The speaker switch", "fr": "L’interrupteur haut-parleur"}, "next": "nadia_bright_speaker"},
+          {"text": {"en": "The Wi-Fi switch", "fr": "L’interrupteur Wi-Fi"}, "next": "nadia_bright_wifi"}
+        ]
+      }
+    ],
+    "nadia_bright_speaker": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Oops! That's the sound switch, and the speakers got louder! Try another one.", "fr": "Oups! C’est l’interrupteur du son, et les haut-parleurs sont plus forts! Essaie un autre interrupteur."},
+        "choices": [
+          {"text": {"en": "The sun switch", "fr": "L’interrupteur soleil"}, "next": "nadia_bright_yes"},
+          {"text": {"en": "The speaker switch", "fr": "L’interrupteur haut-parleur"}, "next": "nadia_bright_speaker"},
+          {"text": {"en": "The Wi-Fi switch", "fr": "L’interrupteur Wi-Fi"}, "next": "nadia_bright_wifi"}
+        ]
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "That switch controls the volume, so the speakers became louder, not brighter. Try a different one.", "fr": "Cet interrupteur contrôle le volume, alors les haut-parleurs sont devenus plus forts, pas plus clairs. Essaies-en un autre."},
+        "choices": [
+          {"text": {"en": "The sun switch", "fr": "L’interrupteur soleil"}, "next": "nadia_bright_yes"},
+          {"text": {"en": "The speaker switch", "fr": "L’interrupteur haut-parleur"}, "next": "nadia_bright_speaker"},
+          {"text": {"en": "The Wi-Fi switch", "fr": "L’interrupteur Wi-Fi"}, "next": "nadia_bright_wifi"}
+        ]
+      }
+    ],
+    "nadia_bright_wifi": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "That's the Wi-Fi switch. It connects to the internet, but it can't make light!", "fr": "C’est l’interrupteur du Wi-Fi. Il se connecte à Internet, mais il ne fait pas de lumière!"},
+        "choices": [
+          {"text": {"en": "The sun switch", "fr": "L’interrupteur soleil"}, "next": "nadia_bright_yes"},
+          {"text": {"en": "The speaker switch", "fr": "L’interrupteur haut-parleur"}, "next": "nadia_bright_speaker"},
+          {"text": {"en": "The Wi-Fi switch", "fr": "L’interrupteur Wi-Fi"}, "next": "nadia_bright_wifi"}
+        ]
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "That's the Wi-Fi switch. It connects devices to the network, but it can't make the room any brighter.", "fr": "C’est l’interrupteur Wi-Fi. Il connecte les appareils au réseau, mais il ne rend pas la pièce plus claire."},
+        "choices": [
+          {"text": {"en": "The sun switch", "fr": "L’interrupteur soleil"}, "next": "nadia_bright_yes"},
+          {"text": {"en": "The speaker switch", "fr": "L’interrupteur haut-parleur"}, "next": "nadia_bright_speaker"},
+          {"text": {"en": "The Wi-Fi switch", "fr": "L’interrupteur Wi-Fi"}, "next": "nadia_bright_wifi"}
+        ]
+      }
+    ],
+    "nadia_bright_yes": [
+      {"tiers": ["E2"], "text": {"en": "Click! The lights come on everywhere in the workshop.", "fr": "Clic! Les lumières s’allument partout dans l’atelier."}, "action": "set:glove_bright"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Click! Light floods the workshop, from the workbenches all the way up to the ceiling.", "fr": "Clic! La lumière inonde l’atelier, des établis jusqu’au plafond."},
+        "action": "set:glove_bright"
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "You did it! The little sun switch controls the brightness.", "fr": "Tu as réussi! Le petit interrupteur soleil contrôle la luminosité."},
+        "action": "achieve:bright_idea"
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Bright idea! On actual devices, the brightness setting usually displays a little sun icon too.", "fr": "Idée lumineuse! Sur de vrais appareils, le réglage de la luminosité affiche souvent un petit soleil aussi."},
+        "action": "achieve:bright_idea"
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "The Gremlin also hid our three gold cogs, and they open its Control Room.", "fr": "Le Gremlin a aussi caché nos trois engrenages d’or, et ils ouvrent sa salle de contrôle."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "The Gremlin also stole our three golden cogs. Together, they unlock the entrance to its Control Room, at the back.", "fr": "Le Gremlin a aussi volé nos trois engrenages dorés. Ensemble, ils déverrouillent l’entrée de sa salle de contrôle, au fond."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Start in the Hardware Hall, on the left, because Felix needs help.", "fr": "Commence par la salle du matériel, à gauche, parce que Félix a besoin d’aide."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Begin in the Hardware Hall, on the left. Felix is in there, and the noise is driving him bananas.", "fr": "Commence par la salle du matériel, à gauche. Félix y est, et le bruit le rend complètement fou."}
+      }
+    ],
+    "nadia_to_hall": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Felix is in the Hardware Hall, on the left. Can you hear that loud music?", "fr": "Félix est dans la salle du matériel, à gauche. Entends-tu cette musique forte?"}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Felix is waiting in the Hardware Hall, on the left. Simply follow the terrible music.", "fr": "Félix t’attend dans la salle du matériel, à gauche. Suis simplement la terrible musique."}
+      }
+    ],
+    "nadia_to_gallery": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "You found the Hardware Cog! Now the Icon Gallery is open, up the middle.", "fr": "Tu as trouvé l’engrenage du matériel! Maintenant, la galerie des icônes est ouverte, au milieu."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "The Hardware Cog is back, so the door to the Icon Gallery, straight ahead, is open. Amara will be absolutely delighted.", "fr": "L’engrenage du matériel est revenu, alors la porte de la galerie des icônes, droit devant, est ouverte. Amara sera absolument ravie."}
+      }
+    ],
+    "nadia_to_helper": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Two cogs! Now the Helper Wing on the right is open, and Sol is waiting.", "fr": "Deux engrenages! L’aile de l’aide, à droite, est ouverte, et Sol t’attend."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "With two cogs back, the door to the Helper Wing, on the right, has opened. Sol takes care of the assistive tools in there.", "fr": "Avec deux engrenages, la porte de l’aile de l’aide, à droite, s’est ouverte. Sol s’occupe des outils d’assistance là-dedans."}
+      }
+    ],
+    "nadia_final": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "You have all three cogs, so the big gear door can open now!", "fr": "Tu as les trois engrenages, alors la grande porte à engrenages peut s’ouvrir!"}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "All three cogs are back, so the gear door at the back of the Helper Wing will finally turn.", "fr": "Les trois engrenages sont revenus, alors la porte à engrenage, au fond de l’aile de l’aide, va enfin tourner."}
+      },
+      {"speaker": "nadia", "tiers": ["E2"], "text": {"en": "The Gremlin is behind it, so please help it repair the settings!", "fr": "Le Gremlin est derrière, alors aide-le à réparer les réglages!"}},
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "The Glitch Gremlin is hiding behind it, pressing buttons. Demonstrate what settings are really for.", "fr": "Le Gremlin du Bogue se cache derrière et appuie sur des boutons. Montre-lui à quoi servent vraiment les réglages."}
+      }
+    ],
+    "nadia_done": [
+      {
+        "speaker": "nadia",
+        "tiers": ["E2"],
+        "text": {"en": "Every setting works again, {name}! Step on a glowing circle to travel home.", "fr": "Tous les réglages fonctionnent, {name}! Marche sur un cercle brillant pour rentrer."}
+      },
+      {
+        "speaker": "nadia",
+        "tiers": ["E3"],
+        "text": {"en": "Every setting in the workshop functions again, {name}. Step on a glowing circle whenever you're ready to travel home.", "fr": "Chaque réglage de l’atelier fonctionne de nouveau, {name}. Marche sur un cercle brillant quand tu es prêt à rentrer."}
+      }
+    ],
+    "workshop_board": [
+      {"tiers": ["E2"], "text": {"en": "The board says: Gadget Workshop, please repair things gently!", "fr": "Le tableau dit : Atelier des gadgets, réparez les choses doucement!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The notice board reads: Gadget Workshop. If it beeps, blinks or buzzes, we can probably repair it.", "fr": "Le tableau d’affichage indique : Atelier des gadgets. Si ça bipe, clignote ou bourdonne, on peut sûrement le réparer."}
+      },
+      {"tiers": ["E2"], "text": {"en": "A note says: Lost, one toaster that sings when it's happy.", "fr": "Une note dit : Perdu, un grille-pain qui chante quand il est content."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Below it, a note says: Lost, one musical toaster. Answers to the name Crumbs. Exclusively plays jazz.", "fr": "En dessous, une note dit : Perdu, un grille-pain musical. Répond au nom de Miettes. Joue exclusivement du jazz."}
+      },
+      {"tiers": ["E2"], "if": "d3_helpers_done", "text": {"en": "Now the board can talk too, and it says: Welcome, friend!", "fr": "Maintenant, le tableau parle aussi, et il dit : Bienvenue, ami!"}},
+      {
+        "tiers": ["E3"],
+        "if": "d3_helpers_done",
+        "text": {"en": "Since the read-aloud switch was reactivated, the board reads itself aloud in a cheerful robot voice.", "fr": "Depuis que la lecture à voix haute est réactivée, le tableau se lit lui-même d’une joyeuse voix de robot."}
+      }
+    ],
+    "tiny_plaque": [
+      {"tiers": ["E2"], "ifNot": "d3_zoom_done", "text": {"en": "The words on this plaque are too tiny to read.", "fr": "Les mots sur cette plaque sont trop petits pour être lus."}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_zoom_done",
+        "text": {"en": "This brass plaque is covered in writing so tiny that it resembles a row of ants.", "fr": "Cette plaque de laiton est couverte d’une écriture si minuscule qu’elle ressemble à une rangée de fourmis."}
+      },
+      {"tiers": ["E2"], "if": "d3_zoom_done", "text": {"en": "You zoom in with your glove, and now you can read it!", "fr": "Tu zoomes avec ton gant, et maintenant tu peux la lire!"}},
+      {
+        "tiers": ["E3"],
+        "if": "d3_zoom_done",
+        "text": {"en": "With the glove's zoom, the tiny writing becomes large enough to read comfortably.", "fr": "Avec le zoom du gant, la petite écriture devient assez grosse pour être lue facilement."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d3_zoom_done",
+        "text": {"en": "It says: Why was the computer cold? Because it left its windows open!", "fr": "Elle dit : Pourquoi l’ordinateur a-t-il froid? Parce qu’il a laissé ses fenêtres ouvertes!"},
+        "action": "achieve:tiny_reader"
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d3_zoom_done",
+        "text": {"en": "It says: Why did the computer sneeze? It caught a virus, but a restart was the perfect medicine.", "fr": "Elle dit : Pourquoi l’ordinateur a-t-il éternué? Il a attrapé un virus, mais un redémarrage a été le remède parfait."},
+        "action": "achieve:tiny_reader"
+      }
+    ],
+    "parts_bin": [
+      {"tiers": ["E2"], "text": {"en": "This bin is full of extra parts, like wheels, keys and wires!", "fr": "Ce bac est plein de pièces en trop, comme des roues, des touches et des fils!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A bin overflowing with spare parts: keyboard keys, miniature wheels and one extremely confused rubber duck.", "fr": "Un bac débordant de pièces : des touches de clavier, des roues miniatures et un canard en caoutchouc extrêmement confus."}
+      }
+    ],
+    "tool_rack": [
+      {"tiers": ["E2"], "text": {"en": "Tools hang on the wall, and every tool has its own special spot.", "fr": "Les outils pendent au mur, et chaque outil a sa place spéciale."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A pegboard holds every tool in its outline. Someone has drawn a tiny gremlin where the screwdriver belongs.", "fr": "Un panneau garde chaque outil dans son contour. Quelqu’un a dessiné un petit gremlin à la place du tournevis."}
+      }
+    ],
+    "door_gallery_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is locked, and it has a cog shape in the middle.", "fr": "Cette porte est verrouillée, et elle a la forme d’un engrenage au milieu."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door is locked, and the hole in the middle is exactly the shape of a golden cog.", "fr": "Cette porte est verrouillée, et le trou au milieu a exactement la forme d’un engrenage d’or."}
+      }
+    ],
+    "door_helper_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is locked, because it needs two gold cogs.", "fr": "Cette porte est verrouillée, parce qu’il lui faut deux engrenages d’or."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door has two cog-shaped holes, so you'll need both the Hardware Cog and the Icon Cog.", "fr": "Cette porte a deux trous en forme d’engrenage, alors il te faudra l’engrenage du matériel et l’engrenage des icônes."}
+      }
+    ],
+    "door_control_closed": [
+      {"tiers": ["E2"], "text": {"en": "The big gear door won't move, because it needs all three cogs.", "fr": "La grande porte à engrenages ne bouge pas, parce qu’il lui faut les trois engrenages."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gear door won't budge. Three cog-shaped holes are waiting, and something behind it is giggling mysteriously.", "fr": "La porte à engrenages ne bouge pas. Trois trous en forme d’engrenage attendent, et quelque chose derrière ricane mystérieusement."}
+      },
+      {"tiers": ["E2"], "text": {"en": "Behind the door, you hear: Beep! Boop! Hee hee hee!", "fr": "Derrière la porte, tu entends : Bip! Boup! Hi hi hi!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Between giggles, a squeaky voice says: Volume to eleven! Brightness to zero! Wi-Fi, off!", "fr": "Entre deux ricanements, une petite voix dit : Volume à onze! Luminosité à zéro! Wi-Fi, éteint!"}
+      }
+    ],
+    "felix_intro": [
+      {
+        "speaker": "felix",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, I'm Felix! Sorry, I can't hear you, because the music is so loud!", "fr": "Salut, je suis Félix! Désolé, je ne t’entends pas, parce que la musique est trop forte!"}
+      },
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "WHAT? Oh, hi! I'm Felix! Sorry for shouting, but the Gremlin turned every speaker in this hall up to maximum!", "fr": "QUOI? Oh, salut! Je suis Félix! Désolé de crier, mais le Gremlin a monté chaque haut-parleur de la salle au maximum!"}
+      },
+      {
+        "speaker": "felix",
+        "tiers": ["E2"],
+        "text": {"en": "I repair gadgets here, like tablets, laptops and big computers!", "fr": "Je répare des gadgets ici, comme des tablettes, des portables et de gros ordinateurs!"}
+      },
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "I'm the workshop's gadget expert. I own every device imaginable, and forty-seven chargers that don't fit any of them.", "fr": "Je suis l’expert en gadgets de l’atelier. J’ai tous les appareils imaginables, et quarante-sept chargeurs qui ne vont dans aucun."}
+      },
+      {
+        "speaker": "felix",
+        "tiers": ["E2"],
+        "text": {"en": "My class is going on a nature walk. Can you help me pick a device?", "fr": "Ma classe va faire une promenade dans la nature. Peux-tu m’aider à choisir un appareil?"},
+        "choices": [
+          {"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d3_compare", "next": "felix_compare_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "Before we deal with the noise, can you help me match these devices with their best uses?", "fr": "Avant de régler le bruit, peux-tu m’aider à associer ces appareils à leurs meilleures utilisations?"},
+        "choices": [
+          {"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d3_compare", "next": "felix_compare_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "felix_compare_after": [
+      {
+        "speaker": "felix",
+        "tiers": ["E2"],
+        "text": {"en": "Yes! Now, could you use your glove on those loud speakers?", "fr": "Oui! Maintenant, peux-tu utiliser ton gant sur ces haut-parleurs bruyants?"}
+      },
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "You really understand your devices! Now, about those speakers: experiment with the glove's sound settings.", "fr": "Tu connais vraiment tes appareils! Maintenant, ces haut-parleurs : essaie les réglages du son de ton gant."}
+      }
+    ],
+    "felix_speakers": [
+      {
+        "speaker": "felix",
+        "tiers": ["E2"],
+        "text": {"en": "The speakers are beside the back door. Use your glove to make them quiet!", "fr": "Les haut-parleurs sont à côté de la porte du fond. Utilise ton gant pour les calmer!"}
+      },
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "The loudest speaker is blocking the back door. Your glove's volume settings should calm it.", "fr": "Le haut-parleur le plus fort bloque la porte du fond. Les réglages du volume de ton gant devraient le calmer."}
+      }
+    ],
+    "felix_bench": [
+      {
+        "speaker": "felix",
+        "tiers": ["E2"],
+        "text": {"en": "Ahh, quiet! The back room is open, so go and look at the Gadget Bench!", "fr": "Ah, le calme! La salle du fond est ouverte, alors va voir l’établi des gadgets!"}
+      },
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "Ahh, peace and quiet. The back room is open now, and the laptop on the Gadget Bench has lost every label.", "fr": "Ah, enfin le calme. La salle du fond est ouverte, et le portable sur l’établi des gadgets a perdu toutes ses étiquettes."}
+      }
+    ],
+    "felix_chest": [
+      {"speaker": "felix", "tiers": ["E2"], "text": {"en": "You did it! Did you hear a chest open in the back room?", "fr": "Tu as réussi! As-tu entendu un coffre s’ouvrir dans la salle du fond?"}},
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "That laptop has never been so perfectly labelled. Did you hear a chest click open in the back room?", "fr": "Ce portable n’a jamais été aussi bien étiqueté. As-tu entendu un coffre s’ouvrir dans la salle du fond?"}
+      }
+    ],
+    "felix_bye": [
+      {"speaker": "felix", "tiers": ["E2"], "text": {"en": "Thank you! I can hear my gadgets again, so go and tell Nadia!", "fr": "Merci! J’entends mes gadgets de nouveau, alors va le dire à Nadia!"}},
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, I can hear myself think again. Nadia will definitely want to know.", "fr": "Grâce à toi, je m’entends penser de nouveau. Nadia voudra certainement le savoir."}
+      },
+      {"speaker": "felix", "tiers": ["E2"], "text": {"en": "Listen! My toaster is singing, because it's happy again.", "fr": "Écoute! Mon grille-pain chante, parce qu’il est de nouveau content."}},
+      {
+        "speaker": "felix",
+        "tiers": ["E3"],
+        "text": {"en": "Listen: you can even hear my toaster humming. It only does that when it's especially proud of someone.", "fr": "Écoute : on entend même mon grille-pain fredonner. Il le fait seulement quand il est particulièrement fier de quelqu’un."}
+      }
+    ],
+    "speaker": [
+      {"tiers": ["E2"], "ifNot": "d3_compare_done", "text": {"en": "This speaker is SO loud, so talk to Felix first!", "fr": "Ce haut-parleur est TELLEMENT fort, alors parle d’abord à Félix!"}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_compare_done",
+        "text": {"en": "This speaker is blasting music so loudly that the floor vibrates. Maybe talk to Felix first.", "fr": "Ce haut-parleur joue la musique si fort que le plancher vibre. Parle peut-être d’abord à Félix."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d3_compare_done",
+        "text": {"en": "BOOM BOOM! Use your glove to fix the sound?", "fr": "BOUM BOUM! Utiliser ton gant pour régler le son?"},
+        "choices": [{"text": {"en": "Use the glove", "fr": "Utiliser le gant"}, "action": "puzzle:d3_mute", "next": "mute_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d3_compare_done",
+        "text": {"en": "The speaker is still blasting music at maximum volume. Open the glove's quick settings?", "fr": "Le haut-parleur joue encore la musique au volume maximal. Ouvrir les réglages rapides du gant?"},
+        "choices": [{"text": {"en": "Use the glove", "fr": "Utiliser le gant"}, "action": "puzzle:d3_mute", "next": "mute_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "mute_after": [
+      {"tiers": ["E2"], "text": {"en": "The music gets soft and quiet, and the back door opens!", "fr": "La musique devient douce et calme, et la porte du fond s’ouvre!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The music fades to a gentle hum, and the speaker rolls away from the doorway.", "fr": "La musique devient un doux bourdonnement, et le haut-parleur s’éloigne de la porte."}
+      }
+    ],
+    "device_table": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A tablet, a laptop and a big computer sit here. Each one is good at different jobs.", "fr": "Une tablette, un portable et un gros ordinateur sont ici. Chacun est bon pour des tâches différentes."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A tablet, a laptop and a desktop computer sit side by side, like a gadget family portrait.", "fr": "Une tablette, un portable et un ordinateur de bureau sont côte à côte, comme un portrait de famille de gadgets."}
+      }
+    ],
+    "gadget_bench": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d3_parts_done",
+        "text": {"en": "A laptop sits on the bench, and its labels fell off! Can you help?", "fr": "Un portable est sur l’établi, et ses étiquettes sont tombées! Peux-tu aider?"},
+        "choices": [
+          {"text": {"en": "Label the parts", "fr": "Étiqueter les pièces"}, "action": "puzzle:d3_parts", "next": "parts_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_parts_done",
+        "text": {"en": "A laptop lies open on the Gadget Bench, but every label has disappeared from its parts and ports.", "fr": "Un portable est ouvert sur l’établi des gadgets, mais chaque étiquette a disparu de ses pièces et de ses ports."},
+        "choices": [
+          {"text": {"en": "Label the parts", "fr": "Étiqueter les pièces"}, "action": "puzzle:d3_parts", "next": "parts_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d3_parts_done", "text": {"en": "The laptop has all its labels now.", "fr": "Le portable a toutes ses étiquettes maintenant."}},
+      {
+        "tiers": ["E3"],
+        "if": "d3_parts_done",
+        "text": {"en": "Every part and port on the laptop is carefully labelled now.", "fr": "Chaque pièce et chaque port du portable sont maintenant soigneusement étiquetés."}
+      }
+    ],
+    "parts_after": [
+      {"tiers": ["E2"], "text": {"en": "The laptop beeps happily, and something clicks open beside you!", "fr": "Le portable bipe joyeusement, et quelque chose s’ouvre à côté de toi!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The laptop chimes happily, and beside the bench, a chest unlocks with a click.", "fr": "Le portable sonne joyeusement, et à côté de l’établi, un coffre se déverrouille avec un clic."}
+      }
+    ],
+    "chest_hardware": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Hardware Cog!", "fr": "Dans le coffre : l’engrenage du matériel, en or!"}, "action": "give:piece_hardware"},
+      {"tiers": ["E3"], "text": {"en": "Inside the chest, you find the golden Hardware Cog!", "fr": "Dans le coffre, tu trouves l’engrenage du matériel, tout doré!"}, "action": "give:piece_hardware"},
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear a door click open.", "fr": "Au loin, tu entends une porte s’ouvrir."}},
+      {"tiers": ["E3"], "text": {"en": "Back in the entrance hall, the door to the Icon Gallery swings open.", "fr": "Dans le hall d’entrée, la porte de la galerie des icônes s’ouvre."}}
+    ],
+    "amara_intro": [
+      {
+        "speaker": "amara",
+        "tiers": ["E2"],
+        "text": {"en": "Welcome to the Icon Gallery! I'm Amara, and I really love icons.", "fr": "Bienvenue à la galerie des icônes! Je suis Amara, et j’adore les icônes."}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Icon Gallery! I'm Amara, the curator. Notice the elegant brushwork on this garbage icon.", "fr": "Bienvenue à la galerie des icônes! Je suis Amara, la conservatrice. Remarque l’élégance de cette poubelle."}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E2"],
+        "text": {"en": "Icons are tiny pictures, and each one shows what a button does.", "fr": "Les icônes sont de petites images, et chacune montre à quoi sert un bouton."}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "Icons are tiny pictures that explain what a button does, so they work in any language.", "fr": "Les icônes sont de petites images qui expliquent à quoi sert un bouton, alors elles fonctionnent dans toutes les langues."}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E2"],
+        "text": {"en": "The Gremlin took the names off my icons, and now visitors are mixed up.", "fr": "Le Gremlin a enlevé les noms de mes icônes, et maintenant les visiteurs sont mêlés."}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "Sadly, the Gremlin peeled the labels off every frame, and now visitors keep pressing the trash can to save their work.", "fr": "Malheureusement, le Gremlin a décollé l’étiquette de chaque cadre, et les visiteurs appuient sur la poubelle pour enregistrer leur travail."}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E2"],
+        "text": {"en": "Can you tell me what each icon does?", "fr": "Peux-tu me dire à quoi sert chaque icône?"},
+        "choices": [{"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d3_icons", "next": "amara_icons_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "Could you help me match each icon with its function again?", "fr": "Pourrais-tu m’aider à associer de nouveau chaque icône à sa fonction?"},
+        "choices": [{"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d3_icons", "next": "amara_icons_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "amara_icons_after": [
+      {"speaker": "amara", "tiers": ["E2"], "text": {"en": "Wonderful! Now, can you read the plaque on the back wall?", "fr": "Merveilleux! Maintenant, peux-tu lire la plaque sur le mur du fond?"}},
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "Magnificent! Next, examine the plaque on the back wall. Its writing is so tiny that nobody can read it.", "fr": "Magnifique! Ensuite, examine la plaque sur le mur du fond. Son écriture est si petite que personne ne peut la lire."}
+      }
+    ],
+    "amara_plaque": [
+      {"speaker": "amara", "tiers": ["E2"], "text": {"en": "The tiny plaque is on the back wall, and your glove can help!", "fr": "La petite plaque est sur le mur du fond, et ton gant peut aider!"}},
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "The plaque on the back wall is hard to read, but the old keyboard below it knows some useful shortcuts.", "fr": "La plaque du mur du fond est difficile à lire, mais le vieux clavier en dessous connaît des raccourcis utiles."}
+      }
+    ],
+    "amara_browser": [
+      {"speaker": "amara", "tiers": ["E2"], "text": {"en": "The back room is open, so go and look at the big screen!", "fr": "La salle du fond est ouverte, alors va voir le grand écran!"}},
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "The back gallery is open now. Our enormous browser screen keeps getting me completely lost.", "fr": "La galerie du fond est ouverte. Notre énorme écran de navigateur me fait toujours perdre mon chemin."}
+      }
+    ],
+    "amara_chest": [
+      {"speaker": "amara", "tiers": ["E2"], "text": {"en": "Great job on the screen! Did you hear a chest open?", "fr": "Bravo pour l’écran! As-tu entendu un coffre s’ouvrir?"}},
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "You navigate like a professional. Did you hear a chest click open in the back gallery?", "fr": "Tu navigues avec beaucoup d’habileté. As-tu entendu un coffre s’ouvrir dans la galerie du fond?"}
+      }
+    ],
+    "amara_bye": [
+      {
+        "speaker": "amara",
+        "tiers": ["E2"],
+        "text": {"en": "Thank you! My icons are happy again, so go and tell Nadia!", "fr": "Merci! Mes icônes sont de nouveau contentes, alors va le dire à Nadia!"}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, every icon has recovered its meaning. Nadia will want to hear the news.", "fr": "Grâce à toi, chaque icône a retrouvé son sens. Nadia voudra apprendre la nouvelle."}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E2"],
+        "text": {"en": "This one is my favourite. It's a floppy disk, and it means save!", "fr": "Celle-ci est ma préférée. C’est une disquette, et elle veut dire enregistrer!"}
+      },
+      {
+        "speaker": "amara",
+        "tiers": ["E3"],
+        "text": {"en": "My favourite piece is this floppy disk. Most people have never seen a real one, yet everyone knows it means save.", "fr": "Ma pièce préférée est cette disquette. La plupart des gens n’en ont jamais vu une vraie, mais tout le monde sait qu’elle veut dire enregistrer."}
+      }
+    ],
+    "icon_frame": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d3_icons_done",
+        "text": {"en": "A gold frame holds a big icon, and it looks like fancy art!", "fr": "Un cadre doré tient une grosse icône, et elle ressemble à une œuvre d’art!"}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_icons_done",
+        "text": {"en": "A gilded frame holds an enormous icon. The label simply says: Untitled. Probably the Gremlin again.", "fr": "Un cadre doré contient une énorme icône. L’étiquette indique simplement : Sans titre. Probablement encore le Gremlin."}
+      },
+      {"tiers": ["E2"], "if": "d3_icons_done", "text": {"en": "The label is back, and it tells you what the icon does.", "fr": "L’étiquette est revenue, et elle te dit à quoi sert l’icône."}},
+      {
+        "tiers": ["E3"],
+        "if": "d3_icons_done",
+        "text": {"en": "The label is back, and it explains precisely what the icon does, in two languages.", "fr": "L’étiquette est revenue, et elle explique précisément ce que fait l’icône, en deux langues."}
+      }
+    ],
+    "gallery_plaque": [
+      {"tiers": ["E2"], "ifNot": "d3_icons_done", "text": {"en": "The words are too tiny, so talk to Amara first.", "fr": "Les mots sont trop petits, alors parle d’abord à Amara."}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_icons_done",
+        "text": {"en": "The writing on this plaque is microscopic. Amara might know what to do about it.", "fr": "L’écriture de cette plaque est microscopique. Amara sait peut-être quoi faire."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d3_icons_done",
+        "ifNot": "d3_zoom_done",
+        "text": {"en": "The words are too tiny to read. Use your glove to zoom in?", "fr": "Les mots sont trop petits pour être lus. Utiliser ton gant pour zoomer?"},
+        "choices": [{"text": {"en": "Use the glove", "fr": "Utiliser le gant"}, "action": "puzzle:d3_zoom", "next": "zoom_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d3_icons_done",
+        "ifNot": "d3_zoom_done",
+        "text": {"en": "Below the tiny plaque, an old keyboard shows shortcut keys. Use them to zoom in and copy the words into your notes?", "fr": "Sous la petite plaque, un vieux clavier montre des raccourcis. Les utiliser pour zoomer et copier les mots dans tes notes?"},
+        "choices": [{"text": {"en": "Use the glove", "fr": "Utiliser le gant"}, "action": "puzzle:d3_zoom", "next": "zoom_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d3_zoom_done",
+        "text": {"en": "Now the words are big, and they say: Big words are easy to read!", "fr": "Maintenant, les mots sont gros, et ils disent : Les gros mots sont faciles à lire!"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d3_zoom_done",
+        "text": {"en": "Zoomed in, the plaque reads: Ctrl and plus to zoom in, Ctrl and minus to zoom out. Simple commands make a big difference.", "fr": "Avec le zoom, la plaque indique : Ctrl et plus pour agrandir, Ctrl et moins pour réduire. De simples commandes font une grande différence."}
+      }
+    ],
+    "zoom_after": [
+      {"tiers": ["E2"], "text": {"en": "The words get bigger and bigger! Click! The back door opens.", "fr": "Les mots grossissent de plus en plus! Clic! La porte du fond s’ouvre."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The writing becomes large enough to read, and with a click, the door to the back gallery opens.", "fr": "L’écriture devient assez grande pour être lue, et avec un clic, la porte de la galerie du fond s’ouvre."}
+      }
+    ],
+    "door_backgallery_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is locked, but maybe the tiny plaque can help.", "fr": "Cette porte est verrouillée, mais la petite plaque peut peut-être aider."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A sign on the door says: Read the plaque to enter. That's definitely easier said than done.", "fr": "Une affiche sur la porte dit : Lis la plaque pour entrer. C’est vraiment plus facile à dire qu’à faire."}
+      }
+    ],
+    "browser_screen": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d3_browser_done",
+        "text": {"en": "This big screen shows a web page. Amara wants to go back!", "fr": "Ce grand écran montre une page Web. Amara veut revenir en arrière!"},
+        "choices": [{"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d3_browser", "next": "browser_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_browser_done",
+        "text": {"en": "The browser on this big screen shows Amara's owl research. She keeps clicking Back and Forward, and now she's confused.", "fr": "Le navigateur de ce grand écran montre la recherche d’Amara sur les hiboux. Elle clique sur Retour et Avancer, et maintenant elle est perdue."},
+        "choices": [{"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d3_browser", "next": "browser_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {"tiers": ["E2"], "if": "d3_browser_done", "text": {"en": "The screen shows the gallery's home page.", "fr": "L’écran montre la page d’accueil de la galerie."}},
+      {
+        "tiers": ["E3"],
+        "if": "d3_browser_done",
+        "text": {"en": "The browser now displays the page about owl eggs. Amara has finally located the information she needed.", "fr": "Le navigateur affiche maintenant la page sur les œufs de hibou. Amara a enfin trouvé l’information qu’il lui fallait."}
+      }
+    ],
+    "browser_after": [
+      {"tiers": ["E2"], "text": {"en": "The screen works again, and a chest clicks open!", "fr": "L’écran fonctionne de nouveau, et un coffre s’ouvre!"}},
+      {"tiers": ["E3"], "text": {"en": "Amara locates her page again, and a chest beside the screen unlocks.", "fr": "Amara retrouve sa page, et un coffre à côté de l’écran se déverrouille."}}
+    ],
+    "chest_icons": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Icon Cog!", "fr": "Dans le coffre : l’engrenage des icônes, en or!"}, "action": "give:piece_icons"},
+      {"tiers": ["E3"], "text": {"en": "Inside the chest, you find the golden Icon Cog!", "fr": "Dans le coffre, tu trouves l’engrenage des icônes, tout doré!"}, "action": "give:piece_icons"},
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear a door click open.", "fr": "Au loin, tu entends une porte s’ouvrir."}},
+      {"tiers": ["E3"], "text": {"en": "Back in the entrance hall, the door to the Helper Wing swings open.", "fr": "Dans le hall d’entrée, la porte de l’aile de l’aide s’ouvre."}}
+    ],
+    "sol_intro": [
+      {"speaker": "sol", "tiers": ["E2"], "text": {"en": "Hi, I'm Sol, and welcome to the Helper Wing!", "fr": "Salut, je suis Sol, et bienvenue dans l’aile de l’aide!"}},
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "Hi, I'm Sol. Welcome to the Helper Wing, where gadgets help everybody learn in their own way.", "fr": "Salut, je suis Sol. Bienvenue dans l’aile de l’aide, où les gadgets aident chacun à apprendre à sa façon."}
+      },
+      {
+        "speaker": "sol",
+        "tiers": ["E2"],
+        "text": {"en": "Our tools help everyone. Some read out loud, and some write what you say.", "fr": "Nos outils aident tout le monde. Certains lisent à voix haute, et d’autres écrivent ce que tu dis."}
+      },
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "Some tools read text out loud, some type what you say, and some enlarge words. I use read-aloud every day.", "fr": "Certains outils lisent le texte à voix haute, d’autres tapent ce que tu dis, et d’autres agrandissent les mots. J’utilise la lecture à voix haute chaque jour."}
+      },
+      {
+        "speaker": "sol",
+        "tiers": ["E2"],
+        "text": {"en": "The Gremlin locked all the helpers, so first we need to sign in!", "fr": "Le Gremlin a verrouillé toutes les aides, alors on doit d’abord se connecter!"}
+      },
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "The Gremlin signed everybody out and jammed the helper kiosk. Let's begin with the sign-in pad.", "fr": "Le Gremlin a déconnecté tout le monde et bloqué la borne d’aide. Commençons par la borne de connexion."}
+      },
+      {
+        "speaker": "sol",
+        "tiers": ["E2"],
+        "text": {"en": "Can you show me the steps to use the class tablet?", "fr": "Peux-tu me montrer les étapes pour utiliser la tablette de la classe?"},
+        "choices": [{"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d3_signin", "next": "sol_signin_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "Here's a tricky situation first. Can you help me decide what to do?", "fr": "Voici d’abord une situation délicate. Peux-tu m’aider à décider quoi faire?"},
+        "choices": [{"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d3_signin", "next": "sol_signin_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "sol_signin_after": [
+      {"speaker": "sol", "tiers": ["E2"], "text": {"en": "Great! Now let's wake up the helper kiosk together.", "fr": "Super! Maintenant, réveillons ensemble la borne d’aide."}},
+      {"speaker": "sol", "tiers": ["E3"], "text": {"en": "Exactly right. Now let's get the helper kiosk operating again.", "fr": "Exactement. Maintenant, remettons la borne d’aide en marche."}}
+    ],
+    "sol_kiosk": [
+      {"speaker": "sol", "tiers": ["E2"], "text": {"en": "The helper kiosk is over there, and it can read out loud!", "fr": "La borne d’aide est là-bas, et elle peut lire à voix haute!"}},
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "The helper kiosk is beside the wall. With the appropriate settings, it reads any sign out loud.", "fr": "La borne d’aide est près du mur. Avec les bons réglages, elle lit n’importe quelle affiche à voix haute."}
+      }
+    ],
+    "sol_ai": [
+      {"speaker": "sol", "tiers": ["E2"], "text": {"en": "The top room is open now, so look at the robot desk!", "fr": "La salle du haut est ouverte, alors va voir le bureau du robot!"}},
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "The top room is open. Its writing desk has a new AI feature, and I'm uncertain what to think about it.", "fr": "La salle du haut est ouverte. Son bureau d’écriture a une nouvelle fonction d’IA, et je ne sais pas trop quoi en penser."}
+      }
+    ],
+    "sol_chest": [
+      {"speaker": "sol", "tiers": ["E2"], "text": {"en": "You're a wonderful helper! Did you hear a chest open?", "fr": "Tu es une aide merveilleuse! As-tu entendu un coffre s’ouvrir?"}},
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "Wise decision. Did you hear a chest click open in the top room?", "fr": "Sage décision. As-tu entendu un coffre s’ouvrir dans la salle du haut?"}
+      }
+    ],
+    "sol_bye": [
+      {
+        "speaker": "sol",
+        "tiers": ["E2"],
+        "text": {"en": "Thank you! The helpers work for everyone again, so go and tell Nadia!", "fr": "Merci! Les aides fonctionnent pour tout le monde, alors va le dire à Nadia!"}
+      },
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, the helpers are available for everybody who needs them. Nadia will want to know.", "fr": "Grâce à toi, les aides sont disponibles pour tous ceux qui en ont besoin. Nadia voudra le savoir."}
+      },
+      {"speaker": "sol", "tiers": ["E2"], "text": {"en": "Listen! Even the signs can talk now!", "fr": "Écoute! Même les affiches parlent maintenant!"}},
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "Try reading a sign now. They all talk, and some of them talk continuously.", "fr": "Essaie de lire une affiche maintenant. Elles parlent toutes, et certaines parlent continuellement."}
+      }
+    ],
+    "sol_done": [
+      {
+        "speaker": "sol",
+        "tiers": ["E2"],
+        "text": {"en": "The Gremlin asked me about read-aloud, and it loves it!", "fr": "Le Gremlin m’a posé des questions sur la lecture à voix haute, et il l’adore!"}
+      },
+      {
+        "speaker": "sol",
+        "tiers": ["E3"],
+        "text": {"en": "The Gremlin asked me to activate read-aloud for its bedtime stories. Apparently, it's an enormous fan.", "fr": "Le Gremlin m’a demandé d’activer la lecture à voix haute pour ses histoires du soir. Apparemment, il adore ça."}
+      }
+    ],
+    "signin_pad": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d3_signin_done",
+        "text": {"en": "This is a sign-in screen, and it says: Ask Sol for help.", "fr": "C’est un écran de connexion, et il dit : Demande de l’aide à Sol."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_signin_done",
+        "text": {"en": "The sign-in pad flashes: Everybody signed out. Sol knows exactly what to do.", "fr": "La borne de connexion clignote : Tout le monde est déconnecté. Sol sait exactement quoi faire."}
+      },
+      {"tiers": ["E2"], "if": "d3_signin_done", "text": {"en": "The screen says: Welcome! Please remember to sign out.", "fr": "L’écran dit : Bienvenue! N’oublie pas de te déconnecter."}},
+      {
+        "tiers": ["E3"],
+        "if": "d3_signin_done",
+        "text": {"en": "The pad says: Signed in. Remember to sign out of shared devices afterwards.", "fr": "La borne indique : Connecté. N’oublie pas de te déconnecter des appareils partagés ensuite."}
+      }
+    ],
+    "kiosk": [
+      {"tiers": ["E2"], "ifNot": "d3_signin_done", "text": {"en": "The kiosk is locked, so talk to Sol first.", "fr": "La borne est verrouillée, alors parle d’abord à Sol."}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_signin_done",
+        "text": {"en": "The helper kiosk is locked until somebody signs in. Sol can help with that.", "fr": "La borne d’aide est verrouillée jusqu’à ce que quelqu’un se connecte. Sol peut aider."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d3_signin_done",
+        "ifNot": "d3_helpers_done",
+        "text": {"en": "The kiosk is quiet. Set it up to read out loud?", "fr": "La borne est silencieuse. La régler pour qu’elle lise à voix haute?"},
+        "choices": [
+          {"text": {"en": "Use the glove", "fr": "Utiliser le gant"}, "action": "puzzle:d3_helpers", "next": "helpers_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d3_signin_done",
+        "ifNot": "d3_helpers_done",
+        "text": {"en": "The kiosk is silent, and its settings are disorganized. Set it up for a young reader?", "fr": "La borne est silencieuse, et ses réglages sont en désordre. La régler pour un jeune lecteur?"},
+        "choices": [
+          {"text": {"en": "Use the glove", "fr": "Utiliser le gant"}, "action": "puzzle:d3_helpers", "next": "helpers_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d3_helpers_done", "text": {"en": "The kiosk says: Hello! I can read any sign for you.", "fr": "La borne dit : Bonjour! Je peux lire n’importe quelle affiche pour toi."}},
+      {
+        "tiers": ["E3"],
+        "if": "d3_helpers_done",
+        "text": {"en": "The kiosk speaks in a friendly voice: Hello! Show me any sign, and I'll read it aloud immediately.", "fr": "La borne parle d’une voix amicale : Bonjour! Montre-moi une affiche, et je la lirai immédiatement à voix haute."}
+      }
+    ],
+    "helpers_after": [
+      {"tiers": ["E2"], "text": {"en": "The kiosk talks to you! Click! The top door opens.", "fr": "La borne te parle! Clic! La porte du haut s’ouvre."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The kiosk reads the sign aloud, and the door to the top room clicks open immediately.", "fr": "La borne lit l’affiche à voix haute, et la porte de la salle du haut s’ouvre immédiatement."}
+      }
+    ],
+    "helper_poster": [
+      {"tiers": ["E2"], "ifNot": "d3_helpers_done", "text": {"en": "A poster says: Helpers are for everyone.", "fr": "Une affiche dit : Les aides sont pour tout le monde."}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_helpers_done",
+        "text": {"en": "A poster reads: Assistive tools aren't cheating. They're tools, like glasses or a ramp.", "fr": "Une affiche indique : Les outils d’aide, ce n’est pas tricher. Ce sont des outils, comme des lunettes ou une rampe."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d3_helpers_done",
+        "text": {"en": "The poster reads itself out loud: Helpers are for everyone!", "fr": "L’affiche se lit toute seule : Les aides sont pour tout le monde!"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d3_helpers_done",
+        "text": {"en": "Now the poster reads itself aloud: Assistive tools aren't cheating. They're tools, like glasses or a ramp.", "fr": "Maintenant, l’affiche se lit à voix haute : Les outils d’aide, ce n’est pas tricher. Ce sont des outils, comme des lunettes ou une rampe."}
+      }
+    ],
+    "door_top_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is closed, so help Sol with the kiosk first.", "fr": "Cette porte est fermée, alors aide d’abord Sol avec la borne."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The top room remains closed until the helper kiosk functions again.", "fr": "La salle du haut reste fermée jusqu’à ce que la borne d’aide fonctionne de nouveau."}
+      }
+    ],
+    "ai_desk": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d3_ai_done",
+        "text": {"en": "A tablet sits on this desk, and some of its apps use AI. Which ones?", "fr": "Une tablette est sur ce bureau, et certaines applis utilisent l’IA. Lesquelles?"},
+        "choices": [{"text": {"en": "Look", "fr": "Regarder"}, "action": "puzzle:d3_ai", "next": "ai_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d3_ai_done",
+        "text": {"en": "A tablet on the writing desk shows a report about beavers, and an AI feature is offering to help.", "fr": "Une tablette sur le bureau d’écriture montre un rapport sur les castors, et une fonction d’IA offre de l’aide."},
+        "choices": [{"text": {"en": "Look", "fr": "Regarder"}, "action": "puzzle:d3_ai", "next": "ai_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {"tiers": ["E2"], "if": "d3_ai_done", "text": {"en": "The tablet says: AI can help, but you are the boss!", "fr": "La tablette dit : L’IA peut aider, mais c’est toi qui décides!"}},
+      {
+        "tiers": ["E3"],
+        "if": "d3_ai_done",
+        "text": {"en": "A sticky note on the tablet reads: The AI makes suggestions, but I decide.", "fr": "Une note autocollante sur la tablette dit : L’IA fait des suggestions, mais c’est moi qui décide."}
+      }
+    ],
+    "ai_after": [
+      {"tiers": ["E2"], "text": {"en": "Good thinking! A chest opens right beside you!", "fr": "Bien pensé! Un coffre s’ouvre juste à côté de toi!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Good judgment. A chest beside the desk unlocks with a satisfying click.", "fr": "Bon jugement. Un coffre près du bureau se déverrouille avec un clic satisfaisant."}
+      }
+    ],
+    "chest_helpers": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Helper Cog!", "fr": "Dans le coffre : l’engrenage de l’aide, en or!"}, "action": "give:piece_helpers"},
+      {"tiers": ["E3"], "text": {"en": "Inside the chest, you find the golden Helper Cog!", "fr": "Dans le coffre, tu trouves l’engrenage de l’aide, tout doré!"}, "action": "give:piece_helpers"},
+      {"tiers": ["E2"], "text": {"en": "Downstairs, the big gear door starts to turn.", "fr": "En bas, la grande porte à engrenage commence à tourner."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Downstairs, the gear door groans, and the giggling behind it suddenly disappears.", "fr": "En bas, la porte à engrenages grince, et le ricanement derrière disparaît soudainement."}
+      }
+    ],
+    "gremlin_intro": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Hee hee! I'm the Glitch Gremlin, and I LOVE pressing buttons!", "fr": "Hi hi! Je suis le Gremlin du Bogue, et j’ADORE appuyer sur les boutons!"},
+        "action": "set:met_gremlin"
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Hee hee! Welcome to my Control Room! I'm the Glitch Gremlin, professional button presser.", "fr": "Hi hi! Bienvenue dans ma salle de contrôle! Je suis le Gremlin du Bogue, appuyeur de boutons professionnel."},
+        "action": "set:met_gremlin"
+      },
+      {"speaker": "gremlin", "tiers": ["E2"], "text": {"en": "I turned the sound up and the lights down. ZAP!", "fr": "J’ai monté le son et baissé les lumières. ZAP!"}},
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "I turned every speaker up to maximum, the brightness down to zero and the Wi-Fi off. My finest work!", "fr": "J’ai monté chaque haut-parleur au maximum, baissé la luminosité à zéro et coupé le Wi-Fi. Mon chef-d’œuvre!"}
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Settings are just buttons, and buttons are for pressing!", "fr": "Les réglages, ce sont juste des boutons, et les boutons, c’est fait pour appuyer!"}
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Settings are just buttons, and buttons exist to be pressed. Randomly. As quickly as possible.", "fr": "Les réglages, ce sont juste des boutons, et les boutons existent pour être pressés. Au hasard. Le plus vite possible."}
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Let's play! I broke Nadia's tablet, so can you repair it?", "fr": "Jouons! J’ai brisé la tablette de Nadia, alors peux-tu la réparer?"},
+        "choices": [{"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d3_boss1", "next": "gremlin_round2"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Let's play a game. I scrambled Nadia's tablet, and I bet you can't repair it.", "fr": "Jouons à un jeu. J’ai mêlé la tablette de Nadia, et je parie que tu ne peux pas la réparer."},
+        "choices": [{"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d3_boss1", "next": "gremlin_round2"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "gremlin_again": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "You're back! I pressed more buttons while you were gone.", "fr": "Te revoilà! J’ai appuyé sur d’autres boutons pendant ton absence."},
+        "choices": [{"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d3_boss1", "next": "gremlin_round2"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "You're back! I pressed four hundred buttons while you were away. That's a personal record.", "fr": "Tu es revenu! J’ai appuyé sur quatre cents boutons pendant ton absence. C’est un record personnel."},
+        "choices": [{"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d3_boss1", "next": "gremlin_round2"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "gremlin_round2": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Hmph! Fine, but I made a mess of the class poster too!", "fr": "Hum! D’accord, mais j’ai aussi mis l’affiche de la classe en désordre!"},
+        "choices": [{"text": {"en": "I'm ready", "fr": "Je suis prêt"}, "action": "puzzle:d3_boss2", "next": "gremlin_round3"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Hmph. Lucky guess. But I've also scrambled the class poster, and I hid the purpose of every button.", "fr": "Hum. Coup de chance. Mais j’ai aussi mêlé l’affiche de la classe, et j’ai caché l’utilité de chaque bouton."},
+        "choices": [{"text": {"en": "I'm ready", "fr": "Je suis prêt"}, "action": "puzzle:d3_boss2", "next": "gremlin_round3"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "gremlin_round3": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Oh no! My tablet is almost out of battery, and my poem is on it!", "fr": "Oh non! Ma tablette n’a presque plus de pile, et mon poème est dedans!"},
+        "choices": [{"text": {"en": "I can help", "fr": "Je peux aider"}, "action": "puzzle:d3_boss3", "next": "gremlin_end"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Wait... I downloaded my party song, and now I can't locate it anywhere. What should I do?", "fr": "Attends... J’ai téléchargé ma chanson de fête, et maintenant je ne la trouve nulle part. Que dois-je faire?"},
+        "choices": [{"text": {"en": "I can help", "fr": "Je peux aider"}, "action": "puzzle:d3_boss3", "next": "gremlin_end"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "gremlin_end": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Oh! Settings aren't just for pressing, because they help people!", "fr": "Oh! Les réglages ne servent pas juste à appuyer, parce qu’ils aident les gens!"}
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Oh. So settings aren't for pressing randomly. Every setting helps somebody accomplish something.", "fr": "Oh. Alors les réglages ne sont pas faits pour appuyer au hasard. Chaque réglage aide quelqu’un à accomplir quelque chose."}
+      },
+      {"tiers": ["E2"], "text": {"en": "The Gremlin gives you a shiny badge.", "fr": "Le Gremlin te donne un insigne brillant."}, "action": "give:badge_3"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "With an embarrassed grin, the Gremlin hands you a shiny badge.", "fr": "Avec un sourire gêné, le Gremlin te donne un insigne brillant."},
+        "action": "give:badge_3"
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "I'll repair all the settings, because I'm a Settings Helper now!", "fr": "Je vais réparer tous les réglages, parce que je suis un assistant des réglages!"}
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "From now on, I'm the workshop's official Settings Helper. I'll only press buttons deliberately.", "fr": "Désormais, je suis l’assistant officiel des réglages de l’atelier. J’appuierai sur les boutons seulement exprès."}
+      },
+      {"tiers": ["E2"], "text": {"en": "Then Nadia and Sol come in, and the whole workshop cheers!", "fr": "Puis Nadia et Sol arrivent, et tout l’atelier applaudit!"}, "action": "set:area3_done"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A moment later, Nadia and Sol rush in, and the entire workshop beeps, blinks and buzzes with joy.", "fr": "Un instant plus tard, Nadia et Sol arrivent en courant, et l’atelier entier bipe, clignote et bourdonne de joie."},
+        "action": "set:area3_done"
+      }
+    ],
+    "control_panel": [
+      {"tiers": ["E2"], "ifNot": "area3_done", "text": {"en": "The panel blinks red and yellow, and it goes: Beep! Boop!", "fr": "Le panneau clignote en rouge et en jaune, et il fait : Bip! Boup!"}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "area3_done",
+        "text": {"en": "The control panel blinks like a confused rainbow, because every light indicates an incorrect setting.", "fr": "Le panneau de contrôle clignote comme un arc-en-ciel confus, parce que chaque lumière indique un réglage incorrect."}
+      },
+      {"tiers": ["E2"], "if": "area3_done", "text": {"en": "All the lights are green now.", "fr": "Toutes les lumières sont vertes maintenant."}},
+      {
+        "tiers": ["E3"],
+        "if": "area3_done",
+        "text": {"en": "Every light on the panel glows a calm, steady, reassuring green.", "fr": "Chaque lumière du panneau brille d’un vert calme, stable et rassurant."}
+      }
+    ],
+    "gremlin_bed": [
+      {"tiers": ["E2"], "text": {"en": "This is the Gremlin's bed, and it's a box full of old cables!", "fr": "C’est le lit du Gremlin, et c’est une boîte pleine de vieux câbles!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Gremlin sleeps in a box of tangled cables. It claims the bed is comfortable, but that seems unlikely.", "fr": "Le Gremlin dort dans une boîte de câbles emmêlés. Il prétend que le lit est confortable, mais c’est peu probable."}
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "d3_compare_c2",
+      "family": "d3_compare",
+      "tiers": ["E2"],
+      "element": "3a",
+      "type": "choice",
+      "application": {"en": "Describe the differences between various digital devices and their features.", "fr": "Nommer des différences entre divers outils numériques et leurs caractéristiques."},
+      "prompt": {"en": "Felix's class is going on a nature walk to take pictures of birds. Which device should Felix bring?", "fr": "La classe de Félix part en promenade dans la nature pour photographier des oiseaux. Quel appareil Félix devrait-il apporter?"},
+      "options": [
+        {"id": "tablet", "icon": "tablet", "text": {"en": "A tablet", "fr": "Une tablette"}, "correct": true},
+        {
+          "id": "desktop",
+          "icon": "desktop",
+          "text": {"en": "A big desktop computer", "fr": "Un gros ordinateur de bureau"},
+          "hint": {"en": "A desktop computer is big, and it needs a plug in the wall. Can you carry it outside?", "fr": "Un ordinateur de bureau est gros, et il faut le brancher au mur. Peux-tu l’apporter dehors?"}
+        },
+        {
+          "id": "board",
+          "icon": "whiteboard",
+          "text": {"en": "The interactive whiteboard", "fr": "Le tableau numérique interactif"},
+          "hint": {"en": "The whiteboard stays on the classroom wall. Which device can go outside?", "fr": "Le tableau reste sur le mur de la classe. Quel appareil peut aller dehors?"}
+        }
+      ],
+      "success": {"en": "Yes! A tablet is light, it runs on a battery and it has a camera. It is great for a walk.", "fr": "Oui! Une tablette est légère, elle fonctionne avec une pile et elle a une caméra. C’est parfait pour une promenade."},
+      "flag": "d3_compare_done",
+      "teacherNote": {"en": "Ask: which device do we use in class for which job?", "fr": "Demandez : en classe, quel appareil utilisons-nous pour quelle tâche?"}
+    },
+    {
+      "id": "d3_compare_c3",
+      "family": "d3_compare",
+      "tiers": ["E3"],
+      "element": "3a",
+      "type": "match",
+      "application": {"en": "Describe the differences between various digital devices and their features.", "fr": "Nommer des différences entre divers outils numériques et leurs caractéristiques."},
+      "prompt": {"en": "Felix's class uses five kinds of devices. Match each device with the job it does best, and think about why.", "fr": "La classe de Félix utilise cinq sortes d’appareils. Associe chaque appareil à la tâche qu’il fait le mieux, et pense au pourquoi."},
+      "leftTitle": {"en": "Device", "fr": "Appareil"},
+      "rightTitle": {"en": "Best job", "fr": "Meilleure tâche"},
+      "pairs": [
+        {
+          "id": "laptop",
+          "left": {"icon": "laptop", "text": {"en": "Laptop", "fr": "Ordinateur portable"}},
+          "right": {"text": {"en": "Typing a long report with a real keyboard, anywhere in the school", "fr": "Taper un long rapport avec un vrai clavier, partout dans l’école"}},
+          "hint": {"en": "You need a keyboard for long typing. Which device folds up and has one built in?", "fr": "Pour taper longtemps, il faut un clavier. Quel appareil se replie et en a un intégré?"}
+        },
+        {
+          "id": "tablet",
+          "left": {"icon": "tablet", "text": {"en": "Tablet", "fr": "Tablette"}},
+          "right": {"text": {"en": "Taking photos and videos on a field trip", "fr": "Prendre des photos et des vidéos pendant une sortie"}},
+          "hint": {"en": "A field trip requires something portable. Which device is light and has a camera?", "fr": "Une sortie demande un appareil portable. Lequel est léger et possède une caméra?"}
+        },
+        {
+          "id": "desktop",
+          "left": {"icon": "desktop", "text": {"en": "Desktop computer", "fr": "Ordinateur de bureau"}},
+          "right": {"text": {"en": "Working at the same desk all day, plugged into the wall", "fr": "Travailler au même bureau toute la journée, branché au mur"}},
+          "hint": {"en": "Some computers never travel. Which device has separate parts and stays plugged in at one desk?", "fr": "Certains ordinateurs ne voyagent jamais. Lequel a des pièces séparées et reste branché à un bureau?"}
+        },
+        {
+          "id": "board",
+          "left": {"icon": "whiteboard", "text": {"en": "Interactive whiteboard", "fr": "Tableau numérique interactif"}},
+          "right": {"text": {"en": "Showing a lesson that the whole class can see and touch", "fr": "Présenter une leçon que toute la classe peut voir et toucher"}},
+          "hint": {"en": "The entire class needs to see it. Which device is big enough for everybody at once?", "fr": "Toute la classe doit le voir. Quel appareil est assez grand pour tout le monde à la fois?"}
+        },
+        {
+          "id": "doccam",
+          "left": {"icon": "camera", "text": {"en": "Document camera", "fr": "Caméra de document"}},
+          "right": {"text": {"en": "Showing a page from a book on the big screen", "fr": "Montrer la page d’un livre sur le grand écran"}},
+          "hint": {"en": "Paper pages can't appear on a screen by themselves. Which device films what's underneath it?", "fr": "Une page de papier n’apparaît pas seule à l’écran. Quel appareil filme ce qui est en dessous?"}
+        }
+      ],
+      "success": {"en": "Exactly! Each device has different features, so the best choice depends on the job, the place and who needs to see the screen.", "fr": "Exactement! Chaque appareil a des caractéristiques différentes, alors le meilleur choix dépend de la tâche, de l’endroit et de qui doit voir l’écran."},
+      "flag": "d3_compare_done",
+      "teacherNote": {"en": "Ask: which device would you choose for a field trip, a long report or a class presentation, and why?", "fr": "Demandez : quel appareil choisiriez-vous pour une sortie, un long rapport ou une présentation en classe, et pourquoi?"}
+    },
+    {
+      "id": "d3_mute_c2",
+      "family": "d3_mute",
+      "tiers": ["E2"],
+      "element": "3a",
+      "type": "settings",
+      "application": {"en": "Adjust simple hardware settings, such as the speaker volume.", "fr": "Ajuster des réglages matériels simples, comme régler le volume du haut-parleur."},
+      "prompt": {"en": "This speaker is SO loud! Use the glove to turn the sound off. Keep the lights bright!", "fr": "Ce haut-parleur est TELLEMENT fort! Utilise le gant pour couper le son. Garde les lumières claires!"},
+      "device": "tablet",
+      "screen": {"en": "♪ BOOM BOOM BOOM ♪", "fr": "♪ BOUM BOUM BOUM ♪"},
+      "controls": [
+        {
+          "id": "sound",
+          "kind": "volume",
+          "icon": "speaker",
+          "label": {"en": "Sound", "fr": "Son"},
+          "options": [
+            {
+              "id": "loud",
+              "value": "high",
+              "text": {"en": "Loud", "fr": "Fort"},
+              "start": true,
+              "hint": {"en": "It's still much too loud! Which choice turns the sound off?", "fr": "C’est encore beaucoup trop fort! Quel choix coupe le son?"}
+            },
+            {
+              "id": "quiet",
+              "value": "low",
+              "text": {"en": "Quiet", "fr": "Doux"},
+              "hint": {"en": "That's softer, but Felix wants the sound off. Which choice is Mute?", "fr": "C’est plus doux, mais Félix veut couper le son. Quel choix est la sourdine?"}
+            },
+            {"id": "mute", "value": "mute", "icon": "mute", "text": {"en": "Mute", "fr": "Sourdine"}, "correct": true}
+          ]
+        },
+        {
+          "id": "light",
+          "kind": "brightness",
+          "icon": "sun",
+          "label": {"en": "Light", "fr": "Lumière"},
+          "options": [
+            {"id": "bright", "value": "high", "text": {"en": "Bright", "fr": "Clair"}, "start": true, "correct": true},
+            {
+              "id": "dark",
+              "value": "low",
+              "text": {"en": "Dark", "fr": "Sombre"},
+              "hint": {"en": "Now it's too dark, because the sun switch is for light, not sound!", "fr": "Maintenant, il fait trop noir, parce que le soleil sert à la lumière, pas au son!"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Shh! Mute turns the sound off. Now the speaker icon has a line through it.", "fr": "Chut! La sourdine coupe le son. Maintenant, l’icône du haut-parleur est barrée."},
+      "flag": "d3_mute_done",
+      "teacherNote": {"en": "Ask: where are the mute button and the volume buttons on our class devices?", "fr": "Demandez : où sont le bouton de sourdine et les boutons du volume sur nos appareils de classe?"}
+    },
+    {
+      "id": "d3_mute_c3",
+      "family": "d3_mute",
+      "tiers": ["E3"],
+      "element": "3a",
+      "type": "settings",
+      "application": {"en": "Adjust simple hardware settings, such as the speaker volume.", "fr": "Ajuster des réglages matériels simples, comme régler le volume du haut-parleur."},
+      "prompt": {"en": "Felix still needs to hear his video tutorial, but the music is far too loud and his screen is too dim. Adjust the settings.", "fr": "Félix doit encore entendre son tutoriel vidéo, mais la musique est beaucoup trop forte et son écran est trop sombre. Ajuste les réglages."},
+      "device": "laptop",
+      "screen": {"en": "Video tutorial: How to fix a squeaky robot", "fr": "Tutoriel vidéo : réparer un robot qui grince"},
+      "controls": [
+        {
+          "id": "volume",
+          "kind": "volume",
+          "icon": "speaker",
+          "label": {"en": "Volume", "fr": "Volume"},
+          "options": [
+            {
+              "id": "max",
+              "value": "high",
+              "text": {"en": "Maximum", "fr": "Maximum"},
+              "start": true,
+              "hint": {"en": "Maximum is what's bothering everyone. Which level lets Felix hear without the noise?", "fr": "Le maximum dérange tout le monde. Quel niveau permet à Félix d’entendre sans le bruit?"}
+            },
+            {"id": "mid", "value": "mid", "text": {"en": "Medium", "fr": "Moyen"}, "correct": true},
+            {
+              "id": "mute",
+              "value": "mute",
+              "text": {"en": "Mute", "fr": "Sourdine"},
+              "hint": {"en": "Muting removes every sound. Can Felix still hear his tutorial that way?", "fr": "La sourdine enlève tous les sons. Félix peut-il encore entendre son tutoriel?"}
+            }
+          ]
+        },
+        {
+          "id": "brightness",
+          "kind": "brightness",
+          "icon": "sun",
+          "label": {"en": "Brightness", "fr": "Luminosité"},
+          "options": [
+            {
+              "id": "low",
+              "value": "low",
+              "text": {"en": "Low", "fr": "Basse"},
+              "start": true,
+              "hint": {"en": "A dim screen is difficult to see. Can Felix follow the tutorial like this?", "fr": "Un écran sombre est difficile à voir. Félix peut-il suivre le tutoriel comme ça?"}
+            },
+            {"id": "high", "value": "high", "text": {"en": "High", "fr": "Haute"}, "correct": true}
+          ]
+        },
+        {
+          "id": "wifi",
+          "kind": "wifi",
+          "icon": "wifi",
+          "label": {"en": "Wi-Fi", "fr": "Wi-Fi"},
+          "options": [
+            {"id": "on", "text": {"en": "On", "fr": "Activé"}, "start": true, "correct": true},
+            {
+              "id": "off",
+              "text": {"en": "Off", "fr": "Désactivé"},
+              "hint": {"en": "The tutorial streams from the internet. What happens to it without Wi-Fi?", "fr": "Le tutoriel joue à partir d’Internet. Qu’arrive-t-il sans Wi-Fi?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Well done! A medium volume lets Felix hear without bothering anyone, a bright screen is easy to read, and Wi-Fi keeps the video playing.", "fr": "Bien joué! Un volume moyen permet à Félix d’entendre sans déranger, un écran clair se lit bien, et le Wi-Fi garde la vidéo en marche."},
+      "flag": "d3_mute_done",
+      "teacherNote": {"en": "Ask: when is mute the right choice, and when is a lower volume better?", "fr": "Demandez : quand la sourdine est-elle le bon choix, et quand un volume plus bas est-il préférable?"}
+    },
+    {
+      "id": "d3_parts_c2",
+      "family": "d3_parts",
+      "tiers": ["E2"],
+      "element": "3a",
+      "type": "sort",
+      "application": {"en": "Identify the external components of a digital device, such as the screen, mouse and keyboard.", "fr": "Identifier les périphériques d’un outil numérique, tels que l’écran, la souris et le clavier."},
+      "prompt": {"en": "The laptop's labels fell off! Some parts take in what you do. Some parts show or play things for you. Sort them.", "fr": "Les étiquettes du portable sont tombées! Certaines pièces reçoivent ce que tu fais. D’autres te montrent ou te font entendre des choses. Classe-les."},
+      "bins": [
+        {"id": "in", "icon": "keyboard", "text": {"en": "Takes in what you do", "fr": "Reçoit ce que tu fais"}},
+        {"id": "out", "icon": "screen", "text": {"en": "Shows or plays for you", "fr": "Te montre ou te fait entendre"}}
+      ],
+      "items": [
+        {
+          "id": "keyboard",
+          "icon": "keyboard",
+          "text": {"en": "Keyboard", "fr": "Clavier"},
+          "bin": "in",
+          "hint": {"en": "You type on the keyboard. Does it take in your letters, or show them?", "fr": "Tu tapes sur le clavier. Est-ce qu’il reçoit tes lettres, ou il les montre?"}
+        },
+        {
+          "id": "mic",
+          "icon": "mic",
+          "text": {"en": "Microphone", "fr": "Micro"},
+          "bin": "in",
+          "hint": {"en": "A microphone listens to your voice. Does it take in or play?", "fr": "Un micro écoute ta voix. Est-ce qu’il reçoit, ou il fait entendre?"}
+        },
+        {
+          "id": "camera",
+          "icon": "camera",
+          "text": {"en": "Camera", "fr": "Caméra"},
+          "bin": "in",
+          "hint": {"en": "The camera sees you and takes your picture. Does it take in or show?", "fr": "La caméra te voit et prend ta photo. Est-ce qu’elle reçoit, ou elle montre?"}
+        },
+        {
+          "id": "mouse",
+          "icon": "mouse",
+          "text": {"en": "Mouse", "fr": "Souris"},
+          "bin": "in",
+          "hint": {"en": "You move and click the mouse. Does it take in what your hand does?", "fr": "Tu bouges la souris et tu cliques. Est-ce qu’elle reçoit ce que fait ta main?"}
+        },
+        {
+          "id": "screen",
+          "icon": "screen",
+          "text": {"en": "Screen", "fr": "Écran"},
+          "bin": "out",
+          "hint": {"en": "You look at the screen to see words and pictures. Does it take in or show?", "fr": "Tu regardes l’écran pour voir des mots et des images. Est-ce qu’il reçoit, ou il montre?"}
+        },
+        {
+          "id": "speaker",
+          "icon": "speaker",
+          "text": {"en": "Speaker", "fr": "Haut-parleur"},
+          "bin": "out",
+          "hint": {"en": "Music comes out of the speaker. Does it take in or play?", "fr": "La musique sort du haut-parleur. Est-ce qu’il reçoit, ou il fait entendre?"}
+        }
+      ],
+      "success": {"en": "Great! Now every part has its label, and you know what each one does.", "fr": "Super! Maintenant, chaque pièce a son étiquette, et tu sais à quoi elle sert."},
+      "flag": "d3_parts_done",
+      "teacherNote": {"en": "Ask: can you point to the camera, the microphone and the screen on our devices? What does each one do?", "fr": "Demandez : pouvez-vous montrer la caméra, le micro et l’écran de nos appareils? À quoi sert chacun?"}
+    },
+    {
+      "id": "d3_parts_c3",
+      "family": "d3_parts",
+      "tiers": ["E3"],
+      "element": "3a",
+      "type": "sort",
+      "application": {"en": "Identify the external components of a digital device, such as the screen, mouse and keyboard.", "fr": "Identifier les périphériques d’un outil numérique, tels que l’écran, la souris et le clavier."},
+      "prompt": {"en": "Felix's laptop lost the labels on its parts and ports. Classify each one according to its role.", "fr": "Le portable de Félix a perdu les étiquettes de ses pièces et de ses ports. Classe chacun selon son rôle."},
+      "bins": [
+        {"id": "in", "icon": "keyboard", "text": {"en": "Input: takes information in", "fr": "Entrée : reçoit l’information"}},
+        {"id": "out", "icon": "screen", "text": {"en": "Output: gives information out", "fr": "Sortie : renvoie l’information"}},
+        {"id": "port", "icon": "plug", "text": {"en": "Port: connects other things", "fr": "Port : branche d’autres choses"}}
+      ],
+      "items": [
+        {
+          "id": "trackpad",
+          "icon": "touchpad",
+          "text": {"en": "Trackpad", "fr": "Pavé tactile"},
+          "bin": "in",
+          "hint": {"en": "Your finger moves on the trackpad to point and click. Which way does that information travel?", "fr": "Ton doigt bouge sur le pavé tactile pour pointer et cliquer. Dans quel sens voyage cette information?"}
+        },
+        {
+          "id": "webcam",
+          "icon": "camera",
+          "text": {"en": "Webcam", "fr": "Webcam"},
+          "bin": "in",
+          "hint": {"en": "During a video call, the webcam captures your face. Is it receiving information or giving it?", "fr": "Pendant un appel vidéo, la webcam capte ton visage. Reçoit-elle l’information, ou la renvoie-t-elle?"}
+        },
+        {
+          "id": "screen",
+          "icon": "screen",
+          "text": {"en": "Screen", "fr": "Écran"},
+          "bin": "out",
+          "hint": {"en": "The screen displays your work. Does it collect information, or show it to you?", "fr": "L’écran affiche ton travail. Recueille-t-il l’information, ou te la montre-t-il?"}
+        },
+        {
+          "id": "headphones",
+          "icon": "headphones",
+          "text": {"en": "Headphones", "fr": "Écouteurs"},
+          "bin": "out",
+          "hint": {"en": "Headphones let you hear sound. Does the information come in or go out?", "fr": "Les écouteurs te font entendre le son. L’information entre-t-elle, ou sort-elle?"}
+        },
+        {
+          "id": "hdmi",
+          "icon": "hdmi",
+          "text": {"en": "HDMI port", "fr": "Port HDMI"},
+          "bin": "port",
+          "hint": {"en": "This is a hole where a cable plugs in, so you can show your screen on a projector. What kind of part is it?", "fr": "C’est un trou où on branche un câble pour afficher ton écran sur un projecteur. Quelle sorte de pièce est-ce?"}
+        },
+        {
+          "id": "usb",
+          "icon": "usb",
+          "text": {"en": "USB port", "fr": "Port USB"},
+          "bin": "port",
+          "hint": {"en": "You plug a mouse or a charger into this opening. What kind of part is it?", "fr": "Tu branches une souris ou un chargeur dans cette ouverture. Quelle sorte de pièce est-ce?"}
+        }
+      ],
+      "success": {"en": "Exactly! Input parts take in information, output parts give it back, and ports connect other things. Now you can plug in the right cable the first time.", "fr": "Exactement! Les pièces d’entrée reçoivent l’information, les pièces de sortie la renvoient, et les ports branchent d’autres choses. Maintenant, tu peux brancher le bon câble du premier coup."},
+      "flag": "d3_parts_done",
+      "teacherNote": {"en": "Ask: which ports does your device have, and what would you plug into each one?", "fr": "Demandez : quels ports votre appareil a-t-il, et que brancheriez-vous dans chacun?"}
+    },
+    {
+      "id": "d3_icons_c2",
+      "family": "d3_icons",
+      "tiers": ["E2"],
+      "element": "3b",
+      "type": "match",
+      "application": {"en": "Recognize the icons associated with digital tools and their various functions.", "fr": "Reconnaître les icônes associées à des outils numériques et à leurs différentes fonctions."},
+      "prompt": {"en": "The names fell off Amara's icons! Match each icon with what it does.", "fr": "Les noms des icônes d’Amara sont tombés! Associe chaque icône à ce qu’elle fait."},
+      "leftTitle": {"en": "Icon", "fr": "Icône"},
+      "rightTitle": {"en": "What it does", "fr": "Ce qu’elle fait"},
+      "pairs": [
+        {
+          "id": "trash",
+          "left": {"icon": "trash", "text": {"en": "Trash can", "fr": "Poubelle"}},
+          "right": {"text": {"en": "Deletes things you do not need", "fr": "Efface ce dont tu n’as pas besoin"}},
+          "hint": {"en": "We put garbage in a trash can. What does it do to a file?", "fr": "On met les déchets dans la poubelle. Qu’est-ce qu’elle fait à un fichier?"}
+        },
+        {
+          "id": "folder",
+          "left": {"icon": "folder", "text": {"en": "Folder", "fr": "Dossier"}},
+          "right": {"text": {"en": "Keeps your files together", "fr": "Garde tes fichiers ensemble"}},
+          "hint": {"en": "A folder holds papers. What does a folder hold on a computer?", "fr": "Un dossier garde des feuilles. Qu’est-ce qu’un dossier garde dans un ordinateur?"}
+        },
+        {
+          "id": "search",
+          "left": {"icon": "search", "text": {"en": "Magnifying glass", "fr": "Loupe"}},
+          "right": {"text": {"en": "Looks for something", "fr": "Cherche quelque chose"}},
+          "hint": {"en": "You use a magnifying glass to look closely. Which job is about looking for things?", "fr": "On regarde de près avec une loupe. Quel rôle parle de chercher?"}
+        },
+        {
+          "id": "gear",
+          "left": {"icon": "gear", "text": {"en": "Gear", "fr": "Engrenage"}},
+          "right": {"text": {"en": "Opens the settings", "fr": "Ouvre les réglages"}},
+          "hint": {"en": "A gear is part of a machine. Which job is about changing how things work?", "fr": "Un engrenage fait partie d’une machine. Quel rôle parle de changer comment les choses fonctionnent?"}
+        }
+      ],
+      "success": {"en": "Yes! Icons are little pictures, and each one shows what a button does.", "fr": "Oui! Les icônes sont de petites images, et chacune montre à quoi sert un bouton."},
+      "flag": "d3_icons_done",
+      "teacherNote": {"en": "Ask: which icons do you see on our class devices, and what do they do?", "fr": "Demandez : quelles icônes voyez-vous sur nos appareils de classe, et à quoi servent-elles?"}
+    },
+    {
+      "id": "d3_icons_c3",
+      "family": "d3_icons",
+      "tiers": ["E3"],
+      "element": "3b",
+      "type": "match",
+      "application": {"en": "Recognize the icons associated with digital tools and their various functions.", "fr": "Reconnaître les icônes associées à des outils numériques et à leurs différentes fonctions."},
+      "prompt": {"en": "Visitors keep pressing the wrong buttons. Match each system icon with its meaning, so Amara can label the frames again.", "fr": "Les visiteurs appuient sur les mauvais boutons. Associe chaque icône du système à son sens, pour qu’Amara réétiquette les cadres."},
+      "leftTitle": {"en": "Icon", "fr": "Icône"},
+      "rightTitle": {"en": "Meaning", "fr": "Sens"},
+      "pairs": [
+        {
+          "id": "power",
+          "left": {"icon": "power", "text": {"en": "Circle with a line on top", "fr": "Cercle avec une ligne en haut"}},
+          "right": {"text": {"en": "Turns the device on or off", "fr": "Allume ou éteint l’appareil"}},
+          "hint": {"en": "Nothing works while a device is off. Which button do you press before anything else?", "fr": "Rien ne fonctionne quand un appareil est éteint. Sur quel bouton appuies-tu avant tout?"}
+        },
+        {
+          "id": "download",
+          "left": {"icon": "download", "text": {"en": "Arrow pointing down", "fr": "Flèche vers le bas"}},
+          "right": {"text": {"en": "Copies a file from the internet onto your device", "fr": "Copie un fichier d’Internet vers ton appareil"}},
+          "hint": {"en": "When a file comes down from the internet to your device, which way does it travel?", "fr": "Quand un fichier descend d’Internet vers ton appareil, dans quelle direction voyage-t-il?"}
+        },
+        {
+          "id": "upload",
+          "left": {"icon": "upload", "text": {"en": "Arrow pointing up", "fr": "Flèche vers le haut"}},
+          "right": {"text": {"en": "Sends a file from your device to the internet", "fr": "Envoie un fichier de ton appareil vers Internet"}},
+          "hint": {"en": "Handing in work online sends a file away from you. Which direction does it travel?", "fr": "Remettre un travail en ligne envoie un fichier loin de toi. Dans quelle direction voyage-t-il?"}
+        },
+        {
+          "id": "reload",
+          "left": {"icon": "reload", "text": {"en": "Arrow going in a circle", "fr": "Flèche qui tourne en rond"}},
+          "right": {"text": {"en": "Loads the same page again", "fr": "Charge de nouveau la même page"}},
+          "hint": {"en": "A circle has no end, so it brings you back. Which icon starts the page over?", "fr": "Un cercle n’a pas de fin, alors il te ramène au début. Quelle icône recharge la page?"}
+        },
+        {
+          "id": "battery",
+          "left": {"icon": "battery", "text": {"en": "Battery with a lightning bolt", "fr": "Pile avec un éclair"}},
+          "right": {"text": {"en": "The device is charging", "fr": "L’appareil se recharge"}},
+          "hint": {"en": "A lightning bolt usually means electricity. What is it telling you about the battery?", "fr": "Un éclair représente souvent l’électricité. Que te dit-il au sujet de la pile?"}
+        }
+      ],
+      "success": {"en": "Perfect! System icons look almost the same on every device, so once you know them, you can find your way on any computer.", "fr": "Parfait! Les icônes du système se ressemblent sur presque tous les appareils, alors une fois que tu les connais, tu t’y retrouves partout."},
+      "flag": "d3_icons_done",
+      "teacherNote": {"en": "Ask: which system icons look the same on our tablets and our laptops?", "fr": "Demandez : quelles icônes du système se ressemblent sur nos tablettes et nos portables?"}
+    },
+    {
+      "id": "d3_zoom_c2",
+      "family": "d3_zoom",
+      "tiers": ["E2"],
+      "element": "3b",
+      "type": "settings",
+      "application": {"en": "Recognize simple commands that make it easier to use digital tools.", "fr": "Reconnaître l’existence de commandes simples facilitant l’utilisation des outils numériques."},
+      "prompt": {"en": "The words on the plaque are too tiny. Use the glove to make them bigger!", "fr": "Les mots sur la plaque sont trop petits. Utilise le gant pour les grossir!"},
+      "device": "tablet",
+      "screen": {"en": "Welcome to the gallery! Big words are easy to read.", "fr": "Bienvenue à la galerie! Les gros mots se lisent bien."},
+      "controls": [
+        {
+          "id": "zoom",
+          "kind": "zoom",
+          "icon": "zoom",
+          "label": {"en": "Zoom", "fr": "Zoom"},
+          "options": [
+            {
+              "id": "small",
+              "value": "normal",
+              "text": {"en": "Small", "fr": "Petit"},
+              "start": true,
+              "hint": {"en": "The words are still tiny. Which choice makes them bigger?", "fr": "Les mots sont encore minuscules. Quel choix les rend plus gros?"}
+            },
+            {"id": "big", "value": "big", "text": {"en": "Big", "fr": "Gros"}, "correct": true}
+          ]
+        },
+        {
+          "id": "sound",
+          "kind": "volume",
+          "icon": "speaker",
+          "label": {"en": "Sound", "fr": "Son"},
+          "options": [
+            {"id": "on", "value": "mid", "text": {"en": "On", "fr": "Activé"}, "start": true, "correct": true},
+            {
+              "id": "mute",
+              "value": "mute",
+              "text": {"en": "Mute", "fr": "Sourdine"},
+              "hint": {"en": "Mute turns the sound off. Does it make the words bigger?", "fr": "La sourdine coupe le son. Est-ce qu’elle grossit les mots?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Now you can read it! Zoom makes words and pictures bigger on the screen.", "fr": "Maintenant, tu peux la lire! Le zoom grossit les mots et les images à l’écran."},
+      "flag": "d3_zoom_done",
+      "teacherNote": {"en": "Ask: how can we make the words bigger on our class devices?", "fr": "Demandez : comment pouvons-nous grossir les mots sur nos appareils de classe?"}
+    },
+    {
+      "id": "d3_zoom_c3",
+      "family": "d3_zoom",
+      "tiers": ["E3"],
+      "element": "3b",
+      "type": "sequence",
+      "application": {"en": "Recognize simple commands that make it easier to use digital tools.", "fr": "Reconnaître l’existence de commandes simples facilitant l’utilisation des outils numériques."},
+      "prompt": {"en": "The plaque's words are tiny. Amara wants to copy them into her notes with keyboard shortcuts. Put her steps in order.", "fr": "Les mots de la plaque sont minuscules. Amara veut les copier dans ses notes avec des raccourcis clavier. Place ses étapes dans l’ordre."},
+      "steps": [
+        {
+          "id": "zoom",
+          "text": {"en": "Press Ctrl and + to zoom in, so the tiny words are readable.", "fr": "Appuie sur Ctrl et + pour zoomer, afin de pouvoir lire les petits mots."},
+          "hint": {"en": "You can't copy words you can't read. What makes them bigger first?", "fr": "Tu ne peux pas copier des mots que tu ne peux pas lire. Qu’est-ce qui les grossit d’abord?"}
+        },
+        {
+          "id": "select",
+          "text": {"en": "Select the words you need.", "fr": "Sélectionne les mots dont tu as besoin."},
+          "hint": {"en": "The computer needs to know which words you mean. What do you do before copying?", "fr": "L’ordinateur doit savoir de quels mots tu parles. Que fais-tu avant de copier?"}
+        },
+        {
+          "id": "copy",
+          "text": {"en": "Press Ctrl and C to copy them.", "fr": "Appuie sur Ctrl et C pour les copier."},
+          "hint": {"en": "The words are selected. Which shortcut keeps a copy of them?", "fr": "Les mots sont sélectionnés. Quel raccourci en garde une copie?"}
+        },
+        {
+          "id": "paste",
+          "text": {"en": "Click in your notes, then press Ctrl and V to paste.", "fr": "Clique dans tes notes, puis appuie sur Ctrl et V pour coller."},
+          "hint": {"en": "You have a copy. Where do the words go next, and which shortcut puts them there?", "fr": "Tu as une copie. Où vont les mots ensuite, et quel raccourci les y met?"}
+        },
+        {
+          "id": "save",
+          "text": {"en": "Press Ctrl and S to save your notes.", "fr": "Appuie sur Ctrl et S pour enregistrer tes notes."},
+          "hint": {"en": "This is the last step. It protects your notes from disappearing.", "fr": "C’est la dernière étape. Elle empêche tes notes de disparaître."}
+        }
+      ],
+      "success": {"en": "Exactly! Shortcuts are simple commands that save time. On an iPad keyboard or a Mac, use the Command key instead of Ctrl.", "fr": "Exactement! Les raccourcis sont de simples commandes qui font gagner du temps. Sur un clavier d’iPad ou un Mac, utilise la touche Commande au lieu de Ctrl."},
+      "flag": "d3_zoom_done",
+      "teacherNote": {"en": "Ask: which keyboard shortcuts do you already use, and which one would save you the most time?", "fr": "Demandez : quels raccourcis clavier utilisez-vous déjà, et lequel vous ferait gagner le plus de temps?"}
+    },
+    {
+      "id": "d3_browser_c2",
+      "family": "d3_browser",
+      "tiers": ["E2"],
+      "element": "3b",
+      "type": "choice",
+      "application": {"en": "Navigate a digital environment using visual elements such as icons, menus or windows.", "fr": "Naviguer dans un environnement numérique à l’aide d’éléments visuels comme des icônes, des menus ou des fenêtres."},
+      "prompt": {"en": "Amara clicked a link by mistake. She wants to go back to her page. Which button should she press?", "fr": "Amara a cliqué sur un lien par erreur. Elle veut revenir à sa page. Sur quel bouton devrait-elle appuyer?"},
+      "options": [
+        {"id": "back", "icon": "back", "text": {"en": "The back arrow", "fr": "La flèche de retour"}, "correct": true},
+        {
+          "id": "reload",
+          "icon": "reload",
+          "text": {"en": "The arrow going in a circle", "fr": "La flèche qui tourne en rond"},
+          "hint": {"en": "That arrow loads the same page again. Which arrow points back?", "fr": "Cette flèche charge la même page de nouveau. Quelle flèche pointe vers l’arrière?"}
+        },
+        {
+          "id": "close",
+          "icon": "trash",
+          "text": {"en": "The X", "fr": "Le X"},
+          "hint": {"en": "The X closes the whole window! Which arrow points backward?", "fr": "Le X ferme toute la fenêtre! Quelle flèche pointe vers l’arrière?"}
+        }
+      ],
+      "success": {"en": "Yes! The back arrow takes you to the page you were on before.", "fr": "Oui! La flèche de retour te ramène à la page d’avant."},
+      "flag": "d3_browser_done",
+      "teacherNote": {"en": "Ask: what do the arrows at the top of our web browser do?", "fr": "Demandez : à quoi servent les flèches en haut de notre navigateur Web?"}
+    },
+    {
+      "id": "d3_browser_c3",
+      "family": "d3_browser",
+      "tiers": ["E3"],
+      "element": "3b",
+      "type": "predict",
+      "application": {"en": "Navigate a digital environment using visual elements such as icons, menus or windows.", "fr": "Naviguer dans un environnement numérique à l’aide d’éléments visuels comme des icônes, des menus ou des fenêtres."},
+      "prompt": {"en": "Amara is doing research in the gallery's big browser. Follow her clicks, then predict which page she sees.", "fr": "Amara fait une recherche dans le grand navigateur de la galerie. Suis ses clics, puis prédis quelle page elle voit."},
+      "scene": [
+        {
+          "icon": "globe",
+          "text": {"en": "Amara opens a page about owls. Then she clicks a link to a page about owl eggs.", "fr": "Amara ouvre une page sur les hiboux. Puis, elle clique sur un lien vers la page des œufs de hibou."}
+        },
+        {
+          "icon": "post",
+          "text": {"en": "On the egg page, she clicks another link, to a page about baby owls.", "fr": "Sur la page des œufs, elle clique sur un autre lien, vers une page sur les bébés hiboux."}
+        },
+        {"icon": "back", "text": {"en": "She presses Back two times. Afterwards, she presses Forward one time.", "fr": "Elle appuie deux fois sur Retour. Ensuite, elle appuie une fois sur Avancer."}}
+      ],
+      "question": {"en": "Which page is displayed on Amara's screen now?", "fr": "Quelle page est affichée à l’écran d’Amara maintenant?"},
+      "options": [
+        {"id": "eggs", "icon": "forward", "text": {"en": "The page about owl eggs", "fr": "La page sur les œufs de hibou"}, "correct": true},
+        {
+          "id": "owls",
+          "icon": "back",
+          "text": {"en": "The page about owls", "fr": "La page sur les hiboux"},
+          "hint": {"en": "Back two times brings her to the owl page. What does Forward do after that?", "fr": "Deux fois Retour la ramènent à la page des hiboux. Que fait Avancer ensuite?"}
+        },
+        {
+          "id": "babies",
+          "icon": "reload",
+          "text": {"en": "The page about baby owls", "fr": "La page sur les bébés hiboux"},
+          "hint": {"en": "Forward moves only one page ahead. Count the steps again from the owl page.", "fr": "Avancer n’avance que d’une page. Recompte les pas à partir de la page des hiboux."}
+        },
+        {
+          "id": "blank",
+          "icon": "file",
+          "text": {"en": "A new empty tab", "fr": "Un nouvel onglet vide"},
+          "hint": {"en": "Back and Forward move between pages you visited. Do they open a new tab?", "fr": "Retour et Avancer passent d’une page visitée à l’autre. Ouvrent-ils un nouvel onglet?"}
+        }
+      ],
+      "success": {"en": "Exactly! Back goes one page behind, and Forward goes one page ahead. To keep a page while you open another one, use a new tab.", "fr": "Exactement! Retour recule d’une page, et Avancer avance d’une page. Pour garder une page pendant que tu en ouvres une autre, utilise un nouvel onglet."},
+      "flag": "d3_browser_done",
+      "teacherNote": {"en": "Ask: when do you open a new tab, and why close the tabs you no longer need?", "fr": "Demandez : quand ouvrez-vous un nouvel onglet, et pourquoi fermer les onglets inutiles?"}
+    },
+    {
+      "id": "d3_signin_c2",
+      "family": "d3_signin",
+      "tiers": ["E2"],
+      "element": "3b",
+      "type": "sequence",
+      "application": {"en": "Access tools in their digital environment using their school account.", "fr": "Accéder aux outils de son environnement numérique avec son compte scolaire."},
+      "prompt": {"en": "Sol wants to use the class tablet. Put the steps in order. Tap a step to add it.", "fr": "Sol veut utiliser la tablette de la classe. Place les étapes dans l’ordre. Touche une étape pour l’ajouter."},
+      "steps": [
+        {
+          "id": "signin",
+          "text": {"en": "Sign in with your school account.", "fr": "Connecte-toi avec ton compte scolaire."},
+          "hint": {"en": "You need your account first. What comes before everything else?", "fr": "Il te faut ton compte d’abord. Qu’est-ce qui vient avant tout le reste?"}
+        },
+        {
+          "id": "open",
+          "text": {"en": "Open the app you need.", "fr": "Ouvre l’application dont tu as besoin."},
+          "hint": {"en": "After you sign in, what do you open?", "fr": "Après la connexion, qu’est-ce que tu ouvres?"}
+        },
+        {
+          "id": "work",
+          "text": {"en": "Do your work and save it.", "fr": "Fais ton travail et enregistre-le."},
+          "hint": {"en": "The app is open. Now what do you do in it?", "fr": "L’application est ouverte. Maintenant, que fais-tu dedans?"}
+        },
+        {
+          "id": "signout",
+          "text": {"en": "Sign out when you are done.", "fr": "Déconnecte-toi quand tu as fini."},
+          "hint": {"en": "This is the very last step, when you are all done.", "fr": "C’est la toute dernière étape, quand tu as fini."}
+        }
+      ],
+      "success": {"en": "Great! Sign in first, and sign out at the end. That way, nobody else opens your work.", "fr": "Super! Connecte-toi d’abord, et déconnecte-toi à la fin. Comme ça, personne d’autre n’ouvre ton travail."},
+      "flag": "d3_signin_done",
+      "teacherNote": {"en": "Ask: what are the steps to sign in and sign out on our class devices?", "fr": "Demandez : quelles sont les étapes pour se connecter et se déconnecter sur nos appareils de classe?"}
+    },
+    {
+      "id": "d3_signin_c3",
+      "family": "d3_signin",
+      "tiers": ["E3"],
+      "element": "3b",
+      "type": "choice",
+      "application": {"en": "Access tools in their digital environment using their school account.", "fr": "Accéder aux outils de son environnement numérique avec son compte scolaire."},
+      "prompt": {"en": "Sol is working on a project on a shared library laptop, signed in to the school account. The bell rings. What should Sol do before leaving?", "fr": "Sol travaille sur un projet avec un portable partagé de la bibliothèque, connecté au compte scolaire. La cloche sonne. Que doit faire Sol avant de partir?"},
+      "options": [
+        {
+          "id": "signout",
+          "icon": "lock",
+          "text": {"en": "Save the work, then sign out of the school account", "fr": "Enregistrer son travail, puis se déconnecter du compte scolaire"},
+          "correct": true
+        },
+        {
+          "id": "lid",
+          "icon": "laptop",
+          "text": {"en": "Just close the lid", "fr": "Seulement fermer l’écran"},
+          "hint": {"en": "With the lid closed, is Sol's account still open for the next person?", "fr": "L’écran fermé, le compte de Sol est-il encore ouvert pour la personne suivante?"}
+        },
+        {
+          "id": "wifi",
+          "icon": "nowifi",
+          "text": {"en": "Turn off the Wi-Fi so nobody can get in", "fr": "Couper le Wi-Fi pour que personne n’entre"},
+          "hint": {"en": "Without Wi-Fi, could the next student still open Sol's files on this laptop?", "fr": "Sans Wi-Fi, l’élève suivant pourrait-il quand même ouvrir les fichiers de Sol sur ce portable?"}
+        },
+        {
+          "id": "leave",
+          "icon": "person",
+          "text": {"en": "Leave it open so the next class can start faster", "fr": "Le laisser ouvert pour que la classe suivante commence plus vite"},
+          "hint": {"en": "An open account gives access to everything. What could somebody do with Sol's email and files?", "fr": "Un compte ouvert donne accès à tout. Que pourrait faire quelqu’un avec les courriels et les fichiers de Sol?"}
+        }
+      ],
+      "success": {"en": "Exactly! Signing out of a shared device protects your files, your email and your class work.", "fr": "Exactement! Se déconnecter d’un appareil partagé protège tes fichiers, tes courriels et tes travaux de classe."},
+      "flag": "d3_signin_done",
+      "teacherNote": {"en": "Ask: why does signing out matter more on a shared device than on your own?", "fr": "Demandez : pourquoi se déconnecter est-il plus important sur un appareil partagé que sur le sien?"}
+    },
+    {
+      "id": "d3_helpers_c2",
+      "family": "d3_helpers",
+      "tiers": ["E2"],
+      "element": "3b",
+      "type": "settings",
+      "application": {"en": "Use assistive features, such as text-to-speech or voice dictation, to support text comprehension or production.", "fr": "Utiliser des fonctions d’aide, par exemple la synthèse vocale ou la dictée vocale, pour soutenir sa compréhension ou sa production de textes."},
+      "prompt": {"en": "A Grade 1 visitor can't read the long sign yet. Set up the kiosk so it reads the sign out loud.", "fr": "Un visiteur de 1re année ne peut pas encore lire la longue affiche. Règle la borne pour qu’elle lise l’affiche à voix haute."},
+      "device": "tablet",
+      "screen": {"en": "Welcome to the Helper Wing! Please walk, do not run.", "fr": "Bienvenue dans l’aile de l’aide! Marche, ne cours pas."},
+      "controls": [
+        {
+          "id": "read",
+          "kind": "readAloud",
+          "icon": "speaker",
+          "label": {"en": "Read aloud", "fr": "Lire à voix haute"},
+          "options": [
+            {
+              "id": "off",
+              "text": {"en": "Off", "fr": "Désactivé"},
+              "start": true,
+              "hint": {"en": "Read aloud is still off. Turn it on so the kiosk can talk!", "fr": "La lecture à voix haute est encore désactivée. Active-la pour que la borne parle!"}
+            },
+            {"id": "on", "text": {"en": "On", "fr": "Activé"}, "correct": true}
+          ]
+        },
+        {
+          "id": "sound",
+          "kind": "volume",
+          "icon": "speaker",
+          "label": {"en": "Sound", "fr": "Son"},
+          "options": [
+            {
+              "id": "mute",
+              "value": "mute",
+              "text": {"en": "Mute", "fr": "Sourdine"},
+              "start": true,
+              "hint": {"en": "The sound is off! How can the visitor hear the kiosk?", "fr": "Le son est coupé! Comment le visiteur peut-il entendre la borne?"}
+            },
+            {"id": "on", "value": "mid", "text": {"en": "On", "fr": "Activé"}, "correct": true}
+          ]
+        },
+        {
+          "id": "dictate",
+          "kind": "dictation",
+          "icon": "mic",
+          "label": {"en": "Dictation", "fr": "Dictée"},
+          "options": [
+            {"id": "off", "text": {"en": "Off", "fr": "Désactivée"}, "start": true, "correct": true},
+            {
+              "id": "on",
+              "text": {"en": "On", "fr": "Activée"},
+              "hint": {"en": "Dictation writes what you say. The visitor wants to listen, not write.", "fr": "La dictée écrit ce que tu dis. Le visiteur veut écouter, pas écrire."}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Yes! Read aloud and the sound are on, so the kiosk reads the sign.", "fr": "Oui! La lecture à voix haute et le son sont activés, alors la borne lit l’affiche."},
+      "flag": "d3_helpers_done",
+      "teacherNote": {"en": "Ask: when could read aloud help you or a friend?", "fr": "Demandez : quand la lecture à voix haute pourrait-elle vous aider, vous ou un ami?"}
+    },
+    {
+      "id": "d3_helpers_c3",
+      "family": "d3_helpers",
+      "tiers": ["E3"],
+      "element": "3b",
+      "type": "settings",
+      "application": {"en": "Use assistive features, such as text-to-speech or voice dictation, to support text comprehension or production.", "fr": "Utiliser des fonctions d’aide, par exemple la synthèse vocale ou la dictée vocale, pour soutenir sa compréhension ou sa production de textes."},
+      "prompt": {"en": "Sol's cousin Leo is in Grade 2. Set up the kiosk so he can understand the long safety sign, without disturbing others in the wing.", "fr": "Leo, le cousin de Sol, est en 2e année. Règle la borne pour qu’il comprenne la longue affiche de sécurité, sans déranger les autres."},
+      "device": "tablet",
+      "screen": {"en": "Safety first: unplug a device by the plug, never by pulling the cable.", "fr": "La sécurité d’abord : débranche un appareil par la fiche, jamais en tirant le câble."},
+      "controls": [
+        {
+          "id": "read",
+          "kind": "readAloud",
+          "icon": "speaker",
+          "label": {"en": "Read aloud", "fr": "Lire à voix haute"},
+          "options": [
+            {
+              "id": "off",
+              "text": {"en": "Off", "fr": "Désactivé"},
+              "start": true,
+              "hint": {"en": "Leo can't read all these words yet. Which feature could read them to him?", "fr": "Leo ne peut pas encore lire tous ces mots. Quelle fonction pourrait les lui lire?"}
+            },
+            {"id": "on", "text": {"en": "On", "fr": "Activé"}, "correct": true}
+          ]
+        },
+        {
+          "id": "volume",
+          "kind": "volume",
+          "icon": "speaker",
+          "label": {"en": "Volume", "fr": "Volume"},
+          "options": [
+            {
+              "id": "mute",
+              "value": "mute",
+              "text": {"en": "Mute", "fr": "Sourdine"},
+              "start": true,
+              "hint": {"en": "Read aloud needs sound. With the volume muted, how will Leo hear the sign?", "fr": "La lecture à voix haute a besoin du son. Avec la sourdine, comment Leo entendra-t-il l’affiche?"}
+            },
+            {"id": "mid", "value": "mid", "text": {"en": "Medium", "fr": "Moyen"}, "correct": true},
+            {
+              "id": "max",
+              "value": "high",
+              "text": {"en": "Maximum", "fr": "Maximum"},
+              "hint": {"en": "Other people are working nearby. Would maximum volume disturb them?", "fr": "D’autres personnes travaillent tout près. Le volume maximal les dérangerait-il?"}
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "kind": "zoom",
+          "icon": "bigtext",
+          "label": {"en": "Text size", "fr": "Taille du texte"},
+          "options": [
+            {"id": "normal", "value": "normal", "text": {"en": "Normal", "fr": "Normale"}, "start": true, "correct": true},
+            {"id": "big", "value": "big", "text": {"en": "Bigger", "fr": "Plus grosse"}, "correct": true}
+          ]
+        },
+        {
+          "id": "dictate",
+          "kind": "dictation",
+          "icon": "mic",
+          "label": {"en": "Dictation", "fr": "Dictée"},
+          "options": [
+            {"id": "off", "text": {"en": "Off", "fr": "Désactivée"}, "start": true, "correct": true},
+            {
+              "id": "on",
+              "text": {"en": "On", "fr": "Activée"},
+              "hint": {"en": "Dictation turns speech into text. Does Leo need to write, or to listen?", "fr": "La dictée transforme la parole en texte. Leo doit-il écrire, ou écouter?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Perfect! Read aloud at a medium volume meets Leo's need, and bigger text can help him follow along with his eyes.", "fr": "Parfait! La lecture à voix haute à volume moyen répond au besoin de Leo, et un texte plus gros peut l’aider à suivre des yeux."},
+      "flag": "d3_helpers_done",
+      "teacherNote": {"en": "Ask: which assistive feature could help you, and in which subject?", "fr": "Demandez : quelle fonction d’aide pourrait vous aider, et dans quelle matière?"}
+    },
+    {
+      "id": "d3_ai_c2",
+      "family": "d3_ai",
+      "tiers": ["E2"],
+      "element": "3b",
+      "type": "sort",
+      "application": {"en": "Use various features of digital tools in a learning context.", "fr": "Utiliser différentes fonctionnalités des outils numériques dans un contexte d’apprentissage."},
+      "prompt": {"en": "Sol's tablet has lots of apps. Which ones use AI, and which ones just follow the same steps?", "fr": "La tablette de Sol a beaucoup d’applis. Lesquelles utilisent l’IA, et lesquelles suivent toujours les mêmes étapes?"},
+      "bins": [{"id": "ai", "icon": "ai", "text": {"en": "Uses AI", "fr": "Utilise l’IA"}}, {"id": "simple", "icon": "gear", "text": {"en": "Same steps", "fr": "Mêmes étapes"}}],
+      "items": [
+        {
+          "id": "voice",
+          "icon": "mic",
+          "text": {"en": "A helper that answers when you ask a question out loud", "fr": "Un assistant qui répond quand tu poses une question à voix haute"},
+          "bin": "ai",
+          "hint": {"en": "It understands your voice and finds an answer, so that's AI!", "fr": "Il comprend ta voix et trouve une réponse, alors c’est de l’IA!"}
+        },
+        {
+          "id": "guess",
+          "icon": "keyboard",
+          "text": {"en": "A keyboard that guesses your next word", "fr": "Un clavier qui devine ton prochain mot"},
+          "bin": "ai",
+          "hint": {"en": "Guessing what you will type next is a job for AI.", "fr": "Deviner ce que tu vas taper ensuite, c’est un travail pour l’IA."}
+        },
+        {
+          "id": "calc",
+          "icon": "number",
+          "text": {"en": "A calculator that adds numbers", "fr": "Une calculatrice qui additionne des nombres"},
+          "bin": "simple",
+          "hint": {"en": "A calculator always does the same steps, so it doesn't need AI!", "fr": "Une calculatrice fait toujours les mêmes étapes, alors elle n’a pas besoin d’IA!"}
+        },
+        {
+          "id": "light",
+          "icon": "sun",
+          "text": {"en": "A flashlight button", "fr": "Un bouton de lampe de poche"},
+          "bin": "simple",
+          "hint": {"en": "The flashlight just turns on and off. Does it need to think?", "fr": "La lampe de poche s’allume et s’éteint, c’est tout. A-t-elle besoin de réfléchir?"}
+        }
+      ],
+      "success": {"en": "Great sorting! AI can understand your voice or guess what comes next. Simple tools just follow the same steps.", "fr": "Bon classement! L’IA peut comprendre ta voix ou deviner la suite. Les outils simples suivent toujours les mêmes étapes."},
+      "flag": "d3_ai_done",
+      "teacherNote": {"en": "Ask: which apps or tools in our class might use AI?", "fr": "Demandez : quelles applis ou quels outils de notre classe pourraient utiliser l’IA?"}
+    },
+    {
+      "id": "d3_ai_c3",
+      "family": "d3_ai",
+      "tiers": ["E3"],
+      "element": "3b",
+      "type": "choice",
+      "application": {"en": "Use various features of digital tools in a learning context.", "fr": "Utiliser différentes fonctionnalités des outils numériques dans un contexte d’apprentissage."},
+      "prompt": {"en": "Sol's writing app offers an AI suggestion for the report on beavers: three sentences that sound great. What should Sol do?", "fr": "L’appli d’écriture de Sol propose une suggestion d’IA pour le rapport sur les castors : trois phrases qui sonnent bien. Que doit faire Sol?"},
+      "options": [
+        {
+          "id": "check",
+          "icon": "search",
+          "text": {"en": "Read it, check the facts, and keep only what fits Sol’s own ideas", "fr": "La lire, vérifier les faits, et garder seulement ce qui va avec ses idées"},
+          "correct": true
+        },
+        {
+          "id": "accept",
+          "icon": "ai",
+          "text": {"en": "Accept all three sentences, because AI knows everything", "fr": "Accepter les trois phrases, parce que l’IA sait tout"},
+          "hint": {"en": "Can an AI make mistakes? Who should decide what goes in Sol's report?", "fr": "Une IA peut-elle se tromper? Qui devrait décider de ce qui va dans le rapport de Sol?"}
+        },
+        {
+          "id": "never",
+          "icon": "power",
+          "text": {"en": "Turn off every feature in the app, forever", "fr": "Désactiver toutes les fonctions de l’appli, pour toujours"},
+          "hint": {"en": "Features like this can help when you check them. Is there a middle path?", "fr": "Ce genre de fonction peut aider quand on vérifie. Y a-t-il un juste milieu?"}
+        },
+        {
+          "id": "copy",
+          "icon": "copy",
+          "text": {"en": "Copy it and put Sol’s name at the top", "fr": "La copier et mettre le nom de Sol en haut"},
+          "hint": {"en": "If Sol didn't write it or check it, is it really Sol's work?", "fr": "Si Sol ne l’a ni écrite ni vérifiée, est-ce vraiment le travail de Sol?"}
+        }
+      ],
+      "success": {"en": "Wise choice! AI features in school apps can make mistakes, so you stay in charge: check the facts and keep your own voice.", "fr": "Sage décision! Les fonctions d’IA des applis scolaires peuvent se tromper, alors c’est toi qui décides : vérifie les faits et garde ta propre voix."},
+      "flag": "d3_ai_done",
+      "teacherNote": {"en": "Ask: which apps we use have AI features, and how do we check what they suggest?", "fr": "Demandez : quelles applis que nous utilisons ont des fonctions d’IA, et comment vérifier ce qu’elles proposent?"}
+    },
+    {
+      "id": "d3_boss1_c2",
+      "family": "d3_boss1",
+      "tiers": ["E2"],
+      "element": "3a",
+      "type": "settings",
+      "application": {"en": "Determine whether a digital device is connected to a network.", "fr": "Reconnaître si l’outil numérique est connecté ou non à un réseau."},
+      "prompt": {"en": "The Gremlin broke Nadia's tablet! Fix it so she can watch the class video.", "fr": "Le Gremlin a brisé la tablette de Nadia! Répare-la pour qu’elle puisse regarder la vidéo de la classe."},
+      "device": "tablet",
+      "screen": {"en": "Class video: How bees make honey", "fr": "Vidéo de classe : comment les abeilles font le miel"},
+      "controls": [
+        {
+          "id": "wifi",
+          "kind": "wifi",
+          "icon": "wifi",
+          "label": {"en": "Wi-Fi", "fr": "Wi-Fi"},
+          "options": [
+            {
+              "id": "off",
+              "text": {"en": "Off", "fr": "Désactivé"},
+              "start": true,
+              "hint": {"en": "The video comes from the internet, so turn the Wi-Fi on!", "fr": "La vidéo vient d’Internet, alors active le Wi-Fi!"}
+            },
+            {"id": "on", "text": {"en": "On", "fr": "Activé"}, "correct": true}
+          ]
+        },
+        {
+          "id": "sound",
+          "kind": "volume",
+          "icon": "speaker",
+          "label": {"en": "Sound", "fr": "Son"},
+          "options": [
+            {
+              "id": "mute",
+              "value": "mute",
+              "text": {"en": "Mute", "fr": "Sourdine"},
+              "start": true,
+              "hint": {"en": "The sound is off, so Nadia can't hear the video!", "fr": "Le son est coupé, alors Nadia n’entend pas la vidéo!"}
+            },
+            {"id": "on", "value": "mid", "text": {"en": "On", "fr": "Activé"}, "correct": true}
+          ]
+        },
+        {
+          "id": "light",
+          "kind": "brightness",
+          "icon": "sun",
+          "label": {"en": "Light", "fr": "Lumière"},
+          "options": [
+            {
+              "id": "dark",
+              "value": "low",
+              "text": {"en": "Dark", "fr": "Sombre"},
+              "start": true,
+              "hint": {"en": "The screen is too dark to see, so make it brighter!", "fr": "L’écran est trop sombre, alors rends-le plus clair!"}
+            },
+            {"id": "bright", "value": "high", "text": {"en": "Bright", "fr": "Clair"}, "correct": true}
+          ]
+        }
+      ],
+      "success": {"en": "Yes! Wi-Fi is on, the sound is on and the screen is bright. The little icons at the top show what is on.", "fr": "Oui! Le Wi-Fi est activé, le son aussi, et l’écran est clair. Les petites icônes en haut montrent ce qui est activé."},
+      "flag": "d3_boss1_done",
+      "teacherNote": {"en": "Ask: which little icons at the top of our screens show the Wi-Fi, the sound and the battery?", "fr": "Demandez : quelles petites icônes en haut de nos écrans montrent le Wi-Fi, le son et la pile?"}
+    },
+    {
+      "id": "d3_boss1_c3",
+      "family": "d3_boss1",
+      "tiers": ["E3"],
+      "element": "3a",
+      "type": "settings",
+      "application": {"en": "Adjust simple hardware settings, such as the speaker volume.", "fr": "Ajuster des réglages matériels simples, comme régler le volume du haut-parleur."},
+      "prompt": {"en": "Sol presents a video in the gym in ten minutes. A classmate who is hard of hearing needs captions. Check the status bar, then fix the settings.", "fr": "Sol présente une vidéo au gymnase dans dix minutes. Une camarade malentendante a besoin de sous-titres. Regarde la barre d’état, puis règle l’appareil."},
+      "device": "laptop",
+      "battery": 8,
+      "screen": {"en": "Presentation: Our school garden", "fr": "Présentation : le jardin de notre école"},
+      "caption": {"en": "The tomatoes grew taller than our teacher!", "fr": "Nos tomates dépassent notre enseignante!"},
+      "controls": [
+        {
+          "id": "wifi",
+          "kind": "wifi",
+          "icon": "wifi",
+          "label": {"en": "Wi-Fi", "fr": "Wi-Fi"},
+          "options": [
+            {
+              "id": "off",
+              "text": {"en": "Off", "fr": "Désactivé"},
+              "start": true,
+              "hint": {"en": "The status bar shows no Wi-Fi. Where will the video stream from?", "fr": "La barre d’état n’indique aucun Wi-Fi. D’où viendra la vidéo?"}
+            },
+            {"id": "on", "text": {"en": "On", "fr": "Activé"}, "correct": true}
+          ]
+        },
+        {
+          "id": "captions",
+          "kind": "captions",
+          "icon": "cc",
+          "label": {"en": "Captions", "fr": "Sous-titres"},
+          "options": [
+            {
+              "id": "off",
+              "text": {"en": "Off", "fr": "Désactivés"},
+              "start": true,
+              "hint": {"en": "Who in the audience needs to read the words of the video?", "fr": "Qui dans le public a besoin de lire les mots de la vidéo?"}
+            },
+            {"id": "on", "text": {"en": "On", "fr": "Activés"}, "correct": true}
+          ]
+        },
+        {
+          "id": "charger",
+          "kind": "charger",
+          "icon": "plug",
+          "label": {"en": "Charger", "fr": "Chargeur"},
+          "options": [
+            {
+              "id": "off",
+              "text": {"en": "Unplugged", "fr": "Débranché"},
+              "start": true,
+              "hint": {"en": "Look at the battery in the status bar. Will 8% last the whole presentation?", "fr": "Regarde la pile dans la barre d’état. Est-ce que 8 % va durer toute la présentation?"}
+            },
+            {"id": "on", "text": {"en": "Plugged in", "fr": "Branché"}, "correct": true}
+          ]
+        },
+        {
+          "id": "read",
+          "kind": "readAloud",
+          "icon": "speaker",
+          "label": {"en": "Read aloud", "fr": "Lire à voix haute"},
+          "options": [
+            {"id": "off", "text": {"en": "Off", "fr": "Désactivé"}, "start": true, "correct": true},
+            {
+              "id": "on",
+              "text": {"en": "On", "fr": "Activé"},
+              "hint": {"en": "Read aloud would talk over Sol's presentation. Does anyone need it right now?", "fr": "La lecture à voix haute parlerait par-dessus Sol. Quelqu’un en a-t-il besoin maintenant?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Ready! Wi-Fi for the video, captions for your classmate and the charger for that 8% battery. Reading the status bar first saved the show.", "fr": "C’est prêt! Le Wi-Fi pour la vidéo, les sous-titres pour ta camarade et le chargeur pour la pile à 8 %. Lire la barre d’état a sauvé la présentation."},
+      "flag": "d3_boss1_done",
+      "teacherNote": {"en": "Ask: what do you check in the status bar before a presentation?", "fr": "Demandez : que vérifiez-vous dans la barre d’état avant une présentation?"}
+    },
+    {
+      "id": "d3_boss2_c2",
+      "family": "d3_boss2",
+      "tiers": ["E2"],
+      "element": "3b",
+      "type": "match",
+      "application": {"en": "Identify the purpose of features by making connections to a classroom activity, such as formatting text.", "fr": "Identifier l’utilité des fonctionnalités en faisant des liens avec une activité en classe, par exemple la mise en forme d’un texte."},
+      "prompt": {"en": "The Gremlin mixed up the buttons for the class poster! Match each button with what it does.", "fr": "Le Gremlin a mêlé les boutons de l’affiche de la classe! Associe chaque bouton à ce qu’il fait."},
+      "leftTitle": {"en": "Button", "fr": "Bouton"},
+      "rightTitle": {"en": "What it does", "fr": "Ce qu’il fait"},
+      "pairs": [
+        {
+          "id": "bold",
+          "left": {"icon": "bold", "text": {"en": "Bold", "fr": "Gras"}},
+          "right": {"text": {"en": "Makes words thick and dark", "fr": "Rend les mots épais et foncés"}},
+          "hint": {"en": "Bold words look thick. Which button makes words darker?", "fr": "Les mots en gras sont épais. Quel bouton rend les mots plus foncés?"}
+        },
+        {
+          "id": "size",
+          "left": {"icon": "bigtext", "text": {"en": "Text size", "fr": "Taille du texte"}},
+          "right": {"text": {"en": "Makes words bigger", "fr": "Rend les mots plus gros"}},
+          "hint": {"en": "Size is about big and small. Which button makes words bigger?", "fr": "La taille, c’est grand ou petit. Quel bouton grossit les mots?"}
+        },
+        {
+          "id": "colour",
+          "left": {"icon": "palette", "text": {"en": "Colour", "fr": "Couleur"}},
+          "right": {"text": {"en": "Changes the colour of words", "fr": "Change la couleur des mots"}},
+          "hint": {"en": "This one has paint on it. Which job is about red, blue or green?", "fr": "Celui-ci a de la peinture. Quel rôle parle de rouge, de bleu ou de vert?"}
+        },
+        {
+          "id": "spell",
+          "left": {"icon": "spell", "text": {"en": "Spell check", "fr": "Correcteur"}},
+          "right": {"text": {"en": "Finds spelling mistakes", "fr": "Trouve les fautes d’orthographe"}},
+          "hint": {"en": "Look at the check mark. Which button checks your spelling?", "fr": "Regarde le crochet. Quel bouton vérifie ton orthographe?"}
+        }
+      ],
+      "success": {"en": "Great! Now the class poster looks absolutely perfect.", "fr": "Super! Maintenant, l’affiche de la classe est absolument parfaite."},
+      "flag": "d3_boss2_done",
+      "teacherNote": {"en": "Ask: which buttons do you use to make your writing look the way you want?", "fr": "Demandez : quels boutons utilisez-vous pour donner à votre texte l’apparence voulue?"}
+    },
+    {
+      "id": "d3_boss2_c3",
+      "family": "d3_boss2",
+      "tiers": ["E3"],
+      "element": "3b",
+      "type": "match",
+      "application": {"en": "Identify the purpose of features by making connections to a classroom activity, such as formatting text.", "fr": "Identifier l’utilité des fonctionnalités en faisant des liens avec une activité en classe, par exemple la mise en forme d’un texte."},
+      "prompt": {"en": "The Gremlin hid the purpose of every formatting button. Match each job on the science fair poster with the feature that does it.", "fr": "Le Gremlin a caché l’utilité de chaque bouton de mise en forme. Associe chaque tâche de l’affiche de l’expo-sciences à la bonne fonction."},
+      "leftTitle": {"en": "Job", "fr": "Tâche"},
+      "rightTitle": {"en": "Feature", "fr": "Fonction"},
+      "pairs": [
+        {
+          "id": "title",
+          "left": {"icon": "bold", "text": {"en": "Make the title stand out", "fr": "Faire ressortir le titre"}},
+          "right": {"text": {"en": "Bold and a bigger font size", "fr": "Gras et caractères plus gros"}},
+          "hint": {"en": "A title must be noticeable from far away. Which features make words heavier and larger?", "fr": "Un titre doit se remarquer de loin. Quelles fonctions rendent les mots plus épais et plus grands?"}
+        },
+        {
+          "id": "list",
+          "left": {"icon": "bullets", "text": {"en": "List the materials for the experiment", "fr": "Énumérer le matériel de l’expérience"}},
+          "right": {"text": {"en": "Bulleted list", "fr": "Liste à puces"}},
+          "hint": {"en": "A list is easier to read when each item is separate. Which feature puts a dot before each one?", "fr": "Une liste se lit mieux quand chaque élément est séparé. Quelle fonction met un point devant chacun?"}
+        },
+        {
+          "id": "centre",
+          "left": {"icon": "center", "text": {"en": "Put the title in the middle of the page", "fr": "Placer le titre au milieu de la page"}},
+          "right": {"text": {"en": "Centre alignment", "fr": "Centrer le texte"}},
+          "hint": {"en": "Text usually starts on the left. Which feature positions it in the middle instead?", "fr": "Le texte commence d’habitude à gauche. Quelle fonction le place plutôt au milieu?"}
+        },
+        {
+          "id": "spell",
+          "left": {"icon": "spell", "text": {"en": "Catch spelling mistakes before printing", "fr": "Repérer les fautes avant d’imprimer"}},
+          "right": {"text": {"en": "Spell check", "fr": "Correcteur d’orthographe"}},
+          "hint": {"en": "Mistakes are embarrassing on a printed poster. Which feature identifies misspelled words?", "fr": "Les fautes sur une affiche imprimée, c’est gênant. Quelle fonction repère les mots mal écrits?"}
+        },
+        {
+          "id": "photo",
+          "left": {"icon": "photo", "text": {"en": "Show a picture of the volcano", "fr": "Montrer une image du volcan"}},
+          "right": {"text": {"en": "Insert image", "fr": "Insérer une image"}},
+          "hint": {"en": "Words alone can't show a volcano. Which feature adds a photograph to the page?", "fr": "Les mots seuls ne montrent pas un volcan. Quelle fonction ajoute une photographie à la page?"}
+        }
+      ],
+      "success": {"en": "Exactly! Each formatting feature has a purpose, like a tool in a pencil case: choose the one that fits the job.", "fr": "Exactement! Chaque fonction de mise en forme a son utilité, comme un outil dans un coffre à crayons : choisis celle qui convient."},
+      "flag": "d3_boss2_done",
+      "teacherNote": {"en": "Ask: which formatting features help a reader understand your work, and which ones only decorate it?", "fr": "Demandez : quelles fonctions de mise en forme aident le lecteur à comprendre, et lesquelles ne font que décorer?"}
+    },
+    {
+      "id": "d3_boss3_c2",
+      "family": "d3_boss3",
+      "tiers": ["E2"],
+      "element": "3b",
+      "type": "choice",
+      "application": {"en": "Use various features of digital tools in a learning context.", "fr": "Utiliser différentes fonctionnalités des outils numériques dans un contexte d’apprentissage."},
+      "prompt": {"en": "The Gremlin wrote a funny poem on its tablet. Oh no, the battery is almost empty! What should it do first?", "fr": "Le Gremlin a écrit un poème drôle sur sa tablette. Oh non, la pile est presque vide! Que doit-il faire d’abord?"},
+      "options": [
+        {"id": "save", "icon": "save", "text": {"en": "Save the poem", "fr": "Enregistrer le poème"}, "correct": true},
+        {
+          "id": "draw",
+          "icon": "brush",
+          "text": {"en": "Draw more pictures", "fr": "Faire d’autres dessins"},
+          "hint": {"en": "If the battery runs out, what happens to the poem? Keep it safe first!", "fr": "Si la pile se vide, qu’arrive-t-il au poème? Protège-le d’abord!"}
+        },
+        {
+          "id": "shake",
+          "icon": "tablet",
+          "text": {"en": "Shake the tablet", "fr": "Secouer la tablette"},
+          "hint": {"en": "Shaking won't help! How can the Gremlin keep the poem safe?", "fr": "Secouer n’aidera pas! Comment le Gremlin peut-il protéger le poème?"}
+        }
+      ],
+      "success": {"en": "Yes! Save your work so you don't lose it, and then plug in the charger!", "fr": "Oui! Enregistre ton travail pour ne pas le perdre, et branche ensuite le chargeur!"},
+      "flag": "d3_boss3_done",
+      "teacherNote": {"en": "Ask: when do we save our work in class, and how do we know it is saved?", "fr": "Demandez : quand enregistrons-nous notre travail en classe, et comment savoir qu’il est enregistré?"}
+    },
+    {
+      "id": "d3_boss3_c3",
+      "family": "d3_boss3",
+      "tiers": ["E3"],
+      "element": "3b",
+      "type": "files",
+      "application": {"en": "Navigate a digital environment using visual elements such as icons, menus or windows.", "fr": "Naviguer dans un environnement numérique à l’aide d’éléments visuels comme des icônes, des menus ou des fenêtres."},
+      "prompt": {"en": "The Gremlin downloaded the song it made for its party, but it can't find the file. Where do downloaded files usually go? Find the song.", "fr": "Le Gremlin a téléchargé la chanson de sa fête, mais il ne trouve plus le fichier. Où vont d’habitude les fichiers téléchargés? Trouve la chanson."},
+      "mode": "find",
+      "drive": {"en": "Gremlin's laptop", "fr": "Portable du Gremlin"},
+      "folders": [
+        {"id": "desktop", "name": {"en": "Desktop", "fr": "Bureau"}},
+        {"id": "documents", "name": {"en": "Documents", "fr": "Documents"}},
+        {"id": "downloads", "name": {"en": "Downloads", "fr": "Téléchargements"}, "icon": "download"},
+        {"id": "music", "name": {"en": "Music", "fr": "Musique"}, "icon": "music"}
+      ],
+      "files": [
+        {"id": "song", "icon": "music", "name": {"en": "gremlin_party_song", "fr": "gremlin_chanson_fete"}, "in": "downloads"},
+        {
+          "id": "photo",
+          "icon": "photo",
+          "name": {"en": "photo_of_buttons", "fr": "photo_de_boutons"},
+          "in": "downloads",
+          "hint": {"en": "Right folder! But is a photo the song the Gremlin downloaded?", "fr": "Bon dossier! Mais une photo, est-ce la chanson que le Gremlin a téléchargée?"}
+        },
+        {
+          "id": "jazz",
+          "icon": "music",
+          "name": {"en": "nadia_toaster_jazz", "fr": "nadia_jazz_grille_pain"},
+          "in": "music",
+          "hint": {"en": "This is Nadia's old song, saved in Music. Where do brand-new downloads land first?", "fr": "C’est la vieille chanson de Nadia, dans Musique. Où arrivent d’abord les nouveaux téléchargements?"}
+        },
+        {
+          "id": "record",
+          "icon": "file",
+          "name": {"en": "button_press_record", "fr": "record_de_boutons"},
+          "in": "desktop",
+          "hint": {"en": "This file sits on the desktop, and it isn't a song. Which folder collects downloads?", "fr": "Ce fichier est sur le bureau, et ce n’est pas une chanson. Quel dossier recueille les téléchargements?"}
+        },
+        {
+          "id": "poster",
+          "icon": "file",
+          "name": {"en": "science_fair_poster", "fr": "affiche_expo_sciences"},
+          "in": "documents",
+          "hint": {"en": "This is the class poster. Which folder would hold something you just downloaded?", "fr": "C’est l’affiche de la classe. Quel dossier contiendrait un fichier qu’on vient de télécharger?"}
+        }
+      ],
+      "target": "song",
+      "success": {"en": "Found it! Downloads usually land in the Downloads folder. From there, the Gremlin can move the song where it belongs, like Music.", "fr": "Trouvée! Les téléchargements arrivent d’habitude dans le dossier Téléchargements. De là, le Gremlin peut déplacer la chanson au bon endroit, comme Musique."},
+      "flag": "d3_boss3_done",
+      "teacherNote": {"en": "Ask: after you download something, how do you find it on our devices?", "fr": "Demandez : après avoir téléchargé quelque chose, comment le retrouvez-vous sur nos appareils?"}
+    }
+  ],
+  "items": {
+    "settings_glove": {
+      "kind": "item",
+      "fx": 43,
+      "achievement": "glove_ready",
+      "name": {"en": "Settings Glove", "fr": "Gant des réglages"},
+      "desc": {"en": "It opens the quick settings of any gadget: sound, light, Wi-Fi and more.", "fr": "Il ouvre les réglages rapides de n’importe quel gadget : le son, la lumière, le Wi-Fi et plus encore."}
+    },
+    "piece_hardware": {
+      "kind": "piece",
+      "fx": 44,
+      "achievement": "wing_hardware",
+      "wing": ["d3_compare", "d3_mute", "d3_parts"],
+      "name": {"en": "Hardware Cog", "fr": "Engrenage du matériel"},
+      "desc": {"en": "A shiny cog of the Gadget Badge.", "fr": "Un engrenage brillant de l’insigne des gadgets."}
+    },
+    "piece_icons": {
+      "kind": "piece",
+      "fx": 45,
+      "achievement": "wing_icons",
+      "wing": ["d3_icons", "d3_zoom", "d3_browser"],
+      "name": {"en": "Icon Cog", "fr": "Engrenage des icônes"},
+      "desc": {"en": "A shiny cog of the Gadget Badge.", "fr": "Un engrenage brillant de l’insigne des gadgets."}
+    },
+    "piece_helpers": {
+      "kind": "piece",
+      "fx": 46,
+      "achievement": "wing_helpers",
+      "wing": ["d3_signin", "d3_helpers", "d3_ai"],
+      "name": {"en": "Helper Cog", "fr": "Engrenage de l’aide"},
+      "desc": {"en": "A shiny cog of the Gadget Badge.", "fr": "Un engrenage brillant de l’insigne des gadgets."}
+    },
+    "badge_3": {
+      "kind": "badge",
+      "fx": 47,
+      "achievement": "area3_badge",
+      "name": {"en": "Gadget Badge", "fr": "Insigne des gadgets"},
+      "desc": {"en": "You know the parts of a device, what its icons mean, and which tools can help you learn.", "fr": "Tu connais les parties d’un appareil, le sens de ses icônes et les outils qui peuvent t’aider à apprendre."}
+    }
+  },
+  "teacher": {
+    "before": [
+      {"en": "Which digital tools do we use in class? What is each one good for?", "fr": "Quels outils numériques utilisons-nous en classe? À quoi sert chacun?"},
+      {"en": "How can you tell if a device has enough battery, sound and a network connection?", "fr": "Comment peux-tu savoir si un appareil a assez de pile, du son et une connexion au réseau?"}
+    ],
+    "after": [
+      {"en": "Which icon or setting did you learn about today? Show it on your own device.", "fr": "Quelle icône ou quel réglage as-tu appris aujourd’hui? Montre-le sur ton appareil."},
+      {"en": "Which assistive feature could help you read or write? When would you use it?", "fr": "Quelle fonction d’aide pourrait t’aider à lire ou à écrire? Quand l’utiliserais-tu?"},
+      {"en": "How do you know when an app is using AI?", "fr": "Comment sais-tu qu’une application utilise l’IA?"}
+    ],
+    "lookFors": {
+      "3a": [
+        {"en": "Names the external parts of a device (screen, keyboard, trackpad, camera, ports) and what each one does.", "fr": "Nomme les composantes externes d’un appareil (écran, clavier, pavé tactile, caméra, ports) et le rôle de chacune."},
+        {"en": "Reads status indicators: battery level, network connection, volume.", "fr": "Lit les indicateurs d’état : niveau de la pile, connexion au réseau, volume."},
+        {"en": "Adjusts and mutes the sound and changes the brightness with the keys or quick settings.", "fr": "Règle et coupe le son, et change la luminosité avec les touches ou les réglages rapides."},
+        {"en": "Charges and handles a shared device with care, and leaves its settings as they were.", "fr": "Recharge et manipule avec soin un appareil partagé, et laisse ses réglages comme ils étaient."},
+        {"en": "Describes how devices differ and which one suits a task (Cycle 3).", "fr": "Décrit en quoi les appareils diffèrent et lequel convient à une tâche (3e cycle)."}
+      ],
+      "3b": [
+        {"en": "Signs in and out with their school account, especially on a shared device.", "fr": "Se connecte et se déconnecte avec son compte scolaire, surtout sur un appareil partagé."},
+        {"en": "Recognizes common icons and system icons and explains what they do.", "fr": "Reconnaît les icônes courantes et les icônes du système, et explique leur fonction."},
+        {"en": "Moves around a browser with back, forward, reload and tabs.", "fr": "Se déplace dans un navigateur avec les boutons précédent, suivant, actualiser et les onglets."},
+        {"en": "Chooses an assistive feature (read aloud, dictation, zoom, captions) to meet a need.", "fr": "Choisit une fonction d’aide (lecture à voix haute, dictée vocale, zoom, sous-titres) selon un besoin."},
+        {"en": "Saves their work and links a feature, like formatting, to a classroom task.", "fr": "Enregistre son travail et relie une fonction, comme la mise en forme, à une tâche de classe."},
+        {"en": "Notices when a tool uses AI and checks what it suggests (Cycle 3).", "fr": "Remarque quand un outil utilise l’IA et vérifie ce qu’il propose (3e cycle)."}
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "id": "r_3_hardware_c2",
+      "family": "r_3_hardware",
+      "tiers": ["E2"],
+      "element": "3a",
+      "after": "got_piece_hardware",
+      "prompt": {"en": "Which part of your device do you use the most?", "fr": "Quelle partie de ton appareil utilises-tu le plus?"},
+      "options": [
+        {"id": "a", "text": {"en": "The screen.", "fr": "L’écran."}},
+        {"id": "b", "text": {"en": "The keyboard or the trackpad.", "fr": "Le clavier ou le pavé tactile."}},
+        {"id": "c", "text": {"en": "The sound buttons.", "fr": "Les boutons du son."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_3_hardware_c3",
+      "family": "r_3_hardware",
+      "tiers": ["E3"],
+      "element": "3a",
+      "after": "got_piece_hardware",
+      "prompt": {"en": "Before you start working, what do you verify on your device?", "fr": "Avant de commencer à travailler, que vérifies-tu sur ton appareil?"},
+      "options": [
+        {"id": "a", "text": {"en": "The battery level.", "fr": "Le niveau de la pile."}},
+        {"id": "b", "text": {"en": "The Wi-Fi connection.", "fr": "La connexion Wi-Fi."}},
+        {"id": "c", "text": {"en": "The volume, so I don’t bother anyone.", "fr": "Le volume, pour ne déranger personne."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_3_icons_c2",
+      "family": "r_3_icons",
+      "tiers": ["E2"],
+      "element": "3b",
+      "after": "got_piece_icons",
+      "prompt": {"en": "Which icon will you look for next time?", "fr": "Quelle icône vas-tu chercher la prochaine fois?"},
+      "options": [
+        {"id": "a", "text": {"en": "The back arrow.", "fr": "La flèche pour revenir."}},
+        {"id": "b", "text": {"en": "The zoom button.", "fr": "Le bouton du zoom."}},
+        {"id": "c", "text": {"en": "The save button.", "fr": "Le bouton pour enregistrer."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_3_icons_c3",
+      "family": "r_3_icons",
+      "tiers": ["E3"],
+      "element": "3b",
+      "after": "got_piece_icons",
+      "prompt": {"en": "When you see a new icon, how do you figure out what it does?", "fr": "Quand tu vois une nouvelle icône, comment découvres-tu à quoi elle sert?"},
+      "options": [
+        {"id": "a", "text": {"en": "I compare it with icons I already recognize.", "fr": "Je la compare avec des icônes que je reconnais déjà."}},
+        {"id": "b", "text": {"en": "I point at it to discover its name.", "fr": "Je pointe dessus pour découvrir son nom."}},
+        {"id": "c", "text": {"en": "I ask a classmate who knows.", "fr": "Je demande à un camarade qui sait."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_3_helpers_c2",
+      "family": "r_3_helpers",
+      "tiers": ["E2"],
+      "element": "3b",
+      "after": "got_piece_helpers",
+      "prompt": {"en": "Which helper would you like to try in class?", "fr": "Quelle aide aimerais-tu essayer en classe?"},
+      "options": [
+        {"id": "a", "text": {"en": "Read aloud.", "fr": "La lecture à voix haute."}},
+        {"id": "b", "text": {"en": "Talk to type.", "fr": "Parler pour écrire."}},
+        {"id": "c", "text": {"en": "Bigger words.", "fr": "Des mots plus gros."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_3_helpers_c3",
+      "family": "r_3_helpers",
+      "tiers": ["E3"],
+      "element": "3b",
+      "after": "got_piece_helpers",
+      "prompt": {"en": "Which assistive feature could help you most this week?", "fr": "Quelle fonction d’aide pourrait t’aider le plus cette semaine?"},
+      "options": [
+        {"id": "a", "text": {"en": "Text-to-speech, to check my reading.", "fr": "La synthèse vocale, pour vérifier ma lecture."}},
+        {"id": "b", "text": {"en": "Voice dictation, to get my ideas down.", "fr": "La dictée vocale, pour noter mes idées."}},
+        {"id": "c", "text": {"en": "Captions, to follow a video.", "fr": "Les sous-titres, pour suivre une vidéo."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area3_c2",
+      "family": "r_area3",
+      "tiers": ["E2"],
+      "after": "area3_done",
+      "prompt": {"en": "You earned the Gadget Badge! What will you remember the most?", "fr": "Tu as gagné l’insigne des gadgets! De quoi vas-tu te souvenir le plus?"},
+      "options": [
+        {"id": "a", "text": {"en": "Check the battery and the sound.", "fr": "Vérifier la pile et le son."}},
+        {"id": "b", "text": {"en": "Look at the icons.", "fr": "Regarder les icônes."}},
+        {"id": "c", "text": {"en": "Sign out when I am done.", "fr": "Me déconnecter quand j’ai fini."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area3_c3",
+      "family": "r_area3",
+      "tiers": ["E3"],
+      "after": "area3_done",
+      "prompt": {"en": "You earned the Gadget Badge! What will you do differently from now on?", "fr": "Tu as gagné l’insigne des gadgets! Que feras-tu autrement à partir de maintenant?"},
+      "options": [
+        {"id": "a", "text": {"en": "Adjust simple settings myself before asking.", "fr": "Ajuster moi-même les réglages simples avant de demander."}},
+        {"id": "b", "text": {"en": "Use an assistive feature whenever I need it.", "fr": "Utiliser une fonction d’assistance chaque fois que j’en ai besoin."}},
+        {"id": "c", "text": {"en": "Check what an AI tool suggests.", "fr": "Vérifier ce qu’un outil d’IA propose."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    }
+  ]
+}

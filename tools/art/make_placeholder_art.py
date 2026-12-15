@@ -479,6 +479,12 @@ NPCS = [  # rows of npcs.png: the "sprite" property on the map picks a row
     dict(H="e8b07a", S="f6d6b8", E="1d1b26", C="a8d4ff", D="5b86d6", P="5a3a20", B="2a2a34", A="d77a6a"),  # 32 Lucie (Search Stacks)
     dict(H="1d1b26", S="f2c8a0", E="1d1b26", C="2a9d8f", D="1d7268", P="45506a", B="2a2a34", A="d77a6a", G="e8783a", phones=True),  # 33 Mei (Help Desk, headset)
     dict(dragon=True),  # 34 the Clutter Dragon
+    # Dungeon 3, the Gadget Workshop
+    dict(H="5a3a20", S="a86a44", E="1d1b26", C="e8783a", D="b85a2a", P="45506a", B="2a2a34", A="7a4030", G="ffd84a", goggles=True),  # 35 Nadia (workshop keeper, yellow goggles)
+    dict(H="e8b07a", S="f2c8a0", E="1d1b26", C="3a64b8", D="27458a", P="5a3a20", B="2a2a34", A="d77a6a", G="c0453b", beret=True),  # 36 Felix (Hardware Hall, red cap)
+    dict(H="1d1b26", S="8d5a3a", E="1d1b26", C="f27aa8", D="c0507e", P="3a3a4a", B="2a2a34", A="6a3a2a"),  # 37 Amara (Icon Gallery)
+    dict(H="c0453b", S="f6d6b8", E="1d1b26", C="4c9a3f", D="2f6b2c", P="27458a", B="2a2a34", A="d77a6a", G="8a4ab0", phones=True),  # 38 Sol (Helper Wing, headphones)
+    dict(gremlin=True),  # 39 the Glitch Gremlin
 ]
 
 # The Autoplay Baron: an old TV for a head (always playing), a top hat and a red cape
@@ -611,6 +617,28 @@ DRAGON = [
 DRAGON_COLOURS = dict(H="e0b440", L="8a4ab0", W="c8a0e8", E="1d1b26", N="5a2a6a", G="d8ccb0", P="f2ead6", K="8d8f99")
 
 
+# The Glitch Gremlin: a small green gremlin with big ears, a screwdriver and a sparking antenna
+GREMLIN = [
+    ".......Y........",
+    ".......K........",
+    "..L...GGG...L...",
+    "..LL.GGGGG.LL...",
+    "..LLGGGGGGGLL...",
+    "...GGWEGGWEGG...",
+    "...GGGGGGGGGG...",
+    "....GGMMMMGG....",
+    ".....GGGGGG.....",
+    "....OOOOOOOO..S.",
+    "...GOOOOOOOOG.S.",
+    "...GOOKKKKOOGS..",
+    "....OOOOOOOO....",
+    ".....GG..GG.....",
+    "....GGG..GGG....",
+    "................",
+]
+GREMLIN_COLOURS = dict(Y="ffd84a", K="3a3a48", G="6ab04a", L="4c8a34", W="ffffff", E="c0453b", M="1d1b26", O="e8783a", S="b8b8c8")
+
+
 def palette(d):
     return {k: hexc(v) for k, v in d.items() if isinstance(v, str)}
 
@@ -686,6 +714,8 @@ def build_npcs():
             c, base = palette(SPRITE_COLOURS), SPRITE
         elif n.get("dragon"):
             c, base = palette(DRAGON_COLOURS), DRAGON
+        elif n.get("gremlin"):
+            c, base = palette(GREMLIN_COLOURS), GREMLIN
         else:
             base = accessorised(DOWN, n)
         a = draw(base, c)

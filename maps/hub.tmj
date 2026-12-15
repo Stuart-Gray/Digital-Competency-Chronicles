@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 151,
+ "nextobjectid": 153,
  "properties": [
   {
    "name": "note",
@@ -3041,6 +3041,16 @@
        "name": "closedTile",
        "type": "int",
        "value": 14
+      },
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "gate3_open"
+      },
+      {
+       "name": "closedDialogue",
+       "type": "string",
+       "value": "gate3_closed"
       }
      ]
     },
@@ -6969,6 +6979,25 @@
     },
     {
      "id": 139,
+     "name": "from_dungeon3",
+     "type": "spawn",
+     "x": 248.0,
+     "y": 88.0,
+     "point": true,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 140,
      "name": "from_dungeon4",
      "type": "spawn",
      "x": 328.0,
@@ -6987,7 +7016,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 141,
      "name": "from_dungeon5",
      "type": "spawn",
      "x": 408.0,
@@ -7006,7 +7035,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 142,
      "name": "from_dungeon6",
      "type": "spawn",
      "x": 488.0,
@@ -7025,7 +7054,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 143,
      "name": "from_dungeon7",
      "type": "spawn",
      "x": 568.0,
@@ -7044,7 +7073,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 144,
      "name": "guide",
      "type": "npc",
      "x": 344.0,
@@ -7073,7 +7102,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 145,
      "name": "kid",
      "type": "npc",
      "x": 216.0,
@@ -7102,7 +7131,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 146,
      "name": "elder",
      "type": "npc",
      "x": 232.0,
@@ -7131,7 +7160,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 147,
      "name": "bolt",
      "type": "npc",
      "x": 392.0,
@@ -7160,7 +7189,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 148,
      "name": "jade",
      "type": "npc",
      "x": 88.0,
@@ -7189,7 +7218,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 149,
      "name": "parrot",
      "type": "npc",
      "x": 440.0,
@@ -7218,7 +7247,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 150,
      "name": "sprite",
      "type": "npc",
      "x": 360.0,
@@ -7247,7 +7276,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 151,
      "name": "dragon",
      "type": "npc",
      "x": 280.0,
@@ -7272,6 +7301,35 @@
        "name": "ifFlag",
        "type": "string",
        "value": "saw_dragon_visit"
+      }
+     ]
+    },
+    {
+     "id": 152,
+     "name": "gremlin",
+     "type": "npc",
+     "x": 200.0,
+     "y": 104.0,
+     "point": true,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "gremlin"
+      },
+      {
+       "name": "sprite",
+       "type": "int",
+       "value": 39
+      },
+      {
+       "name": "ifFlag",
+       "type": "string",
+       "value": "saw_gremlin_visit"
       }
      ]
     }

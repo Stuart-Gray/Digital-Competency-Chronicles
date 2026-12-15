@@ -700,3 +700,84 @@ body.hc .card.pz .fwin, body.hc .card.pz .fquery { border-color: #000; }
 body.hc .card.pz .fbar, body.hc .card.pz .ftree, body.hc .card.pz .fitem.folder, body.hc .card.pz .fnew .fitem { background: #fff; }
 body.hc .card.pz .fnode[aria-pressed="true"], body.hc .card.pz .files .chip[aria-pressed="true"] { background: #ffe600; color: #000; outline: calc(var(--u) * .8) solid #000; }
 body.hc .card.pz .fitem.ok, body.hc .card.pz .files .chip.ok { background: #fff; color: #000; outline: calc(var(--u) * .8) solid #006400; }
+
+/* ---------- settings cards: the Settings Glove (src/systems/settingsPuzzle.js) ----------
+   On the left, a small device (laptop or tablet) whose status bar and screen follow the settings;
+   on the right, the quick settings, one row each. The screen has a fixed size, so big words or a
+   lock screen never change the card's height. Sizes come from the card's own --u or em. */
+.card.pz .body.settings { display: grid; grid-template-columns: 4fr 7fr; gap: calc(var(--u) * 3); align-items: center; }
+.card.pz .device { --icon: calc(var(--u) * 5); display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.card.pz .device .statusbar, .card.pz .device .screen { border: calc(var(--u) * .75) solid var(--ink); background: #20242e; }
+.card.pz .device .statusbar {
+  display: flex; align-items: center; gap: calc(var(--u) * 1); color: #fff; font-size: .7em;
+  padding: calc(var(--u) * .6) calc(var(--u) * 1.4); border-bottom: 0; border-radius: calc(var(--u) * 2) calc(var(--u) * 2) 0 0;
+}
+.card.pz .device .statusbar .gap { flex: 1; }
+.card.pz .device .statusbar > span { display: inline-flex; align-items: center; gap: calc(var(--u) * .4); }
+.card.pz .device .bat .bolt { display: none; color: #ffd84a; }
+.card.pz .device .bat.low .pct { color: #ff8a7a; font-weight: 700; }
+.card.pz .device .snd .bars { display: inline-flex; align-items: flex-end; gap: calc(var(--u) * .3); height: calc(var(--u) * 3.5); }
+.card.pz .device .snd .bars i { display: block; width: calc(var(--u) * .7); background: #fff; opacity: .25; }
+.card.pz .device .snd .bars i:nth-child(1) { height: 40%; } .card.pz .device .snd .bars i:nth-child(2) { height: 70%; } .card.pz .device .snd .bars i:nth-child(3) { height: 100%; }
+.card.pz .device .icon.off, .card.pz .device .icon.focus, .card.pz .device .icon.locked { display: none; }
+.card.pz .device .screen {
+  position: relative; overflow: hidden; height: calc(var(--u) * 26); border-radius: 0 0 calc(var(--u) * 1) calc(var(--u) * 1);
+  background: #fdfaf0; color: var(--ink); padding: calc(var(--u) * 1.5) calc(var(--u) * 2); transition: filter .3s;
+}
+.card.pz .device.tablet .screen { border-radius: 0 0 calc(var(--u) * 2) calc(var(--u) * 2); height: calc(var(--u) * 30); }
+.card.pz .device .base { height: calc(var(--u) * 2.5); margin: 0 calc(var(--u) * -2); background: #8d8f99; border: calc(var(--u) * .75) solid var(--ink); border-top: 0; border-radius: 0 0 calc(var(--u) * 3) calc(var(--u) * 3); }
+.card.pz .device .screen-words { margin: 0; font-size: .62em; line-height: 1.35; transition: font-size .3s; }
+.card.pz .device .badges { position: absolute; right: calc(var(--u) * 1); top: calc(var(--u) * 1); display: flex; flex-direction: column; gap: calc(var(--u) * .6); align-items: flex-end; }
+.card.pz .device .badges > span, .card.pz .device .caption {
+  display: none; align-items: center; gap: calc(var(--u) * .6); font-size: .55em; font-weight: 700;
+  background: #fff3c4; border: calc(var(--u) * .4) solid var(--ink); border-radius: calc(var(--u) * 1.2); padding: calc(var(--u) * .3) calc(var(--u) * .9);
+}
+.card.pz .device .caption { position: absolute; left: calc(var(--u) * 1); right: calc(var(--u) * 1); bottom: calc(var(--u) * 1); background: #1d1b26; color: #fff; border-color: #1d1b26; font-weight: 400; }
+.card.pz .device .lockscreen { display: none; position: absolute; inset: 0; background: rgba(32, 36, 46, .92); align-items: center; justify-content: center; --icon: calc(var(--u) * 10); }
+/* what each setting does to the picture */
+.card.pz .device[data-brightness="low"] .screen { filter: brightness(.3); }
+.card.pz .device[data-brightness="mid"] .screen { filter: brightness(.65); }
+.card.pz .device[data-zoom="big"] .screen-words { font-size: 1.15em; }
+.card.pz .device[data-wifi="off"] .net .on, .card.pz .device[data-volume="mute"] .snd .on { display: none; }
+.card.pz .device[data-wifi="off"] .net .off, .card.pz .device[data-volume="mute"] .snd .off { display: inline-block; }
+.card.pz .device[data-volume="mute"] .bars { display: none; }
+.card.pz .device[data-volume="low"] .bars i:nth-child(1),
+.card.pz .device[data-volume="mid"] .bars i:nth-child(-n+2),
+.card.pz .device[data-volume="high"] .bars i { opacity: 1; }
+.card.pz .device[data-volume="high"] .bars i:nth-child(3) { background: #ff8a7a; }
+.card.pz .device[data-charger="on"] .bat .bolt { display: inline; }
+.card.pz .device[data-read-aloud="on"] .b-read, .card.pz .device[data-dictation="on"] .b-dict { display: inline-flex; }
+.card.pz .device[data-captions="on"] .caption { display: flex; }
+.card.pz .device[data-focus="on"] .icon.focus { display: inline-block; }
+.card.pz .device[data-lock="on"] .icon.locked { display: inline-block; }
+.card.pz .device[data-lock="on"] .lockscreen { display: flex; }
+.card.pz .device.done .screen { box-shadow: 0 0 0 calc(var(--u) * 1.2) rgba(255, 216, 74, .8); }
+body.rm .card.pz .device .screen, body.rm .card.pz .device .screen-words { transition: none; }
+/* the quick settings: one row per setting, like the Message Builder's parts */
+.card.pz .quick {
+  display: grid; grid-template-columns: max-content 1fr; gap: calc(var(--u) * 1.2) calc(var(--u) * 2.5);
+  background: #fff; border: calc(var(--u) * .75) solid var(--ink); border-radius: calc(var(--u) * 2);
+  padding: calc(var(--u) * 1.8) calc(var(--u) * 2.2);
+}
+.card.pz .quick .set { display: contents; }
+.card.pz .quick .set-label {
+  display: flex; align-items: center; gap: calc(var(--u) * 1); align-self: center;
+  font-weight: 700; font-size: .8em; --icon: calc(var(--u) * 6);
+}
+.card.pz .quick .chips { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.2); align-items: center; padding: calc(var(--u) * .6) 0; border-bottom: calc(var(--u) * .4) dashed #c9bfa8; }
+.card.pz .quick .set:last-child .chips { border-bottom: 0; }
+.card.pz .quick .chip { font-weight: 400; text-align: left; padding: calc(var(--u) * 1) calc(var(--u) * 2.2); --icon: calc(var(--u) * 6); }
+.card.pz .quick .chip[aria-pressed="true"] { background: var(--gold); outline: calc(var(--u) * .75) solid var(--edge); }
+.card.pz .quick .chip.tried { text-decoration: line-through; opacity: .6; }
+.card.pz .quick .chip.tried::before { content: "✗"; font-weight: 700; color: #c0453b; }
+.card.pz .quick .chip:disabled { cursor: default; }
+.card.pz .quick .set.ok .chip:not(.ok) { opacity: .35; }
+.card.pz .quick .chip.ok { opacity: 1; background: #e3f4dc; outline: calc(var(--u) * .75) solid var(--good); }
+.card.pz .quick .chip.ok::before { content: "✓"; font-weight: 700; color: var(--good); }
+body.hc .card.pz .device .statusbar, body.hc .card.pz .device .screen, body.hc .card.pz .quick { border-color: #000; }
+body.hc .card.pz .device .screen { background: #fff; color: #000; }
+body.hc .card.pz .quick .chips { border-bottom-color: #000; }
+body.hc .card.pz .quick .chip[aria-pressed="true"] { background: #ffe600; color: #000; outline: calc(var(--u) * .8) solid #000; }
+body.hc .card.pz .quick .chip.ok { background: #fff; color: #000; outline: calc(var(--u) * .8) solid #006400; }
+body.hc .card.pz .quick .set.ok .chip:not(.ok) { opacity: .5; }
+body.hc .card.pz .device.done .screen { box-shadow: 0 0 0 calc(var(--u) * 1.2) #ffe600; }

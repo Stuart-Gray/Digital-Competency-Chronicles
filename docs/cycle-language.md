@@ -90,6 +90,9 @@ English reading grade and French LIX for each area, from `node tools/language.mj
 | Dungeon 4 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.6, LIX 29.7 |
 | Dungeon 4 | Cycle 3 only | | Grade 4.2, LIX 36.8 |
 | Dungeon 4 | Both (labels, names and item descriptions only) | | 31 labels |
+| Dungeon 3 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.6, LIX 29.2 |
+| Dungeon 3 | Cycle 3 only | | Grade 4.2, LIX 34.3 |
+| Dungeon 3 | Both (labels, names and item descriptions only) | | 33 labels |
 
 What changed in Dungeon 2 for Cycle 3: richer words (reveal, identify, reputation, permission, reasonable),
 hints that give a reason before the question ("The comment mentions a street and a routine. What could a stranger
@@ -151,3 +154,12 @@ untitled!") and shortening the long ones. Cycle 3 reached Grade 4.2 with richer 
 appropriate, consult, automatically, temporarily, responsible) and reason-then-question hints ("The
 camera chose that number automatically. Does it describe what the photograph shows?"). Cycle 2 never
 says "cloud": the Sky Window talks about "your school account, online".
+
+Dungeon 3, the Gadget Workshop (15 Dec 2026), followed the same path. The first draft read Cycle 2
+Grade 0.9 and Cycle 3 Grade 3.5 (French LIX 33.7): gadget talk is full of short words (on, off, Wi-Fi,
+mute, tap). Cycle 2 reached Grade 1.6 by joining short lines with "and", "so" or "because" ("It turned
+the lights way down, so now we can't see anything!") and a few longer everyday words (repair,
+everywhere, wonderful). Cycle 3 reached Grade 4.2 with richer words (restore, function, demonstrate,
+appropriate, deliberately, accomplish) and reason-then-question hints ("Muting removes every sound.
+Can Felix still hear his tutorial that way?"). In French, the glove's switches are always
+"interrupteurs", and buttons in apps stay "boutons".

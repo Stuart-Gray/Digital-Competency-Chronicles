@@ -43,6 +43,7 @@ const area1 = JSON.parse(await readFile(join(root, 'content/area1.json'), 'utf8'
 const area6 = JSON.parse(await readFile(join(root, 'content/area6.json'), 'utf8'));
 const area5 = JSON.parse(await readFile(join(root, 'content/area5.json'), 'utf8'));
 const area4 = JSON.parse(await readFile(join(root, 'content/area4.json'), 'utf8'));
+const area3 = JSON.parse(await readFile(join(root, 'content/area3.json'), 'utf8'));
 const robot = await import('../src/systems/robot.js');
 const browser = await chromium.launch();
 let failures = 0;
@@ -550,7 +551,7 @@ async function avatarCheck() {
 async function solvePuzzle(page, tier, problems) {
   const card = page.locator('#panel [data-puzzle]');
   const id = await card.getAttribute('data-puzzle');
-  const p = [area2, area7, area1, area6, area5, area4, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
+  const p = [area2, area7, area1, area6, area5, area4, area3, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
   if (!p) throw new Error('unknown puzzle on screen: ' + id);
   if (p.tiers && !p.tiers.includes(tier)) throw new Error(`${id} is not written for ${tier}`);
   const hint = () => page.locator('#panel .feedback:not(.good):not(.note)').waitFor({ timeout: 2000 });
@@ -675,6 +676,17 @@ async function solvePuzzle(page, tier, problems) {
       await page.click(`#panel [data-folder="${p.target}"]`);
       await page.click('[data-test=files-save]');
     }
+  } else if (p.type === 'settings') {
+    // One wrong setting first (its hint shows and the right ones lock in), then the right one.
+    const wrongCtrl = p.controls.find((c) => c.options.some((o) => !o.correct));
+    for (const c of p.controls) {
+      const o = c === wrongCtrl ? c.options.find((x) => !x.correct) : c.options.find((x) => x.correct);
+      await page.click(`#panel [data-control="${c.id}"][data-option="${o.id}"]`);
+    }
+    await page.click('[data-test=settings-apply]');
+    await hint();
+    await page.click(`#panel [data-control="${wrongCtrl.id}"][data-option="${wrongCtrl.options.find((x) => x.correct).id}"]`);
+    await page.click('[data-test=settings-apply]');
   } else {
     throw new Error('test does not know puzzle type ' + p.type);
   }
@@ -1472,11 +1484,132 @@ async function archive(lang, tier) {
   }
 }
 
+async function workshop(lang, tier) {
+  const { context, page, problems } = await newPage(lang, { settings: { allGates: true } });
+  const step = (s) => console.log(`  [workshop ${lang}/${tier}] ${s}`);
+  const solved = [];
+  const flags = () => page.evaluate(() => window.DCC.debug.flags());
+  const go = async (name) => {
+    const ok = await page.evaluate((n) => window.DCC.debug.goTo(n), name);
+    if (!ok) throw new Error('could not stand by ' + name);
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Space');
+    await converse(page, tier, solved, problems);
+  };
+  const need = async (flag) => { if (!(await flags())[flag]) throw new Error('flag not set: ' + flag); };
+  const achieved = async (a) => { if (!(await page.evaluate(() => window.DCC.debug.slot())).achievements[a]) throw new Error('missing achievement ' + a); };
+  try {
+    await page.goto(base);
+    await page.locator('[data-test=play]').waitFor({ timeout: 15000 });
+    await page.click('[data-test=play]');
+    await page.click('[data-test=slot-0]');
+    await page.click('[data-test=avatar-1]');
+    await page.click('[data-test=look-done]');
+    await page.click('[data-test=skip-name]');
+    await page.click(`[data-test=cycle-${tier}]`);
+    await page.waitForFunction(() => window.DCC && window.DCC.debug.scene === 'Hub', null, { timeout: 10000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await go('gate3');
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Dungeon3', null, { timeout: 5000 });
+    await page.waitForFunction(() => window.DCC.music().playing === 'workshop', null, { timeout: 5000 });
+    await page.waitForTimeout(400);
+    if (!(await page.evaluate(() => window.DCC.debug.dark()))) throw new Error('the workshop should start dark');
+    await converse(page, tier, solved, problems);
+    await need('got_settings_glove');
+    await need('glove_bright');
+    await achieved('bright_idea');
+    await page.waitForTimeout(200);
+    if (await page.evaluate(() => window.DCC.debug.dark())) throw new Error('the lights should be on after the brightness switch');
+    await go('workshop_board');
+    await shot(page, `w-${lang}-${tier}-1-lobby`);
+    step('entered the Gadget Workshop, got the Settings Glove, turned the lights on');
+
+    // Hardware Hall
+    await go('felix');
+    await need('d3_compare_done');
+    await go('speakers');
+    await need('d3_mute_done');
+    await go('gadget_bench');
+    await need('d3_parts_done');
+    await shot(page, `w-${lang}-${tier}-2-hardware`);
+    await go('chest_hardware');
+    await need('got_piece_hardware');
+    step('Hardware Hall done');
+
+    // Icon Gallery
+    await go('amara');
+    await need('d3_icons_done');
+    await go('gallery_plaque');
+    await need('d3_zoom_done');
+    await go('tiny_plaque');
+    await achieved('tiny_reader');
+    await go('browser_screen');
+    await need('d3_browser_done');
+    await shot(page, `w-${lang}-${tier}-3-gallery`);
+    await go('chest_icons');
+    await need('got_piece_icons');
+    step('Icon Gallery done');
+
+    // Helper Wing
+    await go('sol');
+    await need('d3_signin_done');
+    await go('kiosk');
+    await need('d3_helpers_done');
+    await go('ai_desk');
+    await need('d3_ai_done');
+    await shot(page, `w-${lang}-${tier}-4-helpers`);
+    await go('chest_helpers');
+    await need('got_piece_helpers');
+    step('Helper Wing done');
+
+    // The Control Room
+    await go('gremlin');
+    await need('area3_done');
+    const slot = await page.evaluate(() => window.DCC.debug.slot());
+    if (!slot.items.includes('badge_3')) throw new Error('no badge');
+    const missing = area3.puzzles.filter((p) => p.tiers.includes(tier)).map((p) => p.id).filter((id) => !slot.puzzles[id]);
+    if (missing.length) throw new Error('puzzles not solved: ' + missing.join(', '));
+    if (!slot.hints['3a'] || !slot.hints['3b']) throw new Error('hints not counted for 3a/3b');
+    for (const a of ['glove_ready', 'wing_hardware', 'wing_icons', 'wing_helpers', 'area3_badge']) await achieved(a);
+    await go('nadia_end');
+    await go('sol_end');
+    await go('control_panel_34');
+    await shot(page, `w-${lang}-${tier}-5-control`);
+    step(`control room done, ${solved.length} puzzles solved`);
+
+    // Home: the Glitch Gremlin visits the village and charges Pip's tablet
+    await page.evaluate(() => window.DCC.debug.walkTo('exit_c'));
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Hub', null, { timeout: 5000 });
+    await page.waitForTimeout(800);
+    for (let i = 0; i < 3 && !(await flags()).saw_gremlin_visit; i++) { await converse(page, tier, solved, problems); await page.waitForTimeout(1200); }
+    await need('saw_gremlin_visit');
+    await go('gremlin');
+    await go('gremlin');
+    await achieved('gremlin_pal');
+    await go('gremlin');
+    if ((await flags()).gremlin_kind_1) throw new Error("the gremlin's news should start again after the third talk");
+    await shot(page, `w-${lang}-${tier}-6-village`);
+    step('the gremlin visits the village');
+
+    if (problems.length) throw new Error(problems.join('\n'));
+    console.log(`PASS workshop ${lang}/${tier}`);
+  } catch (e) {
+    failures++;
+    console.error(`FAIL workshop ${lang}/${tier}: ${e.message}`);
+    if (problems.length) console.error(problems.join('\n'));
+    await shot(page, `w-${lang}-${tier}-fail`);
+  } finally {
+    await context.close();
+  }
+}
+
 // SMOKE_ONLY=dungeon runs just the dungeon play-throughs, and SMOKE_ONE=1 only the first of those
 // (faster while fixing a bug there); SMOKE_ONLY=touch runs just the tablet check, SMOKE_ONLY=a11y
 // just the accessibility options, SMOKE_ONLY=avatar just the avatar maker, SMOKE_ONLY=village just
 // the village start (Théo, Gus, Noor, the well), SMOKE_ONLY=foundry just Dungeon 7, SMOKE_ONLY=arcade just Dungeon 1,
-// SMOKE_ONLY=lighthouse just Dungeon 6, SMOKE_ONLY=treehouse just Dungeon 5, SMOKE_ONLY=archive just Dungeon 4
+// SMOKE_ONLY=lighthouse just Dungeon 6, SMOKE_ONLY=treehouse just Dungeon 5, SMOKE_ONLY=archive just Dungeon 4,
+// SMOKE_ONLY=workshop just Dungeon 3
 const only = process.env.SMOKE_ONLY;
 if (only === 'touch') {
   await touchCheck();
@@ -1494,6 +1627,8 @@ if (only === 'touch') {
   for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await treehouse(lang, tier);
 } else if (only === 'archive') {
   for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await archive(lang, tier);
+} else if (only === 'workshop') {
+  for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await workshop(lang, tier);
 } else if (only === 'village') {
   await run('en', 'E3');
   await run('fr', 'E2');
@@ -1511,6 +1646,7 @@ if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E3'], ['fr', 'E2']])
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await lighthouse(lang, tier);
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E3'], ['fr', 'E2']]) await treehouse(lang, tier);
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await archive(lang, tier);
+if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E3'], ['fr', 'E2']]) await workshop(lang, tier);
 }
 await browser.close();
 server.close();

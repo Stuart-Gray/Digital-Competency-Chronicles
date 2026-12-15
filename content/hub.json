@@ -127,6 +127,14 @@
         {"if": "dragon_kind_1", "node": "dragon_village_2"},
         {"node": "dragon_village_1"}
       ]
+    },
+    "gremlin": {
+      "name": {"en": "Glitch Gremlin", "fr": "Gremlin du Bogue"},
+      "dialogue": [
+        {"if": "gremlin_kind_2", "node": "gremlin_village_3"},
+        {"if": "gremlin_kind_1", "node": "gremlin_village_2"},
+        {"node": "gremlin_village_1"}
+      ]
     }
   },
   "dialogue": {
@@ -839,6 +847,192 @@
         "tiers": ["E3"],
         "text": {"en": "The Parrot attempts to zip its beak, which is surprisingly difficult for a professional talker.", "fr": "Le perroquet essaie de fermer son bec, ce qui est étonnamment difficile pour un bavard professionnel."},
         "action": "set:parrot_kind_2"
+      }
+    ],
+    "gate3_open": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear beeps, buzzes and a little giggle!", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des bips, des bourdonnements et un petit ricanement!"},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon3:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's open, and behind it you can hear beeping gadgets, buzzing speakers and somebody giggling mischievously. Would you like to step through?", "fr": "La porte vers : {area}. Elle est ouverte, et derrière, on entend des gadgets qui bipent, des haut-parleurs qui bourdonnent et quelqu’un qui ricane. Veux-tu la traverser?"},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon3:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      }
+    ],
+    "gate3_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's locked for now. Finish the Great Archive first.", "fr": "La porte vers : {area}. Elle est verrouillée pour l’instant. Termine d’abord les Grandes Archives."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's sealed for now, but it will open once you finish the Great Archive.", "fr": "La porte vers : {area}. Elle est scellée pour l’instant, mais elle s’ouvrira quand tu auras terminé les Grandes Archives."}
+      }
+    ],
+    "gate3_news": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "BOOM BOOM! Loud music comes from behind the wall. Then the lights by the gates blink.", "fr": "BOUM BOUM! De la musique forte sort de derrière le mur, et les lumières près des portes clignotent."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Suddenly, booming music shakes the wall, and every lamp near the gates flickers on and off. Somebody is pressing a lot of buttons.", "fr": "Soudain, une musique tonitruante fait trembler le mur, et chaque lampe près des portes clignote. Quelqu’un appuie sur beaucoup de boutons."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The third gate from the left is open now. It goes to the Gadget Workshop!", "fr": "La troisième porte à partir de la gauche est ouverte maintenant. Elle mène à l’Atelier des gadgets!"},
+        "action": "set:saw_gate3"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The third gate from the left has opened, and it leads to the Gadget Workshop, the last place to explore.", "fr": "La troisième porte à partir de la gauche s’est ouverte, et elle mène à l’Atelier des gadgets, le dernier endroit à explorer."},
+        "action": "set:saw_gate3"
+      }
+    ],
+    "gremlin_visit": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A small green gremlin hops out of the third gate. It is holding a tablet very carefully.", "fr": "Un petit gremlin vert sort de la troisième porte en sautillant. Il tient une tablette avec beaucoup de soin."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A small green gremlin tiptoes out of the third gate, holding a tablet as carefully as a bird's egg.", "fr": "Un petit gremlin vert sort de la troisième porte sur la pointe des pieds, en tenant une tablette aussi délicatement qu’un œuf d’oiseau."}
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Hi! Nadia says I can visit. I only press buttons to help people now!", "fr": "Salut! Nadia dit que je peux venir. Maintenant, j’appuie sur les boutons seulement pour aider!"},
+        "action": "set:saw_gremlin_visit"
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Hello again! Nadia let me visit the village. Don't worry, I only press buttons on purpose these days.", "fr": "Re-bonjour! Nadia m’a permis de visiter le village. Ne t’inquiète pas, ces temps-ci, j’appuie sur les boutons seulement exprès."},
+        "action": "set:saw_gremlin_visit"
+      }
+    ],
+    "gremlin_village_1": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Today I helped Gus turn his radio down, so his customers can talk!", "fr": "Aujourd’hui, j’ai aidé Gus à baisser sa radio, alors ses clients peuvent se parler!"},
+        "action": "set:gremlin_kind_1"
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Today I helped Gus lower the volume of his shop radio. His customers can finally hear each other, and he only asked me to leave twice.", "fr": "Aujourd’hui, j’ai aidé Gus à baisser le volume de la radio de sa boutique. Ses clients s’entendent enfin, et il m’a demandé de partir seulement deux fois."},
+        "action": "set:gremlin_kind_1"
+      }
+    ],
+    "gremlin_village_2": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Pip lent me this tablet to finish a drawing, but the battery says 5%!", "fr": "Pip m’a prêté cette tablette pour finir un dessin, mais la pile indique 5 %!"}
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Pip lent me this tablet so I could finish my drawing, but the status bar shows only 5% battery left.", "fr": "Pip m’a prêté cette tablette pour que je finisse mon dessin, mais la barre d’état indique qu’il reste seulement 5 % de pile."}
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Which setting should I change first?", "fr": "Quel réglage devrais-je changer d’abord?"},
+        "choices": [
+          {"text": {"en": "Plug in the charger", "fr": "Brancher le chargeur"}, "next": "gremlin_yes"},
+          {"text": {"en": "Make the screen brighter", "fr": "Rendre l’écran plus clair"}, "next": "gremlin_no"}
+        ]
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "The old me would press every button. What should the new me do first?", "fr": "L’ancien moi appuierait sur tous les boutons. Que devrait faire le nouveau moi d’abord?"},
+        "choices": [
+          {"text": {"en": "Plug in the charger", "fr": "Brancher le chargeur"}, "next": "gremlin_yes"},
+          {"text": {"en": "Make the screen brighter", "fr": "Rendre l’écran plus clair"}, "next": "gremlin_no"}
+        ]
+      }
+    ],
+    "gremlin_yes": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Yes! The charger gives the battery power, and a little lightning bolt shows up. Thank you, {name}!", "fr": "Oui! Le chargeur donne de l’énergie à la pile, et un petit éclair apparaît. Merci, {name}!"},
+        "action": "achieve:gremlin_pal"
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Of course! Plugging in the charger refills the battery, and the lightning bolt icon proves it's charging. Thank you, {name}!", "fr": "Bien sûr! Brancher le chargeur remplit la pile, et l’icône de l’éclair prouve qu’elle se recharge. Merci, {name}!"},
+        "action": "achieve:gremlin_pal"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Gremlin plugs in the charger and keeps drawing, very happy.", "fr": "Le Gremlin branche le chargeur et continue à dessiner, tout content."},
+        "action": "set:gremlin_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Gremlin plugs in the charger, then goes back to its drawing with a satisfied grin.", "fr": "Le Gremlin branche le chargeur, puis retourne à son dessin avec un sourire satisfait."},
+        "action": "set:gremlin_kind_2"
+      }
+    ],
+    "gremlin_no": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "Hmm, a bright screen uses more battery! I'll plug in the charger instead.", "fr": "Hum, un écran clair use plus de pile! Je vais plutôt brancher le chargeur."},
+        "action": "achieve:gremlin_pal"
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "Hmm, a brighter screen actually drains the battery faster. I'd better plug in the charger instead.", "fr": "Hum, un écran plus clair vide la pile plus vite. Je ferais mieux de brancher le chargeur."},
+        "action": "achieve:gremlin_pal"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Gremlin plugs in the charger, and a lightning bolt shows on the battery.", "fr": "Le Gremlin branche le chargeur, et un éclair apparaît sur la pile."},
+        "action": "set:gremlin_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Gremlin plugs in the charger, and a tiny lightning bolt appears beside the battery icon.", "fr": "Le Gremlin branche le chargeur, et un petit éclair apparaît à côté de l’icône de la pile."},
+        "action": "set:gremlin_kind_2"
+      }
+    ],
+    "gremlin_village_3": [
+      {
+        "speaker": "gremlin",
+        "tiers": ["E2"],
+        "text": {"en": "I finished my drawing! It's a picture of Nadia, Felix, Amara and Sol.", "fr": "J’ai fini mon dessin! C’est une image de Nadia, Felix, Amara et Sol."},
+        "action": "unset:gremlin_kind_1"
+      },
+      {
+        "speaker": "gremlin",
+        "tiers": ["E3"],
+        "text": {"en": "I finished my drawing, and Pip's tablet is fully charged again. It's a portrait of the whole workshop team.", "fr": "J’ai fini mon dessin, et la tablette de Pip est de nouveau pleine. C’est un portrait de toute l’équipe de l’atelier."},
+        "action": "unset:gremlin_kind_1"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Gremlin turns the volume down, then shows you its drawing.", "fr": "Le Gremlin baisse le volume, puis te montre son dessin."},
+        "action": "unset:gremlin_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Gremlin lowers the volume politely before it shows you its drawing.", "fr": "Le Gremlin baisse poliment le volume avant de te montrer son dessin."},
+        "action": "unset:gremlin_kind_2"
       }
     ],
     "gate4_open": [
@@ -4008,7 +4202,9 @@
     {"if": "area6_done", "seen": "saw_gate5", "node": "gate5_news"},
     {"if": "area5_done", "seen": "saw_sprite_visit", "node": "sprite_visit"},
     {"if": "area5_done", "seen": "saw_gate4", "node": "gate4_news"},
-    {"if": "area4_done", "seen": "saw_dragon_visit", "node": "dragon_visit"}
+    {"if": "area4_done", "seen": "saw_dragon_visit", "node": "dragon_visit"},
+    {"if": "area4_done", "seen": "saw_gate3", "node": "gate3_news"},
+    {"if": "area3_done", "seen": "saw_gremlin_visit", "node": "gremlin_visit"}
   ],
   "quests": {
     "q_fixit": {
