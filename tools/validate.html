@@ -18,6 +18,7 @@
   <div id="out">Checking…</div>
   <script type="module">
     import { validateContent } from '../src/systems/validate.js';
+    import { checkLanguage } from '../src/systems/language.js';
     import { CONTENT_FILES } from '../src/systems/content.js';
     const out = document.getElementById('out');
     const files = {};
@@ -26,6 +27,7 @@
       catch (e) { files[name] = null; }
     }
     const { errors, warnings } = validateContent(files);
+    checkLanguage(files, warnings); // Cycle 2 / Cycle 3 language standard (advice only)
     const li = (cls, text) => { const l = document.createElement('li'); l.className = cls; l.textContent = text; return l; };
     out.innerHTML = '';
     const p = document.createElement('p');

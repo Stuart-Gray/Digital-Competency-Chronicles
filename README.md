@@ -32,6 +32,7 @@ Still to do in milestone 3: the French teacher guide and testing on Chromebooks,
 - No build step. Serve the folder with any static server (for example `npx http-server .` or `python3 -m http.server`) and open `http://localhost:8080/`. Opening `index.html` straight from disk does not work because browsers block loading the JSON files that way.
 - Words, dialogue and puzzles live in [`content/`](content/). The format is explained in [docs/content-schema.md](docs/content-schema.md).
 - Check content: `node tools/validate.mjs` (also runs on every push before GitHub Pages publishes) or open `tools/validate.html`.
+- Check Cycle 2 / Cycle 3 language: `node tools/language.mjs` (see [docs/cycle-language.md](docs/cycle-language.md)).
 - Smoke test: `npm install --no-save playwright` once, then `node tests/smoke.mjs` (the game) and `node tests/teacher.mjs` (progress codes, thinking time and the teacher dashboard).
 - Card fit: `node tests/cards.mjs` opens every puzzle card, thinking-time card and conversation at common laptop, Chromebook and tablet window sizes, in both languages, and fails if one needs scrolling at the normal text size. Run it after changing puzzle words or the card layout (`QUICK=1` checks the normal text size only).
 - Single-file preview build (used for the Claude Artifact copy): `node tools/build-artifact.mjs`.

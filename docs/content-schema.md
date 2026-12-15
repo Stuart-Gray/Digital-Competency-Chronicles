@@ -48,14 +48,10 @@ Secondary will add `"S1"`, `"S2"`, `"S3"` later.
 - For puzzles written twice (one per cycle), give both the same `family`. The game picks the
   one for the player's cycle, and dialogue starts the puzzle by its family name.
 
-Language targets per cycle (a guide, not a rule):
-
-| | Cycle 2 | Cycle 3 |
-|---|---|---|
-| Sentence length | About 10 words or fewer | About 15 words or fewer |
-| Scenarios | Classroom tablets, family photos, class message board | Group chats, online games, sharing a friend's photo, projects |
-| Puzzle size | 3 options, 3 to 4 items | Up to 4 options, 4 to 6 items |
-| Hints | Point straight at the answer | Give a clue to think about |
+Language per cycle: follow [the cycle language standard](cycle-language.md). In short, Cycle 2 is about
+7 words a sentence (at most 14), everyday words, 3 or 4 items and hints that point at the answer; Cycle 3 is
+about 9 to 12 words, the correct tech terms, 5 or 6 items and hints that ask a question. Any line that teaches,
+hints or reacts to a choice is written once per cycle. Check with `node tools/language.mjs`.
 
 ## People (`npcs`)
 

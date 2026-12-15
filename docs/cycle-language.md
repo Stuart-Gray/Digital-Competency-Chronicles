@@ -1,0 +1,76 @@
+# Cycle language standard
+
+Cycle 2 and Cycle 3 players should feel they are reading a game written for them. This standard gives each
+cycle its own voice, with numbers the content checker can measure. It applies to every line a player reads
+in `content/hub.json` and `content/areaN.json`: dialogue, puzzles, hints, feedback and Thinking time.
+
+Status: **draft, December 2026**, waiting for Stuart's review. The numbers live in
+`src/systems/language.js` (`LANGUAGE_TARGETS`) and can be tuned after teacher feedback.
+
+## The two voices
+
+| | Cycle 2 (Grades 3 and 4, ages 8 to 10) | Cycle 3 (Grades 5 and 6, ages 10 to 12) |
+| --- | --- | --- |
+| Reading level (English) | About Grade 2 to 3 | About Grade 4 to 5 |
+| Reading level (French, LIX) | 33 or less | 33 to 42 |
+| Sentence length | About 7 words; at most 14 (French 16) | About 9 to 12 words; at most 22 (French 26) |
+| Sentence shape | One idea per sentence. "Do this." "What should Kai do?" | Joins ideas with *because*, *if*, *unless*, *even though*. Asks *why* and *which is best*. |
+| Tech words | Everyday words first. A new word gets a picture or a short meaning the first time ("an app, a program on the tablet"). | The correct term, without a meaning once it has been met: algorithm, notification, geolocation, phishing, consent, recipient, version history, licence. |
+| Settings | Classroom, home, family, the class tablet, a friend next door | Group chats, online games, the class blog, shared documents, streaming, team projects, reputation with friends |
+| Puzzle size | 3 or 4 items; 2 or 3 answer choices | 5 or 6 items; 3 or 4 choices with believable wrong answers; sometimes two good answers and one best |
+| Thinking (Framework levels) | Understand and Apply: recognize, choose, sort, follow steps | Analyze and Create: explain why, compare, predict effects, weigh trade-offs, build something |
+| Hints | Point at the answer ("Look at her shirt.") | Ask a question to think about ("Who else could see this photo?") |
+| Characters | A warm helper who shows the way | Treat the player as the expert ("Can you explain this to my little brother?") |
+| Humour | Slapstick, silly animals, simple puns | Wordplay, irony, villains who are a bit too pleased with themselves |
+
+## Rules for both cycles
+
+1. **Write learning lines twice.** Lines with no `tiers` are seen by both cycles, so they end up written for
+   the youngest player. Keep shared lines for interface words, names and short greetings. Any line that teaches,
+   gives a hint or reacts to a choice gets a Cycle 2 version and a Cycle 3 version.
+2. **Different situations, not just different words.** A Cycle 3 puzzle is not the Cycle 2 puzzle with longer
+   sentences. Give it a harder setting or one more step of reasoning.
+3. **Cards still fit one screen.** Cycle 3 lines are denser, not longer: richer words and joined ideas within
+   the card limits (`FIT_LIMITS` in `src/systems/validate.js`, checked by `node tests/cards.mjs`).
+4. **Keep the other content rules:** lines fit the moment and the place (`docs/content-schema.md`), Canadian
+   English and Quebec French from the Ministry sheets, kind humour throughout.
+
+## Which cycle gets which idea: the WQSB Progression
+
+The Ministry does not assign the content to cycles. The game follows the
+[WQSB Progression of Learning](https://edtech.westernquebec.ca/resources/progression/#elementary), which gives,
+for each look-for, the grade where students start with guidance and the grade where they apply it on their own.
+
+| Look-for in the progression | Cycle 2 | Cycle 3 |
+| --- | --- | --- |
+| Applied on their own by the end of Grade 3 or 4 | Practised fully | Reinvested in a harder setting, never the same scenario |
+| Starts by Grade 3, applied on their own by Grade 5 or 6 | Guided version: recognize and choose, with hints | Full version: explain why, decide between close options |
+| Starts in Grade 4 or later | Left out, or a light first look | Taught here |
+
+Every puzzle still uses a student application from the Ministry sheet and cites its element (for example `1c`).
+
+## Checking the language
+
+- `node tools/language.mjs` prints a table for each area: lines, words per sentence, English reading grade
+  (Flesch-Kincaid), French LIX and the longest sentence, for Cycle 2 only, Cycle 3 only and both cycles.
+  A `!` marks a number outside the targets above.
+- `node tools/language.mjs area2` (or `--all`) adds every Cycle 2 sentence over the limit, every Cycle 3
+  sentence over the limit, and Cycle 2 lines that use a word that may need a meaning first.
+- `node tools/validate.mjs` and `tools/validate.html` add the same findings as **warnings**. They never block
+  a push: reading formulas are rough on short game lines, and a good line never has to change to please them.
+
+How it measures: texts under four words (box titles, names, button words) are labels and are left out of the
+averages. Teacher notes, Ministry wording (`application`) and picture descriptions are not counted.
+
+## Baseline (14 December 2026, before the language pass)
+
+| Area | Who sees it | EN words per sentence | EN reading grade | FR LIX |
+| --- | --- | --- | --- | --- |
+| Village | Cycle 2 only | 6.5 | 1.7 | 31.6 |
+| Village | Cycle 3 only | 7.6 | 2.9 | 34.4 |
+| Village | Both | 5.3 | 1.3 | 28.1 |
+| Dungeon 2 | Cycle 2 only | 6.1 | 1.8 | 29.5 |
+| Dungeon 2 | Cycle 3 only | 7.5 | 2.7 | 32.4 |
+| Dungeon 2 | Both | 5.9 | 1.1 | 32.8 |
+
+Cycle 2 is on target. Cycle 3 reads about one grade above Cycle 2 and needs to rise by one to two grades.

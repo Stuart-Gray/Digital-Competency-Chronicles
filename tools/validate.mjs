@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateContent } from '../src/systems/validate.js';
+import { checkLanguage } from '../src/systems/language.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'content');
@@ -18,6 +19,9 @@ for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
   }
 }
 const { errors, warnings } = validateContent(files);
+// Cycle 2 / Cycle 3 language standard (docs/cycle-language.md). Advice only: never an error.
+// The game itself does not run this check, so players' consoles stay quiet.
+checkLanguage(files, warnings);
 warnings.forEach((w) => console.warn('warning:', w));
 errors.forEach((e) => console.error('error:', e));
 console.log(`Checked ${Object.keys(files).length} content files: ${errors.length} errors, ${warnings.length} warnings.`);
