@@ -10,7 +10,7 @@ import { DUNGEONS } from './scenes/dungeons.js';
 import { GAME_W, GAME_H } from './ui/textLayer.js';
 import * as music from './systems/music.js';
 
-export const VERSION = '0.7.0';
+export const VERSION = '0.8.0';
 
 if (!window.Phaser) {
   // Phaser comes from the CDN; without it the game cannot start.

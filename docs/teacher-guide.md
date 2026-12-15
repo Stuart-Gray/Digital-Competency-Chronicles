@@ -217,6 +217,10 @@ player or their progress to the link. It is meant for teachers and consultants, 
 | Lighthouse Post, Message Workshop (one session) | 6a Explore digital communication channels for interaction | Choose a kind comment for a drawing (Cycle 3: sort messages by the tone that suits the teacher, a close friend or the class); put the steps of an email in order (Cycle 3: build the whole email: to, copy, subject, greeting, attachment, closing); build a birthday message with an emoji and a picture (Cycle 3: match chat features with situations) | What changes when you write to a teacher instead of a friend? What does a good subject line say? |
 | Lighthouse Post, Bottle Cove (one session) | 6b Understand the impact of digital behaviours | Decide what can happen to a silly voice message (Cycle 3: watch a "disappearing" message get screenshotted); watch what happens to a photo shared without asking (Cycle 3: match actions with their impact on privacy, reputation, relationships and respect); check who gets a message before sending (Cycle 3: Reply or Reply all, and a look-alike address) | Can a message really disappear? Why do we ask before sharing a photo of someone? |
 | Lighthouse Post, the Parrot's Perch | 6a, 6b review | Help the Gossip Parrot: sort good and poor ways to talk online, rewrite a mean (Cycle 3: a shouting, private-number) message, and choose the message that helps a friend | What would you change in a message before you press Send? |
+| Treehouse Studio, Story Loft (one session) | 5a Use a digital tool to interact and co-create | Sort kind and unkind actions in a shared story (Cycle 3: match each problem with the rule that prevents it); watch two people type in the same spot (Cycle 3: choose how four writers share one document); co-write a story with the team in the Team Quill | What rules should our class's shared documents have? What do you do when someone else is typing where you want to write? |
+| Treehouse Studio, Map Room (one session) | 5a Use a digital tool to interact and co-create | Choose what to do with the teacher's comment (Cycle 3: put the steps for answering a comment in order, up to resolving it); post evidence of learning on the class wall (Cycle 3: sort helpful and unhelpful comments on a classmate's post); build an idea map with the team | What makes a comment helpful? How do you show your teacher what you learned? |
+| Treehouse Studio, Film Deck (one session) | 5a Use a digital tool to interact and co-create | Match each teammate with a job (Cycle 3: fill in the shared task list); respond to a comment on the team video (Cycle 3: use suggesting mode instead of rewriting); plan a video with the team | How did your team decide who does what? What is the difference between a comment, a suggestion and an edit? |
+| Treehouse Studio, the Treetop | 5a review | Help the Sabotage Sprite change: decide what to do about erased work (Cycle 3: version history), sort kind and unkind comments (Cycle 3: build a constructive comment), and welcome the Sprite onto the team | How can a team bring back work that was erased? How do we welcome a new teammate? |
 
 ### Helping the villagers (side quests)
 
@@ -272,6 +276,18 @@ students put a message together piece by piece (who it goes to, a copy, the subj
 an emoji or an attachment) and send it; parts that are right stay, and a hint explains the first
 part to change. Every name, address and phone number in the game is invented. The Lighthouse Post
 gate opens after the Echo Arcade.
+
+The Treehouse Studio follows the WQSB Progression for sheet 5. Rules for respectful collaboration
+and reading or listening to feedback are full in Cycle 2. Working in one shared document at the
+same time, co-creating, improving a production with feedback and posting evidence of learning are
+guided in Cycle 2 and full in Cycle 3. Constructive written feedback, review tools (suggesting
+mode, resolving comments), version history and roles with a shared task list start in Grade 4 or 5,
+so they are Cycle 3 ideas; Cycle 2 matches each teammate with a job, as a first look. The new
+**Team Quill** card shows a shared space where every piece is in its author's colour, and the team
+takes turns: students choose what to do after each teammate's move (comment instead of erasing,
+suggest instead of rewriting, share their work in the team's copy). It pairs well with a real
+shared document in class: try the same moves with your class's tool afterwards. The Treehouse
+Studio gate opens after the Lighthouse Post.
 
 The same discussion questions, the before and after prompts for each sheet, and the look-fors by
 element are in the dashboard's **Prompts and look-fors** view, in English and French, for Cycle 2

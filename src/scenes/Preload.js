@@ -6,7 +6,7 @@ import * as music from '../systems/music.js';
 import * as avatar from '../systems/avatar.js';
 import { DUNGEONS, tilesKey } from './dungeons.js';
 
-const NPC_ROWS = 25; // rows in assets/sprites/npcs.png
+const NPC_ROWS = 30; // rows in assets/sprites/npcs.png
 const VILLAGER_ROWS = 7; // rows in assets/sprites/villagers.png (the people who move in as the village grows)
 const CRITTER_ROWS = 6; // rows in assets/sprites/critters.png (animals), 4 frames each
 

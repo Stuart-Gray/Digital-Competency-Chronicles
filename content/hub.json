@@ -111,6 +111,14 @@
         {"if": "parrot_kind_1", "node": "parrot_village_2"},
         {"node": "parrot_village_1"}
       ]
+    },
+    "sprite": {
+      "name": {"en": "Sabotage Sprite", "fr": "Lutin Saboteur"},
+      "dialogue": [
+        {"if": "sprite_kind_2", "node": "sprite_village_3"},
+        {"if": "sprite_kind_1", "node": "sprite_village_2"},
+        {"node": "sprite_village_1"}
+      ]
     }
   },
   "dialogue": {
@@ -823,6 +831,192 @@
         "tiers": ["E3"],
         "text": {"en": "The Parrot attempts to zip its beak, which is surprisingly difficult for a professional talker.", "fr": "Le perroquet essaie de fermer son bec, ce qui est étonnamment difficile pour un bavard professionnel."},
         "action": "set:parrot_kind_2"
+      }
+    ],
+    "gate5_open": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear friends laughing together up in a tree.", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des amis rire dans un arbre."},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon5:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear keyboards clicking, a camera beeping and a team laughing in the treetops. Would you like to step through?", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des claviers, une caméra qui bipe et une équipe qui rit dans les arbres. Veux-tu la traverser?"},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon5:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      }
+    ],
+    "gate5_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's locked for now. Finish the Lighthouse Post first.", "fr": "La porte vers : {area}. Elle est verrouillée pour l’instant. Termine d’abord le phare des messages."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's sealed for now, but it will open once you finish the Lighthouse Post.", "fr": "La porte vers : {area}. Elle est scellée pour l’instant, mais elle s’ouvrira quand tu auras terminé le phare des messages."}
+      }
+    ],
+    "gate5_news": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Swish, swish! Far away, you hear leaves and happy, excited voices.", "fr": "Frouche, frouche! Au loin, tu entends des feuilles et des voix joyeuses et excitées."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A breeze carries the sound of rustling leaves and a team cheering, as if someone just finished a group project.", "fr": "Une brise apporte le bruit des feuilles et d’une équipe qui applaudit, comme si quelqu’un venait de finir un projet de groupe."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The third gate from the right is open now. It goes to the Treehouse Studio!", "fr": "La troisième porte à partir de la droite est ouverte maintenant. Elle mène à l’atelier de la cabane!"},
+        "action": "set:saw_gate5"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The third gate from the right end of the wall has opened, and it leads to the Treehouse Studio.", "fr": "La troisième porte à partir de la droite du mur s’est ouverte, et elle mène à l’atelier de la cabane."},
+        "action": "set:saw_gate5"
+      }
+    ],
+    "sprite_visit": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A small green sprite hops out of a gate and waves at you.", "fr": "Un petit lutin vert sort d’une porte en sautillant et te salue."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Something small and green tumbles out of the studio gate: the Sabotage Sprite, carrying a box of crayons instead of an eraser.", "fr": "Quelque chose de petit et de vert sort de la porte de l’atelier : le Lutin Saboteur, avec une boîte de crayons au lieu d’une gomme."}
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Hi! I'm on a team now. I don't erase work anymore, because I help!", "fr": "Salut! Je fais partie d’une équipe maintenant. Je n’efface plus le travail des autres, parce que j’aide!"},
+        "action": "set:saw_sprite_visit"
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Hello again! The studio made me their official mistake-finder. I suggest corrections now, and I never erase anyone's work.", "fr": "Re-bonjour! L’atelier m’a nommé chercheur officiel d’erreurs. Maintenant, je propose des corrections et je n’efface jamais le travail des autres."},
+        "action": "set:saw_sprite_visit"
+      }
+    ],
+    "sprite_village_1": [
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Today I helped Théo put away his cables, and I didn't hide any!", "fr": "Aujourd’hui, j’ai aidé Théo à ranger ses câbles, et je n’en ai caché aucun!"},
+        "action": "set:sprite_kind_1"
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Today I helped Théo organize his cables, and I didn't hide a single one. He seemed surprised, but also relieved.", "fr": "Aujourd’hui, j’ai aidé Théo à organiser ses câbles, et je n’en ai caché aucun. Il avait l’air surpris, mais aussi soulagé."},
+        "action": "set:sprite_kind_1"
+      }
+    ],
+    "sprite_village_2": [
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Ada is making a big welcome sign for the village. I want to add a drawing!", "fr": "Ada fait une grande affiche de bienvenue pour le village. Je veux ajouter un dessin!"}
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Ada is making a welcome sign for the village, and I'd love to contribute a drawing.", "fr": "Ada prépare une affiche de bienvenue pour le village, et j’aimerais beaucoup y ajouter un dessin."}
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "What should I do before I start drawing?", "fr": "Qu’est-ce que je devrais faire avant de dessiner?"},
+        "choices": [
+          {"text": {"en": "Ask Ada first", "fr": "Demander à Ada d’abord"}, "next": "sprite_yes"},
+          {"text": {"en": "Just draw on it", "fr": "Dessiner dessus, tout simplement"}, "next": "sprite_no"}
+        ]
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "The old me would just scribble on it. What should the new me do?", "fr": "L’ancien moi gribouillerait dessus, tout simplement. Qu’est-ce que le nouveau moi devrait faire?"},
+        "choices": [
+          {"text": {"en": "Ask Ada first", "fr": "Demander à Ada d’abord"}, "next": "sprite_yes"},
+          {"text": {"en": "Just draw on it", "fr": "Dessiner dessus, tout simplement"}, "next": "sprite_no"}
+        ]
+      }
+    ],
+    "sprite_yes": [
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Yes! I'll ask Ada first, then I'll draw in my own little corner. Thank you, {name}!", "fr": "Oui! Je vais demander à Ada d’abord, puis je vais dessiner dans mon coin. Merci, {name}!"},
+        "action": "achieve:sprite_pal"
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Of course! It's Ada's sign, so I'll ask her first and then draw in the spot she chooses. Thank you, {name}!", "fr": "Bien sûr! C’est l’affiche d’Ada, alors je vais lui demander d’abord, puis dessiner à l’endroit qu’elle choisira. Merci, {name}!"},
+        "action": "achieve:sprite_pal"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Sprite hurries away to find Ada, holding its crayons.", "fr": "Le Lutin part vite trouver Ada, avec ses crayons."},
+        "action": "set:sprite_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Sprite hurries off to find Ada, and for once, nothing gets erased along the way.", "fr": "Le Lutin part en vitesse pour trouver Ada, et pour une fois, rien n’est effacé en chemin."},
+        "action": "set:sprite_kind_2"
+      }
+    ],
+    "sprite_no": [
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Hmm, that's what the old me would do! Ada worked really hard, so I'll ask her first.", "fr": "Hum, c’est ce que l’ancien moi ferait! Ada a travaillé fort, alors je vais lui demander d’abord."},
+        "action": "achieve:sprite_pal"
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Hmm, that sounds like the old me. Ada worked hard on that sign, so the respectful choice is to ask her first.", "fr": "Hum, ça ressemble à l’ancien moi. Ada a travaillé fort sur cette affiche, alors le choix respectueux, c’est de lui demander d’abord."},
+        "action": "achieve:sprite_pal"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Sprite puts its crayons away and goes to find Ada.", "fr": "Le Lutin range ses crayons et va trouver Ada."},
+        "action": "set:sprite_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Sprite tucks its crayons away and marches off to find Ada, looking very responsible.", "fr": "Le Lutin range ses crayons et part trouver Ada, l’air très responsable."},
+        "action": "set:sprite_kind_2"
+      }
+    ],
+    "sprite_village_3": [
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Ada said yes! I drew a tiny squirrel in the corner of her sign.", "fr": "Ada a dit oui! J’ai dessiné un petit écureuil dans le coin de son affiche."},
+        "action": "unset:sprite_kind_1"
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Ada said yes, and she even suggested where my drawing would fit best. There's a tiny squirrel in the corner of her sign now.", "fr": "Ada a dit oui, et elle m’a même suggéré le meilleur endroit pour mon dessin. Il y a maintenant un petit écureuil dans le coin de son affiche."},
+        "action": "unset:sprite_kind_1"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Sprite is humming a happy song about teamwork.", "fr": "Le Lutin fredonne une chanson joyeuse sur le travail d’équipe."},
+        "action": "unset:sprite_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Sprite hums the studio's song, completely out of tune but very proud.", "fr": "Le Lutin fredonne la chanson de l’atelier, complètement faux, mais très fier."},
+        "action": "unset:sprite_kind_2"
       }
     ],
     "parrot_village_3": [
@@ -3616,7 +3810,9 @@
     {"if": "area7_done", "seen": "saw_gate1", "node": "gate1_news"},
     {"if": "area1_done", "seen": "saw_jade_visit", "node": "jade_visit"},
     {"if": "area1_done", "seen": "saw_gate6", "node": "gate6_news"},
-    {"if": "area6_done", "seen": "saw_parrot_visit", "node": "parrot_visit"}
+    {"if": "area6_done", "seen": "saw_parrot_visit", "node": "parrot_visit"},
+    {"if": "area6_done", "seen": "saw_gate5", "node": "gate5_news"},
+    {"if": "area5_done", "seen": "saw_sprite_visit", "node": "sprite_visit"}
   ],
   "quests": {
     "q_fixit": {

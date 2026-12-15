@@ -7,14 +7,14 @@ Add a line here whenever an asset is added or replaced.
 |---|---|---|
 | `tiles/village.png` | Drawn for this project by `tools/art/make_placeholder_art.py` (placeholder art, 2026) | CC0 1.0 (public domain) |
 | `sprites/hero.png` | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
-| `sprites/npcs.png` (includes Tink, Rivet, Dot, Mira, the Copycat, Bolt the robot, Wren, Kofi, Ines, Jade, the Autoplay Baron, Marisol, Omar, Lila, Finn and the Gossip Parrot) | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
+| `sprites/npcs.png` (includes Tink, Rivet, Dot, Mira, the Copycat, Bolt the robot, Wren, Kofi, Ines, Jade, the Autoplay Baron, Marisol, Omar, Lila, Finn, the Gossip Parrot, Hazel, Pia, Ravi, Dash and the Sabotage Sprite) | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
 | `sprites/hero_parts.png` (the avatar maker's parts: head, six outfits, wheelchair, eight hairstyles, five hats and head coverings, glasses; drawn in marker colours that the game swaps for the player's colours) | Drawn for this project by `tools/art/make_hero_parts.py` | CC0 1.0 |
 | `tiles/hub.png` (the village tiles: the `village.png` tiles plus landmarks, garden, bakery, mail stall, hidden grove) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `sprites/villagers.png` (Gus, Noor, Zoé, Fern, Pip, Sami, Bruno) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `sprites/critters.png` (ducks, Pixel the cat, chickens, butterflies, a pigeon) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `../maps/hub.tmj` | Built for this project by `tools/art/make_hub_map.py`; editable in Tiled | CC0 1.0 |
 | `tiles/dungeon.png` | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
-| `sprites/fx.png` (traces, lantern, badge pieces, the command scroll, the three gears, the Quiet Charm, the three tokens, the Balance Badge, the bell's note, the Message Builder, the three lenses and the Beacon Badge) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
+| `sprites/fx.png` (traces, lantern, badge pieces, the command scroll, the three gears, the Quiet Charm, the three tokens, the Balance Badge, the bell's note, the Message Builder, the three lenses, the Beacon Badge, the Team Quill, the three golden leaves and the Teamwork Badge) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `sprites/icons.png` (puzzle card icons, including the robot commands) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `pictures/*.png` (puzzle pictures; no words in them, text is laid over from `/content`) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `../maps/area2.tmj` | Built for this project by `tools/art/make_area2_map.py`; editable in Tiled | CC0 1.0 |
@@ -24,6 +24,8 @@ Add a line here whenever an asset is added or replaced.
 | `../maps/area1.tmj` | Built for this project by `tools/art/make_area1_map.py`; editable in Tiled | CC0 1.0 |
 | `tiles/lighthouse.png` (Dungeon 6, the Lighthouse Post: the dungeon tiles in whitewash and sea colours, plus water, sand, a pier, signal lamps, a switchboard, a tool desk, pigeonholes, a workbench, bottles, rocks, mailbags, a recycling bin, the great lamp and the Parrot's perch) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `../maps/area6.tmj` | Built for this project by `tools/art/make_area6_map.py`; editable in Tiled | CC0 1.0 |
+| `tiles/treehouse.png` (Dungeon 5, the Treehouse Studio: the dungeon tiles in warm wood and leaf colours, plus the forest canopy, deck planks, a rope bridge, team boards, laptops, the class wall, a map table, a camera, the guest book, beanbags, paint pots, the treetop lift and the great screen) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
+| `../maps/area5.tmj` | Built for this project by `tools/art/make_area5_map.py`; editable in Tiled | CC0 1.0 |
 | `fonts/atkinson-hyperlegible-*.woff2` | Atkinson Hyperlegible by the Braille Institute of America, via Fontsource (`@fontsource/atkinson-hyperlegible` 5.x) | SIL OFL 1.1 (`fonts/OFL-AtkinsonHyperlegible.txt`) |
 | `fonts/press-start-2p-*.woff2` | Press Start 2P by CodeMan38, via Fontsource (`@fontsource/press-start-2p` 5.3.0) | SIL OFL 1.1 (`fonts/OFL-PressStart2P.txt`) |
 | `fonts/opendyslexic-latin-*-normal.woff2` (Dyslexia-friendly letter style) | OpenDyslexic by Abbie Gonzalez, via Fontsource (`@fontsource/opendyslexic` 5.3.0) | SIL OFL 1.1 (`fonts/OFL-OpenDyslexic.txt`) |
@@ -37,7 +39,7 @@ us change colours and tiles quickly. The final art direction is still open (deci
 teacher review, milestone 4). No art is copied from, or made to imitate, any commercial game.
 
 Audio: no audio files. The background music is played live by `src/systems/music.js`
-(Web Audio) from the notes in `content/music.json`. All five songs ("Chronicles Overture",
-"Market Waltz", "Lantern in the Dark", "Gears in Motion", "Neon Echoes") are original compositions written for this project in
+(Web Audio) from the notes in `content/music.json`. All seven songs ("Chronicles Overture",
+"Market Waltz", "Lantern in the Dark", "Gears in Motion", "Neon Echoes", "Signals at Sea", "Branches Together") are original compositions written for this project in
 2026, in the style of 8-bit console music but not based on any existing tune. Licence: CC BY 4.0,
 like the rest of `/content`.

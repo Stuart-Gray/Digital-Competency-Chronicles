@@ -39,7 +39,7 @@ function checkTiers(item, where, errors) {
   for (const t of item.tiers) if (!KNOWN_TIERS.includes(t)) errors.push(`${where}: unknown tier "${t}"`);
 }
 
-function checkPuzzle(p, where, errors) {
+function checkPuzzle(p, where, errors, npcIds) {
   if (!p.id) errors.push(`${where}: puzzle needs an "id"`);
   if (!ELEMENTS.includes(p.element)) errors.push(`${where}: "element" must be one of ${ELEMENTS.join(' ')} (got "${p.element}")`);
   if (!isText(p.application)) errors.push(`${where}: "application" (the sheet's student application, in en and fr) is required`);
@@ -92,6 +92,7 @@ function checkPuzzle(p, where, errors) {
   }
   if (p.type === 'program') checkProgram(p, where, errors);
   if (p.type === 'compose') checkCompose(p, where, errors);
+  if (p.type === 'cocreate') checkCocreate(p, where, errors, npcIds);
   if (p.type === 'spot') {
     if (!p.picture) errors.push(`${where}: a spot puzzle needs a "picture"`);
     if (!isText(p.pictureAlt)) errors.push(`${where}: a spot puzzle needs "pictureAlt" (what the picture shows, for screen readers)`);
@@ -184,6 +185,53 @@ function checkCompose(p, where, errors) {
   if (!choosable) errors.push(`${where}: at least one part needs "options" to choose from`);
 }
 
+/**
+ * Work with teammates in a shared space (src/systems/cocreatePuzzle.js): pieces of the shared work,
+ * and turns where a teammate does something and the player picks one answer.
+ */
+function checkCocreate(p, where, errors, npcIds) {
+  const people = (id) => id === 'you' || !npcIds || npcIds.has(id);
+  if (!isText(p.project)) errors.push(`${where}: a cocreate puzzle needs a "project" (the name of the shared work)`);
+  if (p.look && !['story', 'map', 'film'].includes(p.look)) errors.push(`${where}: "look" must be story, map or film`);
+  const team = p.team || [];
+  if (!Array.isArray(team) || !team.length) errors.push(`${where}: a cocreate puzzle needs a "team" (the ids of the teammates, from "npcs")`);
+  else team.forEach((id) => { if (id === 'you' || !people(id)) errors.push(`${where}: "team" has "${id}", which is not a person in "npcs"`); });
+  const turns = p.turns;
+  if (!Array.isArray(turns) || !turns.length || turns.length > 4) { errors.push(`${where}: a cocreate puzzle needs 1 to 4 "turns"`); return; }
+  const moments = new Set(['start']);
+  turns.forEach((turn, i) => {
+    const w = `${where}.turns[${i}]`;
+    moments.add(`move${i + 1}`); moments.add(`done${i + 1}`);
+    if (!team.includes(turn.who)) errors.push(`${w}: "who" must be one of the "team"`);
+    if (!isText(turn.move)) errors.push(`${w}: needs "move" (what the teammate does)`);
+    if (i < turns.length - 1 && !isText(turn.reply)) errors.push(`${w}: needs a "reply" (how the teammate answers when the team adapts)`);
+    const opts = turn.options;
+    if (!Array.isArray(opts) || opts.length < 2 || opts.length > 4) { errors.push(`${w}: needs 2 to 4 "options"`); return; }
+    const right = opts.filter((o) => o.correct).length;
+    if (right !== 1) errors.push(`${w}: needs exactly one option with "correct": true (found ${right})`);
+    const ids = new Set();
+    opts.forEach((o, j) => {
+      const ow = `${w}.options[${j}]`;
+      if (!o.id || !isText(o.text)) errors.push(`${ow}: needs "id" and "text"`);
+      if (ids.has(o.id)) errors.push(`${ow}: "id" ${o.id} is used twice in this turn`);
+      ids.add(o.id);
+      if (!o.correct && !isText(o.hint)) errors.push(`${ow}: a wrong option needs a "hint"`);
+    });
+  });
+  const pieces = p.pieces;
+  if (!Array.isArray(pieces) || !pieces.length) { errors.push(`${where}: a cocreate puzzle needs "pieces" (what is in the shared space)`); return; }
+  const pids = new Set();
+  pieces.forEach((pc, i) => {
+    const w = `${where}.pieces[${i}]`;
+    if (!pc.id || !isText(pc.text)) errors.push(`${w}: needs "id" and "text"`);
+    if (pids.has(pc.id)) errors.push(`${w}: "id" ${pc.id} is used twice`);
+    pids.add(pc.id);
+    if (!people(pc.by) || (pc.by !== 'you' && !team.includes(pc.by))) errors.push(`${w}: "by" must be "you" or one of the "team"`);
+    if (pc.kind && !['text', 'comment', 'suggest'].includes(pc.kind)) errors.push(`${w}: "kind" must be text, comment or suggest`);
+    for (const k of ['show', 'erase', 'restore', 'hide']) if (pc[k] !== undefined && !moments.has(pc[k])) errors.push(`${w}: "${k}" must be start, or moveN / doneN for a turn N that exists (got "${pc[k]}")`);
+  });
+}
+
 const MUSIC_CHANNELS = ['pulse1', 'pulse2', 'triangle', 'noise'];
 
 /** Songs in music.json: known channels, valid notes, and every bar the right length. */
@@ -237,7 +285,7 @@ export function validateContent(files) {
 
     puzzles.forEach((p, i) => {
       const where = `${name}.puzzles[${i}]${p.id ? ' (' + p.id + ')' : ''}`;
-      checkPuzzle(p, where, errors);
+      checkPuzzle(p, where, errors, data.npcs ? new Set(Object.keys(data.npcs)) : null);
       if (puzzleIds.has(p.id)) errors.push(`${where}: duplicate puzzle id`);
       puzzleIds.add(p.id);
       if (p.family) familyIds.add(p.family);
@@ -339,6 +387,7 @@ export const FIT_LIMITS = {
   step: 80, stepCount: 5,
   clueWhy: 120, clueCount: 3,
   partLabel: 24, partOption: 70, partCount: 6, partOptions: 3,
+  piece: 80, pieceCount: 7, move: 110, turnOption: 80, turnOptions: 3, turnCount: 3,
 };
 
 function checkLengths(files, warnings) {
@@ -372,6 +421,15 @@ function checkLengths(files, warnings) {
         long(where, 'written part', part.text, L.partOption * 2);
         many(where, `choices in part ${part.id}`, part.options, L.partOptions);
         for (const o of part.options || []) { long(where, 'choice', o.text, L.partOption); long(where, 'hint', o.hint, L.hint); }
+      }
+      many(where, 'turns', p.turns, L.turnCount);
+      many(where, 'pieces in the shared space', p.pieces, L.pieceCount);
+      for (const pc of p.pieces || []) long(where, 'piece', pc.text, L.piece);
+      for (const turn of p.turns || []) {
+        long(where, 'move', turn.move, L.move);
+        long(where, 'reply', turn.reply, L.hint);
+        many(where, 'answers in a turn', turn.options, L.turnOptions);
+        for (const o of turn.options || []) { long(where, 'answer', o.text, L.turnOption); long(where, 'hint', o.hint, L.hint); }
       }
       many(where, 'pairs', p.pairs, L.pairCount);
       for (const pr of p.pairs || []) {

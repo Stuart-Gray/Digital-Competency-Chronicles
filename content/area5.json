@@ -1,0 +1,2184 @@
+{
+  "schemaVersion": 1,
+  "about": "Dungeon 5, the Treehouse Studio: sheet 5, Learning to collaborate using digital technology (element 5a). Every text needs both en and fr, and every sentence a Cycle 2 (E2) and a Cycle 3 (E3) version. The new \"cocreate\" puzzle type is the Team Quill. See docs/content-schema.md, docs/content-mapping.md and docs/cycle-language.md.",
+  "area": 5,
+  "title": {"en": "Learning to collaborate using digital technology", "fr": "S’initier à la collaboration à l’aide du numérique"},
+  "dcfDimensions": ["D5"],
+  "elements": {"5a": {"en": "Use a digital tool to interact and co-create", "fr": "Utiliser un outil numérique afin d’interagir et de cocréer"}},
+  "npcs": {
+    "hazel": {
+      "name": {"en": "Hazel", "fr": "Hazel"},
+      "dialogue": [
+        {"if": "area5_done", "node": "hazel_done"},
+        {"if": "got_piece_film", "node": "hazel_final"},
+        {"if": "got_piece_map", "node": "hazel_to_deck"},
+        {"if": "got_piece_story", "node": "hazel_to_map"},
+        {"if": "met_hazel", "node": "hazel_to_story"},
+        {"node": "hazel_intro"}
+      ]
+    },
+    "pia": {
+      "name": {"en": "Pia", "fr": "Pia"},
+      "dialogue": [
+        {"if": "opened_chest_story", "node": "pia_bye"},
+        {"if": "d5_story_done", "node": "pia_chest"},
+        {"if": "d5_together_done", "node": "pia_board"},
+        {"if": "d5_rules_done", "node": "pia_laptops"},
+        {"node": "pia_intro"}
+      ]
+    },
+    "ravi": {
+      "name": {"en": "Ravi", "fr": "Ravi"},
+      "dialogue": [
+        {"if": "opened_chest_map", "node": "ravi_bye"},
+        {"if": "d5_map_done", "node": "ravi_chest"},
+        {"if": "d5_evidence_done", "node": "ravi_map"},
+        {"if": "d5_feedback_done", "node": "ravi_wall"},
+        {"node": "ravi_intro"}
+      ]
+    },
+    "dash": {
+      "name": {"en": "Dash", "fr": "Dash"},
+      "dialogue": [
+        {"if": "area5_done", "node": "dash_done"},
+        {"if": "opened_chest_film", "node": "dash_bye"},
+        {"if": "d5_film_done", "node": "dash_chest"},
+        {"if": "d5_suggest_done", "node": "dash_bridge"},
+        {"if": "d5_roles_done", "node": "dash_camera"},
+        {"node": "dash_intro"}
+      ]
+    },
+    "sprite": {
+      "name": {"en": "Sabotage Sprite", "fr": "Lutin Saboteur"},
+      "dialogue": [
+        {"if": "met_sprite", "node": "sprite_again"},
+        {"node": "sprite_intro"}
+      ]
+    }
+  },
+  "labels": {
+    "board": {"en": "Notice board", "fr": "Tableau d’affichage"},
+    "guestbook": {"en": "Guest book", "fr": "Livre d’or"},
+    "laptops": {"en": "Laptops", "fr": "Ordinateurs"},
+    "storyboard": {"en": "Story board", "fr": "Tableau d’histoire"},
+    "wall": {"en": "Class wall", "fr": "Mur de la classe"},
+    "mapboard": {"en": "Idea map", "fr": "Carte d’idées"},
+    "camera": {"en": "Camera", "fr": "Caméra"},
+    "filmboard": {"en": "Film board", "fr": "Tableau du film"},
+    "screen": {"en": "Great screen", "fr": "Grand écran"},
+    "window": {"en": "Window", "fr": "Fenêtre"}
+  },
+  "dialogue": {
+    "hazel_intro": [
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "Hi, {name}! Welcome to the Treehouse Studio. My name is Hazel.", "fr": "Bonjour, {name}! Bienvenue à l’atelier de la cabane. Je m’appelle Hazel."}},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Treehouse Studio, {name}! I'm Hazel, and I help kids create stories, maps and films up here.", "fr": "Bienvenue à l’atelier de la cabane, {name}! Je suis Hazel, et j’aide les jeunes à créer des histoires, des cartes et des films ici."}
+      },
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "Pia, Ravi and Dash are making a show for the village party. They work together as a team.", "fr": "Pia, Ravi et Dash préparent un spectacle pour la fête du village. Ils travaillent ensemble en équipe."}},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "Pia, Ravi and Dash are preparing a show for the village festival: a story, an idea map and a short film.", "fr": "Pia, Ravi et Dash préparent un spectacle pour la fête du village : une histoire, une carte d’idées et un court film."}
+      },
+      {
+        "speaker": "hazel",
+        "tiers": ["E2"],
+        "text": {"en": "But the Sabotage Sprite came last night. He erased their work and took our three gold leaves!", "fr": "Mais le Lutin Saboteur est venu cette nuit. Il a effacé leur travail et il a pris nos trois feuilles d’or!"}
+      },
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "Unfortunately, the Sabotage Sprite sneaked in last night. He erased half their work and stole the three golden leaves that power our treetop lift.", "fr": "Malheureusement, le Lutin Saboteur s’est faufilé ici cette nuit. Il a effacé la moitié de leur travail et volé les trois feuilles d’or qui font monter notre ascenseur."}
+      },
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "Now the team is grumpy, so everyone works alone. That's no fun at all!", "fr": "Maintenant, l’équipe est grognon, alors chacun travaille seul. Ce n’est pas drôle du tout!"}},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "Since then, the team keeps arguing, and everyone works alone in a corner. Even the squirrels have noticed.", "fr": "Depuis, l’équipe se dispute, et chacun travaille seul dans son coin. Même les écureuils l’ont remarqué."}
+      },
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "Here is my Team Quill. It helps a team create things together.", "fr": "Voici ma plume d’équipe. Elle aide une équipe à créer des choses ensemble."}, "action": "give:quill"},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "Take my Team Quill. With it, you can contribute ideas, write comments and suggest changes in any shared space.", "fr": "Prends ma plume d’équipe. Avec elle, tu peux ajouter des idées, écrire des commentaires et suggérer des changements dans n’importe quel espace partagé."},
+        "action": "give:quill"
+      },
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "Start in the Story Loft on the left, because Pia needs help there.", "fr": "Commence par le grenier des histoires, à gauche, parce que Pia a besoin d’aide là-bas."}, "action": "set:met_hazel"},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "Begin in the Story Loft, on the left. Pia is writing the festival story, and she could really use some help.", "fr": "Commence par le grenier des histoires, à gauche. Pia écrit l’histoire de la fête, et elle aurait bien besoin d’aide."},
+        "action": "set:met_hazel"
+      }
+    ],
+    "hazel_to_story": [
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "Pia is in the Story Loft on the left, and she needs your help!", "fr": "Pia est dans le grenier des histoires, à gauche, et elle a besoin de toi!"}},
+      {"speaker": "hazel", "tiers": ["E3"], "text": {"en": "Pia is waiting for you in the Story Loft, on the left side of the hall.", "fr": "Pia t’attend dans le grenier des histoires, du côté gauche de la salle."}}
+    ],
+    "hazel_to_map": [
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "You found the Story Leaf! Now go up to the Map Room, where Ravi is working.", "fr": "Tu as trouvé la feuille des histoires! Maintenant, monte à la salle des cartes, où Ravi travaille."}},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "The Story Leaf is back, and the door to the Map Room is open. Ravi is building an idea map about the forest.", "fr": "La feuille des histoires est de retour, et la porte de la salle des cartes est ouverte. Ravi construit une carte d’idées sur la forêt."}
+      }
+    ],
+    "hazel_to_deck": [
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "You have two leaves, so the door to the Film Deck is open now.", "fr": "Tu as deux feuilles, alors la porte de la terrasse de tournage est ouverte."}},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "You've found two leaves, so the door to the Film Deck, on the right, has opened. Dash has been filming something since breakfast.", "fr": "Tu as trouvé deux feuilles, alors la porte de la terrasse de tournage, à droite, s’est ouverte. Dash filme quelque chose depuis le déjeuner."}
+      }
+    ],
+    "hazel_final": [
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "You found all three golden leaves! Now the lift can go up to the treetop.", "fr": "Tu as trouvé les trois feuilles dorées! Maintenant, l’ascenseur peut monter à la cime."}},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "All three golden leaves are back, so the lift to the treetop is working again. The Sprite is hiding up there.", "fr": "Les trois feuilles d’or sont revenues, alors l’ascenseur vers la cime fonctionne de nouveau. Le Lutin se cache là-haut."}
+      },
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "The Sprite erases everything. Show him how a team works!", "fr": "Le Lutin efface tout. Montre-lui comment travaille une équipe!"}},
+      {"speaker": "hazel", "tiers": ["E3"], "text": {"en": "He erases other people's work for fun, so show him how a real team behaves.", "fr": "Il efface le travail des autres pour s’amuser, alors montre-lui comment agit une vraie équipe."}}
+    ],
+    "hazel_done": [
+      {"speaker": "hazel", "tiers": ["E2"], "text": {"en": "The studio is happy again, {name}! Step on a glowing circle to go home.", "fr": "L’atelier est joyeux de nouveau, {name}! Marche sur un cercle lumineux pour rentrer."}},
+      {
+        "speaker": "hazel",
+        "tiers": ["E3"],
+        "text": {"en": "The whole team is working together again, {name}, and the festival show is ready. Step on a glowing circle whenever you're ready to go home.", "fr": "Toute l’équipe travaille ensemble de nouveau, {name}, et le spectacle de la fête est prêt. Marche sur un cercle lumineux quand tu veux rentrer."}
+      }
+    ],
+    "studio_board": [
+      {"tiers": ["E2"], "text": {"en": "The board says: Treehouse Studio. Here, we make things together!", "fr": "Le tableau dit : Atelier de la cabane. Ici, on crée ensemble!"}},
+      {"tiers": ["E3"], "text": {"en": "The notice board reads: Treehouse Studio, where every idea gets a turn.", "fr": "Le tableau d’affichage indique : Atelier de la cabane, où chaque idée a sa place."}},
+      {"tiers": ["E2"], "text": {"en": "Under it, someone wrote: Please do not erase other people's drawings. Signed, everyone.", "fr": "En dessous, quelqu’un a écrit : S’il vous plaît, n’effacez pas les dessins des autres. Signé : tout le monde."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Below it, a sticky note says: Lost, one eraser the size of a pumpkin. If found, do NOT give it to the Sprite.", "fr": "En dessous, un papillon adhésif dit : Perdu, une gomme grosse comme une citrouille. Si vous la trouvez, ne la donnez SURTOUT PAS au Lutin."}
+      }
+    ],
+    "guestbook": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "signed_guestbook",
+        "text": {"en": "This is the studio's guest book. Everyone can write a line in it.", "fr": "Voici le livre d’or de l’atelier. Tout le monde peut y écrire une ligne."},
+        "choices": [
+          {"text": {"en": "Write something kind", "fr": "Écrire un mot gentil"}, "action": "achieve:kind_guest", "next": "guestbook_kind"},
+          {"text": {"en": "Draw on Pia's picture", "fr": "Dessiner sur l’image de Pia"}, "next": "guestbook_draw"}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "signed_guestbook",
+        "text": {"en": "The studio guest book is a shared space: every visitor adds a line, and nobody changes anyone else's.", "fr": "Le livre d’or de l’atelier est un espace partagé : chaque visiteur ajoute une ligne, et personne ne change celle des autres."},
+        "choices": [
+          {"text": {"en": "Write something kind", "fr": "Écrire un mot gentil"}, "action": "achieve:kind_guest", "next": "guestbook_kind"},
+          {"text": {"en": "Draw on Pia's picture", "fr": "Dessiner sur l’image de Pia"}, "next": "guestbook_draw"}
+        ]
+      },
+      {"tiers": ["E2"], "if": "signed_guestbook", "text": {"en": "Your kind words are in the guest book now, next to everyone else's.", "fr": "Tes mots gentils sont dans le livre d’or, à côté de ceux des autres."}},
+      {"tiers": ["E3"], "if": "signed_guestbook", "text": {"en": "Your line is in the guest book now, right between a drawing of a squirrel and a very long poem.", "fr": "Ta ligne est dans le livre d’or, juste entre un dessin d’écureuil et un très long poème."}}
+    ],
+    "guestbook_kind": [
+      {"tiers": ["E2"], "text": {"en": "You write: Thank you for this happy studio! It looks great next to the other notes.", "fr": "Tu écris : Merci pour cet atelier joyeux! Ça va bien avec les autres mots."}, "action": "set:signed_guestbook"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "You add your line under the others: Thanks for a studio where everyone's ideas count. It fits right in.", "fr": "Tu ajoutes ta ligne sous les autres : Merci pour un atelier où les idées de chacun comptent. Elle a toute sa place."},
+        "action": "set:signed_guestbook"
+      }
+    ],
+    "guestbook_draw": [
+      {"tiers": ["E2"], "text": {"en": "Wait! Pia's picture is hers. You can add your own picture next to it instead.", "fr": "Attends! L’image de Pia est à elle. Tu peux plutôt ajouter ton dessin à côté."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Hold on: changing someone else's work without asking isn't fair. You could add your own drawing beside it instead.", "fr": "Un instant : changer le travail de quelqu’un sans demander, ce n’est pas juste. Tu pourrais plutôt ajouter ton dessin à côté."}
+      }
+    ],
+    "door_map_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is locked, and it has a leaf shape in the middle.", "fr": "Cette porte est verrouillée, et elle a une forme de feuille au milieu."}},
+      {"tiers": ["E3"], "text": {"en": "This door is locked, and the leaf-shaped slot in the middle seems designed for a golden leaf.", "fr": "Cette porte est verrouillée, et la fente en forme de feuille au milieu semble faite pour une feuille d’or."}}
+    ],
+    "door_deck_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is locked, because it needs two gold leaves.", "fr": "Cette porte est verrouillée, parce qu’il lui faut deux feuilles d’or."}},
+      {"tiers": ["E3"], "text": {"en": "This door has two leaf-shaped slots, so you'll need the Story Leaf and the Idea Leaf.", "fr": "Cette porte a deux fentes en forme de feuille, alors il te faut la feuille des histoires et la feuille des idées."}}
+    ],
+    "door_lift_closed": [
+      {"tiers": ["E2"], "text": {"en": "The lift does not move, because it needs all three gold leaves.", "fr": "L’ascenseur ne bouge pas, parce qu’il lui faut les trois feuilles d’or."}},
+      {"tiers": ["E3"], "text": {"en": "The treetop lift is completely still. Three empty leaf holders wait on its control panel.", "fr": "L’ascenseur vers la cime est complètement immobile. Trois supports vides attendent sur son panneau."}}
+    ],
+    "board_after": [
+      {"tiers": ["E2"], "text": {"en": "The board lights up, and something clicks open right next to you!", "fr": "Le tableau s’allume, et quelque chose s’ouvre juste à côté de toi!"}},
+      {"tiers": ["E3"], "text": {"en": "The team board glows golden, and beside it, a chest unlocks with a click.", "fr": "Le tableau de l’équipe brille d’une lumière dorée, et à côté, un coffre se déverrouille avec un clic."}}
+    ],
+    "pia_intro": [
+      {"speaker": "pia", "tiers": ["E2"], "text": {"en": "Hi, I'm Pia, and I LOVE telling stories! Sometimes I talk a lot.", "fr": "Salut, je suis Pia, et j’ADORE raconter des histoires! Parfois, je parle beaucoup."}},
+      {
+        "speaker": "pia",
+        "tiers": ["E3"],
+        "text": {"en": "Oh, hi! I'm Pia, the storyteller of the team. People say I talk over everyone, but I just have SO many ideas.", "fr": "Oh, salut! Je suis Pia, la conteuse de l’équipe. On dit que je parle par-dessus tout le monde, mais j’ai TELLEMENT d’idées."}
+      },
+      {"speaker": "pia", "tiers": ["E2"], "text": {"en": "The Sprite messed up our shared story, and now we argue all the time.", "fr": "Le Lutin a gâché notre histoire partagée, et maintenant on se chicane tout le temps."}},
+      {
+        "speaker": "pia",
+        "tiers": ["E3"],
+        "text": {"en": "After the Sprite scribbled all over our shared story, the team started arguing about whose fault it was.", "fr": "Après que le Lutin a gribouillé partout dans notre histoire partagée, l’équipe s’est mise à se disputer pour savoir à qui la faute."}
+      },
+      {
+        "speaker": "pia",
+        "tiers": ["E2"],
+        "text": {"en": "We need rules for working together. Can you help me sort them?", "fr": "Il nous faut des règles pour travailler ensemble. Peux-tu m’aider à les classer?"},
+        "choices": [
+          {"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d5_rules", "next": "pia_rules_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "pia",
+        "tiers": ["E3"],
+        "text": {"en": "I think we need rules for working together in a shared space. Could you help me figure out which rules fit?", "fr": "Je pense qu’il nous faut des règles pour travailler ensemble dans un espace partagé. Pourrais-tu m’aider à trouver les bonnes règles?"},
+        "choices": [
+          {"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d5_rules", "next": "pia_rules_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "pia_rules_after": [
+      {"speaker": "pia", "tiers": ["E2"], "text": {"en": "Great rules! Now look at the laptops by the window.", "fr": "Bravo pour les règles! Maintenant, va voir les ordinateurs près de la fenêtre."}},
+      {"speaker": "pia", "tiers": ["E3"], "text": {"en": "Those rules will protect our story! Next, take a look at the laptops beside the window.", "fr": "Ces règles vont protéger notre histoire! Ensuite, va voir les ordinateurs portables près de la fenêtre."}}
+    ],
+    "pia_laptops": [
+      {"speaker": "pia", "tiers": ["E2"], "text": {"en": "The laptops are by the window, and we all write the same story there!", "fr": "Les ordinateurs sont près de la fenêtre, et on écrit tous la même histoire là-bas!"}},
+      {
+        "speaker": "pia",
+        "tiers": ["E3"],
+        "text": {"en": "Have you checked the laptops by the window? Everyone on the team writes in the same document from there.", "fr": "As-tu vu les ordinateurs près de la fenêtre? Toute l’équipe écrit dans le même document à partir de là."}
+      }
+    ],
+    "pia_board": [
+      {"speaker": "pia", "tiers": ["E2"], "text": {"en": "The stairs are open, and our story board is upstairs. Let's write together!", "fr": "L’escalier est ouvert, et notre tableau d’histoire est en haut. Écrivons ensemble!"}},
+      {
+        "speaker": "pia",
+        "tiers": ["E3"],
+        "text": {"en": "The stairs are open, so let's go up to the story board and finally write this story as a team.", "fr": "L’escalier est ouvert, alors montons au tableau d’histoire pour enfin écrire cette histoire en équipe."}
+      }
+    ],
+    "pia_chest": [
+      {"speaker": "pia", "tiers": ["E2"], "text": {"en": "Our story is done! Something clicked open up there.", "fr": "Notre histoire est finie! Quelque chose s’est ouvert là-haut."}},
+      {
+        "speaker": "pia",
+        "tiers": ["E3"],
+        "text": {"en": "Our story is finished, and I didn't talk over anyone once. Did you hear that chest click open upstairs?", "fr": "Notre histoire est terminée, et je n’ai parlé par-dessus personne. As-tu entendu le coffre s’ouvrir en haut?"}
+      }
+    ],
+    "pia_bye": [
+      {"speaker": "pia", "tiers": ["E2"], "text": {"en": "Thank you! Now I let everyone have a turn. Go and tell Hazel!", "fr": "Merci! Maintenant, je laisse chacun parler à son tour. Va le dire à Hazel!"}},
+      {
+        "speaker": "pia",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, I wait for my turn now, and the story is better for it. Hazel will want to hear the news.", "fr": "Grâce à toi, j’attends mon tour maintenant, et l’histoire est bien meilleure. Hazel voudra connaître la nouvelle."}
+      },
+      {"speaker": "pia", "tiers": ["E2"], "text": {"en": "I still love talking. When it's not my turn, I talk to my plant!", "fr": "J’aime encore beaucoup parler. Quand ce n’est pas mon tour, je parle à ma plante!"}},
+      {
+        "speaker": "pia",
+        "tiers": ["E3"],
+        "text": {"en": "I still have a lot to say, so when it's not my turn, I tell my ideas to the fern. It's an excellent listener.", "fr": "J’ai encore beaucoup à dire, alors quand ce n’est pas mon tour, je raconte mes idées à la fougère. Elle écoute très bien."}
+      }
+    ],
+    "laptops": [
+      {"tiers": ["E2"], "ifNot": "d5_rules_done", "text": {"en": "There are three laptops here, so talk to Pia first.", "fr": "Il y a trois ordinateurs ici, alors parle d’abord à Pia."}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d5_rules_done",
+        "text": {"en": "Three laptops sit side by side, each one showing the same document. Pia should probably explain first.", "fr": "Trois ordinateurs sont côte à côte, et chacun montre le même document. Pia devrait sans doute t’expliquer d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d5_rules_done",
+        "ifNot": "d5_together_done",
+        "text": {"en": "Look, two names are typing in the same story at the same time!", "fr": "Regarde, deux noms écrivent dans la même histoire en même temps!"},
+        "choices": [
+          {"text": {"en": "Watch", "fr": "Regarder"}, "action": "puzzle:d5_together", "next": "together_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d5_rules_done",
+        "ifNot": "d5_together_done",
+        "text": {"en": "On every screen, colourful cursors are moving through the same document at the same time.", "fr": "Sur chaque écran, des curseurs de couleur bougent dans le même document en même temps."},
+        "choices": [
+          {"text": {"en": "Watch", "fr": "Regarder"}, "action": "puzzle:d5_together", "next": "together_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d5_together_done", "text": {"en": "Each name has its own colour, and everyone writes in their own part.", "fr": "Chaque nom a sa couleur, et chacun écrit dans sa partie."}},
+      {"tiers": ["E3"], "if": "d5_together_done", "text": {"en": "Each writer has a colour and a section now, so nobody types over anybody else.", "fr": "Chaque personne a maintenant une couleur et une section, alors personne n’écrit par-dessus les autres."}}
+    ],
+    "together_after": [
+      {"tiers": ["E2"], "text": {"en": "You hear a click, and the stairs to the loft are open now.", "fr": "Tu entends un clic, et l’escalier du grenier est ouvert maintenant."}},
+      {"tiers": ["E3"], "text": {"en": "With a click, the little door to the loft stairs swings open.", "fr": "Avec un clic, la petite porte de l’escalier du grenier s’ouvre."}}
+    ],
+    "door_loft_closed": [
+      {"tiers": ["E2"], "text": {"en": "The stairs are closed because you need to help Pia first.", "fr": "L’escalier est fermé parce que tu dois aider Pia d’abord."}},
+      {"tiers": ["E3"], "text": {"en": "A sign on the stairs says: Writers only. Please bring good ideas and good manners.", "fr": "Une affiche dans l’escalier dit : Réservé à l’équipe d’écriture. Apportez de bonnes idées et de bonnes manières."}}
+    ],
+    "board_story": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d5_story_done",
+        "text": {"en": "This is the team story board, but the story is only two lines long!", "fr": "Voici le tableau d’histoire de l’équipe, mais l’histoire n’a que deux lignes!"},
+        "choices": [
+          {"text": {"en": "Write together", "fr": "Écrire ensemble"}, "action": "puzzle:d5_story", "next": "board_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d5_story_done",
+        "text": {"en": "The team story board glows faintly. Someone wrote two chapters and then, apparently, gave up.", "fr": "Le tableau d’histoire de l’équipe brille faiblement. Quelqu’un a écrit deux chapitres, puis a abandonné, on dirait."},
+        "choices": [
+          {"text": {"en": "Write together", "fr": "Écrire ensemble"}, "action": "puzzle:d5_story", "next": "board_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d5_story_done", "text": {"en": "The story board is full of colours, because everyone wrote a part.", "fr": "Le tableau est plein de couleurs, parce que tout le monde a écrit une partie."}},
+      {"tiers": ["E3"], "if": "d5_story_done", "text": {"en": "The story board shines with four colours, one for each writer, and the story finally has an ending.", "fr": "Le tableau brille de quatre couleurs, une par personne, et l’histoire a enfin une fin."}}
+    ],
+    "chest_story": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Story Leaf!", "fr": "Dans le coffre : la feuille des histoires, en or!"}, "action": "give:piece_story"},
+      {"tiers": ["E3"], "text": {"en": "Inside the chest, you find the golden Story Leaf!", "fr": "Dans le coffre, tu trouves la feuille des histoires, toute dorée!"}, "action": "give:piece_story"},
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear a door open with a click!", "fr": "Au loin, tu entends une porte s’ouvrir avec un clic!"}},
+      {"tiers": ["E3"], "text": {"en": "Back in the entrance hall, the door to the Map Room slides open.", "fr": "Dans le hall d’entrée, la porte de la salle des cartes s’ouvre en glissant."}}
+    ],
+    "ravi_intro": [
+      {"speaker": "ravi", "tiers": ["E2"], "text": {"en": "Hello, I'm Ravi. I like to work quietly, on my own.", "fr": "Bonjour, je suis Ravi. J’aime travailler tranquille, tout seul."}},
+      {
+        "speaker": "ravi",
+        "tiers": ["E3"],
+        "text": {"en": "Oh, hello. I'm Ravi. I'm making the team's idea map about the forest, mostly on my own laptop, where it's quiet.", "fr": "Oh, bonjour. Je suis Ravi. Je fais la carte d’idées de l’équipe sur la forêt, surtout sur mon ordinateur, où c’est tranquille."}
+      },
+      {
+        "speaker": "ravi",
+        "tiers": ["E2"],
+        "text": {"en": "Ms. Okafor wrote a comment on our idea map. What do I do with it?", "fr": "Mme Okafor a écrit un commentaire sur notre carte d’idées. Qu’est-ce que je fais avec?"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d5_feedback", "next": "ravi_feedback_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "ravi",
+        "tiers": ["E3"],
+        "text": {"en": "Our teacher, Ms. Okafor, left a comment on our map, and I'm not sure how to answer it. Could you help?", "fr": "Notre enseignante, Mme Okafor, a laissé un commentaire sur notre carte, et je ne sais pas comment y répondre. Pourrais-tu m’aider?"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d5_feedback", "next": "ravi_feedback_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "ravi_feedback_after": [
+      {"speaker": "ravi", "tiers": ["E2"], "text": {"en": "That helps a lot! Now go and look at the class wall beside the door.", "fr": "Ça m’aide beaucoup! Maintenant, va voir le mur de la classe à côté de la porte."}},
+      {
+        "speaker": "ravi",
+        "tiers": ["E3"],
+        "text": {"en": "Ms. Okafor's comment makes sense now! Next, visit the class wall beside the entrance, where everyone posts evidence of what they've learned.", "fr": "Le commentaire de Mme Okafor est clair maintenant! Ensuite, va voir le mur de la classe près de l’entrée, où tout le monde affiche des traces de ce qu’il a appris."}
+      }
+    ],
+    "ravi_wall": [
+      {"speaker": "ravi", "tiers": ["E2"], "text": {"en": "The class wall is by the door, and we put our work there!", "fr": "Le mur de la classe est près de la porte, et on y met notre travail!"}},
+      {
+        "speaker": "ravi",
+        "tiers": ["E3"],
+        "text": {"en": "Have you visited the class wall beside the entrance? It's where we collect evidence of what we've learned.", "fr": "As-tu visité le mur de la classe près de l’entrée? C’est là qu’on rassemble des traces de ce qu’on a appris."}
+      }
+    ],
+    "ravi_map": [
+      {"speaker": "ravi", "tiers": ["E2"], "text": {"en": "The back room is open, and our idea map is in there.", "fr": "La salle du fond est ouverte, et notre carte d’idées est là-dedans."}},
+      {
+        "speaker": "ravi",
+        "tiers": ["E3"],
+        "text": {"en": "The back room is open, and the team map is in there. I should probably stop working on my own copy.", "fr": "La salle du fond est ouverte, et la carte de l’équipe est là. Je devrais sans doute arrêter de travailler sur ma propre copie."}
+      }
+    ],
+    "ravi_chest": [
+      {"speaker": "ravi", "tiers": ["E2"], "text": {"en": "Our map is finished! Did you hear a click behind the door?", "fr": "Notre carte est finie! As-tu entendu un déclic derrière la porte?"}},
+      {
+        "speaker": "ravi",
+        "tiers": ["E3"],
+        "text": {"en": "The map is finished, and every bubble is in the shared version this time. Did you hear that chest open?", "fr": "La carte est terminée, et toutes les bulles sont dans la version partagée, cette fois. As-tu entendu le coffre s’ouvrir?"}
+      }
+    ],
+    "ravi_bye": [
+      {"speaker": "ravi", "tiers": ["E2"], "text": {"en": "Thank you! Now I always put my ideas where the team can see them.", "fr": "Merci! Maintenant, je mets toujours mes idées là où l’équipe peut les voir."}},
+      {
+        "speaker": "ravi",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, I share my work in the team space now, instead of hiding it on my laptop.", "fr": "Grâce à toi, je partage mon travail dans l’espace de l’équipe maintenant, au lieu de le cacher dans mon ordinateur."}
+      },
+      {"speaker": "ravi", "tiers": ["E2"], "text": {"en": "I still like quiet, so I wear my big fluffy headphones!", "fr": "J’aime encore le calme, alors je porte mes gros écouteurs tout doux!"}},
+      {
+        "speaker": "ravi",
+        "tiers": ["E3"],
+        "text": {"en": "I still love quiet, so I wear noise-cancelling earmuffs. They're shaped like owls, which is very serious and professional.", "fr": "J’adore encore le calme, alors je porte des cache-oreilles antibruit. Ils ont la forme de hiboux, ce qui est très sérieux et professionnel."}
+      }
+    ],
+    "class_wall": [
+      {"tiers": ["E2"], "ifNot": "d5_feedback_done", "text": {"en": "The class wall is full of photos, so talk to Ravi first.", "fr": "Le mur de la classe est plein de photos, alors parle d’abord à Ravi."}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d5_feedback_done",
+        "text": {"en": "The class wall is a shared space full of photos, drawings and comments. Ravi should probably explain first.", "fr": "Le mur de la classe est un espace partagé plein de photos, de dessins et de commentaires. Ravi devrait sans doute t’expliquer d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d5_feedback_done",
+        "ifNot": "d5_evidence_done",
+        "text": {"en": "A note says: Show everybody what you learned this week!", "fr": "Une note dit : Montre à tout le monde ce que tu as appris cette semaine!"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d5_evidence", "next": "evidence_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d5_feedback_done",
+        "ifNot": "d5_evidence_done",
+        "text": {"en": "A note on the wall says: Post evidence of your learning, then comment on a classmate's post.", "fr": "Une note sur le mur dit : Publie une trace de ton apprentissage, puis commente la publication d’un ou d’une camarade."},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d5_evidence", "next": "evidence_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d5_evidence_done", "text": {"en": "Your work is on the wall now, next to your friends' work.", "fr": "Ton travail est sur le mur maintenant, à côté du travail des autres."}},
+      {"tiers": ["E3"], "if": "d5_evidence_done", "text": {"en": "Your post is on the wall now, along with a few helpful comments from classmates.", "fr": "Ta publication est sur le mur maintenant, avec quelques commentaires utiles de tes camarades."}}
+    ],
+    "evidence_after": [
+      {"tiers": ["E2"], "text": {"en": "You hear a click, and the back room is open now.", "fr": "Tu entends un clic, et la salle du fond est ouverte maintenant."}},
+      {"tiers": ["E3"], "text": {"en": "With a satisfying click, the door to the back room swings open.", "fr": "Avec un joli déclic, la porte de l’arrière-salle s’ouvre."}}
+    ],
+    "door_back_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is closed, so you should help Ravi first.", "fr": "Cette porte est fermée, alors aide d’abord Ravi."}},
+      {"tiers": ["E3"], "text": {"en": "A sign says: Map in progress, please knock. Ravi probably has the key.", "fr": "Une affiche dit : Carte en cours, frappez s’il vous plaît. Ravi a sans doute la clé."}}
+    ],
+    "board_map": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d5_map_done",
+        "text": {"en": "This is the team idea map, but it only has two bubbles!", "fr": "Voici la carte d’idées de l’équipe, mais elle n’a que deux bulles!"},
+        "choices": [
+          {"text": {"en": "Make it together", "fr": "La faire ensemble"}, "action": "puzzle:d5_map", "next": "board_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d5_map_done",
+        "text": {"en": "The team idea map floats on a big screen. There are two bubbles in the middle, and a lot of empty space around them.", "fr": "La carte d’idées de l’équipe flotte sur un grand écran. Il y a deux bulles au milieu, et beaucoup d’espace vide autour."},
+        "choices": [
+          {"text": {"en": "Make it together", "fr": "La faire ensemble"}, "action": "puzzle:d5_map", "next": "board_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d5_map_done", "text": {"en": "The idea map is full of bubbles, and every bubble has a name.", "fr": "La carte d’idées est pleine de bulles, et chaque bulle a un nom."}},
+      {"tiers": ["E3"], "if": "d5_map_done", "text": {"en": "The idea map is full of linked bubbles, each one coloured by the person who added it.", "fr": "La carte d’idées est pleine de bulles reliées, chacune de la couleur de la personne qui l’a ajoutée."}}
+    ],
+    "chest_map": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Idea Leaf!", "fr": "Dans le coffre : la feuille des idées, en or!"}, "action": "give:piece_map"},
+      {"tiers": ["E3"], "text": {"en": "Inside the chest, you find the golden Idea Leaf!", "fr": "Dans le coffre, tu trouves la feuille des idées, toute dorée!"}, "action": "give:piece_map"},
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear a door open with a click!", "fr": "Au loin, tu entends une porte s’ouvrir avec un clic!"}},
+      {"tiers": ["E3"], "text": {"en": "Back in the entrance hall, the door to the Film Deck slides open.", "fr": "Dans le hall d’entrée, la porte de la terrasse de tournage s’ouvre en glissant."}}
+    ],
+    "dash_intro": [
+      {"speaker": "dash", "tiers": ["E2"], "text": {"en": "Hi! I'm Dash, and I'm really fast. Let's go, go, go!", "fr": "Salut! Moi, c’est Dash, et je suis vraiment rapide. Allez, allez, allez!"}},
+      {
+        "speaker": "dash",
+        "tiers": ["E3"],
+        "text": {"en": "Hey! I'm Dash, the team's director. I've already filmed forty minutes of my cat, so the video is basically done.", "fr": "Salut! Je suis Dash, le réalisateur de l’équipe. J’ai déjà filmé quarante minutes de mon chat, alors la vidéo est presque finie."}
+      },
+      {
+        "speaker": "dash",
+        "tiers": ["E2"],
+        "text": {"en": "We have to make a short video together. But who does each job?", "fr": "On doit faire une courte vidéo ensemble. Mais qui fait chaque tâche?"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d5_roles", "next": "dash_roles_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "dash",
+        "tiers": ["E3"],
+        "text": {"en": "Hazel says a team video needs a plan and a role for everyone. Can you help me fill in our task list?", "fr": "Hazel dit qu’une vidéo d’équipe a besoin d’un plan et d’un rôle pour chaque personne. Peux-tu m’aider à remplir notre liste de tâches?"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d5_roles", "next": "dash_roles_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "dash_roles_after": [
+      {"speaker": "dash", "tiers": ["E2"], "text": {"en": "Now everyone has a job! Next, look at the camera on the deck.", "fr": "Maintenant, chacun a une tâche! Ensuite, regarde la caméra sur la terrasse."}},
+      {
+        "speaker": "dash",
+        "tiers": ["E3"],
+        "text": {"en": "Everyone has a role now, even me! Next, check the camera on the deck, because the first clip is ready to review.", "fr": "Tout le monde a un rôle maintenant, même moi! Ensuite, va voir la caméra sur la terrasse, parce que le premier extrait est prêt à revoir."}
+      }
+    ],
+    "dash_camera": [
+      {"speaker": "dash", "tiers": ["E2"], "text": {"en": "The camera is on the deck, and our first video is in it!", "fr": "La caméra est sur la terrasse, et notre première vidéo est dedans!"}},
+      {
+        "speaker": "dash",
+        "tiers": ["E3"],
+        "text": {"en": "Have you checked the camera on the deck? The first video clip is waiting for everybody's comments.", "fr": "As-tu regardé la caméra sur la terrasse? Le premier extrait vidéo attend les commentaires de tout le monde."}
+      }
+    ],
+    "dash_bridge": [
+      {"speaker": "dash", "tiers": ["E2"], "text": {"en": "The gate is open, so cross the bridge to our film board!", "fr": "La barrière est ouverte, alors traverse le pont jusqu’à notre tableau du film!"}},
+      {
+        "speaker": "dash",
+        "tiers": ["E3"],
+        "text": {"en": "The gate is open, so cross the rope bridge to the film board. I'll try to walk slowly and carefully. Probably.", "fr": "La barrière est ouverte, alors traverse le pont de corde jusqu’au tableau du film. J’essaierai de marcher lentement et prudemment. Probablement."}
+      }
+    ],
+    "dash_chest": [
+      {"speaker": "dash", "tiers": ["E2"], "text": {"en": "Our video plan is done! Something clicked over there.", "fr": "Le plan de notre vidéo est fini! Quelque chose a cliqué là-bas."}},
+      {
+        "speaker": "dash",
+        "tiers": ["E3"],
+        "text": {"en": "The plan is finished, and we didn't skip a single step. Did you hear that chest open across the bridge?", "fr": "Le plan est terminé, et on n’a sauté aucune étape. As-tu entendu le coffre s’ouvrir de l’autre côté du pont?"}
+      }
+    ],
+    "dash_bye": [
+      {"speaker": "dash", "tiers": ["E2"], "text": {"en": "Thank you! Now I make a plan first, and then I go fast.", "fr": "Merci! Maintenant, je fais un plan d’abord, et ensuite je vais vite."}},
+      {
+        "speaker": "dash",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, I plan with the team before I press Record. It's slower, but the videos are much better.", "fr": "Grâce à toi, je planifie avec l’équipe avant d’appuyer sur Enregistrer. C’est plus lent, mais les vidéos sont bien meilleures."}
+      },
+      {"speaker": "dash", "tiers": ["E2"], "text": {"en": "My cat still wants to be in every video, because he is a star!", "fr": "Mon chat veut encore être dans chaque vidéo, parce que c’est une vedette!"}},
+      {"speaker": "dash", "tiers": ["E3"], "text": {"en": "My cat is still in every video, but now he has an official role: Snack Supervisor.", "fr": "Mon chat est encore dans chaque vidéo, mais maintenant il a un rôle officiel : responsable des collations."}}
+    ],
+    "dash_done": [
+      {"speaker": "dash", "tiers": ["E2"], "text": {"en": "You did it! The Sprite is nice now, and he wants to make videos with us!", "fr": "Tu as réussi! Le Lutin est gentil maintenant, et il veut faire des vidéos avec nous!"}},
+      {
+        "speaker": "dash",
+        "tiers": ["E3"],
+        "text": {"en": "You did it! The Sprite just asked if he could help edit our videos. I said yes, as long as he asks before deleting anything.", "fr": "Tu as réussi! Le Lutin vient de demander s’il pouvait faire le montage de nos vidéos. J’ai dit oui, à condition qu’il demande avant d’effacer quoi que ce soit."}
+      }
+    ],
+    "camera": [
+      {"tiers": ["E2"], "ifNot": "d5_roles_done", "text": {"en": "The camera is on, so talk to Dash first.", "fr": "La caméra est allumée, alors parle d’abord à Dash."}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "d5_roles_done",
+        "text": {"en": "The camera's screen shows a cat yawning in slow motion. Dash should probably explain first.", "fr": "L’écran de la caméra montre un chat qui bâille au ralenti. Dash devrait sans doute t’expliquer d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d5_roles_done",
+        "ifNot": "d5_suggest_done",
+        "text": {"en": "The team watches the first video together, but Pia frowns.", "fr": "L’équipe regarde la première vidéo ensemble, mais Pia fronce les sourcils."},
+        "choices": [
+          {"text": {"en": "Watch", "fr": "Regarder"}, "action": "puzzle:d5_suggest", "next": "suggest_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d5_roles_done",
+        "ifNot": "d5_suggest_done",
+        "text": {"en": "The first clip is ready in the team's shared folder, and Dash's script has a sentence that could be clearer.", "fr": "Le premier extrait est prêt dans le dossier partagé de l’équipe, et le texte de Dash a une phrase qui pourrait être plus claire."},
+        "choices": [
+          {"text": {"en": "Watch", "fr": "Regarder"}, "action": "puzzle:d5_suggest", "next": "suggest_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d5_suggest_done", "text": {"en": "The camera shows the new video, and you can hear every word now.", "fr": "La caméra montre la nouvelle vidéo, et on entend chaque mot maintenant."}},
+      {"tiers": ["E3"], "if": "d5_suggest_done", "text": {"en": "The script now shows your suggestion, and Dash clicked Accept with a big thumbs up.", "fr": "Le texte montre maintenant ta suggestion, et Dash a cliqué sur Accepter avec un grand pouce levé."}}
+    ],
+    "suggest_after": [
+      {"tiers": ["E2"], "text": {"en": "You hear a click, and the gate to the bridge is open now.", "fr": "Tu entends un clic, et la barrière du pont est ouverte maintenant."}},
+      {"tiers": ["E3"], "text": {"en": "With a satisfying click, the gate to the rope bridge swings open.", "fr": "Avec un joli déclic, la barrière du pont de corde s’ouvre."}}
+    ],
+    "door_gate_closed": [
+      {"tiers": ["E2"], "text": {"en": "The gate is closed because you need to help Dash first.", "fr": "La barrière est fermée parce que tu dois aider Dash d’abord."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A sign on the gate says: Film crew only. Dash probably has the key, somewhere under the snacks.", "fr": "Une affiche sur la barrière dit : Équipe de tournage seulement. Dash a sans doute la clé, quelque part sous les collations."}
+      }
+    ],
+    "board_film": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d5_film_done",
+        "text": {"en": "This is the film board, but the video has no plan yet!", "fr": "Voici le tableau du film, mais la vidéo n’a pas encore de plan!"},
+        "choices": [
+          {"text": {"en": "Plan together", "fr": "Planifier ensemble"}, "action": "puzzle:d5_film", "next": "board_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d5_film_done",
+        "text": {"en": "The film board has empty boxes for every scene, and one sticky note that says: JUST FILM IT.", "fr": "Le tableau du film a des cases vides pour chaque scène, et un papillon adhésif qui dit : FILMEZ, C’EST TOUT."},
+        "choices": [
+          {"text": {"en": "Plan together", "fr": "Planifier ensemble"}, "action": "puzzle:d5_film", "next": "board_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d5_film_done", "text": {"en": "The film board shows every scene, and every scene has a name on it.", "fr": "Le tableau montre chaque scène, et chaque scène porte un nom."}},
+      {
+        "tiers": ["E3"],
+        "if": "d5_film_done",
+        "text": {"en": "The film board shows a complete plan: every scene, who's doing what, and a short appearance by the cat.", "fr": "Le tableau du film montre un plan complet : chaque scène, qui fait quoi, et une courte apparition du chat."}
+      }
+    ],
+    "chest_film": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Film Leaf!", "fr": "Dans le coffre : la feuille du film, en or!"}, "action": "give:piece_film"},
+      {"tiers": ["E3"], "text": {"en": "Inside the chest, you find the golden Film Leaf!", "fr": "Dans le coffre, tu trouves la feuille du film, toute dorée!"}, "action": "give:piece_film"},
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear the lift start to hum!", "fr": "Au loin, tu entends l’ascenseur se mettre à ronronner!"}},
+      {"tiers": ["E3"], "text": {"en": "Back in the hall, the treetop lift begins to hum, ready to climb.", "fr": "Dans la grande salle, l’ascenseur vers la cime se met à ronronner, prêt à monter."}}
+    ],
+    "sprite_intro": [
+      {"speaker": "sprite", "tiers": ["E2"], "text": {"en": "Hee hee! I'm the Sabotage Sprite, and I erase things. ERASE, ERASE!", "fr": "Hi hi! Je suis le Lutin Saboteur, et j’efface tout. EFFACE, EFFACE!"}, "action": "set:met_sprite"},
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Hee hee! Welcome to my treetop! I'm the Sabotage Sprite, the fastest eraser in the forest.", "fr": "Hi hi! Bienvenue à ma cime! Je suis le Lutin Saboteur, la gomme la plus rapide de la forêt."},
+        "action": "set:met_sprite"
+      },
+      {"speaker": "sprite", "tiers": ["E2"], "text": {"en": "Teams are boring. I like to work alone, and I like to erase!", "fr": "Les équipes, c’est ennuyant. J’aime travailler seul, et j’aime effacer!"}},
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Teams are slow and noisy. Why share when you can just erase everyone else's work and keep the credit?", "fr": "Les équipes sont lentes et bruyantes. Pourquoi partager quand on peut effacer le travail des autres et garder tout le mérite?"}
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Let's see if your team can beat my eraser!", "fr": "Voyons si ton équipe peut battre ma gomme!"},
+        "choices": [
+          {"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d5_boss1", "next": "sprite_round2"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Let's find out whether your precious teamwork can survive my eraser. Nobody's has so far!", "fr": "Voyons si ton précieux travail d’équipe peut résister à ma gomme. Personne n’a réussi jusqu’ici!"},
+        "choices": [
+          {"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d5_boss1", "next": "sprite_round2"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "sprite_again": [
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Hee hee, you came back! My eraser is ready.", "fr": "Hi hi, te revoilà! Ma gomme est prête."},
+        "choices": [
+          {"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d5_boss1", "next": "sprite_round2"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Hee hee, you came back! My eraser has been sharpening itself while you were gone.", "fr": "Hi hi, te revoilà! Ma gomme s’est aiguisée pendant ton absence."},
+        "choices": [
+          {"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d5_boss1", "next": "sprite_round2"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "sprite_round2": [
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "Hmph, you were lucky! Now look at my comments.", "fr": "Hum, tu as eu de la chance! Maintenant, regarde mes commentaires."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt"}, "action": "puzzle:d5_boss2", "next": "sprite_round3"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Hmph, beginner's luck! Now read the comments I left all over your team's work. Aren't they wonderful?", "fr": "Hum, c’était de la chance! Maintenant, lis les commentaires que j’ai laissés partout sur le travail de ton équipe. Ne sont-ils pas merveilleux?"},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt"}, "action": "puzzle:d5_boss2", "next": "sprite_round3"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "sprite_round3": [
+      {
+        "speaker": "sprite",
+        "tiers": ["E2"],
+        "text": {"en": "This is my very last game. Can I... maybe be on your team?", "fr": "C’est mon tout dernier jeu. Est-ce que je peux... peut-être faire partie de ton équipe?"},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt"}, "action": "puzzle:d5_boss3", "next": "sprite_end"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Fine, one last challenge, but it's an unusual one. What if I wanted to... join your team? Show me how a real team works together.", "fr": "D’accord, un dernier défi, mais il est inhabituel. Et si je voulais... faire partie de ton équipe? Montre-moi comment une vraie équipe travaille ensemble."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt"}, "action": "puzzle:d5_boss3", "next": "sprite_end"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "sprite_end": [
+      {"speaker": "sprite", "tiers": ["E2"], "text": {"en": "Wow! Making things together is more fun than erasing!", "fr": "Wow! Créer ensemble, c’est plus amusant qu’effacer!"}},
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "Well, this is embarrassing. It turns out that building something together is far more fun than erasing it.", "fr": "Bon, c’est gênant. On dirait que construire quelque chose ensemble est bien plus amusant que l’effacer."}
+      },
+      {"tiers": ["E2"], "text": {"en": "The Sprite gives you a shining badge.", "fr": "Le Lutin te donne un insigne brillant."}, "action": "give:badge_5"},
+      {"tiers": ["E3"], "text": {"en": "With a shy smile, the Sprite places a shining badge in your hands.", "fr": "Avec un petit sourire gêné, le Lutin dépose un insigne brillant dans tes mains."}, "action": "give:badge_5"},
+      {"speaker": "sprite", "tiers": ["E2"], "text": {"en": "From now on, I will ask before I change anything!", "fr": "À partir de maintenant, je vais demander avant de changer quoi que ce soit!"}},
+      {
+        "speaker": "sprite",
+        "tiers": ["E3"],
+        "text": {"en": "From now on, I'll suggest changes instead of erasing, and I'll let the team decide. Starting with this badge: do you accept it?", "fr": "À partir de maintenant, je vais proposer des changements au lieu d’effacer, et je vais laisser l’équipe décider. On commence par cet insigne : l’acceptes-tu?"}
+      },
+      {"tiers": ["E2"], "text": {"en": "The big screen lights up. Then Hazel and the team come up in the lift.", "fr": "Le grand écran s’allume. Puis Hazel et l’équipe montent dans l’ascenseur."}, "action": "set:area5_done"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The great screen lights up with the team's festival show, and a moment later, Hazel, Pia, Ravi and Dash step out of the lift.", "fr": "Le grand écran s’allume et montre le spectacle de la fête. Un instant plus tard, Hazel, Pia, Ravi et Dash sortent de l’ascenseur."},
+        "action": "set:area5_done"
+      }
+    ],
+    "great_screen": [
+      {"tiers": ["E2"], "ifNot": "area5_done", "text": {"en": "The big screen is dark, and it says: ERASED.", "fr": "Le grand écran est noir, et on y lit : EFFACÉ."}},
+      {"tiers": ["E3"], "ifNot": "area5_done", "text": {"en": "The great screen is dark, except for one word blinking in purple letters: ERASED.", "fr": "Le grand écran est noir, sauf un mot qui clignote en lettres violettes : EFFACÉ."}},
+      {"tiers": ["E2"], "if": "area5_done", "text": {"en": "The big screen shows the team's show. It has a story, a map and a film!", "fr": "Le grand écran montre le spectacle de l’équipe. Il y a une histoire, une carte et un film!"}},
+      {
+        "tiers": ["E3"],
+        "if": "area5_done",
+        "text": {"en": "The great screen plays the team's festival show: the story, the idea map and the film, with everyone's name in the credits.", "fr": "Le grand écran présente le spectacle de la fête : l’histoire, la carte d’idées et le film, avec le nom de chaque personne au générique."}
+      }
+    ],
+    "treetop_window": [
+      {"tiers": ["E2"], "text": {"en": "From up here, you can see the whole forest and the village!", "fr": "D’ici, tu vois toute la forêt et le village!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "From the treetop, you can see the whole forest, the village and, far away, a parrot telling someone the news.", "fr": "De la cime, tu vois toute la forêt, le village et, au loin, un perroquet qui annonce les nouvelles à quelqu’un."}
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "d5_rules_c2",
+      "family": "d5_rules",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "sort",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "Our team writes one story together. Which things are kind in a shared story? Sort them.", "fr": "Notre équipe écrit une histoire ensemble. Qu’est-ce qui est gentil dans une histoire partagée? Classe chaque idée."},
+      "bins": [
+        {"id": "kind", "icon": "heart", "text": {"en": "Kind to the team", "fr": "Gentil pour l’équipe"}},
+        {"id": "notkind", "icon": "sad", "text": {"en": "Not kind", "fr": "Pas gentil"}}
+      ],
+      "items": [
+        {
+          "id": "turn",
+          "icon": "chat",
+          "text": {"en": "Wait patiently for my turn to talk.", "fr": "Attendre patiemment mon tour pour parler."},
+          "bin": "kind",
+          "hint": {"en": "Waiting lets everyone talk. Isn't that kind?", "fr": "Attendre permet à tout le monde de parler. N’est-ce pas gentil?"}
+        },
+        {
+          "id": "erase",
+          "icon": "trash",
+          "text": {"en": "Erase a teammate's sentence.", "fr": "Effacer la phrase de quelqu’un d’autre."},
+          "bin": "notkind",
+          "hint": {"en": "Somebody worked hard on that sentence. How would they feel?", "fr": "Quelqu’un a travaillé fort sur cette phrase. Comment se sentirait cette personne?"}
+        },
+        {
+          "id": "colour",
+          "icon": "palette",
+          "text": {"en": "Write in my own colour.", "fr": "Écrire avec ma propre couleur."},
+          "bin": "kind",
+          "hint": {"en": "Your colour shows everybody which part is yours. Does that help the team?", "fr": "Ta couleur montre à tout le monde quelle partie est à toi. Est-ce que ça aide l’équipe?"}
+        },
+        {
+          "id": "mean",
+          "icon": "angry",
+          "text": {"en": "Write: Your idea is boring.", "fr": "Écrire : Ton idée est nulle."},
+          "bin": "notkind",
+          "hint": {"en": "Those words can hurt. Would you like to read them about your idea?", "fr": "Ces mots peuvent faire de la peine. Aimerais-tu les lire sur ton idée?"}
+        }
+      ],
+      "success": {"en": "Yes! In a shared story, we take turns and write in our own part. We also use kind words.", "fr": "Oui! Dans une histoire partagée, on parle à tour de rôle et on écrit dans sa partie. On dit aussi des mots gentils."},
+      "flag": "d5_rules_done",
+      "teacherNote": {"en": "Ask: what rules does our class follow when we work in the same document?", "fr": "Demandez : quelles règles notre classe suit-elle quand on travaille dans le même document?"}
+    },
+    {
+      "id": "d5_rules_c3",
+      "family": "d5_rules",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "match",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "The team needs rules for its shared story. Match each problem with the rule that would prevent it.", "fr": "L’équipe a besoin de règles pour son histoire partagée. Associe chaque problème à la règle qui l’éviterait."},
+      "leftTitle": {"en": "Problem", "fr": "Problème"},
+      "rightTitle": {"en": "Rule", "fr": "Règle"},
+      "pairs": [
+        {
+          "id": "rewrite",
+          "left": {"text": {"en": "Pia rewrote Ravi's paragraph without asking.", "fr": "Pia a réécrit le paragraphe de Ravi sans demander."}},
+          "right": {"text": {"en": "Suggest changes, and never overwrite someone's work.", "fr": "On propose des changements, sans jamais écraser le travail d’une autre personne."}},
+          "hint": {"en": "Ravi's work was changed without his agreement. Which rule protects each person's writing?", "fr": "Le travail de Ravi a été changé sans son accord. Quelle règle protège le texte de chaque personne?"}
+        },
+        {
+          "id": "mean",
+          "left": {"text": {"en": "A comment said: This part is terrible.", "fr": "Un commentaire disait : Cette partie est nulle."}},
+          "right": {"text": {"en": "Comment on the work kindly, and give a reason.", "fr": "On commente le travail avec gentillesse, en donnant une raison."}},
+          "hint": {"en": "That comment hurt, but it didn't help. Which rule makes comments useful and respectful?", "fr": "Ce commentaire a fait de la peine sans aider. Quelle règle rend les commentaires utiles et respectueux?"}
+        },
+        {
+          "id": "clash",
+          "left": {"text": {"en": "Two people typed in the same sentence at once.", "fr": "Deux personnes ont écrit dans la même phrase en même temps."}},
+          "right": {"text": {"en": "Each person writes in their own section.", "fr": "Chaque personne écrit dans sa propre section."}},
+          "hint": {"en": "The two writers got in each other's way. Which rule gives everyone a separate space?", "fr": "Les deux personnes se sont nui. Quelle règle donne à chacun un espace séparé?"}
+        },
+        {
+          "id": "alone",
+          "left": {"text": {"en": "Dash typed the ending before anyone agreed.", "fr": "Dash a écrit la fin avant que tout le monde soit d’accord."}},
+          "right": {"text": {"en": "Big decisions are made by the whole team.", "fr": "Les grandes décisions se prennent en équipe."}},
+          "hint": {"en": "Dash decided alone for everyone. Which rule makes sure the whole team has a say?", "fr": "Dash a décidé seul pour tout le monde. Quelle règle permet à toute l’équipe de donner son avis?"}
+        },
+        {
+          "id": "link",
+          "left": {"text": {"en": "Someone posted the team's link in a public game chat.", "fr": "Quelqu’un a publié le lien de l’équipe dans un clavardage de jeu public."}},
+          "right": {"text": {"en": "Share the document only with the team and the teacher.", "fr": "On partage le document seulement avec l’équipe et l’enseignante."}},
+          "hint": {"en": "Now strangers could open your work. Which rule decides who can see the document?", "fr": "Des inconnus pourraient maintenant ouvrir votre travail. Quelle règle décide qui peut voir le document?"}
+        }
+      ],
+      "success": {"en": "Exactly! Clear rules protect everyone's work and feelings, so the team can focus on creating instead of arguing.", "fr": "Exactement! Des règles claires protègent le travail et les émotions de chaque personne, alors l’équipe peut créer au lieu de se disputer."},
+      "flag": "d5_rules_done",
+      "teacherNote": {"en": "Ask: which of these rules should we add to our class agreement for shared documents?", "fr": "Demandez : lesquelles de ces règles devrions-nous ajouter à l’entente de la classe pour les documents partagés?"}
+    },
+    {
+      "id": "d5_together_c2",
+      "family": "d5_together",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "predict",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "Pia and Dash write in the same story at the same time. Watch what happens.", "fr": "Pia et Dash écrivent dans la même histoire en même temps. Regarde ce qui se passe."},
+      "scene": [
+        {"icon": "text", "text": {"en": "Pia types: The dragon flew...", "fr": "Pia écrit : Le dragon s’envola..."}},
+        {"icon": "keyboard", "text": {"en": "At the same time, Dash types in the very same spot.", "fr": "En même temps, Dash écrit exactement au même endroit."}},
+        {"icon": "question", "text": {"en": "Now the words are all mixed up: The dracatgon flewate...", "fr": "Maintenant, les mots sont tout mélangés : Le drachatgon s’envmangea..."}}
+      ],
+      "question": {"en": "What should Pia and Dash do together now?", "fr": "Que devraient faire Pia et Dash ensemble maintenant?"},
+      "options": [
+        {"id": "parts", "text": {"en": "Each one writes in a different part of the story.", "fr": "Chacun écrit dans une partie différente de l’histoire."}, "correct": true},
+        {
+          "id": "faster",
+          "text": {"en": "Both type faster, so they win.", "fr": "Les deux écrivent plus vite, pour gagner."},
+          "hint": {"en": "Typing faster makes more mix-ups. Is writing a race?", "fr": "Écrire plus vite fait plus de mélanges. Est-ce une course?"}
+        },
+        {
+          "id": "close",
+          "text": {"en": "Close the story and never share it again.", "fr": "Fermer l’histoire et ne plus jamais la partager."},
+          "hint": {"en": "Sharing is how a team writes together. Can they share without mix-ups?", "fr": "Partager, c’est comme ça qu’une équipe écrit ensemble. Peuvent-ils partager sans mélanges?"}
+        }
+      ],
+      "success": {"en": "Yes! In a shared story, everyone can write at the same time. Each person just needs their own part.", "fr": "Oui! Dans une histoire partagée, tout le monde peut écrire en même temps. Chaque personne a juste besoin de sa partie."},
+      "flag": "d5_together_done",
+      "teacherNote": {"en": "Ask: how can we all write in one document without getting in each other's way?", "fr": "Demandez : comment pouvons-nous écrire dans un seul document sans nous nuire?"}
+    },
+    {
+      "id": "d5_together_c3",
+      "family": "d5_together",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "choice",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "The four members of the team must write the festival story by Friday, all in the same document. What's the best way to work at the same time?", "fr": "Les quatre membres de l’équipe doivent écrire l’histoire de la fête d’ici vendredi, dans le même document. Quelle est la meilleure façon de travailler en même temps?"},
+      "options": [
+        {"id": "sections", "text": {"en": "Split the story into sections, put a name on each, and write at the same time.", "fr": "Diviser l’histoire en sections, mettre un nom sur chacune et écrire en même temps."}, "correct": true},
+        {
+          "id": "first",
+          "text": {"en": "Everyone types in the first paragraph, so all the ideas are in one place.", "fr": "Tout le monde écrit dans le premier paragraphe, pour garder toutes les idées au même endroit."},
+          "hint": {"en": "What happens when four cursors type in the same sentence? Would anyone be able to read it?", "fr": "Que se passe-t-il quand quatre curseurs écrivent dans la même phrase? Est-ce que quelqu’un pourrait la lire?"}
+        },
+        {
+          "id": "wait",
+          "text": {"en": "Take turns: one person writes for a whole day while the others wait.", "fr": "Chacun son tour : une personne écrit pendant toute une journée, et les autres attendent."},
+          "hint": {"en": "A shared document lets everyone work at once. Why make three people wait?", "fr": "Un document partagé permet à tout le monde de travailler en même temps. Pourquoi faire attendre trois personnes?"}
+        },
+        {
+          "id": "copies",
+          "text": {"en": "Each person writes a separate copy, and you paste them together on Friday.", "fr": "Chaque personne écrit sa propre copie, et vous les collez ensemble vendredi."},
+          "hint": {"en": "Would four separate copies fit together smoothly? Who would see the others' ideas before Friday?", "fr": "Quatre copies séparées iraient-elles bien ensemble? Qui verrait les idées des autres avant vendredi?"}
+        }
+      ],
+      "success": {"en": "Right! A shared document lets the whole team write at once. Clear sections, with a name on each, keep everyone from typing over each other.", "fr": "Exact! Un document partagé permet à toute l’équipe d’écrire en même temps. Des sections claires, avec un nom sur chacune, évitent qu’on écrive les uns par-dessus les autres."},
+      "flag": "d5_together_done",
+      "teacherNote": {"en": "Ask: how do we decide who writes which part of a shared document?", "fr": "Demandez : comment décidons-nous qui écrit quelle partie d’un document partagé?"}
+    },
+    {
+      "id": "d5_story_c2",
+      "family": "d5_story",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "cocreate",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "Write a story together with your team! Your part is in yellow.", "fr": "Écris une histoire avec ton équipe! Ta partie est en jaune."},
+      "look": "story",
+      "icon": "book",
+      "project": {"en": "Our story: The Lost Kite", "fr": "Notre histoire : Le cerf-volant perdu"},
+      "team": ["pia", "ravi", "dash"],
+      "pieces": [
+        {"id": "p1", "by": "pia", "text": {"en": "A little dragon got a red kite.", "fr": "Une petite dragonne a reçu un cerf-volant rouge."}},
+        {"id": "p2", "by": "ravi", "text": {"en": "She flew it over the forest.", "fr": "Elle l’a fait voler au-dessus de la forêt."}, "erase": "move2", "restore": "done2"},
+        {"id": "p3", "by": "dash", "text": {"en": "THE END.", "fr": "FIN."}, "show": "move1", "hide": "done1"},
+        {"id": "p4", "by": "you", "text": {"en": "Then the wind took the kite away!", "fr": "Puis le vent a emporté le cerf-volant!"}, "show": "done1"},
+        {"id": "p5", "by": "pia", "text": {"en": "A friendly owl found it up in a tree.", "fr": "Un hibou gentil l’a trouvé en haut d’un arbre."}, "show": "done2"},
+        {"id": "p6", "by": "dash", "text": {"en": "THE END.", "fr": "FIN."}, "show": "done2"}
+      ],
+      "turns": [
+        {
+          "who": "dash",
+          "move": {"en": "Dash already wrote THE END, because he wants to be done fast!", "fr": "Dash a déjà écrit FIN, parce qu’il veut finir vite!"},
+          "options": [
+            {"id": "middle", "text": {"en": "Wait, Dash! The story needs a middle, so I'll add one.", "fr": "Attends, Dash! L’histoire a besoin d’un milieu, alors je vais en ajouter un."}, "correct": true},
+            {
+              "id": "done",
+              "text": {"en": "Okay, the story is done.", "fr": "D’accord, l’histoire est finie."},
+              "hint": {"en": "The kite flew away, and then THE END? What happens in the middle?", "fr": "Le cerf-volant s’est envolé, et puis FIN? Que se passe-t-il au milieu?"}
+            },
+            {
+              "id": "erase",
+              "text": {"en": "Erase Dash's words and say nothing.", "fr": "Effacer les mots de Dash sans rien dire."},
+              "hint": {"en": "Dash would not know why his words disappeared. How can you tell him your idea?", "fr": "Dash ne saurait pas pourquoi ses mots ont disparu. Comment peux-tu lui dire ton idée?"}
+            }
+          ],
+          "reply": {"en": "Oops, I went too fast! Your middle is great, so I'll put THE END later.", "fr": "Oups, je suis allé trop vite! Ton milieu est super, alors je mettrai FIN plus tard."}
+        },
+        {
+          "who": "pia",
+          "move": {"en": "Pia starts typing over Ravi's sentence, because she has a new idea!", "fr": "Pia commence à écrire par-dessus la phrase de Ravi, parce qu’elle a une nouvelle idée!"},
+          "options": [
+            {"id": "after", "text": {"en": "Pia, please add your idea after the other parts.", "fr": "Pia, ajoute ton idée après les autres parties, s’il te plaît."}, "correct": true},
+            {
+              "id": "over",
+              "text": {"en": "Type over Pia's words too, because yours are better.", "fr": "Écrire par-dessus les mots de Pia aussi, parce que les tiens sont meilleurs."},
+              "hint": {"en": "Then two different parts get erased! Where could Pia put her idea?", "fr": "Alors deux parties différentes seraient effacées! Où Pia pourrait-elle mettre son idée?"}
+            },
+            {
+              "id": "nothing",
+              "text": {"en": "Say nothing, and let her do it.", "fr": "Ne rien dire, et la laisser faire."},
+              "hint": {"en": "Ravi's sentence will be gone. How can Pia and Ravi both keep their ideas?", "fr": "La phrase de Ravi va disparaître. Comment Pia et Ravi peuvent-ils garder leurs idées?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Great teamwork! Everyone wrote a part, and nobody's words were lost. Your story has a beginning, a middle and an end.", "fr": "Bravo pour le travail d’équipe! Chaque personne a écrit une partie, et aucun mot n’a été perdu. Ton histoire a un début, un milieu et une fin."},
+      "flag": "d5_story_done",
+      "teacherNote": {"en": "Ask: how did the team help each other write the story?", "fr": "Demandez : comment l’équipe s’est-elle aidée à écrire l’histoire?"}
+    },
+    {
+      "id": "d5_story_c3",
+      "family": "d5_story",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "cocreate",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "Co-write the festival mystery with your team. Each colour shows who wrote what, and yours is yellow.", "fr": "Écris le mystère de la fête avec ton équipe. Chaque couleur montre qui a écrit quoi, et la tienne est jaune."},
+      "look": "story",
+      "icon": "book",
+      "project": {"en": "Mystery: The Missing Acorns", "fr": "Mystère : Les glands disparus"},
+      "team": ["pia", "ravi", "dash"],
+      "pieces": [
+        {"id": "s1", "by": "pia", "text": {"en": "Chapter 1: On festival day, every acorn had vanished.", "fr": "Chapitre 1 : Le jour de la fête, tous les glands avaient disparu."}},
+        {"id": "s2", "by": "ravi", "text": {"en": "Chapter 2: The squirrel found tiny footprints.", "fr": "Chapitre 2 : L’écureuil trouva de petites traces."}, "erase": "move1", "restore": "done1"},
+        {"id": "s3", "by": "you", "kind": "comment", "text": {"en": "Pia, could your idea go after Ravi's chapter?", "fr": "Pia, ton idée pourrait-elle aller après le chapitre de Ravi?"}, "show": "done1"},
+        {"id": "s4", "by": "ravi", "text": {"en": "Chapter 3: The footprints led to a hollow tree.", "fr": "Chapitre 3 : Les traces menaient à un arbre creux."}, "show": "done2"},
+        {"id": "s5", "by": "dash", "text": {"en": "And it was all a dream. THE END!", "fr": "Et ce n’était qu’un rêve. FIN!"}, "show": "move3", "erase": "done3"},
+        {"id": "s6", "by": "you", "kind": "suggest", "text": {"en": "A chipmunk had hidden them there for winter!", "fr": "Un tamia les avait cachés là pour l’hiver!"}, "show": "done3"}
+      ],
+      "turns": [
+        {
+          "who": "pia",
+          "move": {"en": "Pia deletes Ravi's chapter 2 and starts typing her own version over it.", "fr": "Pia efface le chapitre 2 de Ravi et commence à écrire sa version par-dessus."},
+          "options": [
+            {"id": "undo", "text": {"en": "Undo the deletion, then comment to ask Pia to add her idea after it.", "fr": "Annuler l’effacement, puis demander à Pia, en commentaire, d’ajouter son idée après."}, "correct": true},
+            {
+              "id": "caps",
+              "text": {"en": "Delete Pia's new text and type at her in CAPITAL LETTERS.", "fr": "Effacer le nouveau texte de Pia et lui écrire en MAJUSCULES."},
+              "hint": {"en": "Would shouting in capitals help Pia understand? How could both chapters survive?", "fr": "Crier en majuscules aiderait-il Pia à comprendre? Comment garder les deux chapitres?"}
+            },
+            {
+              "id": "letgo",
+              "text": {"en": "Let it go, since Ravi can write his chapter again tonight.", "fr": "Laisser faire, puisque Ravi pourra réécrire son chapitre ce soir."},
+              "hint": {"en": "Ravi would lose a whole chapter of his work. What could Pia do with her idea instead?", "fr": "Ravi perdrait tout un chapitre de son travail. Que pourrait faire Pia avec son idée à la place?"}
+            }
+          ],
+          "reply": {"en": "Oops, sorry, Ravi! I got carried away with my idea. I'll save it for chapter 4 instead.", "fr": "Oups, désolée, Ravi! Je me suis emportée avec mon idée. Je vais la garder pour le chapitre 4."}
+        },
+        {
+          "who": "ravi",
+          "move": {"en": "Ravi says he wrote chapter 3 last night, but in a file on his own laptop.", "fr": "Ravi dit qu’il a écrit le chapitre 3 hier soir, mais dans un fichier sur son propre ordinateur."},
+          "options": [
+            {"id": "paste", "text": {"en": "Ask Ravi to paste it into the shared document, so everyone can read it.", "fr": "Demander à Ravi de le coller dans le document partagé, pour que tous puissent le lire."}, "correct": true},
+            {
+              "id": "rewrite",
+              "text": {"en": "Write a completely new chapter 3 yourself, since his is missing.", "fr": "Écrire toi-même un tout nouveau chapitre 3, puisque le sien est absent."},
+              "hint": {"en": "Ravi already wrote it. How could the team see his chapter instead of redoing it?", "fr": "Ravi l’a déjà écrit. Comment l’équipe pourrait-elle voir son chapitre au lieu de le refaire?"}
+            },
+            {
+              "id": "wait",
+              "text": {"en": "Wait until Ravi remembers to share it someday.", "fr": "Attendre qu’un jour Ravi pense à le partager."},
+              "hint": {"en": "The story is due on Friday. What can Ravi do immediately so the team can use his chapter?", "fr": "L’histoire doit être remise vendredi. Que peut faire Ravi immédiatement pour que l’équipe utilise son chapitre?"}
+            }
+          ],
+          "reply": {"en": "Pasted! From now on, I'll write directly in the shared document so everybody can see my work.", "fr": "C’est collé! À partir de maintenant, j’écris directement dans le document partagé pour que tout le monde voie mon travail."}
+        },
+        {
+          "who": "dash",
+          "move": {"en": "Dash adds a sudden ending without asking anybody: And it was all a dream. THE END!", "fr": "Dash ajoute une fin soudaine sans demander l’avis de personne : Et tout ça n’était qu’un rêve. FIN!"},
+          "options": [
+            {"id": "suggest", "text": {"en": "Suggest a change: an ending that solves the mystery, using the footprints.", "fr": "Proposer un changement : une fin qui résout le mystère grâce aux traces."}, "correct": true},
+            {
+              "id": "delete",
+              "text": {"en": "Delete Dash's ending and write yours instead.", "fr": "Effacer la fin de Dash et écrire la tienne à la place."},
+              "hint": {"en": "Is erasing his work respectful? How could you offer your idea and let Dash decide?", "fr": "Effacer son travail, est-ce respectueux? Comment proposer ton idée et laisser Dash décider?"}
+            },
+            {
+              "id": "keep",
+              "text": {"en": "Keep it, even though the mystery isn't solved.", "fr": "La garder, même si le mystère n’est pas résolu."},
+              "hint": {"en": "Readers want to know who took the acorns. Does this ending answer the question from chapter 1?", "fr": "Les lecteurs veulent savoir qui a pris les glands. Cette fin répond-elle à la question du chapitre 1?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "That's co-writing! Nobody's chapter was lost, Ravi's work joined the shared story, and your suggestion gave the mystery a real ending.", "fr": "Voilà de l’écriture en équipe! Aucun chapitre n’a été perdu, le travail de Ravi a rejoint l’histoire partagée, et ta suggestion a donné une vraie fin au mystère."},
+      "flag": "d5_story_done",
+      "teacherNote": {"en": "Ask: what is the difference between changing a teammate's text and suggesting a change?", "fr": "Demandez : quelle est la différence entre changer le texte d’un coéquipier et lui proposer un changement?"}
+    },
+    {
+      "id": "d5_feedback_c2",
+      "family": "d5_feedback",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "choice",
+      "application": {"en": "Record and comment on evidence of learning in a collaborative space with peers and the teacher.", "fr": "Consigner et commenter des traces d’apprentissage dans un espace collaboratif avec ses pairs et l’enseignante ou l’enseignant."},
+      "prompt": {"en": "Ms. Okafor left a comment on your idea map: Nice work! Please add what trees need. What do you do?", "fr": "Mme Okafor a laissé un commentaire sur ta carte d’idées : Beau travail! Ajoute ce dont les arbres ont besoin. Que fais-tu?"},
+      "options": [
+        {"id": "use", "icon": "comment", "text": {"en": "Read it, and then add bubbles about what trees need.", "fr": "Le lire, puis ajouter des bulles sur ce dont les arbres ont besoin."}, "correct": true},
+        {
+          "id": "close",
+          "icon": "trash",
+          "text": {"en": "Close it without reading it.", "fr": "Le fermer sans le lire."},
+          "hint": {"en": "The comment tells you how to make your map better. What does it say?", "fr": "Le commentaire te dit comment améliorer ta carte. Que dit-il?"}
+        },
+        {
+          "id": "sad",
+          "icon": "sad",
+          "text": {"en": "Feel sad, because she wants a change.", "fr": "Être triste, parce qu’elle veut un changement."},
+          "hint": {"en": "She said Nice work! A comment can help you, so what did she ask you to add?", "fr": "Elle a dit : Beau travail! Un commentaire peut t’aider, alors que t’a-t-elle demandé d’ajouter?"}
+        }
+      ],
+      "success": {"en": "Yes! Feedback helps you make your work better. Read it or listen to it, then use it.", "fr": "Oui! Une rétroaction t’aide à améliorer ton travail. Lis-la ou écoute-la, puis utilise-la."},
+      "flag": "d5_feedback_done",
+      "teacherNote": {"en": "Ask: how do you feel when you get a comment on your work? How can it help you?", "fr": "Demandez : comment vous sentez-vous quand vous recevez un commentaire sur votre travail? Comment peut-il vous aider?"}
+    },
+    {
+      "id": "d5_feedback_c3",
+      "family": "d5_feedback",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "sequence",
+      "application": {"en": "Record and comment on evidence of learning in a collaborative space with peers and the teacher.", "fr": "Consigner et commenter des traces d’apprentissage dans un espace collaboratif avec ses pairs et l’enseignante ou l’enseignant."},
+      "prompt": {"en": "Ms. Okafor commented on your team's map: Please add an example for each idea. Put the steps for answering her comment in order.", "fr": "Mme Okafor a commenté la carte de ton équipe : Ajoutez un exemple pour chaque idée. Place dans l’ordre les étapes pour répondre à son commentaire."},
+      "steps": [
+        {
+          "id": "read",
+          "text": {"en": "Read the whole comment carefully.", "fr": "Lire tout le commentaire attentivement."},
+          "hint": {"en": "Before changing anything, make sure you understand exactly what's being requested.", "fr": "Avant de changer quoi que ce soit, assure-toi de comprendre exactement la demande."}
+        },
+        {
+          "id": "plan",
+          "text": {"en": "Decide with the team who adds which example.", "fr": "Décider en équipe qui ajoute quel exemple."},
+          "hint": {"en": "The examples affect everyone's part of the map. Who should decide together how the work is divided?", "fr": "Les exemples touchent la partie de chaque personne sur la carte. Qui devrait décider ensemble comment partager le travail?"}
+        },
+        {
+          "id": "add",
+          "text": {"en": "Add the examples to the shared map.", "fr": "Ajouter les exemples à la carte partagée."},
+          "hint": {"en": "The comment requested a change. Should you make it before or after replying?", "fr": "Le commentaire demandait un changement. Devrais-tu le faire avant ou après avoir répondu?"}
+        },
+        {
+          "id": "reply",
+          "text": {"en": "Reply to explain what the team changed.", "fr": "Répondre pour expliquer ce que l’équipe a changé."},
+          "hint": {"en": "Replying comes after the work is finished. Otherwise, how would Ms. Okafor know the examples are there?", "fr": "On répond une fois le travail terminé. Sinon, comment Mme Okafor saurait-elle que les exemples sont là?"}
+        },
+        {
+          "id": "resolve",
+          "text": {"en": "Mark the comment as resolved.", "fr": "Marquer le commentaire comme résolu."},
+          "hint": {"en": "Resolving a comment closes the conversation. Should that happen first or last?", "fr": "Résoudre un commentaire ferme la conversation. Est-ce que ça se fait en premier ou en dernier?"}
+        }
+      ],
+      "success": {"en": "That's how you handle a comment: understand it, plan with the team, make the change, reply, and then resolve it.", "fr": "C’est comme ça qu’on traite un commentaire : on le comprend, on planifie en équipe, on fait le changement, on répond, puis on le résout."},
+      "flag": "d5_feedback_done",
+      "teacherNote": {"en": "Ask: why reply to a comment instead of just making the change?", "fr": "Demandez : pourquoi répondre à un commentaire au lieu de seulement faire le changement?"}
+    },
+    {
+      "id": "d5_evidence_c2",
+      "family": "d5_evidence",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "sequence",
+      "application": {"en": "Record and comment on evidence of learning in a collaborative space with peers and the teacher.", "fr": "Consigner et commenter des traces d’apprentissage dans un espace collaboratif avec ses pairs et l’enseignante ou l’enseignant."},
+      "prompt": {"en": "Show what you learned this week on the class wall. Put the steps in order.", "fr": "Montre ce que tu as appris cette semaine sur le mur de la classe. Place les étapes dans l’ordre."},
+      "steps": [
+        {
+          "id": "photo",
+          "text": {"en": "Take a photo of your tree drawing.", "fr": "Prendre une photo de ton dessin d’arbre."},
+          "hint": {"en": "First, you need a picture of your work.", "fr": "D’abord, il te faut une image de ton travail."}
+        },
+        {
+          "id": "post",
+          "text": {"en": "Put the photo on the class wall.", "fr": "Mettre la photo sur le mur de la classe."},
+          "hint": {"en": "Next, the photo goes in the shared space.", "fr": "Ensuite, la photo va dans l’espace partagé."}
+        },
+        {
+          "id": "write",
+          "text": {"en": "Write: I learned that trees need sun.", "fr": "Écrire : J’ai appris que les arbres ont besoin de soleil."},
+          "hint": {"en": "Your sentence goes with your photo, so the photo comes first.", "fr": "Ta phrase va avec ta photo, alors la photo vient d’abord."}
+        },
+        {
+          "id": "read",
+          "text": {"en": "Read the comment from your teacher.", "fr": "Lire le commentaire de ton enseignante."},
+          "hint": {"en": "Your teacher can only answer after your work is on the wall.", "fr": "Ton enseignante peut répondre seulement quand ton travail est sur le mur."}
+        }
+      ],
+      "success": {"en": "Yes! You shared what you learned. Your teacher could see it and answer you.", "fr": "Oui! Tu as partagé ce que tu as appris. Ton enseignante a pu le voir et te répondre."},
+      "flag": "d5_evidence_done",
+      "teacherNote": {"en": "Ask: what could you show on our class wall about something you learned this week?", "fr": "Demandez : que pourriez-vous montrer sur le mur de la classe à propos de ce que vous avez appris cette semaine?"}
+    },
+    {
+      "id": "d5_evidence_c3",
+      "family": "d5_evidence",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "sort",
+      "application": {"en": "Record and comment on evidence of learning in a collaborative space with peers and the teacher.", "fr": "Consigner et commenter des traces d’apprentissage dans un espace collaboratif avec ses pairs et l’enseignante ou l’enseignant."},
+      "prompt": {"en": "Maya posted a video of her bird feeder on the class wall. Which comments would actually help her improve it?", "fr": "Maya a publié une vidéo de sa mangeoire d’oiseaux sur le mur de la classe. Quels commentaires l’aideraient vraiment à l’améliorer?"},
+      "bins": [
+        {"id": "helpful", "icon": "comment", "text": {"en": "Helpful feedback", "fr": "Rétroaction utile"}},
+        {"id": "nothelpful", "icon": "sad", "text": {"en": "Not helpful", "fr": "Pas utile"}}
+      ],
+      "items": [
+        {
+          "id": "why",
+          "text": {"en": "I love how you explained why birds need food in winter!", "fr": "J’adore comment tu expliques pourquoi les oiseaux ont besoin de nourriture l’hiver!"},
+          "bin": "helpful",
+          "hint": {"en": "This comment identifies exactly what worked. Wouldn't that help Maya decide what to keep?", "fr": "Ce commentaire nomme exactement ce qui a fonctionné. Est-ce que ça n’aiderait pas Maya à décider quoi garder?"}
+        },
+        {
+          "id": "cool",
+          "text": {"en": "Cool.", "fr": "Cool."},
+          "bin": "nothelpful",
+          "hint": {"en": "It's friendly, but one word doesn't give Maya any information. What could she learn from it?", "fr": "C’est gentil, mais un seul mot ne donne aucune information à Maya. Qu’est-ce qu’elle pourrait en apprendre?"}
+        },
+        {
+          "id": "how",
+          "text": {"en": "Could you explain how you measured the seeds? I'd like to try your method.", "fr": "Pourrais-tu expliquer comment tu as mesuré les graines? J’aimerais essayer ta méthode."},
+          "bin": "helpful",
+          "hint": {"en": "This asks a specific question. Could it help Maya make her video clearer?", "fr": "C’est une question précise. Pourrait-elle aider Maya à rendre sa vidéo plus claire?"}
+        },
+        {
+          "id": "better",
+          "text": {"en": "Mine is way better than yours.", "fr": "La mienne est bien meilleure que la tienne."},
+          "bin": "nothelpful",
+          "hint": {"en": "Is this about Maya's work, or about the writer? Would it help her improve?", "fr": "Est-ce que ça parle du travail de Maya, ou de la personne qui écrit? Est-ce que ça l’aiderait à s’améliorer?"}
+        },
+        {
+          "id": "sound",
+          "text": {"en": "The sound is quiet at the end. Maybe record that part again?", "fr": "Le son est faible à la fin. Peut-être réenregistrer ce passage?"},
+          "bin": "helpful",
+          "hint": {"en": "It names a problem and offers a fix, kindly. Isn't that useful?", "fr": "Il nomme un problème et propose une solution, avec gentillesse. N’est-ce pas utile?"}
+        },
+        {
+          "id": "boring",
+          "text": {"en": "Boring. Next!", "fr": "Ennuyant. Au suivant!"},
+          "bin": "nothelpful",
+          "hint": {"en": "Maya might feel embarrassed in front of the class. Does it explain what could be better?", "fr": "Maya pourrait se sentir gênée devant la classe. Est-ce que ça explique ce qui pourrait être mieux?"}
+        }
+      ],
+      "success": {"en": "Exactly! Helpful feedback is specific and kind: it names what works, asks a real question or suggests one clear improvement.", "fr": "Exactement! Une rétroaction utile est précise et gentille : elle nomme ce qui fonctionne, pose une vraie question ou propose une amélioration claire."},
+      "flag": "d5_evidence_done",
+      "teacherNote": {"en": "Ask: what makes a comment on someone's work helpful? Can you give an example?", "fr": "Demandez : qu’est-ce qui rend un commentaire utile? Pouvez-vous donner un exemple?"}
+    },
+    {
+      "id": "d5_map_c2",
+      "family": "d5_map",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "cocreate",
+      "application": {"en": "Create a concept map with peers in a collaborative space.", "fr": "Créer une carte conceptuelle avec ses pairs dans un espace collaboratif."},
+      "prompt": {"en": "Make an idea map with your team! Your bubbles are yellow.", "fr": "Fais une carte d’idées avec ton équipe! Tes bulles sont jaunes."},
+      "look": "map",
+      "icon": "leaf",
+      "project": {"en": "Idea map: What trees need", "fr": "Carte d’idées : Ce dont les arbres ont besoin"},
+      "team": ["pia", "ravi", "dash"],
+      "pieces": [
+        {"id": "m1", "by": "pia", "text": {"en": "What trees need", "fr": "Ce dont les arbres ont besoin"}},
+        {"id": "m2", "by": "pia", "text": {"en": "Sun", "fr": "Soleil"}},
+        {"id": "m3", "by": "ravi", "text": {"en": "Water", "fr": "Eau"}, "show": "done1"},
+        {"id": "m4", "by": "ravi", "text": {"en": "Soil", "fr": "Terre"}, "show": "done1"},
+        {"id": "m5", "by": "dash", "text": {"en": "Pizza", "fr": "Pizza"}, "show": "move2", "hide": "done2"},
+        {"id": "m6", "by": "dash", "text": {"en": "Air", "fr": "Air"}, "show": "done2"},
+        {"id": "m7", "by": "you", "kind": "comment", "text": {"en": "Do trees need pizza? Maybe air?", "fr": "Les arbres ont-ils besoin de pizza? Peut-être d’air?"}, "show": "done2"}
+      ],
+      "turns": [
+        {
+          "who": "ravi",
+          "move": {"en": "Ravi made bubbles on his own tablet. Nobody on the team can see them.", "fr": "Ravi a fait des bulles sur sa propre tablette. Personne dans l’équipe ne peut les voir."},
+          "options": [
+            {"id": "share", "text": {"en": "Ravi, let's put your bubbles on our team map!", "fr": "Ravi, mettons tes bulles sur notre carte d’équipe!"}, "correct": true},
+            {
+              "id": "redo",
+              "text": {"en": "Make the same bubbles again yourself.", "fr": "Refaire toi-même les mêmes bulles."},
+              "hint": {"en": "Ravi already made them. How can the team see his work?", "fr": "Ravi les a déjà faites. Comment l’équipe peut-elle voir son travail?"}
+            },
+            {
+              "id": "nope",
+              "text": {"en": "Tell Ravi his bubbles don't count.", "fr": "Dire à Ravi que ses bulles ne comptent pas."},
+              "hint": {"en": "Ravi worked hard on his ideas, so how can they join the team's map?", "fr": "Ravi a travaillé fort sur ses idées, alors comment peuvent-elles aller sur la carte de l’équipe?"}
+            }
+          ],
+          "reply": {"en": "Oh! I forgot that the team can't see my tablet. Here they are!", "fr": "Oh! J’ai oublié que l’équipe ne voit pas ma tablette. Les voici!"}
+        },
+        {
+          "who": "dash",
+          "move": {"en": "Dash adds a bubble very fast. It says: Pizza.", "fr": "Dash ajoute une bulle très vite. Elle dit : Pizza."},
+          "options": [
+            {"id": "comment", "text": {"en": "Write a kind comment: Do trees need pizza? Maybe air?", "fr": "Écrire un commentaire gentil : Les arbres ont-ils besoin de pizza? Peut-être d’air?"}, "correct": true},
+            {
+              "id": "erase",
+              "text": {"en": "Erase Pizza, and don't tell Dash.", "fr": "Effacer Pizza, sans le dire à Dash."},
+              "hint": {"en": "Dash would not know why his bubble is gone. How can you tell him?", "fr": "Dash ne saurait pas pourquoi sa bulle est partie. Comment peux-tu le lui dire?"}
+            },
+            {
+              "id": "laugh",
+              "text": {"en": "Laugh, and leave Pizza on the map.", "fr": "Rire, et laisser Pizza sur la carte."},
+              "hint": {"en": "It's funny, but is it true? Remember that the map should be correct.", "fr": "C’est drôle, mais est-ce vrai? Rappelle-toi que la carte doit être juste."}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Great map! Ravi shared his bubbles, and a kind comment helped Dash fix his. Now the whole team can see every idea.", "fr": "Belle carte! Ravi a partagé ses bulles, et un commentaire gentil a aidé Dash à corriger la sienne. Maintenant, toute l’équipe voit chaque idée."},
+      "flag": "d5_map_done",
+      "teacherNote": {"en": "Ask: why is it important that everyone puts their ideas in the same map?", "fr": "Demandez : pourquoi est-ce important que tout le monde mette ses idées dans la même carte?"}
+    },
+    {
+      "id": "d5_map_c3",
+      "family": "d5_map",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "cocreate",
+      "application": {"en": "Create a concept map with peers in a collaborative space.", "fr": "Créer une carte conceptuelle avec ses pairs dans un espace collaboratif."},
+      "prompt": {"en": "Build the team's idea map about forests. Bubbles and comments show who added what, and yours are yellow.", "fr": "Construis la carte d’idées de l’équipe sur les forêts. Les bulles et les commentaires montrent qui a ajouté quoi, et les tiens sont jaunes."},
+      "look": "map",
+      "icon": "leaf",
+      "project": {"en": "Idea map: Why forests matter", "fr": "Carte d’idées : Pourquoi les forêts comptent"},
+      "team": ["pia", "ravi", "dash"],
+      "pieces": [
+        {"id": "n1", "by": "pia", "text": {"en": "Why forests matter", "fr": "Pourquoi les forêts comptent"}},
+        {"id": "n2", "by": "pia", "text": {"en": "Clean air", "fr": "Air pur"}},
+        {"id": "n3", "by": "ravi", "text": {"en": "Homes for animals", "fr": "Abris pour les animaux"}, "show": "done1"},
+        {"id": "n4", "by": "ravi", "text": {"en": "Wood and paper", "fr": "Bois et papier"}, "show": "done1"},
+        {"id": "n5", "by": "dash", "text": {"en": "Stuff", "fr": "Des trucs"}, "show": "move2", "hide": "done2"},
+        {"id": "n6", "by": "dash", "text": {"en": "Plants for medicine", "fr": "Plantes pour les médicaments"}, "show": "done2"},
+        {"id": "n7", "by": "you", "kind": "comment", "text": {"en": "Example: owls nest in old trees.", "fr": "Exemple : les hiboux nichent dans les vieux arbres."}, "show": "done3"}
+      ],
+      "turns": [
+        {
+          "who": "ravi",
+          "move": {"en": "Ravi asks why his bubbles aren't on the map. He was editing a copy he downloaded last week.", "fr": "Ravi demande pourquoi ses bulles ne sont pas sur la carte. Il modifiait une copie téléchargée."},
+          "options": [
+            {"id": "explain", "text": {"en": "Explain that the team edits the shared map, and help him move his ideas there.", "fr": "Lui expliquer que l’équipe modifie la carte partagée et l’aider à y mettre ses idées."}, "correct": true},
+            {
+              "id": "email",
+              "text": {"en": "Tell him to email his copy to everyone on the team.", "fr": "Lui dire d’envoyer sa copie à toute l’équipe par courriel."},
+              "hint": {"en": "Then there would be several different copies of the map. Which one would be the official version?", "fr": "Il y aurait alors plusieurs copies différentes de la carte. Laquelle serait la version officielle?"}
+            },
+            {
+              "id": "copy",
+              "text": {"en": "Copy his ideas into the map yourself, without telling him.", "fr": "Copier toi-même ses idées dans la carte, sans le lui dire."},
+              "hint": {"en": "Next week, Ravi would edit his old copy again. What does he need to understand?", "fr": "La semaine prochaine, Ravi modifierait encore sa vieille copie. Que doit-il comprendre?"}
+            }
+          ],
+          "reply": {"en": "So that's why nobody noticed my work! From now on, I'll open the shared map instead of my own copy.", "fr": "Alors c’est pour ça que personne ne voyait mon travail! À partir de maintenant, j’ouvre la carte partagée au lieu de ma copie."}
+        },
+        {
+          "who": "dash",
+          "move": {"en": "Dash adds a bubble that only says: Stuff. He's in a hurry to finish everything.", "fr": "Dash ajoute une bulle qui dit seulement : Des affaires. Il a hâte de tout terminer."},
+          "options": [
+            {"id": "comment", "text": {"en": "Comment on it: Which stuff? Could you give an example, like medicine?", "fr": "Commenter : Quels trucs? Pourrais-tu donner un exemple, comme les médicaments?"}, "correct": true},
+            {
+              "id": "replace",
+              "text": {"en": "Replace it with your own bubble, without asking.", "fr": "La remplacer par ta propre bulle, sans demander."},
+              "hint": {"en": "Dash might be upset, or simply put it back. How could you help him improve his own idea?", "fr": "Dash pourrait être fâché, ou simplement la remettre. Comment pourrais-tu l’aider à améliorer sa propre idée?"}
+            },
+            {
+              "id": "rude",
+              "text": {"en": "Comment: Stuff?? Seriously??", "fr": "Commenter : Des trucs?? Sérieux??"},
+              "hint": {"en": "Is that comment respectful? Does it tell Dash how to make his bubble better?", "fr": "Ce commentaire est-il respectueux? Dit-il à Dash comment améliorer sa bulle?"}
+            }
+          ],
+          "reply": {"en": "Fair point, that bubble was confusing! I changed it to: Plants for medicine.", "fr": "Bonne remarque, cette bulle était mêlante! Je l’ai changée pour : Plantes pour les médicaments."}
+        },
+        {
+          "who": "pia",
+          "move": {"en": "Pia says the map is finished, but Ms. Okafor asked for an example under each idea.", "fr": "Pia dit que la carte est finie, mais Mme Okafor a demandé un exemple pour chaque idée."},
+          "options": [
+            {"id": "remind", "text": {"en": "Remind the team about the comment, and offer to add the first example.", "fr": "Rappeler le commentaire à l’équipe et proposer d’ajouter le premier exemple."}, "correct": true},
+            {
+              "id": "resolve",
+              "text": {"en": "Agree that it's good enough, and mark the comment resolved.", "fr": "Dire que c’est assez bien et marquer le commentaire comme résolu."},
+              "hint": {"en": "Resolving a comment means the request was completed. Was it?", "fr": "Résoudre un commentaire veut dire que la demande est réglée. L’est-elle?"}
+            },
+            {
+              "id": "delete",
+              "text": {"en": "Delete the teacher's comment, so the map looks finished.", "fr": "Supprimer le commentaire de l’enseignante, pour que la carte ait l’air finie."},
+              "hint": {"en": "Deleting the comment wouldn't improve the map. What was Ms. Okafor requesting?", "fr": "Effacer le commentaire n’améliorerait pas la carte. Que demandait Mme Okafor?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Excellent! One shared map, specific and respectful comments, and the teacher's request done: that's how a team builds an idea map together.", "fr": "Excellent! Une seule carte partagée, des commentaires précis et respectueux, et la demande de l’enseignante faite : c’est ainsi qu’une équipe construit une carte d’idées."},
+      "flag": "d5_map_done",
+      "teacherNote": {"en": "Ask: what could go wrong if each teammate kept their own copy of a shared project?", "fr": "Demandez : qu’est-ce qui pourrait mal tourner si chaque membre de l’équipe gardait sa propre copie d’un projet partagé?"}
+    },
+    {
+      "id": "d5_roles_c2",
+      "family": "d5_roles",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "match",
+      "application": {"en": "Co-create a short video as a team using collaborative digital tools.", "fr": "Cocréer une capsule vidéo en équipe à l’aide d’outils numériques collaboratifs."},
+      "prompt": {"en": "Your team makes a short video about planting a tree. Give each person a job that fits them.", "fr": "Ton équipe fait une courte vidéo sur la plantation d’un arbre. Donne à chaque personne une tâche qui lui convient."},
+      "leftTitle": {"en": "Who", "fr": "Qui"},
+      "rightTitle": {"en": "Job", "fr": "Tâche"},
+      "pairs": [
+        {
+          "id": "pia",
+          "left": {"icon": "mic", "text": {"en": "Pia loves to talk.", "fr": "Pia adore parler."}},
+          "right": {"text": {"en": "Say the words in the video.", "fr": "Dire le texte de la vidéo."}},
+          "hint": {"en": "Pia loves to talk, so which job uses her voice?", "fr": "Pia adore parler, alors quelle tâche utilise sa voix?"}
+        },
+        {
+          "id": "ravi",
+          "left": {"icon": "camera", "text": {"en": "Ravi has very steady hands.", "fr": "Ravi a des mains très calmes."}},
+          "right": {"text": {"en": "Hold the camera.", "fr": "Tenir la caméra."}},
+          "hint": {"en": "A camera must not shake. Who has steady hands?", "fr": "Une caméra ne doit pas bouger. Qui a des mains calmes?"}
+        },
+        {
+          "id": "dash",
+          "left": {"icon": "brush", "text": {"en": "Dash draws very fast.", "fr": "Dash dessine très vite."}},
+          "right": {"text": {"en": "Draw the title card.", "fr": "Dessiner l’affiche du titre."}},
+          "hint": {"en": "The title needs a drawing. Who draws fast?", "fr": "Le titre a besoin d’un dessin. Qui dessine vite?"}
+        },
+        {
+          "id": "you",
+          "left": {"icon": "person", "text": {"en": "You like to plan.", "fr": "Tu aimes planifier."}},
+          "right": {"text": {"en": "Write the list of scenes.", "fr": "Écrire la liste des scènes."}},
+          "hint": {"en": "Somebody has to plan the scenes, so who likes planning?", "fr": "Quelqu’un doit planifier les scènes, alors qui aime planifier?"}
+        }
+      ],
+      "success": {"en": "Yes! When everyone has a job, the team makes something great together.", "fr": "Oui! Quand chaque personne a une tâche, l’équipe crée quelque chose de super ensemble."},
+      "flag": "d5_roles_done",
+      "teacherNote": {"en": "Ask: what job do you like best when you work in a team? Why?", "fr": "Demandez : quelle tâche préférez-vous quand vous travaillez en équipe? Pourquoi?"}
+    },
+    {
+      "id": "d5_roles_c3",
+      "family": "d5_roles",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "compose",
+      "application": {"en": "Co-create a short video as a team using collaborative digital tools.", "fr": "Cocréer une capsule vidéo en équipe à l’aide d’outils numériques collaboratifs."},
+      "prompt": {"en": "Fill in the team's shared task list. Pia has a strong voice, Ravi writes carefully, and Dash owns the tripod.", "fr": "Remplis la liste de tâches partagée de l’équipe. Pia a une voix forte, Ravi écrit avec soin, et Dash a le trépied."},
+      "help": {"en": "Choose one teammate for each task, and then save the shared list.", "fr": "Choisis une personne pour chaque tâche, puis enregistre la liste partagée."},
+      "sendLabel": {"en": "Save", "fr": "Enregistrer"},
+      "parts": [
+        {
+          "id": "script",
+          "label": {"en": "Script", "fr": "Texte"},
+          "icon": "text",
+          "options": [
+            {"id": "ravi", "icon": "person", "text": {"en": "Ravi", "fr": "Ravi"}, "correct": true},
+            {
+              "id": "pia",
+              "icon": "person",
+              "text": {"en": "Pia", "fr": "Pia"},
+              "hint": {"en": "Pia's voice is strong, but who writes carefully?", "fr": "Pia a une voix forte, mais qui écrit avec soin?"}
+            },
+            {
+              "id": "dash",
+              "icon": "person",
+              "text": {"en": "Dash", "fr": "Dash"},
+              "hint": {"en": "Dash has the tripod. Who is the careful writer?", "fr": "Dash a le trépied. Qui écrit avec soin?"}
+            }
+          ]
+        },
+        {
+          "id": "camera",
+          "label": {"en": "Camera", "fr": "Caméra"},
+          "icon": "camera",
+          "options": [
+            {"id": "dash", "icon": "person", "text": {"en": "Dash", "fr": "Dash"}, "correct": true},
+            {
+              "id": "ravi",
+              "icon": "person",
+              "text": {"en": "Ravi", "fr": "Ravi"},
+              "hint": {"en": "Ravi is already responsible for the script. Who owns the tripod?", "fr": "Ravi est déjà responsable du texte. Qui possède le trépied?"}
+            },
+            {
+              "id": "pia",
+              "icon": "person",
+              "text": {"en": "Pia", "fr": "Pia"},
+              "hint": {"en": "Who brought the equipment that keeps a camera steady?", "fr": "Qui a apporté l’équipement qui garde la caméra stable?"}
+            }
+          ]
+        },
+        {
+          "id": "voice",
+          "label": {"en": "Narration", "fr": "Narration"},
+          "icon": "mic",
+          "options": [
+            {"id": "pia", "icon": "person", "text": {"en": "Pia", "fr": "Pia"}, "correct": true},
+            {
+              "id": "dash",
+              "icon": "person",
+              "text": {"en": "Dash", "fr": "Dash"},
+              "hint": {"en": "Dash is behind the camera. Whose voice is strongest?", "fr": "Dash est derrière la caméra. Qui a la voix la plus forte?"}
+            },
+            {
+              "id": "ravi",
+              "icon": "person",
+              "text": {"en": "Ravi", "fr": "Ravi"},
+              "hint": {"en": "Ravi is already responsible for the script. Who has the strongest voice?", "fr": "Ravi est déjà responsable du texte. Qui a la voix la plus forte?"}
+            }
+          ]
+        },
+        {
+          "id": "edit",
+          "label": {"en": "Editing", "fr": "Montage"},
+          "icon": "film",
+          "options": [
+            {"id": "me", "icon": "person", "text": {"en": "Me", "fr": "Moi"}, "correct": true},
+            {
+              "id": "pia",
+              "icon": "person",
+              "text": {"en": "Pia", "fr": "Pia"},
+              "hint": {"en": "Pia is already narrating. Which teammate still has no task?", "fr": "Pia fait déjà la narration. Quelle personne n’a pas encore de tâche?"}
+            },
+            {
+              "id": "dash",
+              "icon": "person",
+              "text": {"en": "Dash", "fr": "Dash"},
+              "hint": {"en": "Dash is filming already. Is anyone left without a role?", "fr": "Dash filme déjà. Reste-t-il quelqu’un sans rôle?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Saved! Each person has a clear role that fits their strengths, and the whole team can check the list at any time.", "fr": "Enregistré! Chaque personne a un rôle clair qui correspond à ses forces, et toute l’équipe peut consulter la liste en tout temps."},
+      "flag": "d5_roles_done",
+      "teacherNote": {"en": "Ask: how does a shared task list help a team? What happens when roles aren't clear?", "fr": "Demandez : comment une liste de tâches partagée aide-t-elle une équipe? Qu’arrive-t-il quand les rôles ne sont pas clairs?"}
+    },
+    {
+      "id": "d5_suggest_c2",
+      "family": "d5_suggest",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "choice",
+      "application": {"en": "Use a digital comment feature to suggest improvements for a team project.", "fr": "Commenter une production d’équipe afin de proposer des enrichissements à l’aide d’une fonctionnalité numérique."},
+      "prompt": {"en": "Pia left a comment on the team video: I can't hear my part! What do you do?", "fr": "Pia a laissé un commentaire sur la vidéo de l’équipe : On n’entend pas ma partie! Que fais-tu?"},
+      "options": [
+        {"id": "again", "icon": "mic", "text": {"en": "Record Pia's part again, closer to the microphone.", "fr": "Enregistrer encore la partie de Pia, plus près du micro."}, "correct": true},
+        {
+          "id": "fine",
+          "icon": "mute",
+          "text": {"en": "Say: It's fine. Nobody will notice.", "fr": "Dire : C’est correct. Personne ne va le remarquer."},
+          "hint": {"en": "Pia told you about a problem. Will people hear her if nothing changes?", "fr": "Pia t’a parlé d’un problème. Va-t-on l’entendre si rien ne change?"}
+        },
+        {
+          "id": "delete",
+          "icon": "trash",
+          "text": {"en": "Delete the whole video and start again.", "fr": "Effacer toute la vidéo et recommencer."},
+          "hint": {"en": "Only one part is too quiet. Do you need to throw away everything?", "fr": "Une seule partie est trop faible. Faut-il tout jeter?"}
+        }
+      ],
+      "success": {"en": "Yes! Pia's comment helped the team find a problem. Now the video is better for everyone.", "fr": "Oui! Le commentaire de Pia a aidé l’équipe à trouver un problème. Maintenant, la vidéo est meilleure pour tout le monde."},
+      "flag": "d5_suggest_done",
+      "teacherNote": {"en": "Ask: how can a comment from a friend help make our work better?", "fr": "Demandez : comment le commentaire d’un ami ou d’une amie peut-il améliorer notre travail?"}
+    },
+    {
+      "id": "d5_suggest_c3",
+      "family": "d5_suggest",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "choice",
+      "application": {"en": "Use a digital comment feature to suggest improvements for a team project.", "fr": "Commenter une production d’équipe afin de proposer des enrichissements à l’aide d’une fonctionnalité numérique."},
+      "prompt": {"en": "In the team's shared script, one of Dash's sentences is confusing. What's the most respectful way to improve it?", "fr": "Dans le texte partagé de l’équipe, une phrase de Dash est difficile à comprendre. Quelle est la façon la plus respectueuse de l’améliorer?"},
+      "options": [
+        {"id": "suggest", "text": {"en": "Turn on Suggesting mode and propose a clearer sentence for Dash to accept or reject.", "fr": "Activer le mode suggestion et proposer une phrase plus claire que Dash pourra accepter ou refuser."}, "correct": true},
+        {
+          "id": "rewrite",
+          "text": {"en": "Rewrite the sentence directly, since Dash will see it's better.", "fr": "Réécrire la phrase directement, puisque Dash verra bien que c’est mieux."},
+          "hint": {"en": "Dash wouldn't get to decide about his own work. Which feature lets the author accept or refuse a change?", "fr": "Dash ne pourrait pas décider pour son propre travail. Quelle fonction lui permet d’accepter ou de refuser un changement?"}
+        },
+        {
+          "id": "rude",
+          "text": {"en": "Comment: This makes no sense.", "fr": "Commenter : Ça n’a aucun sens."},
+          "hint": {"en": "That comment doesn't explain what's confusing or how to improve it. How would Dash feel reading it?", "fr": "Ce commentaire n’explique pas ce qui est mêlant ni comment l’améliorer. Comment Dash se sentirait-il en le lisant?"}
+        },
+        {
+          "id": "silent",
+          "text": {"en": "Say nothing, because it's Dash's sentence, not yours.", "fr": "Ne rien dire, parce que c’est la phrase de Dash, pas la tienne."},
+          "hint": {"en": "It's a team project, so everyone can help improve it. How could you help and still respect Dash's work?", "fr": "C’est un projet d’équipe, alors tout le monde peut aider à l’améliorer. Comment aider tout en respectant le travail de Dash?"}
+        }
+      ],
+      "success": {"en": "Right! A suggestion shows your idea without erasing anything. Dash reads it and decides, so the work stays his and still gets better.", "fr": "Exact! Une suggestion montre ton idée sans rien effacer. Dash la lit et décide : le travail reste le sien, et il s’améliore."},
+      "flag": "d5_suggest_done",
+      "teacherNote": {"en": "Ask: when have you used Suggesting mode or a comment instead of changing someone's work?", "fr": "Demandez : quand avez-vous utilisé le mode suggestion ou un commentaire au lieu de changer le travail de quelqu’un?"}
+    },
+    {
+      "id": "d5_film_c2",
+      "family": "d5_film",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "cocreate",
+      "application": {"en": "Co-create a short video as a team using collaborative digital tools.", "fr": "Cocréer une capsule vidéo en équipe à l’aide d’outils numériques collaboratifs."},
+      "prompt": {"en": "Plan a short video together with your team! Your part is in yellow.", "fr": "Planifie une courte vidéo avec ton équipe! Ta partie est en jaune."},
+      "look": "film",
+      "icon": "film",
+      "project": {"en": "Video plan: How to plant a tree", "fr": "Plan de la vidéo : Planter un arbre"},
+      "team": ["pia", "ravi", "dash"],
+      "pieces": [
+        {"id": "f1", "by": "ravi", "text": {"en": "Dig a hole.", "fr": "Creuser un trou."}},
+        {"id": "f2", "by": "you", "text": {"en": "Put the little tree in the hole.", "fr": "Mettre le petit arbre dans le trou."}, "show": "done1"},
+        {"id": "f3", "by": "pia", "text": {"en": "Fill the hole with soil.", "fr": "Remplir le trou de terre."}, "show": "done1"},
+        {"id": "f4", "by": "dash", "text": {"en": "Water the tree. Smile!", "fr": "Arroser l’arbre. Souriez!"}, "show": "done1"},
+        {"id": "f5", "by": "you", "kind": "comment", "text": {"en": "Pia talks in scenes 1 and 2. Ravi talks in scenes 3 and 4.", "fr": "Pia parle dans les scènes 1 et 2. Ravi parle dans les scènes 3 et 4."}, "show": "done2"}
+      ],
+      "turns": [
+        {
+          "who": "dash",
+          "move": {"en": "Dash wants to start filming right now, with no plan!", "fr": "Dash veut filmer tout de suite, sans plan!"},
+          "options": [
+            {"id": "plan", "text": {"en": "Let's plan our scenes first, together!", "fr": "Planifions d’abord nos scènes, ensemble!"}, "correct": true},
+            {
+              "id": "rush",
+              "text": {"en": "Okay! Film anything, fast!", "fr": "D’accord! Filme n’importe quoi, vite!"},
+              "hint": {"en": "Without a plan, the video could be a big mess. What can the team do first?", "fr": "Sans plan, la vidéo pourrait être un gros fouillis. Que peut faire l’équipe d’abord?"}
+            },
+            {
+              "id": "leave",
+              "text": {"en": "Go home, because Dash can do it alone.", "fr": "Rentrer à la maison, parce que Dash peut le faire tout seul."},
+              "hint": {"en": "This is a team video, so who should help make it?", "fr": "C’est une vidéo d’équipe, alors qui devrait aider à la faire?"}
+            }
+          ],
+          "reply": {"en": "Okay, okay! A plan first. Then I'll film super fast!", "fr": "D’accord, d’accord! Un plan d’abord. Ensuite, je filme super vite!"}
+        },
+        {
+          "who": "pia",
+          "move": {"en": "Pia wants to say every word in the video. But Ravi wants to talk too!", "fr": "Pia veut dire tous les mots de la vidéo. Mais Ravi veut parler aussi!"},
+          "options": [
+            {"id": "share", "text": {"en": "Pia talks in scenes 1 and 2, and Ravi talks in 3 and 4.", "fr": "Pia parle aux scènes 1 et 2, et Ravi parle aux scènes 3 et 4."}, "correct": true},
+            {
+              "id": "pia",
+              "text": {"en": "Let Pia say it all, because she talks the most.", "fr": "Laisser Pia tout dire, parce que c’est elle qui parle le plus."},
+              "hint": {"en": "Ravi wants a turn too, so how can both of them talk?", "fr": "Ravi veut un tour aussi, alors comment les deux peuvent-ils parler?"}
+            },
+            {
+              "id": "none",
+              "text": {"en": "Nobody talks, so the video has no sound.", "fr": "Personne ne parle, alors la vidéo n’a pas de son."},
+              "hint": {"en": "Both of them want to help, so how can each one get a part?", "fr": "Les deux veulent aider, alors comment chacun peut-il avoir une partie?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "What a team! You made a plan together, and everyone got a turn to talk. Now Dash can press Record.", "fr": "Quelle équipe! Vous avez fait un plan ensemble, et chaque personne a eu son tour pour parler. Maintenant, Dash peut appuyer sur Enregistrer."},
+      "flag": "d5_film_done",
+      "teacherNote": {"en": "Ask: why does a team make a plan before filming a video?", "fr": "Demandez : pourquoi une équipe fait-elle un plan avant de filmer une vidéo?"}
+    },
+    {
+      "id": "d5_film_c3",
+      "family": "d5_film",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "cocreate",
+      "application": {"en": "Co-create a short video as a team using collaborative digital tools.", "fr": "Cocréer une capsule vidéo en équipe à l’aide d’outils numériques collaboratifs."},
+      "prompt": {"en": "Plan the team's two-minute video. The storyboard shows who added what, and your parts are yellow.", "fr": "Planifie la vidéo de deux minutes de l’équipe. Le scénarimage montre qui a ajouté quoi, et tes parties sont jaunes."},
+      "look": "film",
+      "icon": "film",
+      "project": {"en": "Storyboard: Forest Helpers (2 minutes)", "fr": "Scénarimage : Les amis de la forêt (2 minutes)"},
+      "team": ["pia", "ravi", "dash"],
+      "pieces": [
+        {"id": "g1", "by": "ravi", "text": {"en": "Intro: why forests matter.", "fr": "Intro : pourquoi les forêts comptent."}},
+        {"id": "g2", "by": "dash", "text": {"en": "Upload: 40 minutes of my cat.", "fr": "Téléversé : 40 minutes de mon chat."}, "show": "move1", "hide": "done1"},
+        {"id": "g3", "by": "you", "text": {"en": "Animals that live in trees.", "fr": "Les animaux qui vivent dans les arbres."}, "show": "done1"},
+        {"id": "g4", "by": "dash", "text": {"en": "Cat cameo, 5 seconds.", "fr": "Apparition du chat, 5 secondes."}, "show": "done1"},
+        {"id": "g5", "by": "you", "kind": "comment", "text": {"en": "Task list: Pia narrates 1 and 2, Ravi narrates 3.", "fr": "Liste : Pia raconte 1 et 2, Ravi raconte 3."}, "show": "done2"},
+        {"id": "g6", "by": "ravi", "kind": "comment", "text": {"en": "Reviewed by the whole team. Ready!", "fr": "Revue par toute l’équipe. Prête!"}, "show": "done3"}
+      ],
+      "turns": [
+        {
+          "who": "dash",
+          "move": {"en": "Dash uploads forty minutes of his cat and announces that the video is done.", "fr": "Dash téléverse quarante minutes de son chat et annonce que la vidéo est finie."},
+          "options": [
+            {"id": "board", "text": {"en": "Suggest the team agree on a storyboard first, with a short cameo for his cat.", "fr": "Proposer qu’on s’entende d’abord sur un scénarimage, avec une courte apparition du chat."}, "correct": true},
+            {
+              "id": "delete",
+              "text": {"en": "Delete his upload, since it has nothing to do with forests.", "fr": "Supprimer son téléversement, puisqu’il n’a rien à voir avec les forêts."},
+              "hint": {"en": "Deleting his work without talking first would upset Dash. How could the team plan and still include his idea?", "fr": "Supprimer son travail sans en parler fâcherait Dash. Comment l’équipe pourrait-elle planifier et garder son idée?"}
+            },
+            {
+              "id": "post",
+              "text": {"en": "Post it now, because forty minutes of cat is almost a forest video.", "fr": "La publier tout de suite : quarante minutes de chat, c’est presque une vidéo sur la forêt."},
+              "hint": {"en": "The team agreed on a two-minute video about forests. Does this clip fit that goal?", "fr": "L’équipe a choisi une vidéo de deux minutes sur les forêts. Est-ce que cet extrait respecte ce but?"}
+            }
+          ],
+          "reply": {"en": "Fine, we'll organize a storyboard first. But Whiskers is definitely the star of scene 3!", "fr": "D’accord, on organise d’abord un scénarimage. Mais Moustache est certainement la vedette de la scène 3!"}
+        },
+        {
+          "who": "pia",
+          "move": {"en": "Pia records the narration for every scene, even the one the task list gave to Ravi.", "fr": "Pia enregistre la narration de toutes les scènes, même celle que la liste de tâches donnait à Ravi."},
+          "options": [
+            {"id": "list", "text": {"en": "Point to the task list, and ask Pia to keep her scenes so Ravi can record his.", "fr": "Montrer la liste de tâches et demander à Pia de garder ses scènes, pour laisser Ravi faire la sienne."}, "correct": true},
+            {
+              "id": "keep",
+              "text": {"en": "Keep all of Pia's recordings, since they're already done.", "fr": "Garder tous les enregistrements de Pia, puisqu’ils sont déjà faits."},
+              "hint": {"en": "What about Ravi's role? Is it fair if one person takes over everyone's parts?", "fr": "Et le rôle de Ravi? Est-ce juste qu’une personne prenne la place de tout le monde?"}
+            },
+            {
+              "id": "deleteall",
+              "text": {"en": "Delete all of Pia's recordings, to be fair.", "fr": "Supprimer tous les enregistrements de Pia, pour être juste."},
+              "hint": {"en": "Pia's scenes were her responsibility. How could you protect both her work and Ravi's?", "fr": "Les scènes de Pia étaient sa responsabilité. Comment pourrais-tu protéger son travail et celui de Ravi?"}
+            }
+          ],
+          "reply": {"en": "Oops, I got a little too excited! Ravi, scene 3 is completely yours, and I'll narrate the first two.", "fr": "Oups, je me suis un peu trop emballée! Ravi, la scène 3 est entièrement à toi, et je raconte les deux premières."}
+        },
+        {
+          "who": "ravi",
+          "move": {"en": "The video is edited, and Ravi asks: Should we post it for the class right away?", "fr": "La vidéo est montée, et Ravi demande : On la publie pour la classe tout de suite?"},
+          "options": [
+            {"id": "review", "text": {"en": "Watch it together first, and let each person suggest one improvement.", "fr": "La regarder ensemble d’abord, et laisser chaque personne proposer une amélioration."}, "correct": true},
+            {
+              "id": "post",
+              "text": {"en": "Post it now, because Dash says it's perfect.", "fr": "La publier maintenant, parce que Dash dit qu’elle est parfaite."},
+              "hint": {"en": "Has the whole team seen the final version? Who else might notice something to fix?", "fr": "Toute l’équipe a-t-elle vu la version finale? Qui d’autre pourrait remarquer quelque chose à corriger?"}
+            },
+            {
+              "id": "editor",
+              "text": {"en": "Let the editor decide alone, since it's their job.", "fr": "Laisser la personne au montage décider seule, puisque c’est sa tâche."},
+              "hint": {"en": "Editing is one role, but the video belongs to the whole team. Who should review it?", "fr": "Le montage est un rôle, mais la vidéo appartient à toute l’équipe. Qui devrait la revoir?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "That's real co-creation: a shared plan, clear roles and a team review before posting. The forest video is ready for the festival!", "fr": "Voilà une vraie cocréation : un plan commun, des rôles clairs et une révision en équipe avant de publier. La vidéo est prête pour la fête!"},
+      "flag": "d5_film_done",
+      "teacherNote": {"en": "Ask: who should review a team video before it is shared, and why?", "fr": "Demandez : qui devrait revoir une vidéo d’équipe avant de la partager, et pourquoi?"}
+    },
+    {
+      "id": "d5_boss1_c2",
+      "family": "d5_boss1",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "choice",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "The Sprite erased Ravi's drawing from the team story, and Ravi is sad. What should the team do?", "fr": "Le Lutin a effacé le dessin de Ravi dans l’histoire de l’équipe, et Ravi est triste. Que devrait faire l’équipe?"},
+      "options": [
+        {"id": "help", "icon": "adult", "text": {"en": "Tell the teacher, and help Ravi get his drawing back.", "fr": "Le dire à l’enseignante et aider Ravi à récupérer son dessin."}, "correct": true},
+        {
+          "id": "back",
+          "icon": "trash",
+          "text": {"en": "Erase the Sprite's work too!", "fr": "Effacer le travail du Lutin aussi!"},
+          "hint": {"en": "Erasing back makes two sad people. Who can help fix this?", "fr": "Effacer à ton tour fait deux personnes tristes. Qui peut aider à réparer ça?"}
+        },
+        {
+          "id": "quit",
+          "icon": "sad",
+          "text": {"en": "Stop working as a team.", "fr": "Arrêter de travailler en équipe."},
+          "hint": {"en": "The team did nothing wrong! How can you help Ravi?", "fr": "L’équipe n’a rien fait de mal! Comment peux-tu aider Ravi?"}
+        }
+      ],
+      "success": {"en": "Yes! When someone's work is erased, we help them and tell an adult. A shared story can often be brought back.", "fr": "Oui! Quand le travail de quelqu’un est effacé, on l’aide et on le dit à un adulte. Une histoire partagée peut souvent être récupérée."},
+      "flag": "d5_boss1_done",
+      "teacherNote": {"en": "Ask: what can we do if something we made together gets erased?", "fr": "Demandez : que pouvons-nous faire si une création d’équipe est effacée?"}
+    },
+    {
+      "id": "d5_boss1_c3",
+      "family": "d5_boss1",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "sequence",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "An hour ago, the Sprite erased Ravi's chapter from the shared story. Put the steps for bringing it back in order.", "fr": "Il y a une heure, le Lutin a effacé le chapitre de Ravi dans l’histoire partagée. Place dans l’ordre les étapes pour le récupérer."},
+      "steps": [
+        {
+          "id": "open",
+          "text": {"en": "Open the document's version history.", "fr": "Ouvrir l’historique des versions du document."},
+          "hint": {"en": "Where does a shared document keep its earlier versions?", "fr": "Où un document partagé garde-t-il ses anciennes versions?"}
+        },
+        {
+          "id": "find",
+          "text": {"en": "Find the version from before the change.", "fr": "Trouver la version d’avant le changement."},
+          "hint": {"en": "Once the history is open, which version do you need?", "fr": "Une fois l’historique ouvert, de quelle version as-tu besoin?"}
+        },
+        {
+          "id": "check",
+          "text": {"en": "Compare the versions to identify who changed what, and when.", "fr": "Comparer les versions pour savoir qui a changé quoi, et quand."},
+          "hint": {"en": "Before restoring, make sure it's the right version. What does the history show about each change?", "fr": "Avant de restaurer, assure-toi que c’est la bonne version. Que montre l’historique sur chaque changement?"}
+        },
+        {
+          "id": "restore",
+          "text": {"en": "Restore that version.", "fr": "Restaurer cette version."},
+          "hint": {"en": "You've identified and checked the correct version. Which button restores it for the whole team?", "fr": "Tu as trouvé et vérifié la bonne version. Quel bouton la rétablit pour toute l’équipe?"}
+        },
+        {
+          "id": "tell",
+          "text": {"en": "Tell the team and the teacher what happened.", "fr": "Dire à l’équipe et à l’enseignante ce qui s’est passé."},
+          "hint": {"en": "The work is safe again, but the problem could happen another time. Who should be informed about it?", "fr": "Le travail est de nouveau en sécurité, mais le problème pourrait revenir. Qui devrait en être informé?"}
+        }
+      ],
+      "success": {"en": "Restored! Version history shows who changed what and when, so erased work can come back, and the team knows the truth.", "fr": "Restauré! L’historique des versions montre qui a changé quoi et quand, alors le travail effacé peut revenir, et l’équipe connaît la vérité."},
+      "flag": "d5_boss1_done",
+      "teacherNote": {"en": "Ask: where can you find the version history in the tools our class uses?", "fr": "Demandez : où trouve-t-on l’historique des versions dans les outils de notre classe?"}
+    },
+    {
+      "id": "d5_boss2_c2",
+      "family": "d5_boss2",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "sort",
+      "application": {"en": "Use a digital comment feature to suggest improvements for a team project.", "fr": "Commenter une production d’équipe afin de proposer des enrichissements à l’aide d’une fonctionnalité numérique."},
+      "prompt": {"en": "The Sprite left comments all over the team story. Which comments are kind, and which are not?", "fr": "Le Lutin a laissé des commentaires partout dans l’histoire de l’équipe. Quels commentaires sont gentils, et lesquels ne le sont pas?"},
+      "bins": [
+        {"id": "kind", "icon": "heart", "text": {"en": "Kind comment", "fr": "Commentaire gentil"}},
+        {"id": "unkind", "icon": "angry", "text": {"en": "Unkind comment", "fr": "Commentaire méchant"}}
+      ],
+      "items": [
+        {
+          "id": "owl",
+          "text": {"en": "I really like your owl! Can you draw another animal?", "fr": "J’aime vraiment ton hibou! Peux-tu dessiner un autre animal?"},
+          "bin": "kind",
+          "hint": {"en": "It says what is good, and it gives an idea. Isn't that kind and helpful?", "fr": "Il dit ce qui est bon, et il donne une idée. N’est-ce pas gentil et utile?"}
+        },
+        {
+          "id": "worst",
+          "text": {"en": "Your story is the worst. Ha ha!", "fr": "Ton histoire est la pire. Ha ha!"},
+          "bin": "unkind",
+          "hint": {"en": "Would you smile if you read this about your story?", "fr": "Sourirais-tu en lisant ça sur ton histoire?"}
+        },
+        {
+          "id": "name",
+          "text": {"en": "Nice! Maybe give the dragon a name?", "fr": "Bravo! Peut-être donner un nom à la dragonne?"},
+          "bin": "kind",
+          "hint": {"en": "It's friendly, and it gives an idea. Isn't that kind?", "fr": "Il est amical, et il donne une idée. N’est-ce pas gentil?"}
+        },
+        {
+          "id": "nobody",
+          "text": {"en": "Nobody wants to read this.", "fr": "Personne ne veut lire ça."},
+          "bin": "unkind",
+          "hint": {"en": "How would the writer feel after reading it? Is it kind?", "fr": "Comment se sentirait la personne qui a écrit l’histoire? Est-ce gentil?"}
+        }
+      ],
+      "success": {"en": "Yes! Kind comments help people do better. Unkind comments only hurt, so we don't write them.", "fr": "Oui! Les commentaires gentils aident à faire mieux. Les commentaires méchants font seulement de la peine, alors on n’en écrit pas."},
+      "flag": "d5_boss2_done",
+      "teacherNote": {"en": "Ask: what is a kind comment you could write on a friend's work?", "fr": "Demandez : quel commentaire gentil pourriez-vous écrire sur le travail d’un ami ou d’une amie?"}
+    },
+    {
+      "id": "d5_boss2_c3",
+      "family": "d5_boss2",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "compose",
+      "application": {"en": "Use a digital comment feature to suggest improvements for a team project.", "fr": "Commenter une production d’équipe afin de proposer des enrichissements à l’aide d’une fonctionnalité numérique."},
+      "prompt": {"en": "The Sprite commented on Pia's chapter: BORING!!! Build a better comment that could actually help her improve it.", "fr": "Le Lutin a commenté le chapitre de Pia : ENNUYANT!!! Construis un meilleur commentaire qui l’aiderait vraiment à l’améliorer."},
+      "help": {"en": "Choose one part in each line, and then post your complete comment.", "fr": "Choisis une partie dans chaque ligne, puis publie ton commentaire complet."},
+      "sendLabel": {"en": "Post", "fr": "Publier"},
+      "parts": [
+        {
+          "id": "works",
+          "label": {"en": "What works", "fr": "Ce qui marche"},
+          "icon": "like",
+          "options": [
+            {"id": "clue", "text": {"en": "I love the clue with the footprints.", "fr": "J’adore l’indice des traces de pas."}, "correct": true},
+            {
+              "id": "okay",
+              "text": {"en": "It's okay, I guess.", "fr": "C’est correct, je suppose."},
+              "hint": {"en": "Is that specific? Which part of her chapter really worked?", "fr": "Est-ce précis? Quelle partie de son chapitre fonctionne vraiment?"}
+            },
+            {
+              "id": "compare",
+              "text": {"en": "It's better than the Sprite's work.", "fr": "C’est mieux que le travail du Lutin."},
+              "hint": {"en": "That compares instead of describing Pia's chapter. What did she do well?", "fr": "Ça compare au lieu de décrire le chapitre de Pia. Qu’a-t-elle bien fait?"}
+            }
+          ]
+        },
+        {
+          "id": "idea",
+          "label": {"en": "Suggestion", "fr": "Suggestion"},
+          "icon": "comment",
+          "options": [
+            {"id": "sound", "text": {"en": "Maybe add a sound the squirrel hears?", "fr": "Peut-être ajouter un bruit que l’écureuil entend?"}, "correct": true},
+            {
+              "id": "all",
+              "text": {"en": "Rewrite everything.", "fr": "Réécris tout."},
+              "hint": {"en": "Changing everything isn't a realistic suggestion. Which single change would really help?", "fr": "Tout changer n’est pas une suggestion réaliste. Quel changement unique aiderait vraiment?"}
+            },
+            {
+              "id": "vague",
+              "text": {"en": "Make it more good.", "fr": "Rends-le plus bon."},
+              "hint": {"en": "Pia wouldn't know what to change in her story. Can you suggest one specific idea?", "fr": "Pia ne saurait pas quoi changer dans son histoire. Peux-tu proposer une idée précise?"}
+            }
+          ]
+        },
+        {
+          "id": "end",
+          "label": {"en": "Ending", "fr": "Pour finir"},
+          "icon": "heart",
+          "options": [
+            {"id": "wait", "text": {"en": "I can't wait to read the next part!", "fr": "J’ai hâte de lire la suite!"}, "correct": true},
+            {
+              "id": "fast",
+              "text": {"en": "Fix it fast!!!", "fr": "Corrige ça vite!!!"},
+              "hint": {"en": "How would that sound to the writer? Is it encouraging?", "fr": "Comment la personne qui a écrit le prendrait-elle? Est-ce encourageant?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Posted! Your comment identifies what works, suggests one specific change and ends kindly. That's constructive feedback Pia can actually use.", "fr": "C’est publié! Ton commentaire nomme ce qui fonctionne, propose un changement précis et se termine gentiment. Pia peut vraiment utiliser cette rétroaction constructive."},
+      "flag": "d5_boss2_done",
+      "teacherNote": {"en": "Ask: what three parts make a comment helpful? Try writing one for a classmate's work.", "fr": "Demandez : quelles sont les trois parties d’un commentaire utile? Essayez d’en écrire un sur le travail d’un ou d’une camarade."}
+    },
+    {
+      "id": "d5_boss3_c2",
+      "family": "d5_boss3",
+      "tiers": ["E2"],
+      "element": "5a",
+      "type": "cocreate",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "The Sprite wants to help with the festival show. Work with the whole team!", "fr": "Le Lutin veut aider pour le spectacle de la fête. Travaille avec toute l’équipe!"},
+      "look": "story",
+      "icon": "star",
+      "project": {"en": "Our festival show", "fr": "Notre spectacle de la fête"},
+      "team": ["pia", "ravi", "dash", "sprite"],
+      "pieces": [
+        {"id": "z1", "by": "pia", "text": {"en": "Hello, village! Here is our show.", "fr": "Bonjour, village! Voici notre spectacle."}},
+        {"id": "z2", "by": "ravi", "text": {"en": "First, our idea map about trees.", "fr": "D’abord, notre carte d’idées sur les arbres."}},
+        {"id": "z3", "by": "dash", "text": {"en": "Then, our tree video!", "fr": "Ensuite, notre vidéo sur les arbres!"}},
+        {"id": "z4", "by": "sprite", "kind": "comment", "text": {"en": "Ravi, a word is missing. Can I add it?", "fr": "Ravi, il manque un mot. Est-ce que je peux l’ajouter?"}, "show": "done1"},
+        {"id": "z5", "by": "sprite", "text": {"en": "And thank you from all of us, even the Sprite!", "fr": "Et merci de nous tous, même du Lutin!"}, "show": "done2"}
+      ],
+      "turns": [
+        {
+          "who": "sprite",
+          "move": {"en": "The Sprite asks: Can I help? I only know how to erase.", "fr": "Le Lutin demande : Est-ce que je peux aider? Je sais seulement effacer."},
+          "options": [
+            {"id": "job", "text": {"en": "Yes! You can help us find little mistakes to fix.", "fr": "Oui! Tu peux nous aider à trouver des petites erreurs à corriger."}, "correct": true},
+            {
+              "id": "away",
+              "text": {"en": "No! Go away, Sprite.", "fr": "Non! Va-t’en, Lutin."},
+              "hint": {"en": "The Sprite really wants to change, so is there a job he could do?", "fr": "Le lutin veut vraiment changer, alors y a-t-il une tâche qu’il pourrait faire?"}
+            },
+            {
+              "id": "erase",
+              "text": {"en": "Sure, erase anything you want.", "fr": "Bien sûr, efface tout ce que tu veux."},
+              "hint": {"en": "Erasing made the team sad before. What safer job could he do?", "fr": "Effacer a fait de la peine à l’équipe. Quelle tâche serait plus sûre?"}
+            }
+          ],
+          "reply": {"en": "A job for me? Hee hee! I already found a missing word!", "fr": "Une tâche pour moi? Hi hi! J’ai déjà trouvé un mot qui manque!"}
+        },
+        {
+          "who": "ravi",
+          "move": {"en": "Ravi reads the Sprite's comment, but he doesn't know what to say.", "fr": "Ravi lit le commentaire du Lutin, mais il ne sait pas quoi dire."},
+          "options": [
+            {"id": "thanks", "text": {"en": "Say: Thank you for asking first, Sprite! Yes, please add it.", "fr": "Dire : Merci d’avoir demandé, Lutin! Oui, ajoute-le."}, "correct": true},
+            {
+              "id": "delete",
+              "text": {"en": "Delete the Sprite's comment.", "fr": "Effacer le commentaire du Lutin."},
+              "hint": {"en": "The Sprite asked nicely this time. Is deleting his comment kind?", "fr": "Le Lutin a demandé gentiment, cette fois. Est-ce gentil d’effacer son commentaire?"}
+            },
+            {
+              "id": "never",
+              "text": {"en": "Say: You can't help, because you're the Sprite.", "fr": "Dire : Tu ne peux pas aider, parce que tu es le Lutin."},
+              "hint": {"en": "Everyone can learn. Did the Sprite ask in a kind way?", "fr": "Tout le monde peut apprendre. Le Lutin a-t-il demandé gentiment?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "You did it! The Sprite learned that asking and helping is better than erasing. Now the whole team made the show together, Sprite too.", "fr": "Bravo! Le Lutin a appris que demander et aider, c’est mieux qu’effacer. Toute l’équipe a fait le spectacle ensemble, Lutin compris."},
+      "flag": "d5_boss3_done",
+      "teacherNote": {"en": "Ask: how can we welcome someone new to our team?", "fr": "Demandez : comment pouvons-nous accueillir une nouvelle personne dans notre équipe?"}
+    },
+    {
+      "id": "d5_boss3_c3",
+      "family": "d5_boss3",
+      "tiers": ["E3"],
+      "element": "5a",
+      "type": "cocreate",
+      "application": {"en": "Participate in collectively writing a story or presentation in a collaborative document.", "fr": "Participer à la rédaction collective d’une histoire ou d’une présentation dans un document collaboratif."},
+      "prompt": {"en": "The Sprite asks to join the team for the festival presentation. Help the team include him without losing anyone's work.", "fr": "Le Lutin demande à se joindre à l’équipe pour la présentation de la fête. Aide l’équipe à l’inclure sans perdre le travail de personne."},
+      "look": "story",
+      "icon": "star",
+      "project": {"en": "Presentation: Forest Friends", "fr": "Présentation : Les amis de la forêt"},
+      "team": ["pia", "ravi", "dash", "sprite"],
+      "pieces": [
+        {"id": "y1", "by": "pia", "text": {"en": "Slide 1: Welcome to our forest show!", "fr": "Diapo 1 : Bienvenue à notre spectacle sur la forêt!"}},
+        {"id": "y2", "by": "ravi", "text": {"en": "Slide 2: Our idea map", "fr": "Diapo 2 : Notre carte d’idées"}, "erase": "done2"},
+        {"id": "y3", "by": "dash", "text": {"en": "Slide 3: Forest Helpers, the video", "fr": "Diapo 3 : Les amis de la forêt, la vidéo"}},
+        {"id": "y4", "by": "you", "kind": "comment", "text": {"en": "Task list: Sprite, proofreader.", "fr": "Liste de tâches : Lutin, correcteur."}, "show": "done1"},
+        {"id": "y5", "by": "sprite", "kind": "suggest", "text": {"en": "Slide 2: Our idea map about forests", "fr": "Diapo 2 : Notre carte d’idées sur les forêts"}, "show": "done2"},
+        {"id": "y6", "by": "ravi", "kind": "comment", "text": {"en": "Accepted. Thanks, Sprite!", "fr": "Accepté. Merci, Lutin!"}, "show": "done3"}
+      ],
+      "turns": [
+        {
+          "who": "sprite",
+          "move": {"en": "The Sprite asks to join the team, but he admits that he only knows how to erase.", "fr": "Le Lutin demande à se joindre à l’équipe, mais il avoue qu’il sait seulement effacer."},
+          "options": [
+            {"id": "role", "text": {"en": "Welcome him, and add a role for him on the task list: proofreader.", "fr": "L’accueillir et lui donner un rôle dans la liste de tâches : correcteur."}, "correct": true},
+            {
+              "id": "refuse",
+              "text": {"en": "Refuse, because someone who erased your work can never be trusted.", "fr": "Refuser, parce qu’on ne peut jamais faire confiance à qui a effacé notre travail."},
+              "hint": {"en": "People can learn and change with practice. Is there a role with clear limits that could help him begin?", "fr": "Les gens peuvent apprendre et changer avec de la pratique. Y a-t-il un rôle avec des limites claires qui l’aiderait à commencer?"}
+            },
+            {
+              "id": "all",
+              "text": {"en": "Let him edit everything, so he feels welcome.", "fr": "Le laisser tout modifier, pour qu’il se sente bienvenu."},
+              "hint": {"en": "Welcoming him is generous, but complete control is risky at first. Which role fits a new beginning?", "fr": "L’accueillir est généreux, mais le contrôle complet est risqué au début. Quel rôle convient à un nouveau départ?"}
+            }
+          ],
+          "reply": {"en": "A proofreader? Me? I'll find every typo, and I won't erase a single one.", "fr": "Correcteur? Moi? Je vais trouver chaque faute, sans en effacer une seule."}
+        },
+        {
+          "who": "sprite",
+          "move": {"en": "The Sprite spots a mistake on slide 2 and reaches for his eraser, out of habit.", "fr": "Le Lutin repère une erreur dans la diapo 2 et, par habitude, il attrape sa gomme."},
+          "options": [
+            {"id": "suggest", "text": {"en": "Remind him to use Suggesting mode, so Ravi can review the fix.", "fr": "Lui rappeler d’utiliser le mode suggestion, pour que Ravi vérifie la correction."}, "correct": true},
+            {
+              "id": "erase",
+              "text": {"en": "Let him erase it, since it's only a small mistake.", "fr": "Le laisser effacer, puisque ce n’est qu’une petite erreur."},
+              "hint": {"en": "Small or not, it's still Ravi's slide. How can the Sprite suggest a correction and still let Ravi decide?", "fr": "Petit ou pas, c’est quand même la diapositive de Ravi. Comment le Lutin peut-il proposer une correction et laisser Ravi décider?"}
+            },
+            {
+              "id": "quiet",
+              "text": {"en": "Take his eraser and quietly fix the mistake yourself.", "fr": "Lui prendre sa gomme et corriger l’erreur toi-même, en silence."},
+              "hint": {"en": "Then the Sprite never practises the respectful way, and Ravi isn't informed. Which tool would show the change clearly?", "fr": "Alors le Lutin ne pratique jamais la façon respectueuse, et Ravi n’est pas informé. Quel outil montrerait clairement le changement?"}
+            }
+          ],
+          "reply": {"en": "Look, a suggestion! It's like erasing, but polite.", "fr": "Regarde, une suggestion! C’est comme effacer, mais poliment."}
+        },
+        {
+          "who": "ravi",
+          "move": {"en": "Ravi sees the Sprite's suggestion, but he isn't sure he can trust it.", "fr": "Ravi voit la suggestion du Lutin, mais il ne sait pas s’il peut lui faire confiance."},
+          "options": [
+            {"id": "read", "text": {"en": "Encourage Ravi to read it, accept it if it helps, and thank the Sprite.", "fr": "Encourager Ravi à la lire, à l’accepter si elle aide et à remercier le Lutin."}, "correct": true},
+            {
+              "id": "reject",
+              "text": {"en": "Tell Ravi to reject it, because it came from the Sprite.", "fr": "Dire à Ravi de la refuser, parce qu’elle vient du Lutin."},
+              "hint": {"en": "Judge the suggestion, not just the person. Does it actually improve the slide?", "fr": "Juge la suggestion, pas seulement la personne. Améliore-t-elle vraiment la diapo?"}
+            },
+            {
+              "id": "blind",
+              "text": {"en": "Accept it without reading it, to save time.", "fr": "L’accepter sans la lire, pour gagner du temps."},
+              "hint": {"en": "Ravi decides about his own slide. How will he know the change is right without reading it?", "fr": "Ravi décide pour sa diapo. Comment saura-t-il que le changement est bon sans le lire?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Accepted! The Sprite has a role, he suggests instead of erasing, and the team decides together. That's a collaborative space working the way it should.", "fr": "Accepté! Le Lutin a un rôle, il propose au lieu d’effacer, et l’équipe décide ensemble. Voilà un espace collaboratif qui fonctionne comme il faut."},
+      "flag": "d5_boss3_done",
+      "teacherNote": {"en": "Ask: how can a team give a new member a fair chance and still protect its work?", "fr": "Demandez : comment une équipe peut-elle donner une chance à un nouveau membre tout en protégeant son travail?"}
+    }
+  ],
+  "items": {
+    "quill": {
+      "kind": "item",
+      "fx": 32,
+      "achievement": "quill_ready",
+      "name": {"en": "Team Quill", "fr": "Plume d’équipe"},
+      "desc": {"en": "It helps you add, comment and suggest in a shared space.", "fr": "Elle t’aide à ajouter, commenter et proposer dans un espace partagé."}
+    },
+    "piece_story": {
+      "kind": "piece",
+      "fx": 33,
+      "achievement": "wing_story",
+      "wing": ["d5_rules", "d5_together", "d5_story"],
+      "name": {"en": "Story Leaf", "fr": "Feuille des histoires"},
+      "desc": {"en": "A golden leaf of the Teamwork Badge.", "fr": "Une feuille d’or de l’insigne du travail d’équipe."}
+    },
+    "piece_map": {
+      "kind": "piece",
+      "fx": 34,
+      "achievement": "wing_map",
+      "wing": ["d5_feedback", "d5_evidence", "d5_map"],
+      "name": {"en": "Idea Leaf", "fr": "Feuille des idées"},
+      "desc": {"en": "A golden leaf of the Teamwork Badge.", "fr": "Une feuille d’or de l’insigne du travail d’équipe."}
+    },
+    "piece_film": {
+      "kind": "piece",
+      "fx": 35,
+      "achievement": "wing_film",
+      "wing": ["d5_roles", "d5_suggest", "d5_film"],
+      "name": {"en": "Film Leaf", "fr": "Feuille du film"},
+      "desc": {"en": "A golden leaf of the Teamwork Badge.", "fr": "Une feuille d’or de l’insigne du travail d’équipe."}
+    },
+    "badge_5": {
+      "kind": "badge",
+      "fx": 36,
+      "achievement": "area5_badge",
+      "name": {"en": "Teamwork Badge", "fr": "Insigne du travail d’équipe"},
+      "desc": {"en": "You worked kindly with a team: you shared, commented and suggested instead of erasing.", "fr": "Tu as travaillé gentiment en équipe : tu as partagé, commenté et proposé au lieu d’effacer."}
+    }
+  },
+  "teacher": {
+    "before": [
+      {"en": "What tools does our class use to work together on the same project?", "fr": "Quels outils notre classe utilise-t-elle pour travailler ensemble sur un même projet?"},
+      {"en": "What makes teamwork easy or hard when you work online?", "fr": "Qu’est-ce qui rend le travail d’équipe facile ou difficile quand on travaille en ligne?"}
+    ],
+    "after": [
+      {"en": "What rules should every shared document have?", "fr": "Quelles règles chaque document partagé devrait-il avoir?"},
+      {"en": "What is the difference between a comment, a suggestion and an edit?", "fr": "Quelle est la différence entre un commentaire, une suggestion et une modification?"},
+      {"en": "How did your team decide who does what?", "fr": "Comment votre équipe a-t-elle décidé qui fait quoi?"}
+    ],
+    "lookFors": {
+      "5a": [
+        {"en": "Follows rules for respectful collaboration in a shared space.", "fr": "Respecte les règles d’une collaboration respectueuse dans un espace partagé."},
+        {"en": "Works in a shared document at the same time as others, in their own section.", "fr": "Travaille dans un document partagé en même temps que les autres, dans sa propre section."},
+        {"en": "Reads or listens to feedback, and uses it to improve their work.", "fr": "Lit ou écoute la rétroaction, et s’en sert pour améliorer son travail."},
+        {"en": "Gives specific, kind feedback, and suggests edits instead of overwriting.", "fr": "Donne une rétroaction précise et bienveillante, et propose des modifications au lieu d’écraser le travail des autres."},
+        {"en": "Uses version history to see who changed what, and restores earlier work.", "fr": "Utilise l’historique des versions pour voir qui a changé quoi, et récupère un travail antérieur."},
+        {"en": "Takes on a role in a team project, using a shared task list.", "fr": "Assume un rôle dans un projet d’équipe, à l’aide d’une liste de tâches partagée."}
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "id": "r_5_story_c2",
+      "family": "r_5_story",
+      "tiers": ["E2"],
+      "element": "5a",
+      "after": "got_piece_story",
+      "prompt": {"en": "What helps you most when you make something with a team?", "fr": "Qu’est-ce qui t’aide le plus quand tu crées quelque chose en équipe?"},
+      "options": [
+        {"id": "a", "text": {"en": "Taking turns to talk.", "fr": "Parler chacun son tour."}},
+        {"id": "b", "text": {"en": "Writing in my own part.", "fr": "Écrire dans ma partie."}},
+        {"id": "c", "text": {"en": "Saying kind words.", "fr": "Dire des mots gentils."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_5_story_c3",
+      "family": "r_5_story",
+      "tiers": ["E3"],
+      "element": "5a",
+      "after": "got_piece_story",
+      "prompt": {"en": "When you write with a team, which rule matters most to you?", "fr": "Quand tu écris en équipe, quelle règle compte le plus pour toi?"},
+      "options": [
+        {"id": "a", "text": {"en": "Each person's work is respected.", "fr": "Le travail de chaque personne est respecté."}},
+        {"id": "b", "text": {"en": "Everyone gets a turn to share ideas.", "fr": "Chaque personne a son tour pour partager ses idées."}},
+        {"id": "c", "text": {"en": "Big decisions are made together.", "fr": "Les grandes décisions se prennent ensemble."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_5_map_c2",
+      "family": "r_5_map",
+      "tiers": ["E2"],
+      "element": "5a",
+      "after": "got_piece_map",
+      "prompt": {"en": "What do you do when someone gives you feedback?", "fr": "Que fais-tu quand quelqu’un te donne une rétroaction?"},
+      "options": [
+        {"id": "a", "text": {"en": "I read it or listen to it.", "fr": "Je la lis ou je l’écoute."}},
+        {"id": "b", "text": {"en": "I use it to make my work better.", "fr": "Je m’en sers pour améliorer mon travail."}},
+        {"id": "c", "text": {"en": "I say thank you.", "fr": "Je dis merci."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_5_map_c3",
+      "family": "r_5_map",
+      "tiers": ["E3"],
+      "element": "5a",
+      "after": "got_piece_map",
+      "prompt": {"en": "What makes a comment useful to you?", "fr": "Qu’est-ce qui rend un commentaire utile pour toi?"},
+      "options": [
+        {"id": "a", "text": {"en": "It tells me exactly what works.", "fr": "Il me dit exactement ce qui fonctionne."}},
+        {"id": "b", "text": {"en": "It suggests one specific change.", "fr": "Il propose un changement précis."}},
+        {"id": "c", "text": {"en": "It's written kindly.", "fr": "Il est écrit avec gentillesse."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_5_film_c2",
+      "family": "r_5_film",
+      "tiers": ["E2"],
+      "element": "5a",
+      "after": "got_piece_film",
+      "prompt": {"en": "Which job do you like best in a team video?", "fr": "Quelle tâche préfères-tu dans une vidéo d’équipe?"},
+      "options": [
+        {"id": "a", "text": {"en": "Talking in the video.", "fr": "Parler dans la vidéo."}},
+        {"id": "b", "text": {"en": "Holding the camera.", "fr": "Tenir la caméra."}},
+        {"id": "c", "text": {"en": "Drawing or planning.", "fr": "Dessiner ou planifier."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_5_film_c3",
+      "family": "r_5_film",
+      "tiers": ["E3"],
+      "element": "5a",
+      "after": "got_piece_film",
+      "prompt": {"en": "Which role would you choose in your next team project?", "fr": "Quel rôle choisirais-tu dans ton prochain projet d’équipe?"},
+      "options": [
+        {"id": "a", "text": {"en": "Writing the script.", "fr": "Écrire le texte."}},
+        {"id": "b", "text": {"en": "Filming or editing.", "fr": "Filmer ou faire le montage."}},
+        {"id": "c", "text": {"en": "Keeping the task list updated for everyone.", "fr": "Garder la liste des tâches à jour pour tout le monde."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area5_c2",
+      "family": "r_area5",
+      "tiers": ["E2"],
+      "after": "area5_done",
+      "prompt": {"en": "You earned the Teamwork Badge! What will you remember most?", "fr": "Tu as gagné l’insigne du travail d’équipe! De quoi vas-tu te souvenir le plus?"},
+      "options": [
+        {"id": "a", "text": {"en": "I wait for my turn.", "fr": "J’attends mon tour."}},
+        {"id": "b", "text": {"en": "I don't erase other people's work.", "fr": "Je n’efface pas le travail des autres."}},
+        {"id": "c", "text": {"en": "I write kind comments.", "fr": "J’écris des commentaires gentils."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area5_c3",
+      "family": "r_area5",
+      "tiers": ["E3"],
+      "after": "area5_done",
+      "prompt": {"en": "You earned the Teamwork Badge! What will you do differently in your next team project?", "fr": "Tu as gagné l’insigne du travail d’équipe! Que feras-tu autrement dans ton prochain projet d’équipe?"},
+      "options": [
+        {"id": "a", "text": {"en": "Suggest changes instead of overwriting.", "fr": "Proposer des changements au lieu d’écraser."}},
+        {"id": "b", "text": {"en": "Give feedback that is specific and kind.", "fr": "Donner une rétroaction précise et gentille."}},
+        {"id": "c", "text": {"en": "Use a task list so everyone has a role.", "fr": "Utiliser une liste de tâches pour que chacun ait un rôle."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    }
+  ]
+}

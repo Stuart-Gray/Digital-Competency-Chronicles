@@ -180,6 +180,9 @@ fit. As a guide, in either language:
 | A clue's `why` (`spot`), at most 3 clues | 120 characters |
 | A part's name (`compose`), at most 6 parts | 24 characters |
 | A choice in a part (`compose`), at most 3 per part | 70 characters |
+| A piece of the shared space (`cocreate`), at most 7 pieces | 80 characters |
+| A teammate's move (`cocreate`), at most 3 turns | 110 characters |
+| A choice in a turn (`cocreate`), at most 3 per turn | 80 characters |
 
 French runs about a fifth longer than English, so write the French first when a card is full.
 `node tools/validate.mjs` warns when a text is over these limits. The real check is
@@ -315,9 +318,38 @@ and 3 choices per part, so the card fits one screen.
 ]
 ```
 
-### Type still to come
+**`cocreate`**: the Team Quill (sheet 5). On the left is a shared space (a story, an idea map or
+a video plan) where every piece shows who added it, in that teammate's colour (the player's
+pieces are yellow). On the right, the team takes turns: each `turn` says what a teammate just did
+(`who`, `move`), and the player picks what to do (2 to 4 `options`, exactly one right; every wrong
+one needs a `hint`). A right move shows the teammate's `reply` (every turn but the last) and a
+**Next turn** button; the last right move solves the puzzle. `team` lists the teammates (people
+from the file's `npcs`), `look` is `story`, `map` or `film`, `project` is the space's title, and
+`icon` its little picture. Turns stay in order; their options are shuffled unless
+`"shuffle": false`.
 
-`cocreate` (Area 5, see `build-plan.md`, section 5.4).
+The shared space changes as the turns go: a piece has `by` (`you` or a teammate), `text`, an
+optional `kind` (`text`, `comment` as a sticky note, or `suggest` with a wavy underline), and
+moments that change it: `show` (it appears), `erase` (crossed out), `restore` (back again) and
+`hide` (gone). A moment is `start` (the default for `show`), `moveN` (turn N begins) or `doneN`
+(turn N is solved). At most 7 pieces and 3 turns, so the card fits one screen.
+
+```json
+"type": "cocreate", "look": "story", "icon": "book",
+"project": { … }, "team": ["pia", "ravi", "dash"],
+"pieces": [
+  { "id": "s1", "by": "pia", "text": { … } },
+  { "id": "s2", "by": "ravi", "text": { … }, "erase": "move1", "restore": "done1" },
+  { "id": "s3", "by": "you", "kind": "comment", "text": { … }, "show": "done1" }
+],
+"turns": [
+  { "who": "pia", "move": { … }, "options": [
+      { "id": "undo", "text": { … }, "correct": true },
+      { "id": "letgo", "text": { … }, "hint": { … } }
+    ], "reply": { … } },
+  { "who": "dash", "move": { … }, "options": [ … ] }
+]
+```
 
 ### Variety rule
 
@@ -549,6 +581,7 @@ and never copy a melody from an existing game or song.
 | `foundry` | Dungeon 7, the Robot Foundry ("Gears in Motion") | Busy, bouncy, curious |
 | `arcade` | Dungeon 1, the Echo Arcade ("Neon Echoes") | Bright, bouncy, a little cheeky |
 | `lighthouse` | Dungeon 6, the Lighthouse Post ("Signals at Sea", a waltz) | A gentle sea waltz, a lamp blinking across the bay |
+| `treehouse` | Dungeon 5, the Treehouse Studio ("Branches Together") | A bouncy campfire tune where two voices take turns, like teammates passing the pen |
 
 A scene picks its song with the `music` option in its `src/scenes/*.js` file. Changing places
 fades one song out and the next one in.
@@ -660,6 +693,12 @@ the tool desk, pigeonholes, Lila's workbench, bottles, rocks, mailbags, the recy
 chain note, the great lamp dark and lit, and the Parrot's perch), and its map is made by
 `tools/art/make_area6_map.py`. A signal lamp is a `sign` on a lamp tile plus a `deco` with the lit
 tile and `ifFlag` (the lamp's puzzle flag), so it lights up when its message is sent.
+Dungeon 5 uses `assets/tiles/treehouse.png` (the dungeon tiles in warm wood and leaf colours, plus
+the forest canopy, deck planks, a rope bridge, team boards blank and glowing, laptops, the class
+wall, Ravi's map table, a camera, the guest book, beanbags, paint pots, the treetop lift closed and
+open, and the great screen dark and lit), and its map is made by `tools/art/make_area5_map.py`.
+A team board works like a signal lamp (a `sign` plus a glowing `deco` with `ifFlag`). The lift is
+a `door` whose `closed`, `closedTop` and `openTile` are the lift tiles.
 
 ### Adding a dungeon
 
@@ -676,3 +715,6 @@ Every dungeon shares one scene class (`src/scenes/Dungeon.js`). To add one:
 4. Append the new puzzle families, reflections, items and achievements to the end of
    `progress.json`, and add the file to `FILES` in `tests/cards.mjs`.
 
+5. New people need a row in `NPCS` (`tools/art/make_placeholder_art.py`) and `NPC_ROWS` in
+   `src/scenes/Preload.js`. People's ids should be new across all files (the co-create card finds
+   a teammate's name by id in any file).

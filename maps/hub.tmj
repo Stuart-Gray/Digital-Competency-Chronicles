@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 147,
+ "nextobjectid": 149,
  "properties": [
   {
    "name": "note",
@@ -3099,6 +3099,16 @@
        "name": "closedTile",
        "type": "int",
        "value": 14
+      },
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "gate5_open"
+      },
+      {
+       "name": "closedDialogue",
+       "type": "string",
+       "value": "gate5_closed"
       }
      ]
     },
@@ -6949,6 +6959,25 @@
     },
     {
      "id": 139,
+     "name": "from_dungeon5",
+     "type": "spawn",
+     "x": 408.0,
+     "y": 88.0,
+     "point": true,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 140,
      "name": "from_dungeon6",
      "type": "spawn",
      "x": 488.0,
@@ -6967,7 +6996,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 141,
      "name": "from_dungeon7",
      "type": "spawn",
      "x": 568.0,
@@ -6986,7 +7015,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 142,
      "name": "guide",
      "type": "npc",
      "x": 344.0,
@@ -7015,7 +7044,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 143,
      "name": "kid",
      "type": "npc",
      "x": 216.0,
@@ -7044,7 +7073,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 144,
      "name": "elder",
      "type": "npc",
      "x": 232.0,
@@ -7073,7 +7102,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 145,
      "name": "bolt",
      "type": "npc",
      "x": 392.0,
@@ -7102,7 +7131,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 146,
      "name": "jade",
      "type": "npc",
      "x": 88.0,
@@ -7131,7 +7160,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 147,
      "name": "parrot",
      "type": "npc",
      "x": 440.0,
@@ -7156,6 +7185,35 @@
        "name": "ifFlag",
        "type": "string",
        "value": "saw_parrot_visit"
+      }
+     ]
+    },
+    {
+     "id": 148,
+     "name": "sprite",
+     "type": "npc",
+     "x": 360.0,
+     "y": 104.0,
+     "point": true,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "sprite"
+      },
+      {
+       "name": "sprite",
+       "type": "int",
+       "value": 29
+      },
+      {
+       "name": "ifFlag",
+       "type": "string",
+       "value": "saw_sprite_visit"
       }
      ]
     }

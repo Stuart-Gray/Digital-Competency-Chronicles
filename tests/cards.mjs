@@ -45,7 +45,7 @@ const SIZES = QUICK ? ['normal'] : ['normal', 'large', 'larger'];
 const FONTS = ['default', 'dyslexia'];
 const CONTRAST = [false, true];
 const LANGS = ['en', 'fr'];
-const FILES = ['hub', 'area2', 'area7', 'area1', 'area6'];
+const FILES = ['hub', 'area2', 'area7', 'area1', 'area6', 'area5'];
 
 const allow = JSON.parse(await readFile(join(root, 'tests/cards-allow.json'), 'utf8')).allow || {};
 
@@ -183,6 +183,17 @@ async function measureAll({ lang, settings, files, only, shots }) {
       await probe(row, 'built');
       await click('[data-test=compose-send]');
       await probe(row, 'solved');
+    },
+    async cocreate(p, row) {
+      // Each turn: every wrong move once (its hint), then the right one (the teammate's reply), then Next.
+      await probe(row, 'start');
+      for (let n = 0; n < p.turns.length; n++) {
+        const turn = panel.querySelector('.turn.now');
+        for (const b of [...turn.querySelectorAll('.options button:not([data-correct])')]) { await click(b); await probe(row, 'hint'); }
+        await click(turn.querySelector('.options button[data-correct]'));
+        await probe(row, n < p.turns.length - 1 ? 'reply' : 'solved');
+        if (n < p.turns.length - 1) { await click('[data-test=cocreate-next]'); await probe(row, 'turn'); }
+      }
     },
     async program(p, row) {
       const mode = p.mode || 'build';

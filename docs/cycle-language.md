@@ -84,6 +84,9 @@ English reading grade and French LIX for each area, from `node tools/language.mj
 | Dungeon 6 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.7, LIX 28.4 |
 | Dungeon 6 | Cycle 3 only | | Grade 4.1, LIX 35.9 |
 | Dungeon 6 | Both (labels, names and item descriptions only) | | 29 labels |
+| Dungeon 5 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.6, LIX 27.4 |
+| Dungeon 5 | Cycle 3 only | | Grade 4.1, LIX 36.6 |
+| Dungeon 5 | Both (labels, names and item descriptions only) | | 27 labels |
 
 What changed in Dungeon 2 for Cycle 3: richer words (reveal, identify, reputation, permission, reasonable),
 hints that give a reason before the question ("The comment mentions a street and a routine. What could a stranger
@@ -128,3 +131,11 @@ that then ran past 14 words. Cycle 3 reached Grade 4.1 with richer words (recipi
 consent, reputation, permanent, reasonable) and reason-then-question hints. Times are written
 "9 at night", not "9 p.m.", because the reading measure counts each dot in "p.m." as the end of a
 sentence.
+
+Dungeon 5, the Treehouse Studio (15 Dec 2026), followed the same path. The first draft read Cycle 2
+Grade 1.3 and Cycle 3 Grade 3.5, with eleven Cycle 2 sentences over 14 words. Cycle 2 reached Grade
+1.6 by splitting those long sentences in two and joining the shortest lines with "and", "so" or
+"because" ("Somebody has to plan the scenes, so who likes planning?"). Cycle 3 reached Grade 4.1 with
+richer words (identify, specific, constructive, responsible, informed, contribute) and hints that
+give a reason first ("Ravi would lose a whole chapter of his work. What could Pia do with her idea
+instead?"). Chapter titles are written "Chapter 3:", not "Ch. 3:", for the same reason as "p.m.".

@@ -10,6 +10,7 @@ Needs Pillow. Writes:
     assets/tiles/foundry.png      the Robot Foundry (Dungeon 7): the same tiles recoloured, then FOUNDRY_EXTRA
     assets/tiles/arcade.png       the Echo Arcade (Dungeon 1): the same tiles recoloured, then ARCADE_EXTRA
     assets/tiles/lighthouse.png   the Lighthouse Post (Dungeon 6): the same tiles recoloured, then LIGHTHOUSE_EXTRA
+    assets/tiles/treehouse.png    the Treehouse Studio (Dungeon 5): the same tiles recoloured, then TREEHOUSE_EXTRA
     assets/sprites/fx.png         16x16 world sprites: traces, key stones, lantern, pieces
     assets/sprites/icons.png      16x16 icons used in puzzle cards (names in ICONS)
     assets/pictures/*.png         pictures for "spot" and "predict" puzzles (no words in
@@ -502,6 +503,43 @@ def fx_badge6():
     return outline(im)
 
 
+def fx_quill():
+    """The Team Quill: a feather pen with four coloured stripes, one for each teammate."""
+    im = tile()
+    for i in range(10):
+        rect(im, 3 + i, 12 - i, 4 + i, 13 - i, P["wh"])
+    for i, c in enumerate((hexc("f2a65a"), hexc("7fc8f0"), hexc("a8d86a"), hexc("d8a0e8"))):
+        put(im, 7 + i * 2, 9 - i * 2, c); put(im, 8 + i * 2, 9 - i * 2, c)
+    rect(im, 1, 14, 2, 15, P["k"]); put(im, 3, 13, P["gd"])
+    return outline(im)
+
+
+def fx_leaf(i):
+    """One of the three golden leaves of the treetop lift: a pointed leaf with a vein and a stem."""
+    im = tile()
+    width = (3.6, 4.0, 3.3)[i % 3]
+    for y in range(T):
+        for x in range(T):
+            a = (x - y) / 1.414          # along the leaf, bottom-left to top-right
+            b = (x + y - 15) / 1.414     # across the leaf
+            if abs(a) < 7.5 and abs(b) < width * (1 - (a / 7.5) ** 2):
+                put(im, x, y, hexc("ffd84a") if b < -0.6 else hexc("e0b440"))
+    for k in range(3, 12):
+        put(im, k, 15 - k, hexc("b8902a"))
+    put(im, 1, 14, hexc("8a6a20")); put(im, 2, 13, hexc("8a6a20"))
+    return outline(im)
+
+
+def fx_badge5():
+    """The Teamwork Badge: four coloured hands around a golden leaf."""
+    im = tile()
+    circle(im, 7.5, 7.5, 6.5, D["rg"]); circle(im, 7.5, 7.5, 5, hexc("2c5a2a"))
+    for (x, y, c) in [(7, 2, "f2a65a"), (12, 7, "7fc8f0"), (7, 12, "a8d86a"), (2, 7, "d8a0e8")]:
+        rect(im, x, y, x + 1, y + 1, hexc(c))
+    circle(im, 7.5, 7.5, 2.5, P["ye"])
+    return outline(im)
+
+
 FX = [
     ("traces1", lambda: fx_footprints(1)),   # 0
     ("traces2", lambda: fx_footprints(2)),   # 1
@@ -538,6 +576,12 @@ FX = [
     ("lens1", lambda: fx_lens(1)),           # 29
     ("lens2", lambda: fx_lens(2)),           # 30
     ("badge6", fx_badge6),                   # 31
+    # Dungeon 5, the Treehouse Studio
+    ("quill", fx_quill),                     # 32
+    ("leaf0", lambda: fx_leaf(0)),           # 33
+    ("leaf1", lambda: fx_leaf(1)),           # 34
+    ("leaf2", lambda: fx_leaf(2)),           # 35
+    ("badge5", fx_badge5),                   # 36
 ]
 
 
@@ -1855,8 +1899,214 @@ def build_lighthouse():
     return path
 
 
+# ---------------------------------------------------------------- the Treehouse Studio (Dungeon 5)
+# Same tile numbers as dungeon.png (0-24, recoloured to warm wood and leaf green), then the studio's pieces.
+TREEHOUSE_COLOURS = {
+    "f1": hexc("b08a5c"), "f2": hexc("a07c50"), "f3": hexc("c09a6a"),
+    "wt": hexc("2e3a22"), "wT": hexc("3e4c2e"),
+    "b1": hexc("7a5a3a"), "b2": hexc("664a2e"), "b3": hexc("8e6c48"),
+    "ru": hexc("4a7a3a"), "rU": hexc("5e9448"), "rg": hexc("e0b440"),
+    "pl": hexc("a48a5e"), "pL": hexc("bca06e"), "pD": hexc("806a46"),
+    "vt": hexc("9a8060"), "vT": hexc("a88e6c"), "vD": hexc("846a4e"),
+}
+LEAF, LEAF2, LEAF3 = hexc("3d7f34"), hexc("4c9a3f"), hexc("2f6b2c")
+SCREEN_ON = hexc("8fd0ff")
+
+
+def t_leaves():
+    """The forest canopy far below the deck: leaves you cannot walk on."""
+    r = random.Random(53)
+    im = tile(lambda x, y: r.choices([LEAF, LEAF2, LEAF3], [50, 30, 20])[0])
+    for (x, y) in [(3, 3), (11, 5), (6, 11), (13, 12)]:
+        put(im, x, y, P["g4"]); put(im, x + 1, y, P["g4"])
+    return im
+
+
+def t_deck():
+    """Light deck planks for the Film Deck."""
+    im = tile(lambda x, y: hexc("c8a878") if y % 4 else hexc("9a7a4e"))
+    for (x, y) in [(5, 1), (12, 6), (3, 9), (9, 13)]:
+        put(im, x, y, hexc("9a7a4e"))
+    return im
+
+
+def t_board(lit=False):
+    """A team board on a stand: blank, or glowing gold once the team's work is done."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 2, 12, 3, 15, P["wD"]); rect(top, 12, 12, 13, 15, P["wD"])
+    rect(top, 1, 1, 14, 11, P["wd"]); rect(top, 2, 2, 13, 10, hexc("fff4c0") if lit else hexc("e8e0cc"))
+    if lit:
+        for (x, y, c) in [(3, 3, "f2a65a"), (3, 5, "7fc8f0"), (3, 7, "a8d86a"), (3, 9, "ffd84a")]:
+            rect(top, x, y, x + 6 + (y % 3), y, hexc(c))
+        put(top, 12, 3, P["gd"]); put(top, 11, 4, P["gd"])
+    else:
+        for y in (4, 6, 8):
+            rect(top, 4, y, 10, y, hexc("c8c0ac"))
+    outline(top)
+    return over(im, top)
+
+
+def t_laptops():
+    """A long desk with two open laptops, both showing the same shared page."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 0, 8, 15, 10, P["wd"]); rect(top, 1, 11, 2, 15, P["wD"]); rect(top, 13, 11, 14, 15, P["wD"])
+    for x0 in (1, 9):
+        rect(top, x0, 2, x0 + 5, 6, P["k"]); rect(top, x0 + 1, 3, x0 + 4, 5, SCREEN_ON)
+        rect(top, x0 + 1, 4, x0 + 3, 4, P["wh"]); rect(top, x0, 7, x0 + 5, 7, P["r3"])
+    outline(top)
+    return over(im, top)
+
+
+def t_class_wall():
+    """The class wall: a corkboard with photos, drawings and sticky notes."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 1, 14, 12, hexc("8a6a46")); rect(top, 2, 2, 13, 11, hexc("c89a6a"))
+    for (x, y, w, h, c) in [(3, 3, 3, 3, "8fd0ff"), (8, 3, 4, 2, "ffd84a"), (3, 8, 3, 2, "f27aa8"), (8, 7, 4, 3, "ffffff")]:
+        rect(top, x, y, x + w - 1, y + h - 1, hexc(c))
+    rect(top, 3, 13, 4, 15, P["wD"]); rect(top, 11, 13, 12, 15, P["wD"])
+    outline(top)
+    return over(im, top)
+
+
+def t_map_table():
+    """Kofi's table: a tablet showing his own copy of the idea map."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 6, 14, 9, P["wd"]); rect(top, 2, 10, 3, 15, P["wD"]); rect(top, 12, 10, 13, 15, P["wD"])
+    rect(top, 4, 1, 11, 6, P["k"]); rect(top, 5, 2, 10, 5, SCREEN_ON)
+    circle(top, 7.5, 3.5, 1, P["wh"]); put(top, 5, 2, P["ye"]); put(top, 10, 5, P["ye"])
+    outline(top)
+    return over(im, top)
+
+
+def t_camera():
+    """A video camera on a tripod, on the deck."""
+    im = t_deck()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 4, 2, 11, 7, P["k"]); rect(top, 11, 3, 13, 6, P["r3"]); circle(top, 7, 4.5, 1.5, SCREEN_ON)
+    put(top, 5, 3, P["ro"])
+    for i in range(7):
+        put(top, 7 - i // 2, 8 + i, P["r3"]); put(top, 8, 8 + i, P["r3"]); put(top, 9 + i // 2, 8 + i, P["r3"])
+    outline(top)
+    return over(im, top)
+
+
+def t_guestbook():
+    """The studio guest book, open on a little stand."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 6, 9, 9, 15, P["wd"]); rect(top, 4, 14, 11, 15, P["wD"])
+    rect(top, 1, 3, 7, 9, P["wh"]); rect(top, 8, 3, 14, 9, P["wh"]); rect(top, 7, 3, 8, 9, P["r2"])
+    for y in (5, 7):
+        rect(top, 2, y, 6, y, P["r1"]); rect(top, 9, y, 13, y, P["r1"])
+    put(top, 11, 4, P["pk"]); put(top, 4, 4, P["bl"])
+    outline(top)
+    return over(im, top)
+
+
+def t_great_screen(lit=False):
+    """The great screen in the treetop, where the festival show will play."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 0, 1, 15, 12, P["k"]); rect(top, 1, 2, 14, 11, SCREEN_ON if lit else hexc("34343e"))
+    if lit:
+        circle(top, 5, 7, 2.5, hexc("4c9a3f")); rect(top, 4, 9, 5, 11, P["wd"])
+        circle(top, 11, 5, 1.5, P["ye"]); rect(top, 8, 9, 13, 10, P["g4"])
+    rect(top, 6, 13, 9, 15, P["r3"])
+    outline(top)
+    return over(im, top)
+
+
+def t_beanbag():
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    circle(top, 7.5, 9.5, 5.5, hexc("d8a0e8")); circle(top, 6, 7, 2.5, hexc("e8c0f0"))
+    outline(top)
+    return over(im, top)
+
+
+def t_paint():
+    """Paint pots and brushes for the props."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    for (x, c) in ((1, "c0453b"), (6, "3a64b8"), (11, "ffd84a")):
+        rect(top, x, 8, x + 3, 13, P["r2"]); rect(top, x, 8, x + 3, 9, hexc(c))
+    rect(top, 4, 2, 4, 9, P["wd"]); rect(top, 4, 1, 4, 2, hexc("c0453b"))
+    outline(top)
+    return over(im, top)
+
+
+def t_lift(open_=False):
+    """The treetop lift: a cage with a control panel and three leaf holders, or its open floor."""
+    if open_:
+        im = tile(lambda x, y: hexc("8e6c48") if (x + y) % 2 else hexc("7a5a3a"))
+        rect(im, 0, 0, 15, 0, P["gd"]); rect(im, 0, 15, 15, 15, P["gd"])
+        return im
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 0, 0, 15, 15, hexc("b8902a"))
+    for x in range(1, 15, 3):
+        rect(top, x, 1, x, 14, hexc("6a5020"))
+    rect(top, 5, 5, 10, 10, P["k"])
+    for i in range(3):
+        put(top, 6 + i * 2, 7, hexc("6c6e78")); put(top, 6 + i * 2, 8, hexc("6c6e78"))
+    outline(top)
+    return over(im, top)
+
+
+def t_rope_bridge():
+    """A rope bridge over the canopy: planks with rope rails."""
+    im = t_leaves()
+    rect(im, 0, 2, 15, 13, hexc("a4825a"))
+    for x in range(0, 16, 3):
+        rect(im, x, 2, x, 13, hexc("6a5034"))
+    rect(im, 0, 1, 15, 1, hexc("d8c7a0")); rect(im, 0, 14, 15, 14, hexc("d8c7a0"))
+    return im
+
+
+TREEHOUSE_EXTRA = [
+    ("leaves", t_leaves, True),            # 25
+    ("deck", t_deck, False),               # 26
+    ("board", t_board, True),              # 27
+    ("board_lit", lambda: t_board(True), True),  # 28
+    ("laptops", t_laptops, True),          # 29
+    ("class_wall", t_class_wall, True),    # 30
+    ("map_table", t_map_table, True),      # 31
+    ("camera", t_camera, True),            # 32
+    ("guestbook", t_guestbook, True),      # 33
+    ("great_screen", t_great_screen, True),  # 34
+    ("great_screen_lit", lambda: t_great_screen(True), True),  # 35
+    ("beanbag", t_beanbag, True),          # 36
+    ("paint", t_paint, True),              # 37
+    ("lift", t_lift, True),                # 38
+    ("lift_open", lambda: t_lift(True), False),  # 39
+    ("rope_bridge", t_rope_bridge, False),  # 40
+]
+
+
+def build_treehouse():
+    """assets/tiles/treehouse.png: the dungeon tiles recoloured, then the Treehouse Studio's own pieces."""
+    saved = dict(D)
+    D.update(TREEHOUSE_COLOURS)
+    try:
+        allt = TILES + TREEHOUSE_EXTRA
+        cols = 8
+        rows = (len(allt) + cols - 1) // cols
+        sheet = Image.new("RGBA", (cols * T, rows * T), (0, 0, 0, 0))
+        for i, (_, fn, _) in enumerate(allt):
+            sheet.paste(fn(), ((i % cols) * T, (i // cols) * T))
+    finally:
+        D.clear(); D.update(saved)
+    path = os.path.join(ROOT, "assets", "tiles", "treehouse.png")
+    sheet.save(path)
+    return path
+
+
 if __name__ == "__main__":
-    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade(), build_lighthouse()]:
+    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade(), build_lighthouse(), build_treehouse()]:
         print("wrote", os.path.relpath(p, ROOT))
     print("dungeon tiles:", ", ".join(f"{i}={n}" for i, (n, _, _) in enumerate(TILES)))
     print("colliding:", [i for i, (_, _, c) in enumerate(TILES) if c])
@@ -1864,3 +2114,4 @@ if __name__ == "__main__":
     print("foundry tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(FOUNDRY_EXTRA)))
     print("arcade tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(ARCADE_EXTRA)))
     print("lighthouse tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(LIGHTHOUSE_EXTRA)))
+    print("treehouse tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(TREEHOUSE_EXTRA)))

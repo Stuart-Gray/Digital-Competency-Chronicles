@@ -20,6 +20,7 @@ The village grows with the story. Things that appear later are objects with an
     saw_bolt_visit Bolt the robot visits the plaza (after the Robot Foundry, Dungeon 7)
     saw_jade_visit Jade does a word search by the pond (after the Echo Arcade, Dungeon 1)
     saw_parrot_visit the Gossip Parrot shares kind news by the gates (after the Lighthouse Post, Dungeon 6)
+    saw_sprite_visit the Sabotage Sprite practises asking first, by the gates (after the Treehouse Studio, Dungeon 5)
 
 The saw_grow_N flags are set by the "arrivals" scenes in content/hub.json: each needs a
 story flag from the dungeon AND room in the village (never more than "questsAtOnce"
@@ -102,6 +103,7 @@ for x in range(2, W - 2):
 # the game swaps its tile between closedTile and openTile.
 GATE_X = [5, 10, 15, 20, 25, 30, 35]
 GATE_TALK = {1: dict(dialogue="gate1_open", closedDialogue="gate1_closed"), 2: dict(dialogue="gate2_open"),
+             5: dict(dialogue="gate5_open", closedDialogue="gate5_closed"),
              6: dict(dialogue="gate6_open", closedDialogue="gate6_closed"),
              7: dict(dialogue="gate7_open", closedDialogue="gate7_closed")}
 for area, gx in enumerate(GATE_X, start=1):
@@ -303,6 +305,7 @@ obj("butterfly4", "critter", 4, 26, kind=3, move="flutter", range=1, frames="2,3
 obj("player", "spawn", 20, 18)
 obj("from_dungeon2", "spawn", 10, 5, facing="down")
 obj("from_dungeon1", "spawn", 5, 5, facing="down")
+obj("from_dungeon5", "spawn", 25, 5, facing="down")
 obj("from_dungeon6", "spawn", 30, 5, facing="down")
 obj("from_dungeon7", "spawn", 35, 5, facing="down")
 obj("guide", "npc", 21, 14, npc="guide", sprite=0, dialogue="guide_intro")
@@ -314,6 +317,8 @@ obj("bolt", "npc", 24, 11, npc="bolt", sprite=14, ifFlag="saw_bolt_visit")
 obj("jade", "npc", 5, 17, npc="jade", sprite=18, ifFlag="saw_jade_visit")
 # The Gossip Parrot comes from the Lighthouse Post (Dungeon 6) and shares kind news by the gates
 obj("parrot", "npc", 27, 6, npc="parrot", sprite=24, ifFlag="saw_parrot_visit")
+# The Sabotage Sprite comes from the Treehouse Studio (Dungeon 5) and practises asking before it joins in
+obj("sprite", "npc", 22, 6, npc="sprite", sprite=29, ifFlag="saw_sprite_visit")
 
 # Keep the spawn and NPC tiles free of structures
 for o in objects:

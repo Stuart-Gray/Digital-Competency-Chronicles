@@ -108,6 +108,11 @@ contrast on and off, and fails if a card needs scrolling at the normal text size
   row named for a screen reader ("To", "Subject"); a chosen button is announced as pressed. After
   Send, right parts show a **✓** and lock, and the crossed-out wrong choice shows an **✗** as well
   as a line through it.
+- **The Team Quill** (Dungeon 5) shows who wrote each piece with a name tag as well as a colour,
+  and comments are marked with a note icon and italics, suggestions with a wavy underline. Only
+  the current turn can be reached with the keyboard or a screen reader (the others are hidden
+  and inert); each teammate's move is announced, new pieces are announced as they appear, and a
+  wrong choice is crossed out with a hint, like the other cards.
 - **Colour is never the only signal.** Hints show a **?**, solved puzzles a **✓**, notes an **i**;
   the selected option in Settings has a **✓**; found clues get a **✓**; steps in the right place are
   numbered with a **✓**; a tap that can't be reached shows a red **X** (not just a red ring); paired

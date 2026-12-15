@@ -467,6 +467,12 @@ NPCS = [  # rows of npcs.png: the "sprite" property on the map picks a row
     dict(H="e8783a", S="f6d6b8", E="1d1b26", C="5b9cf0", D="3a64b8", P="5a3a20", B="2a2a34", A="d77a6a"),  # 22 Lila (Message Workshop)
     dict(H="5a3a20", S="f2c8a0", E="1d1b26", C="ffd84a", D="e0b440", P="27458a", B="2a2a34", A="d77a6a", G="ffd84a", beret=True),  # 23 Finn (Bottle Cove, rain hat)
     dict(parrot=True),  # 24 the Gossip Parrot
+    # Dungeon 5, the Treehouse Studio
+    dict(H="8a8a8a", S="d9a77c", E="1d1b26", C="4c9a3f", D="2f6b2c", P="6b4a2b", B="2a2a34", A="9c5a4a", G="e0b440", beret=True),  # 25 Hazel (studio keeper, straw hat)
+    dict(H="c0453b", S="f6d6b8", E="1d1b26", C="f2a65a", D="c87a3a", P="3a64b8", B="2a2a34", A="d77a6a"),  # 26 Pia (Story Loft)
+    dict(H="1d1b26", S="a86a44", E="1d1b26", C="7fc8f0", D="4a9ad0", P="45506a", B="2a2a34", A="7a4030"),  # 27 Ravi (Map Room)
+    dict(H="e0b440", S="f2c8a0", E="1d1b26", C="a8d86a", D="6aa83a", P="3a3a4a", B="2a2a34", A="d77a6a", G="c0453b", beret=True),  # 28 Dash (Film Deck, red cap)
+    dict(sprite=True),  # 29 the Sabotage Sprite
 ]
 
 # The Autoplay Baron: an old TV for a head (always playing), a top hat and a red cape
@@ -555,6 +561,28 @@ PARROT = [
 PARROT_COLOURS = dict(R="d8403a", W="ffffff", E="1d1b26", Y="ffd84a", G="3f9a37", L="8fd16a", B="3a64b8", O="e8783a", K="7a5230")
 
 
+# The Sabotage Sprite: a small leaf-green imp with pointy ears, a big grin and an eraser on its back
+SPRITE = [
+    "................",
+    "......LL..LL....",
+    "..A...LLLLLL..A.",
+    "..AA.GGGGGGGGAA.",
+    "...AGGGGGGGGGA..",
+    "....GGWEGGWEG...",
+    "....GGGGGGGGG...",
+    "....GGMMMMMGG...",
+    ".....GGGGGGG....",
+    "...RR.CCCCC.....",
+    "..RRRCCCCCCCG...",
+    "..RRR.CCCCC.GG..",
+    "......CCCCC.....",
+    ".....GG...GG....",
+    ".....KK...KK....",
+    "................",
+]
+SPRITE_COLOURS = dict(L="2f6b2c", A="57a84a", G="76c35a", W="ffffff", E="1d1b26", M="1d1b26", C="7a3a8a", R="f27aa8", K="3a2b5c")
+
+
 def palette(d):
     return {k: hexc(v) for k, v in d.items() if isinstance(v, str)}
 
@@ -626,6 +654,8 @@ def build_npcs():
             c, base = palette(BARON_COLOURS), BARON
         elif n.get("parrot"):
             c, base = palette(PARROT_COLOURS), PARROT
+        elif n.get("sprite"):
+            c, base = palette(SPRITE_COLOURS), SPRITE
         else:
             base = accessorised(DOWN, n)
         a = draw(base, c)

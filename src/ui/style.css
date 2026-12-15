@@ -573,3 +573,61 @@ body.hc .card.pz .msg .chip[aria-pressed="true"] { background: #ffe600; color: #
 body.hc .card.pz .msg .chip.ok { background: #fff; color: #000; outline: calc(var(--u) * .8) solid #006400; }
 body.hc .card.pz .msg .part.ok .chip:not(.ok) { opacity: .5; }
 body.hc .card.pz .msg.sent { box-shadow: 0 0 0 calc(var(--u) * 1.2) #ffe600; }
+
+/* ---------- cocreate cards: the Team Quill (src/systems/cocreatePuzzle.js) ----------
+   On the left, the team's shared space (a story, a concept map or a video plan); on the right,
+   the turn: what a teammate just did, and what the player can do. Every turn is built when the
+   card opens and stacked in the same grid cell, so the card is as tall as its tallest turn and
+   never jumps; only the current turn is shown. Sizes come from the card's own --u or em. */
+.card.pz .body.cocreate { display: grid; grid-template-columns: 5fr 6fr; gap: calc(var(--u) * 3); align-items: start; }
+.card.pz .space {
+  background: #fff; border: calc(var(--u) * .75) solid var(--ink); border-radius: calc(var(--u) * 2);
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2.2); display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); min-width: 0;
+}
+.card.pz .space-title {
+  margin: 0; display: flex; align-items: center; gap: calc(var(--u) * 1); flex-wrap: wrap;
+  font-weight: 700; font-size: .85em; --icon: calc(var(--u) * 6);
+  padding-bottom: calc(var(--u) * 1); border-bottom: calc(var(--u) * .4) dashed #c9bfa8;
+}
+.card.pz .space-title .team { margin-left: auto; display: inline-flex; gap: calc(var(--u) * .6); }
+.card.pz .space-title .dot { width: calc(var(--u) * 3); height: calc(var(--u) * 3); border-radius: 50%; border: calc(var(--u) * .4) solid var(--ink); }
+.card.pz .pieces { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 1); font-size: .9em; }
+.card.pz .piece { line-height: 1.3; padding: calc(var(--u) * .6) calc(var(--u) * 1.2); border-radius: calc(var(--u) * 1.2); border-left: calc(var(--u) * 1) solid var(--pc, #999); background: #faf7ef; }
+.card.pz .piece .who { margin-right: calc(var(--u) * 1); }
+.card.pz .piece.new { animation: piece-in .6s ease-out; }
+body.rm .card.pz .piece.new { animation: none; }
+@keyframes piece-in { from { background: #fff3c4; } }
+.card.pz .piece.comment { background: #fff3c4; border-left-style: dotted; font-style: italic; display: flex; gap: calc(var(--u) * 1); align-items: baseline; --icon: calc(var(--u) * 5); }
+.card.pz .piece.comment .icon { align-self: center; flex: none; }
+.card.pz .piece.suggest .words { text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--good); }
+.card.pz .piece.erased { opacity: .4; }
+.card.pz .piece.erased .words { text-decoration: line-through; }
+/* A concept map: bubbles around the first idea. A video plan: numbered scenes. */
+.card.pz .space.map .pieces { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.card.pz .space.map .piece { border-left: 0; border: calc(var(--u) * .6) solid var(--pc, #999); border-radius: calc(var(--u) * 6); padding: calc(var(--u) * .6) calc(var(--u) * 2); }
+.card.pz .space.map .piece:first-child { flex-basis: 100%; text-align: center; font-weight: 700; }
+.card.pz .space.map .piece.comment { flex-basis: 100%; border-radius: calc(var(--u) * 1.2); border-style: dotted; }
+.card.pz .space.film .pieces { counter-reset: scene; }
+.card.pz .space.film .piece:not(.comment) { counter-increment: scene; }
+.card.pz .space.film .piece:not(.comment)::before { content: counter(scene); display: inline-block; min-width: 1.4em; margin-right: calc(var(--u) * 1); text-align: center; font-weight: 700; background: var(--ink); color: var(--paper); border-radius: calc(var(--u) * 1); }
+/* The names of the team, each with a colour (the player's is gold) */
+.card.pz .who { font-weight: 700; font-size: .85em; padding: 0 calc(var(--u) * 1.2); border-radius: calc(var(--u) * 1); background: var(--pc, #ccc); color: #1d1b26; white-space: nowrap; }
+.card.pz .c0 { --pc: #f2a65a; } .card.pz .c1 { --pc: #7fc8f0; } .card.pz .c2 { --pc: #a8d86a; } .card.pz .c3 { --pc: #d8a0e8; } .card.pz .you { --pc: #ffd84a; }
+.card.pz .space-title .dot { background: var(--pc); }
+/* The turns, stacked: the card keeps the height of the tallest one */
+.card.pz .turns { display: grid; min-width: 0; }
+.card.pz .turn { grid-area: 1 / 1; display: flex; flex-direction: column; gap: calc(var(--u) * 1.5); }
+.card.pz .turn:not(.now) { visibility: hidden; }
+.card.pz .turn .count { font-size: .75em; text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
+.card.pz .turn .move { margin: 0; line-height: 1.35; padding: calc(var(--u) * 1.2) calc(var(--u) * 2); background: var(--paper-2, #efe6d2); border-radius: calc(var(--u) * 1.5); }
+.card.pz .turn .move .who { margin-right: calc(var(--u) * 1); }
+.card.pz .turn .options button.ok { background: #e3f4dc; outline: calc(var(--u) * .75) solid var(--good); opacity: 1; }
+.card.pz .turn.done .options button:not(.ok):not(.tried) { opacity: .45; }
+body.hc .card.pz .space { border-color: #000; }
+body.hc .card.pz .piece { background: #fff; border-color: #000; }
+body.hc .card.pz .piece.comment { background: #fff; outline: calc(var(--u) * .5) dashed #000; }
+body.hc .card.pz .who { background: #fff; outline: calc(var(--u) * .5) solid #000; }
+body.hc .card.pz .turn .move { background: #fff; outline: calc(var(--u) * .5) solid #000; }
+body.hc .card.pz .turn .options button.ok { background: #fff; color: #000; outline: calc(var(--u) * .8) solid #006400; }
+
+.card.pz .piece.gone { display: none; }

@@ -197,6 +197,14 @@
         "help": {"en": "Choose one in each line, then press Send.", "fr": "Choisis un élément par ligne, puis appuie sur Envoyer."},
         "send": {"en": "Send", "fr": "Envoyer"},
         "pickAll": {"en": "Choose one in every line first.", "fr": "Choisis d’abord un élément dans chaque ligne."}
+      },
+      "cocreate": {
+        "space": {"en": "Shared space", "fr": "Espace partagé"},
+        "help": {"en": "Read what your teammate did, then choose what you do.", "fr": "Lis ce qu’a fait ton équipe, puis choisis ce que tu fais."},
+        "turn": {"en": "Turn {n} of {of}", "fr": "Tour {n} sur {of}"},
+        "you": {"en": "You", "fr": "Toi"},
+        "next": {"en": "Next turn", "fr": "Tour suivant"},
+        "says": {"en": "{name}: {words}", "fr": "{name} : {words}"}
       }
     },
     "touch": {
@@ -217,6 +225,9 @@
     },
     "area6": {
       "place": {"en": "Lighthouse Post", "fr": "Phare des messages"}
+    },
+    "area5": {
+      "place": {"en": "Treehouse Studio", "fr": "Atelier de la cabane"}
     },
     "world": {
       "chestEmpty": {"en": "The chest is empty.", "fr": "Le coffre est vide."},
@@ -442,6 +453,34 @@
     "parrot_pal": {
       "name": {"en": "Parrot pal", "fr": "Ami du perroquet"},
       "desc": {"en": "The Gossip Parrot asked before sharing, and it listened to your answer.", "fr": "Le perroquet placoteux a demandé avant de partager, et il a écouté ta réponse."}
+    },
+    "quill_ready": {
+      "name": {"en": "Team player", "fr": "Esprit d’équipe"},
+      "desc": {"en": "Hazel gave you the Team Quill.", "fr": "Hazel t’a confié la plume d’équipe."}
+    },
+    "wing_story": {
+      "name": {"en": "Turn taker", "fr": "Chacun son tour"},
+      "desc": {"en": "You helped Pia write a story with the whole team.", "fr": "Tu as aidé Pia à écrire une histoire avec toute l’équipe."}
+    },
+    "wing_map": {
+      "name": {"en": "Kind comments", "fr": "Commentaires gentils"},
+      "desc": {"en": "You helped Ravi share ideas and give helpful feedback.", "fr": "Tu as aidé Ravi à partager ses idées et à donner des commentaires utiles."}
+    },
+    "wing_film": {
+      "name": {"en": "Clear roles", "fr": "Rôles clairs"},
+      "desc": {"en": "You helped Dash give every teammate a job.", "fr": "Tu as aidé Dash à donner une tâche à chaque membre de l’équipe."}
+    },
+    "area5_badge": {
+      "name": {"en": "Teamwork Badge", "fr": "Insigne du travail d’équipe"},
+      "desc": {"en": "You taught the Sabotage Sprite to build instead of break.", "fr": "Tu as appris au Lutin Saboteur à construire au lieu de briser."}
+    },
+    "kind_guest": {
+      "name": {"en": "Kind guest", "fr": "Mot gentil"},
+      "desc": {"en": "You wrote a kind note in the studio guestbook.", "fr": "Tu as écrit un mot gentil dans le livre d’or de l’atelier."}
+    },
+    "sprite_pal": {
+      "name": {"en": "Sprite pal", "fr": "Ami du Lutin"},
+      "desc": {"en": "The Sabotage Sprite asked how to join in kindly, and you helped.", "fr": "Le Lutin Saboteur t’a demandé comment participer gentiment, et tu l’as aidé."}
     }
   }
 }
