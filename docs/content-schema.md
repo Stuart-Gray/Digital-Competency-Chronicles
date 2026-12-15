@@ -49,8 +49,8 @@ Secondary will add `"S1"`, `"S2"`, `"S3"` later.
   one for the player's cycle, and dialogue starts the puzzle by its family name.
 
 Language per cycle: follow [the cycle language standard](cycle-language.md). In short, Cycle 2 is about
-7 words a sentence (at most 14) at a Grade 2 to 3 reading level, everyday words, 3 or 4 items and hints that point at the answer; Cycle 3 is
-about 10 to 13 words at a Grade 5 to 6 reading level, the correct tech terms, 5 or 6 items and hints that ask a question. Any line that teaches,
+7 words a sentence (at most 14) at about a Grade 2 reading level, everyday words, 3 or 4 items and hints that point at the answer; Cycle 3 is
+about 8 to 12 words at about a Grade 4.5 reading level, the correct tech terms, 5 or 6 items and hints that ask a question. Any line that teaches,
 hints or reacts to a choice is written once per cycle. Check with `node tools/language.mjs`.
 
 ## People (`npcs`)

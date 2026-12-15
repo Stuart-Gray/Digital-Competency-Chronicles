@@ -22,9 +22,9 @@ export const LANGUAGE_TARGETS = {
   E3: {
     label: 'Cycle 3',
     maxWords: { en: 25, fr: 28 },
-    avgWords: { en: [10, 15], fr: [11, 17] },
-    grade: [5, 6.5],
-    lix: [36, 46],
+    avgWords: { en: [7.5, 12], fr: [8.5, 14] },
+    grade: [4, 5],
+    lix: [34, 42],
   },
 };
 

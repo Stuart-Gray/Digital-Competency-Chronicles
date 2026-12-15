@@ -147,7 +147,7 @@
         "tiers": ["E3"],
         "if": "got_lantern",
         "ifNot": "area2_done",
-        "text": {"en": "I see you carry Lumi's lantern. You can rest here and go back in anytime.", "fr": "Je vois que tu portes la lanterne de Lumi. Tu peux te reposer ici et y retourner quand tu veux."}
+        "text": {"en": "I see you're carrying Lumi's lantern. You can rest here and return to the temple whenever you're ready.", "fr": "Je vois que tu portes la lanterne de Lumi. Tu peux te reposer ici et retourner au temple quand tu seras prête ou prêt."}
       },
       {
         "speaker": "guide",
@@ -181,7 +181,7 @@
       {
         "speaker": "fixer",
         "tiers": ["E3"],
-        "text": {"en": "Our class needs a troubleshooting plan for problems like this. Can you help me put the steps in order?", "fr": "Notre classe a besoin d’une procédure de dépannage pour ce genre de problème. Peux-tu m’aider à placer les étapes dans l’ordre?"},
+        "text": {"en": "Our class needs a troubleshooting plan for problems like this one. Could you help me put the steps in a sensible order?", "fr": "Notre classe a besoin d’une procédure de dépannage pour ce genre de problème. Pourrais-tu m’aider à placer les étapes dans un ordre logique?"},
         "choices": [
           {
             "text": {"en": "Sure, let's do it!", "fr": "Bien sûr, allons-y!"},
@@ -205,7 +205,13 @@
       },
       {
         "speaker": "fixer",
+        "tiers": ["E2"],
         "text": {"en": "Try it yourself first. Then check the Help section. Then ask a friend. Then ask your teacher.", "fr": "D’abord, essaie toi-même. Ensuite, regarde la section « Aide ». Puis, demande à un ami ou à une amie. Enfin, demande à ton enseignant ou à ton enseignante."}
+      },
+      {
+        "speaker": "fixer",
+        "tiers": ["E3"],
+        "text": {"en": "Remember the order: try to solve it yourself, check the Help section, ask a classmate, and only then ask your teacher.", "fr": "Rappelle-toi l’ordre : essaie de régler le problème toi-même, consulte la section « Aide », demande à un ou une camarade, et seulement ensuite à ton enseignant ou à ton enseignante."}
       }
     ],
     "fixer_thanks": [
@@ -247,17 +253,17 @@
       {
         "speaker": "elder",
         "tiers": ["E3"],
-        "text": {"en": "Hello! I came down to the pond to take photos of the ducks with my tablet.", "fr": "Bonjour! Je suis venue à l’étang pour prendre des photos des canards avec ma tablette."}
+        "text": {"en": "Hello! I came down to the pond to photograph the ducks with my tablet.", "fr": "Bonjour! Je suis venue à l’étang pour photographier les canards avec ma tablette."}
       },
       {
         "speaker": "elder",
         "tiers": ["E3"],
-        "text": {"en": "Now that I'm finished, I close my apps, lock the screen and put it in its case.", "fr": "Maintenant que j’ai fini, je ferme mes applications, je verrouille l’écran et je la range dans son étui."}
+        "text": {"en": "Now that I'm finished, I close my apps, lock the screen and protect it in its case.", "fr": "Maintenant que j’ai fini, je ferme mes applications, je verrouille l’écran et je la protège dans son étui."}
       },
       {
         "speaker": "elder",
         "tiers": ["E3"],
-        "text": {"en": "Water and tablets don't mix, so I always put mine away before I cross the bridge.", "fr": "L’eau et les tablettes, ça ne va pas ensemble. Je range toujours la mienne avant de traverser le pont."}
+        "text": {"en": "Water and electronics don't mix, so I always put my tablet away before I cross the bridge.", "fr": "L’eau et les appareils électroniques ne font pas bon ménage, alors je range toujours ma tablette avant de traverser le pont."}
       }
     ],
     "hub_welcome_sign": [
@@ -313,7 +319,7 @@
       {
         "speaker": "kid",
         "tiers": ["E3"],
-        "text": {"en": "My big sister says even a like or a comment adds to your digital identity. Wild!", "fr": "Ma grande sœur dit que même un « j’aime » ou un commentaire construit ton identité numérique. Incroyable!"}
+        "text": {"en": "My big sister says even a like or a comment adds to your digital identity. Wild, right?", "fr": "Ma grande sœur dit que même un « j’aime » ou un commentaire s’ajoute à ton identité numérique. Incroyable, non?"}
       }
     ],
     "kid_badge": [
@@ -339,7 +345,7 @@
       {
         "speaker": "elder",
         "tiers": ["E3"],
-        "text": {"en": "The house number shows. I'll crop it out before I send it to my grandson's class.", "fr": "On voit le numéro de la maison. Je vais le rogner avant de l’envoyer à la classe de mon petit-fils."}
+        "text": {"en": "The house number is visible, so I'll crop it out before I send the picture to my grandson's class.", "fr": "On voit le numéro de la maison, alors je vais le rogner avant d’envoyer la photo à la classe de mon petit-fils."}
       }
     ],
     "gate2_open": [
@@ -404,7 +410,7 @@
       {
         "speaker": "gus",
         "tiers": ["E3"],
-        "text": {"en": "I even held the mouse up to my ear. Nothing! Could you show me what each part of this machine is for?", "fr": "J’ai même collé la souris sur mon oreille. Rien! Peux-tu me montrer à quoi sert chaque composante de cet appareil?"},
+        "text": {"en": "I even held the mouse up to my ear. Nothing! Could you explain what each part of this machine is actually for?", "fr": "J’ai même collé la souris sur mon oreille. Rien! Pourrais-tu m’expliquer à quoi sert vraiment chaque composante de cet appareil?"},
         "choices": [
           {
             "text": {"en": "Sure, Gus!", "fr": "Bien sûr, Gus!"},
@@ -418,7 +424,13 @@
     "gus_mid": [
       {
         "speaker": "gus",
+        "tiers": ["E2"],
         "text": {"en": "So the sound comes out of the speaker, not the mouse. That explains a lot.", "fr": "Donc, le son sort du haut-parleur, pas de la souris. Ça explique bien des choses."}
+      },
+      {
+        "speaker": "gus",
+        "tiers": ["E3"],
+        "text": {"en": "So the sound comes out of the speaker, and the mouse only moves the pointer. That explains a lot.", "fr": "Donc, le son sort du haut-parleur, et la souris sert seulement à déplacer le pointeur. Ça explique bien des choses."}
       },
       {
         "speaker": "gus",
@@ -470,7 +482,7 @@
       {
         "speaker": "noor",
         "tiers": ["E3"],
-        "text": {"en": "Words online have real effects on people. Can you help me sort the comments by the effect they have?", "fr": "Les mots en ligne ont de vrais effets sur les gens. Peux-tu m’aider à trier les commentaires selon leur effet?"},
+        "text": {"en": "Words online have real effects on real people. Could you help me sort these comments by the effect they have?", "fr": "Les mots en ligne ont de vrais effets sur de vraies personnes. Pourrais-tu m’aider à trier ces commentaires selon leur effet?"},
         "choices": [
           {
             "text": {"en": "Let's sort them!", "fr": "Trions-les!"},
@@ -495,7 +507,7 @@
       {
         "speaker": "noor",
         "tiers": ["E3"],
-        "text": {"en": "Rules of respect apply online too. A screen does not change how words feel.", "fr": "Les règles de respect s’appliquent aussi en ligne. Un écran ne change pas l’effet des mots."},
+        "text": {"en": "The rules of respect apply online too. A screen doesn't change how words make someone feel.", "fr": "Les règles de respect s’appliquent aussi en ligne. Un écran ne change pas ce que les mots font ressentir."},
         "action": "quest:q_kind"
       }
     ],
@@ -538,7 +550,7 @@
       {
         "speaker": "zoe",
         "tiers": ["E3"],
-        "text": {"en": "Ah, here it is, under \"aaaa\". Help me do it properly this time, step by step?", "fr": "Ah, la voici, sous « aaaa ». M’aides-tu à bien faire les choses cette fois, étape par étape?"},
+        "text": {"en": "Ah, here it is, saved as \"aaaa\". Will you help me organize it properly this time, one step at a time?", "fr": "Ah, la voici, enregistrée sous « aaaa ». M’aideras-tu à bien l’organiser cette fois, une étape à la fois?"},
         "choices": [
           {
             "text": {"en": "Let's tidy up!", "fr": "On range tout ça!"},
@@ -558,7 +570,7 @@
       {
         "speaker": "zoe",
         "tiers": ["E3"],
-        "text": {"en": "Created, named, filed, then found by someone else. I feel so organized!", "fr": "Créée, nommée, classée, puis retrouvée par quelqu’un d’autre. Je me sens tellement organisée!"}
+        "text": {"en": "Created, named, filed, then found by someone else. I've never felt so organized!", "fr": "Créée, nommée, classée, puis retrouvée par quelqu’un d’autre. Je ne me suis jamais sentie aussi organisée!"}
       },
       {
         "speaker": "zoe",
@@ -605,7 +617,7 @@
       {
         "speaker": "fern",
         "tiers": ["E3"],
-        "text": {"en": "It made me think about the whole life of a device. I want a garden sign that explains each stage. Will you help?", "fr": "Ça m’a fait réfléchir à toute la vie d’un appareil. Je veux une affiche de jardin qui explique chaque étape. Veux-tu m’aider?"},
+        "text": {"en": "It made me think about the whole life of a device, so I'd like a garden sign that explains each stage. Will you help?", "fr": "Ça m’a fait réfléchir à toute la vie d’un appareil, alors j’aimerais une affiche de jardin qui explique chaque étape. Veux-tu m’aider?"},
         "choices": [
           {
             "text": {"en": "Yes, let's do it!", "fr": "Oui, allons-y!"},
@@ -625,7 +637,7 @@
       {
         "speaker": "fern",
         "tiers": ["E3"],
-        "text": {"en": "Now I see it. A device affects the environment at every stage, not only when it is thrown away.", "fr": "Je comprends maintenant. Un appareil a des effets sur l’environnement à chaque étape, pas seulement quand on le jette."}
+        "text": {"en": "Now I understand: a device affects the environment at every stage of its life, not only when it's thrown away.", "fr": "Je comprends maintenant : un appareil a des effets sur l’environnement à chaque étape de sa vie, pas seulement quand on le jette."}
       },
       {
         "speaker": "fern",
@@ -678,7 +690,7 @@
       {
         "speaker": "sami",
         "tiers": ["E3"],
-        "text": {"en": "...You look unsure. Fine. Let's examine it together, like detectives.", "fr": "... Tu as l’air d’en douter. Bon. Examinons-la ensemble, comme des détectives."},
+        "text": {"en": "...You don't look convinced. Fine. Let's examine it together, like real detectives.", "fr": "... Tu n’as pas l’air convaincue ou convaincu. Bon. Examinons-la ensemble, comme de vrais détectives."},
         "choices": [
           {
             "text": {"en": "Let's look closely.", "fr": "Regardons de près."},
@@ -702,7 +714,7 @@
       {
         "speaker": "sami",
         "tiers": ["E3"],
-        "text": {"en": "My teacher said it was made by generative AI: a program that creates images from a description.", "fr": "Mon enseignante a dit qu’elle a été créée par l’intelligence artificielle générative : un programme qui produit des images à partir d’une description."}
+        "text": {"en": "My teacher said it was made by generative AI, a program that creates new images from a written description.", "fr": "Mon enseignante a dit qu’elle a été créée par l’intelligence artificielle générative, un programme qui produit de nouvelles images à partir d’une description écrite."}
       },
       {
         "speaker": "sami",
@@ -715,7 +727,14 @@
       },
       {
         "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "Thanks, {name}. Now I ask two questions: Is this real? How might it influence other people?", "fr": "Merci, {name}. Maintenant, je me pose deux questions : est-ce réel? Comment cette image peut-elle influencer les autres?"},
+        "action": "quest:q_real"
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks, {name}. From now on, I'll ask two questions: Is this image real, and how might it influence the people who see it?", "fr": "Merci, {name}. Maintenant, je me pose deux questions : cette image est-elle réelle, et comment peut-elle influencer les gens qui la voient?"},
         "action": "quest:q_real"
       }
     ],
@@ -758,7 +777,7 @@
       {
         "speaker": "pip",
         "tiers": ["E3"],
-        "text": {"en": "Could you check my tablet? There must be a clue on the screen.", "fr": "Peux-tu examiner ma tablette? Il doit y avoir un indice à l’écran."},
+        "text": {"en": "Could you examine my tablet? There must be a clue somewhere on the screen.", "fr": "Pourrais-tu examiner ma tablette? Il doit y avoir un indice quelque part à l’écran."},
         "choices": [
           {
             "text": {"en": "Show me the tablet.", "fr": "Montre-moi la tablette."},
@@ -778,7 +797,7 @@
       {
         "speaker": "pip",
         "tiers": ["E3"],
-        "text": {"en": "Airplane mode! It turns off every connection. I must have tapped it by mistake.", "fr": "Le mode avion! Il coupe toutes les connexions. J’ai dû y toucher par erreur."}
+        "text": {"en": "Airplane mode! It disconnects every network connection at once. I must have tapped it by accident.", "fr": "Le mode avion! Il coupe toutes les connexions au réseau d’un coup. J’ai dû y toucher par accident."}
       },
       {
         "speaker": "pip",
@@ -825,7 +844,7 @@
       {
         "speaker": "bruno",
         "tiers": ["E3"],
-        "text": {"en": "Why is this game so good at pulling me back? Help me see how it works.", "fr": "Pourquoi ce jeu réussit-il si bien à me ramener? Aide-moi à comprendre comment il s’y prend."},
+        "text": {"en": "Why is this game so good at pulling me back? Help me understand the tricks it uses.", "fr": "Pourquoi ce jeu réussit-il si bien à me ramener? Aide-moi à comprendre les trucs qu’il utilise."},
         "choices": [
           {
             "text": {"en": "Let's find out.", "fr": "Voyons ça."},
@@ -845,7 +864,7 @@
       {
         "speaker": "bruno",
         "tiers": ["E3"],
-        "text": {"en": "So the dings, the streak and the \"next video\" are made to bring me back. Now I can decide for myself.", "fr": "Donc, les sons, la série et la « vidéo suivante » sont conçus pour me ramener. Maintenant, c’est moi qui décide."}
+        "text": {"en": "So the dings, the streak and the \"next video\" are designed to bring me back. Now I can decide for myself.", "fr": "Donc, les sons, la série et la « vidéo suivante » sont conçus pour me ramener. Maintenant, c’est moi qui décide."}
       },
       {
         "speaker": "bruno",
@@ -896,7 +915,7 @@
       {
         "speaker": "elder",
         "tiers": ["E3"],
-        "text": {"en": "Théo says tablets have assistive features. Could you help me match each need with the right one?", "fr": "Théo dit que les tablettes ont des fonctions d’aide. Peux-tu m’aider à associer chaque besoin à la bonne fonction?"},
+        "text": {"en": "Théo says tablets have assistive features, so could you help me match each need with the right feature?", "fr": "Théo dit que les tablettes ont des fonctions d’aide, alors pourrais-tu m’aider à associer chaque besoin à la bonne fonction?"},
         "choices": [
           {
             "text": {"en": "Happy to help!", "fr": "Avec plaisir!"},
@@ -1216,30 +1235,30 @@
       "dcf": ["D2"],
       "type": "sequence",
       "application": {"en": "Establish a troubleshooting procedure for the group.", "fr": "Établir une procédure de dépannage en groupe."},
-      "prompt": {"en": "Build the class troubleshooting plan. Tap the steps in the order you would use them.", "fr": "Construis la procédure de dépannage de la classe. Touche les étapes dans l’ordre où tu les utiliserais."},
+      "prompt": {"en": "Build the class troubleshooting procedure by tapping the steps in the order you would actually use them.", "fr": "Construis la procédure de dépannage de la classe en touchant les étapes dans l’ordre où tu les utiliserais vraiment."},
       "steps": [
         {
           "id": "self",
           "text": {"en": "Try to find the source of the problem on your own.", "fr": "Essaie de trouver par toi-même la source du problème."},
-          "hint": {"en": "Start with what you can do yourself: observe and think about what went wrong.", "fr": "Commence par ce que tu peux faire toi-même : observe et réfléchis à ce qui s’est passé."}
+          "hint": {"en": "Start with what you can do yourself: observe carefully and think about what went wrong.", "fr": "Commence par ce que tu peux faire toi-même : observe attentivement et réfléchis à ce qui s’est passé."}
         },
         {
           "id": "help",
           "text": {"en": "Check the Help, Support or Tutorial section of the tool.", "fr": "Consulte la section « Aide », « Soutien » ou « Tutoriel » de l’outil."},
-          "hint": {"en": "Most tools explain how to fix common problems. Where could you read about it?", "fr": "La plupart des outils expliquent comment régler les problèmes courants. Où pourrais-tu lire à ce sujet?"}
+          "hint": {"en": "Most tools explain how to fix common problems, so where could you find that information?", "fr": "La plupart des outils expliquent comment régler les problèmes courants, alors où pourrais-tu trouver cette information?"}
         },
         {
           "id": "peer",
           "text": {"en": "Ask a classmate for advice.", "fr": "Demande conseil à un ou une camarade."},
-          "hint": {"en": "Classmates often know tricks. Who else in the room could help before the teacher?", "fr": "Tes camarades connaissent souvent des trucs. Qui d’autre dans la classe pourrait t’aider avant ton enseignant ou ton enseignante?"}
+          "hint": {"en": "Classmates often know useful tricks, so who else in the room could help before the teacher?", "fr": "Tes camarades connaissent souvent des trucs utiles, alors qui d’autre pourrait t’aider avant l’enseignant ou l’enseignante?"}
         },
         {
           "id": "teacher",
           "text": {"en": "Ask your teacher for help.", "fr": "Demande l’aide de ton enseignant ou de ton enseignante."},
-          "hint": {"en": "Your teacher is there when the other steps have not solved it.", "fr": "Ton enseignant ou ton enseignante est là quand les autres étapes n’ont pas réglé le problème."}
+          "hint": {"en": "Your teacher is there when the other steps haven't solved the problem.", "fr": "Ton enseignant ou ton enseignante est là quand les autres étapes n’ont pas réglé le problème."}
         }
       ],
-      "success": {"en": "Your plan is ready! Persevere and observe first, then use Help, a classmate and your teacher.", "fr": "Ta procédure est prête! Persévère et observe d’abord, puis utilise l’aide, un ou une camarade et ton enseignant ou ton enseignante."},
+      "success": {"en": "Your plan is ready! Persevere and observe first, then use the Help section, a classmate and finally your teacher.", "fr": "Ta procédure est prête! Persévère et observe d’abord, puis utilise l’aide, un ou une camarade et enfin ton enseignant ou ton enseignante."},
       "teacherNote": {"en": "Ask: what could we add to our class troubleshooting poster?", "fr": "Demandez : qu’est-ce qu’on pourrait ajouter à l’affiche de dépannage de la classe?"}
     },
     {
@@ -1278,7 +1297,7 @@
       "dcf": ["D2"],
       "type": "choice",
       "application": {"en": "Identify the steps to take to solve a technical problem in a given scenario, such as when an application stops responding.", "fr": "Identifier l’action à entreprendre dans une mise en situation pour résoudre un problème technique, par exemple si l’application ne répond plus."},
-      "prompt": {"en": "Théo's slideshow app stopped responding in the middle of his project. What is the best first step?", "fr": "L’application de présentation de Théo ne répond plus au milieu de son projet. Quelle est la meilleure première étape?"},
+      "prompt": {"en": "Théo's slideshow app stopped responding in the middle of his project. What is the most sensible first step?", "fr": "L’application de présentation de Théo ne répond plus au milieu de son projet. Quelle est la première étape la plus logique?"},
       "options": [
         {
           "text": {"en": "Wait a moment and observe. If it's still frozen, close the app and reopen it.", "fr": "Attendre un moment et observer. Si elle est encore gelée, fermer l’application et la rouvrir."},
@@ -1286,18 +1305,18 @@
         },
         {
           "text": {"en": "Ask the teacher right away, before trying anything.", "fr": "Demander tout de suite à l’enseignant ou à l’enseignante, avant d’essayer quoi que ce soit."},
-          "hint": {"en": "Your teacher can help, but first try to find the source of the problem yourself.", "fr": "Ton enseignant ou ton enseignante peut t’aider, mais essaie d’abord de trouver la source du problème toi-même."}
+          "hint": {"en": "Your teacher can help, but first try to identify the source of the problem yourself.", "fr": "Ton enseignant ou ton enseignante peut t’aider, mais essaie d’abord de trouver toi-même la source du problème."}
         },
         {
           "text": {"en": "Press every button until something happens.", "fr": "Appuyer sur tous les boutons jusqu’à ce qu’il se passe quelque chose."},
-          "hint": {"en": "Pressing random buttons can make things worse. Observe what is happening first.", "fr": "Appuyer sur n’importe quel bouton peut empirer les choses. Observe d’abord ce qui se passe."}
+          "hint": {"en": "Pressing random buttons can make the problem worse, so what should you do first?", "fr": "Appuyer sur n’importe quel bouton peut aggraver le problème, alors que devrais-tu faire d’abord?"}
         },
         {
           "text": {"en": "Decide the app is broken forever.", "fr": "Décider que l’application est brisée pour toujours."},
-          "hint": {"en": "Most problems can be fixed! Be patient and try a simple fix first.", "fr": "La plupart des problèmes se règlent! Sois patient ou patiente et essaie d’abord une solution simple."}
+          "hint": {"en": "Most problems can be fixed! Be patient, and try a simple solution first.", "fr": "La plupart des problèmes se règlent! Sois patient ou patiente, et essaie d’abord une solution simple."}
         }
       ],
-      "success": {"en": "It works again! Patience and observation solved it. If not, the next step would be the Help section.", "fr": "Ça fonctionne de nouveau! La patience et l’observation ont réglé le problème. Sinon, la prochaine étape aurait été la section « Aide »."},
+      "success": {"en": "It works again, because patience and observation solved it! Otherwise, the next step would have been the Help section.", "fr": "Ça fonctionne de nouveau, grâce à la patience et à l’observation! Sinon, la prochaine étape aurait été la section « Aide »."},
       "flag": "fixer_fixed",
       "achievement": "first_fix",
       "teacherNote": {"en": "Ask: why is patience important when a tool does not respond right away?", "fr": "Demandez : pourquoi la patience est-elle importante quand un outil ne réagit pas tout de suite?"}
@@ -1353,7 +1372,7 @@
       "dcf": ["D2"],
       "type": "match",
       "application": {"en": "Identify the external components of a digital device, such as the screen, mouse and keyboard.", "fr": "Identifier les périphériques d’un outil numérique, tels que l’écran, la souris et le clavier."},
-      "prompt": {"en": "Help Gus. Match each component of his laptop with its role.", "fr": "Aide Gus. Associe chaque composante de son portable à son rôle."},
+      "prompt": {"en": "Help Gus understand his laptop by matching each component with its role.", "fr": "Aide Gus à comprendre son portable en associant chaque composante à son rôle."},
       "leftTitle": {"en": "Component", "fr": "Composante"},
       "rightTitle": {"en": "Role", "fr": "Rôle"},
       "pairs": [
@@ -1363,15 +1382,15 @@
           "right": {
             "text": {"en": "Displays images, text and video", "fr": "Affiche les images, le texte et la vidéo"}
           },
-          "hint": {"en": "Which component do you look at?", "fr": "Quelle composante regardes-tu?"}
+          "hint": {"en": "Which component do you look at while you work?", "fr": "Quelle composante regardes-tu pendant que tu travailles?"}
         },
         {
           "id": "keyboard",
           "left": {"icon": "keyboard", "text": {"en": "Keyboard", "fr": "Clavier"}},
           "right": {
-            "text": {"en": "Used to enter text and commands", "fr": "Sert à entrer du texte et des commandes"}
+            "text": {"en": "Used to type text and enter commands", "fr": "Sert à taper du texte et à entrer des commandes"}
           },
-          "hint": {"en": "Think of where your fingers go when you write.", "fr": "Pense à l’endroit où vont tes doigts quand tu écris."}
+          "hint": {"en": "Think about where your fingers go when you write an email.", "fr": "Pense à l’endroit où vont tes doigts quand tu écris un courriel."}
         },
         {
           "id": "mouse",
@@ -1379,7 +1398,7 @@
           "right": {
             "text": {"en": "Slides on the table to move the pointer", "fr": "Glisse sur la table pour déplacer le pointeur"}
           },
-          "hint": {"en": "This one is not built into the laptop. It moves on the table.", "fr": "Celle-ci n’est pas intégrée au portable. Elle se déplace sur la table."}
+          "hint": {"en": "This one isn't built into the laptop, because it slides across the table.", "fr": "Celle-ci n’est pas intégrée au portable, puisqu’elle glisse sur la table."}
         },
         {
           "id": "touchpad",
@@ -1387,7 +1406,7 @@
           "right": {
             "text": {"en": "Moves the pointer when a finger slides on it", "fr": "Déplace le pointeur quand on y glisse un doigt"}
           },
-          "hint": {"en": "A laptop has one just below the keyboard.", "fr": "Un portable en a un juste sous le clavier."}
+          "hint": {"en": "A laptop has one built in, just below the keyboard.", "fr": "Un portable en a un intégré, juste sous le clavier."}
         },
         {
           "id": "speaker",
@@ -1395,10 +1414,10 @@
           "right": {
             "text": {"en": "Plays the sound of a video or a song", "fr": "Diffuse le son d’une vidéo ou d’une chanson"}
           },
-          "hint": {"en": "Gus sees the video but hears nothing. Which component is for sound?", "fr": "Gus voit la vidéo, mais n’entend rien. Quelle composante sert au son?"}
+          "hint": {"en": "Gus can see the video but can't hear anything, so which component produces sound?", "fr": "Gus voit la vidéo, mais n’entend rien, alors quelle composante produit le son?"}
         }
       ],
-      "success": {"en": "Well done! Knowing the role of each component helps you find where a problem comes from.", "fr": "Bravo! Connaître le rôle de chaque composante aide à trouver d’où vient un problème."},
+      "success": {"en": "Well done! Understanding the role of each component helps you figure out where a problem comes from.", "fr": "Bravo! Comprendre le rôle de chaque composante t’aide à trouver d’où vient un problème."},
       "flag": "gus_parts_ok",
       "teacherNote": {"en": "Ask: how are a tablet and a laptop different? Which components do they share?", "fr": "Demandez : quelles sont les différences entre une tablette et un portable? Quelles composantes ont-ils en commun?"}
     },
@@ -1440,26 +1459,26 @@
       "dcf": ["D2"],
       "type": "choice",
       "application": {"en": "Adjust simple hardware settings, such as the speaker volume.", "fr": "Ajuster des réglages matériels simples, comme régler le volume du haut-parleur."},
-      "prompt": {"en": "The video plays without sound. What is the best first step?", "fr": "La vidéo joue sans son. Quelle est la meilleure première étape?"},
+      "prompt": {"en": "The video plays, but there's no sound. What is the most sensible first step?", "fr": "La vidéo joue, mais il n’y a pas de son. Quelle est la première étape la plus logique?"},
       "options": [
         {
-          "text": {"en": "Check the sound indicator. If it is muted, unmute it and adjust the volume.", "fr": "Vérifier l’indicateur du son. S’il est en sourdine, le réactiver et régler le volume."},
+          "text": {"en": "Check the sound indicator. If it's muted, unmute it and adjust the volume.", "fr": "Vérifier l’indicateur du son. S’il est en sourdine, le réactiver et régler le volume."},
           "correct": true
         },
         {
           "text": {"en": "Restart the laptop three times in a row.", "fr": "Redémarrer le portable trois fois de suite."},
-          "hint": {"en": "A restart can fix some problems, but observe first. What does the sound indicator show?", "fr": "Un redémarrage règle certains problèmes, mais observe d’abord. Que montre l’indicateur du son?"}
+          "hint": {"en": "A restart fixes some problems, but observe first: what does the sound indicator show?", "fr": "Un redémarrage règle certains problèmes, mais observe d’abord : que montre l’indicateur du son?"}
         },
         {
           "text": {"en": "Decide the speaker is broken and ask for a new laptop.", "fr": "Conclure que le haut-parleur est brisé et demander un nouveau portable."},
-          "hint": {"en": "Not so fast! A simple setting is often the cause. Which indicator tells you about sound?", "fr": "Pas si vite! Un simple réglage est souvent la cause. Quel indicateur te renseigne sur le son?"}
+          "hint": {"en": "Not so fast! A simple setting is often the cause, so which indicator gives information about sound?", "fr": "Pas si vite! Un simple réglage est souvent la cause, alors quel indicateur donne de l’information sur le son?"}
         },
         {
           "text": {"en": "Turn up the screen brightness.", "fr": "Augmenter la luminosité de l’écran."},
-          "hint": {"en": "Brightness changes what you see, not what you hear. Which setting controls sound?", "fr": "La luminosité change ce qu’on voit, pas ce qu’on entend. Quel réglage contrôle le son?"}
+          "hint": {"en": "Brightness changes what you see, not what you hear, so which setting controls sound?", "fr": "La luminosité change ce qu’on voit, pas ce qu’on entend, alors quel réglage contrôle le son?"}
         }
       ],
-      "success": {"en": "Sound is back! Indicators, like the sound or battery icon, tell you how a device is doing.", "fr": "Le son est revenu! Les indicateurs, comme l’icône du son ou de la pile, montrent l’état d’un appareil."},
+      "success": {"en": "The sound is back! Indicators, like the sound or battery icon, tell you about the condition of a device.", "fr": "Le son est revenu! Les indicateurs, comme l’icône du son ou de la pile, renseignent sur l’état d’un appareil."},
       "flag": "gus_volume_ok",
       "teacherNote": {"en": "Ask: which indicators do you check on a device before asking for help (sound, battery, network)?", "fr": "Demandez : quels indicateurs vérifiez-vous sur un appareil avant de demander de l’aide (son, état de charge, réseau)?"}
     },
@@ -1520,7 +1539,7 @@
       "dcf": ["D1"],
       "type": "sort",
       "application": {"en": "Compare examples of digital practices to identify which ones have beneficial effects on themselves and others.", "fr": "Comparer des exemples d’usages numériques pour identifier lesquels ont des effets bénéfiques sur lui et sur ses pairs."},
-      "prompt": {"en": "Mika shared her drawing online. Sort each action by the effect it has on others.", "fr": "Mika a partagé son dessin en ligne. Classe chaque geste selon l’effet qu’il a sur les autres."},
+      "prompt": {"en": "Mika shared her drawing online. Sort each reaction by the effect it would have on her and on others.", "fr": "Mika a partagé son dessin en ligne. Classe chaque réaction selon l’effet qu’elle aurait sur elle et sur les autres."},
       "bins": [
         {
           "id": "good",
@@ -1538,45 +1557,45 @@
           "icon": "comment",
           "text": {"en": "\"The purple gate looks great. How did you draw the stars?\"", "fr": "« La porte mauve est très réussie. Comment as-tu fait les étoiles? »"},
           "bin": "good",
-          "hint": {"en": "It is specific, kind and shows real interest. What effect would it have on Mika?", "fr": "Il est précis, gentil et montre un vrai intérêt. Quel effet aurait-il sur Mika?"}
+          "hint": {"en": "It's specific, kind and shows genuine interest, so how would Mika probably feel?", "fr": "Il est précis, gentil et montre un vrai intérêt, alors comment Mika se sentirait-elle probablement?"}
         },
         {
           "id": "sarcasm",
           "icon": "comment",
           "text": {"en": "\"Wow, sooo good... NOT.\"", "fr": "« Wow, teeellement beau... PAS. »"},
           "bin": "bad",
-          "hint": {"en": "Sarcasm can look like a joke, but how does the person reading it feel?", "fr": "Le sarcasme ressemble à une blague, mais comment se sent la personne qui le lit?"}
+          "hint": {"en": "Sarcasm can seem like a joke, but how would the person reading it feel?", "fr": "Le sarcasme peut sembler une blague, mais comment se sentirait la personne qui le lit?"}
         },
         {
           "id": "advice",
           "icon": "comment",
           "text": {"en": "\"Gate 3 is hard to see. A darker outline could help.\"", "fr": "« On voit mal la porte 3. Un contour plus foncé aiderait. »"},
           "bin": "good",
-          "hint": {"en": "It names a problem politely and offers a solution. What effect does that have?", "fr": "Il nomme un problème poliment et propose une solution. Quel effet cela a-t-il?"}
+          "hint": {"en": "It politely identifies a problem and suggests a solution, so what effect would that have?", "fr": "Il nomme poliment un problème et propose une solution, alors quel effet cela aurait-il?"}
         },
         {
           "id": "mock",
           "icon": "chat",
           "text": {"en": "Sharing the drawing in a group chat to make fun of it", "fr": "Partager le dessin dans un groupe de clavardage pour s’en moquer"},
           "bin": "bad",
-          "hint": {"en": "Mika can't see that chat, but more people now laugh at her work. Is that harmless?", "fr": "Mika ne voit pas ce clavardage, mais plus de gens rient de son travail. Est-ce sans conséquence?"}
+          "hint": {"en": "Mika can't see that chat, but more people are now laughing at her work. Is that really harmless?", "fr": "Mika ne voit pas ce clavardage, mais plus de gens rient maintenant de son travail. Est-ce vraiment sans conséquence?"}
         },
         {
           "id": "defend",
           "icon": "comment",
           "text": {"en": "\"Stop it. She worked hard on this. I like it.\"", "fr": "« Arrêtez. Elle a beaucoup travaillé. Moi, je l’aime. »"},
           "bin": "good",
-          "hint": {"en": "Standing up for someone respectfully can change how a whole group acts.", "fr": "Défendre quelqu’un avec respect peut changer le comportement de tout un groupe."}
+          "hint": {"en": "Respectfully standing up for someone can change how a whole group behaves.", "fr": "Défendre quelqu’un avec respect peut changer le comportement de tout un groupe."}
         },
         {
           "id": "emoji",
           "icon": "face",
           "text": {"en": "Adding a laughing emoji under a mean comment", "fr": "Ajouter un émoji qui rit sous un commentaire méchant"},
           "bin": "bad",
-          "hint": {"en": "A small reaction still tells Mika that one more person agrees with the mean comment.", "fr": "Une petite réaction dit quand même à Mika qu’une personne de plus appuie le commentaire méchant."}
+          "hint": {"en": "Even a small reaction tells Mika that one more person agrees with the mean comment.", "fr": "Même une petite réaction dit à Mika qu’une personne de plus appuie le commentaire méchant."}
         }
       ],
-      "success": {"en": "Well sorted! Even a small action online, like an emoji, has an effect on someone.", "fr": "Bien trié! Même un petit geste en ligne, comme un émoji, a un effet sur quelqu’un."},
+      "success": {"en": "Well sorted! Even a small action online, like an emoji, affects someone, so choose your reactions carefully.", "fr": "Bien trié! Même un petit geste en ligne, comme un émoji, a un effet sur quelqu’un, alors choisis tes réactions avec soin."},
       "flag": "noor_board_ok",
       "teacherNote": {"en": "Ask: is a comment different at school, at home and in an online game? What stays the same?", "fr": "Demandez : un commentaire est-il différent à l’école, à la maison et dans un jeu en ligne? Qu’est-ce qui reste pareil?"}
     },
@@ -1606,7 +1625,7 @@
           "hint": {"en": "Funny, but nobody could find it! Pick the name that tells what the file is.", "fr": "C’est drôle, mais personne ne le retrouverait! Choisis le nom qui dit ce qu’est le fichier."}
         }
       ],
-      "success": {"en": "Good choice! A name that says what is inside makes a file easy to find, for you and for a friend.", "fr": "Bon choix! Un nom qui dit ce qu’il y a dedans rend un fichier facile à trouver, pour toi et pour un ami ou une amie."},
+      "success": {"en": "Good choice! A name that says what is inside makes a file easy to find. It helps your friends too.", "fr": "Bon choix! Un nom qui dit ce qu’il y a dedans rend un fichier facile à trouver. Ça aide aussi tes amis."},
       "flag": "zoe_files_ok",
       "teacherNote": {"en": "Try it: save a file with a meaningful name, then ask a classmate to find it.", "fr": "À essayer : enregistrez un fichier avec un nom significatif, puis demandez à un ou une camarade de le retrouver."}
     },
@@ -1618,30 +1637,30 @@
       "dcf": ["D2"],
       "type": "sequence",
       "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
-      "prompt": {"en": "Help Zoé save her poster the right way. Tap the steps in order.", "fr": "Aide Zoé à bien enregistrer son affiche. Touche les étapes dans l’ordre."},
+      "prompt": {"en": "Help Zoé save her poster properly. Tap the steps in the correct order.", "fr": "Aide Zoé à bien enregistrer son affiche. Touche les étapes dans le bon ordre."},
       "steps": [
         {
           "id": "create",
           "text": {"en": "Create the poster in the drawing app.", "fr": "Créer l’affiche dans l’application de dessin."},
-          "hint": {"en": "Start at the beginning: the file has to exist first.", "fr": "Commence par le début : le fichier doit d’abord exister."}
+          "hint": {"en": "Start at the beginning: the file has to exist before anything else.", "fr": "Commence par le début : le fichier doit exister avant tout le reste."}
         },
         {
           "id": "name",
           "text": {"en": "Save it with a meaningful name: \"Village fair poster\".", "fr": "L’enregistrer avec un nom significatif : « Affiche de la fête du village »."},
-          "hint": {"en": "Once the work exists, what keeps it from getting lost under a name like \"aaaa\"?", "fr": "Une fois le travail commencé, qu’est-ce qui l’empêche de se perdre sous un nom comme « aaaa »?"}
+          "hint": {"en": "Once the work exists, what prevents it from getting lost under a name like \"aaaa\"?", "fr": "Une fois le travail commencé, qu’est-ce qui l’empêche de se perdre sous un nom comme « aaaa »?"}
         },
         {
           "id": "folder",
           "text": {"en": "Put the file in the right folder: \"Posters\".", "fr": "Classer le fichier dans le bon dossier : « Affiches »."},
-          "hint": {"en": "The file has a good name. Now, where should it live?", "fr": "Le fichier a un bon nom. Maintenant, où devrait-il être rangé?"}
+          "hint": {"en": "Now that the file has a meaningful name, where should it be stored?", "fr": "Maintenant que le fichier a un nom significatif, où devrait-il être rangé?"}
         },
         {
           "id": "peer",
           "text": {"en": "Ask a friend to find the file, as a test.", "fr": "Demander à un ami ou à une amie de retrouver le fichier, pour vérifier."},
-          "hint": {"en": "The last step is a test: can someone else find it?", "fr": "La dernière étape est un test : quelqu’un d’autre peut-il le retrouver?"}
+          "hint": {"en": "The final step is a test: can somebody else locate it?", "fr": "La dernière étape est un test : quelqu’un d’autre peut-il le retrouver?"}
         }
       ],
-      "success": {"en": "A solid routine: create, name, file and test. If a peer can find it, your organization works.", "fr": "Une bonne routine : créer, nommer, classer et vérifier. Si un pair le retrouve, ton organisation fonctionne."},
+      "success": {"en": "A solid routine: create, name, file and test. If a classmate can find it, your organization works.", "fr": "Une bonne routine : créer, nommer, classer et vérifier. Si un ou une camarade le retrouve, ton organisation fonctionne."},
       "flag": "zoe_files_ok",
       "teacherNote": {"en": "Ask: what naming rule could our class agree on so files are easy to find, even for a peer?", "fr": "Demandez : sur quelle règle pour nommer les fichiers la classe pourrait-elle s’entendre pour qu’ils soient faciles à trouver, même pour un pair?"}
     },
@@ -1704,7 +1723,7 @@
       "dcf": ["D1"],
       "type": "match",
       "application": {"en": "Identify and explain the stages of the life cycle of a digital device, from design to the end of its useful life, as well as the environmental impact.", "fr": "Identifier et expliquer les étapes du cycle de vie d’un appareil numérique, de sa conception à sa fin de vie utile, ainsi que les répercussions sur l’environnement."},
-      "prompt": {"en": "Match each stage in the life of a device with its effect on the environment.", "fr": "Associe chaque étape de la vie d’un appareil à son effet sur l’environnement."},
+      "prompt": {"en": "Match each stage in the life cycle of a device with its effect on the environment.", "fr": "Associe chaque étape du cycle de vie d’un appareil à son effet sur l’environnement."},
       "leftTitle": {"en": "Stage", "fr": "Étape"},
       "rightTitle": {"en": "Effect on the environment", "fr": "Effet sur l’environnement"},
       "pairs": [
@@ -1714,7 +1733,7 @@
           "right": {
             "text": {"en": "Decides how long it will last and whether it can be repaired", "fr": "Détermine sa durée de vie et s’il pourra être réparé"}
           },
-          "hint": {"en": "At this stage, nothing is built yet. People are making plans and choices.", "fr": "À cette étape, rien n’est encore construit. On fait des plans et des choix."}
+          "hint": {"en": "At this stage, nothing is built yet. People are making plans and important choices.", "fr": "À cette étape, rien n’est encore construit. On fait des plans et des choix importants."}
         },
         {
           "id": "make",
@@ -1722,7 +1741,7 @@
           "right": {
             "text": {"en": "Takes metals and other natural resources, and energy to build it", "fr": "Demande des métaux et d’autres ressources naturelles, et de l’énergie pour le construire"}
           },
-          "hint": {"en": "Where do the materials inside a tablet come from?", "fr": "D’où viennent les matériaux à l’intérieur d’une tablette?"}
+          "hint": {"en": "Where do the materials inside a tablet originally come from?", "fr": "D’où viennent, au départ, les matériaux à l’intérieur d’une tablette?"}
         },
         {
           "id": "use",
@@ -1730,7 +1749,7 @@
           "right": {
             "text": {"en": "Uses electricity each time it is charged or goes online", "fr": "Consomme de l’électricité à chaque recharge et à chaque connexion"}
           },
-          "hint": {"en": "This is the stage you know best. What does the device need every day?", "fr": "C’est l’étape que tu connais le mieux. De quoi l’appareil a-t-il besoin chaque jour?"}
+          "hint": {"en": "This is the stage you know best. What does the device need every single day?", "fr": "C’est l’étape que tu connais le mieux. De quoi l’appareil a-t-il besoin chaque jour?"}
         },
         {
           "id": "end",
@@ -1738,10 +1757,10 @@
           "right": {
             "text": {"en": "Becomes electronic waste, unless it is repaired, reused or recycled", "fr": "Devient un déchet électronique, sauf s’il est réparé, réutilisé ou recyclé"}
           },
-          "hint": {"en": "What happened to the tablet Fern dug up? What should have happened?", "fr": "Qu’est-il arrivé à la tablette que Fern a déterrée? Qu’aurait-il fallu faire?"}
+          "hint": {"en": "What happened to the tablet Fern dug up, and what should have happened instead?", "fr": "Qu’est-il arrivé à la tablette que Fern a déterrée, et qu’aurait-il fallu faire à la place?"}
         }
       ],
-      "success": {"en": "That is the life cycle! Keeping a device longer, with care and repairs, reduces its impact at every stage.", "fr": "Voilà le cycle de vie! Garder un appareil plus longtemps, en l’entretenant et en le réparant, réduit son impact à chaque étape."},
+      "success": {"en": "That's the life cycle! Keeping a device longer, with care and repairs, reduces its environmental impact at every stage.", "fr": "Voilà le cycle de vie! Garder un appareil plus longtemps, en l’entretenant et en le réparant, réduit son impact sur l’environnement à chaque étape."},
       "flag": "fern_energy_ok",
       "teacherNote": {"en": "Ask: at which stage can a student make the biggest difference? Why?", "fr": "Demandez : à quelle étape un ou une élève peut-il ou elle faire la plus grande différence? Pourquoi?"}
     },
@@ -1821,8 +1840,8 @@
       "dcf": ["D1"],
       "type": "spot",
       "application": {"en": "Examine and discuss an image produced by generative artificial intelligence (GenAI) provided by their teacher. Ask themselves, for example: Is this real? How might this image influence other people?", "fr": "Observer une image générée par l’intelligence artificielle générative (IAG) fournie par son enseignante ou son enseignant et en discuter. Se demander, par exemple : est-ce réel? Comment cette image peut-elle influencer les autres?"},
-      "prompt": {"en": "Is this real? Examine the image and find the 3 things that could not exist.", "fr": "Est-ce réel? Examine l’image et trouve les 3 choses qui ne pourraient pas exister."},
-      "help": {"en": "Tap the parts of the picture that show it is not real.", "fr": "Touche les parties de l’image qui montrent qu’elle n’est pas réelle."},
+      "prompt": {"en": "Is this real? Examine the image carefully and identify the 3 things that couldn't possibly exist.", "fr": "Est-ce réel? Examine attentivement l’image et repère les 3 choses qui ne pourraient pas exister."},
+      "help": {"en": "Tap the parts of the picture that prove it isn't real.", "fr": "Touche les parties de l’image qui prouvent qu’elle n’est pas réelle."},
       "picture": "assets/pictures/giant_duck.png",
       "pictureAlt": {"en": "A picture of the village pond. A yellow duck stands taller than the house beside it. The duck has three legs. There are two suns in the sky.", "fr": "Une image de l’étang du village. Un canard jaune est plus grand que la maison à côté de lui. Le canard a trois pattes. Il y a deux soleils dans le ciel."},
       "spots": [
@@ -1844,7 +1863,7 @@
           "w": 21,
           "h": 18,
           "name": {"en": "Three legs", "fr": "Trois pattes"},
-          "why": {"en": "Ducks have two legs. Generative AI can produce details that look right at first but are wrong.", "fr": "Les canards ont deux pattes. L’IA générative peut produire des détails qui semblent corrects, mais qui sont faux."}
+          "why": {"en": "Ducks have two legs. Generative AI can produce details that look correct at first but are actually wrong.", "fr": "Les canards ont deux pattes. L’IA générative peut produire des détails qui semblent corrects, mais qui sont faux."}
         },
         {
           "id": "suns",
@@ -1854,7 +1873,7 @@
           "w": 24,
           "h": 19,
           "name": {"en": "Two suns", "fr": "Deux soleils"},
-          "why": {"en": "There is only one sun in our sky. A second one breaks the rules of the real world.", "fr": "Il n’y a qu’un soleil dans notre ciel. Un deuxième ne respecte pas les règles du monde réel."}
+          "why": {"en": "There's only one sun in our sky. A second one breaks the rules of the real world.", "fr": "Il n’y a qu’un soleil dans notre ciel. Un deuxième ne respecte pas les règles du monde réel."}
         },
         {
           "id": "house",
@@ -1864,7 +1883,7 @@
           "w": 24,
           "h": 37,
           "name": {"en": "The house", "fr": "La maison"},
-          "hint": {"en": "Nothing odd here. Compare the sizes of the things in the picture.", "fr": "Rien d’étrange ici. Compare la taille des choses dans l’image."}
+          "hint": {"en": "Nothing unusual here, so compare the sizes of the objects in the picture.", "fr": "Rien d’inhabituel ici, alors compare la taille des objets dans l’image."}
         },
         {
           "id": "pond",
@@ -1874,7 +1893,7 @@
           "w": 37,
           "h": 20,
           "name": {"en": "The pond", "fr": "L’étang"},
-          "hint": {"en": "The pond looks fine. Try counting things: legs, suns...", "fr": "L’étang semble normal. Essaie de compter des choses : les pattes, les soleils..."}
+          "hint": {"en": "The pond looks normal, so try counting things: legs, suns...", "fr": "L’étang semble normal, alors essaie de compter des choses : les pattes, les soleils..."}
         },
         {
           "id": "tree",
@@ -1884,10 +1903,10 @@
           "w": 16,
           "h": 43,
           "name": {"en": "The tree", "fr": "L’arbre"},
-          "hint": {"en": "A normal tree. What in this picture breaks the rules of the real world?", "fr": "Un arbre normal. Qu’est-ce qui, dans cette image, ne respecte pas les règles du monde réel?"}
+          "hint": {"en": "It's an ordinary tree. What in this picture breaks the rules of the real world?", "fr": "C’est un arbre ordinaire. Qu’est-ce qui, dans cette image, ne respecte pas les règles du monde réel?"}
         }
       ],
-      "success": {"en": "Well examined! Impossible sizes and odd details are clues. Some AI images have no clues at all, so always ask where an image comes from.", "fr": "Bien observé! Les tailles impossibles et les détails étranges sont des indices. Certaines images créées par l’IA n’en ont aucun : demande-toi toujours d’où vient une image."},
+      "success": {"en": "Well examined! Impossible sizes and odd details are clues. Some AI images contain no clues at all, so always ask where an image comes from.", "fr": "Bien observé! Les tailles impossibles et les détails étranges sont des indices. Certaines images créées par l’IA n’en ont aucun : demande-toi toujours d’où vient une image."},
       "flag": "sami_image_ok",
       "teacherNote": {"en": "Show an AI-generated image of your choice. Ask: is this real? How might this image influence other people?", "fr": "Montrez une image générée par l’IA de votre choix. Demandez : est-ce réel? Comment cette image peut-elle influencer les autres?"}
     },
@@ -1899,7 +1918,7 @@
       "dcf": ["D1"],
       "type": "choice",
       "application": {"en": "Examine and discuss an image produced by generative artificial intelligence (GenAI) provided by their teacher. Ask themselves, for example: Is this real? How might this image influence other people?", "fr": "Observer une image générée par l’intelligence artificielle générative (IAG) fournie par son enseignante ou son enseignant et en discuter. Se demander, par exemple : est-ce réel? Comment cette image peut-elle influencer les autres?"},
-      "prompt": {"en": "Sami wants to send the picture to everyone with the words \"Giant duck in our pond!\" What could happen?", "fr": "Sami veut envoyer l’image à tout le monde avec les mots « Canard géant dans notre étang! » Que pourrait-il arriver?"},
+      "prompt": {"en": "Sami wants to send the picture to everyone. He wants to write \"Giant duck in our pond!\" What could happen?", "fr": "Sami veut envoyer l’image à tout le monde. Il veut écrire « Canard géant dans notre étang! » Que pourrait-il arriver?"},
       "options": [
         {
           "text": {"en": "Some people could believe it and get scared for nothing.", "fr": "Des gens pourraient y croire et avoir peur pour rien."},
@@ -1926,26 +1945,26 @@
       "dcf": ["D1"],
       "type": "choice",
       "application": {"en": "Examine and discuss an image produced by generative artificial intelligence (GenAI) provided by their teacher. Ask themselves, for example: Is this real? How might this image influence other people?", "fr": "Observer une image générée par l’intelligence artificielle générative (IAG) fournie par son enseignante ou son enseignant et en discuter. Se demander, par exemple : est-ce réel? Comment cette image peut-elle influencer les autres?"},
-      "prompt": {"en": "Sami still wants to share the image. Which way of sharing it has the best effect on other people?", "fr": "Sami veut quand même partager l’image. Quelle façon de la partager a le meilleur effet sur les autres?"},
+      "prompt": {"en": "Sami still wants to share the image. Which way of sharing it would have the best effect on other people?", "fr": "Sami veut quand même partager l’image. Quelle façon de la partager aurait le meilleur effet sur les autres?"},
       "options": [
         {
-          "text": {"en": "Share it and say clearly that it was made by AI, for fun.", "fr": "La partager en disant clairement qu’elle a été créée par l’IA, pour s’amuser."},
+          "text": {"en": "Share it and clearly explain that it was made by AI, just for fun.", "fr": "La partager en expliquant clairement qu’elle a été créée par l’IA, juste pour s’amuser."},
           "correct": true
         },
         {
           "text": {"en": "Share it with \"BREAKING NEWS: giant duck!\" to get more reactions.", "fr": "La partager avec « DERNIÈRE HEURE : canard géant! » pour avoir plus de réactions."},
-          "hint": {"en": "More reactions, but people may believe it or pass it on. What effect would that have?", "fr": "Plus de réactions, mais des gens pourraient y croire ou la repartager. Quel effet cela aurait-il?"}
+          "hint": {"en": "More reactions, but people might believe it or pass it on, so what effect could that have?", "fr": "Plus de réactions, mais des gens pourraient y croire ou la repartager, alors quel effet cela pourrait-il avoir?"}
         },
         {
-          "text": {"en": "Share it with no words. People will figure it out.", "fr": "La partager sans rien écrire. Les gens vont comprendre."},
-          "hint": {"en": "Sami did not figure it out at first. What would help the people who see it?", "fr": "Sami n’a pas compris au début. Qu’est-ce qui aiderait les gens qui la verront?"}
+          "text": {"en": "Share it with no explanation. People will figure it out.", "fr": "La partager sans explication. Les gens vont comprendre."},
+          "hint": {"en": "Sami didn't figure it out at first. What would help the people who see it?", "fr": "Sami n’a pas compris au début. Qu’est-ce qui aiderait les gens qui la verront?"}
         },
         {
           "text": {"en": "Tell people the photo was taken this morning.", "fr": "Dire aux gens que la photo a été prise ce matin."},
-          "hint": {"en": "That is not true, and it makes the image more convincing. Who could be misled?", "fr": "C’est faux, et cela rend l’image plus convaincante. Qui pourrait être trompé?"}
+          "hint": {"en": "That isn't true, and it makes the image more convincing, so who could be fooled?", "fr": "C’est faux, et cela rend l’image plus convaincante, alors qui pourrait être trompé?"}
         }
       ],
-      "success": {"en": "Good thinking! An image can influence what people believe and do. Saying how it was made lets them judge for themselves.", "fr": "Bien réfléchi! Une image peut influencer ce que les gens croient et font. Dire comment elle a été créée leur permet de juger par eux-mêmes."},
+      "success": {"en": "Good thinking! An image can influence what people believe and do. Explaining how it was made lets them judge for themselves.", "fr": "Bien réfléchi! Une image peut influencer ce que les gens croient et font. Expliquer comment elle a été créée leur permet de juger par eux-mêmes."},
       "flag": "sami_share_ok",
       "teacherNote": {"en": "Ask: have you ever seen an image online and wondered if it was real? What did you do?", "fr": "Demandez : avez-vous déjà vu une image en ligne en vous demandant si elle était réelle? Qu’avez-vous fait?"}
     },
@@ -2015,8 +2034,8 @@
       "dcf": ["D2"],
       "type": "spot",
       "application": {"en": "Determine whether a digital device is connected to a network.", "fr": "Reconnaître si l’outil numérique est connecté ou non à un réseau."},
-      "prompt": {"en": "Pip's email is stuck. Find the 2 indicators that show the tablet is not connected.", "fr": "Le courriel de Pip est bloqué. Trouve les 2 indicateurs qui montrent que la tablette n’est pas connectée."},
-      "help": {"en": "Tap the part of the screen that shows why the email will not send.", "fr": "Touche la partie de l’écran qui montre pourquoi le courriel ne part pas."},
+      "prompt": {"en": "Pip's email is stuck, so find the 2 indicators that show the tablet isn't connected to a network.", "fr": "Le courriel de Pip est bloqué, alors trouve les 2 indicateurs qui montrent que la tablette n’est pas connectée à un réseau."},
+      "help": {"en": "Tap the part of the screen that explains why the email won't send.", "fr": "Touche la partie de l’écran qui explique pourquoi le courriel ne part pas."},
       "picture": "assets/pictures/tablet_offline_plane.png",
       "pictureAlt": {"en": "A tablet screen. An envelope is waiting to be sent, with a waiting ring beside it. At the top of the screen: a Wi-Fi icon with a line through it, an airplane icon, a speaker icon and a full battery icon.", "fr": "L’écran d’une tablette. Une enveloppe attend d’être envoyée, avec un cercle d’attente à côté. En haut de l’écran : une icône Wi-Fi barrée, une icône d’avion, une icône de haut-parleur et une icône de pile pleine."},
       "spots": [
@@ -2028,7 +2047,7 @@
           "w": 12,
           "h": 19,
           "name": {"en": "Wi-Fi icon with a line through it", "fr": "Icône Wi-Fi barrée"},
-          "why": {"en": "A crossed-out Wi-Fi icon means there is no connection to the wireless network.", "fr": "Une icône Wi-Fi barrée signifie qu’il n’y a aucune connexion au réseau sans fil."}
+          "why": {"en": "A crossed-out Wi-Fi icon means there's no connection to the wireless network.", "fr": "Une icône Wi-Fi barrée signifie qu’il n’y a aucune connexion au réseau sans fil."}
         },
         {
           "id": "plane",
@@ -2038,7 +2057,7 @@
           "w": 12,
           "h": 19,
           "name": {"en": "Airplane mode icon", "fr": "Icône du mode avion"},
-          "why": {"en": "Airplane mode turns off network connections such as Wi-Fi. Turning it off reconnects the tablet.", "fr": "Le mode avion coupe les connexions au réseau, comme le Wi-Fi. Le désactiver reconnecte la tablette."}
+          "why": {"en": "Airplane mode disconnects networks such as Wi-Fi. Switching it off reconnects the tablet.", "fr": "Le mode avion coupe les connexions au réseau, comme le Wi-Fi. Le désactiver reconnecte la tablette."}
         },
         {
           "id": "battery",
@@ -2048,7 +2067,7 @@
           "w": 12,
           "h": 19,
           "name": {"en": "Battery", "fr": "Pile"},
-          "hint": {"en": "The battery is full, so power is not the cause. Which indicators are about the network?", "fr": "La pile est pleine, donc l’alimentation n’est pas en cause. Quels indicateurs concernent le réseau?"}
+          "hint": {"en": "The battery is full, so power isn't the cause. Which indicators concern the network?", "fr": "La pile est pleine, donc l’alimentation n’est pas en cause. Quels indicateurs concernent le réseau?"}
         },
         {
           "id": "sound",
@@ -2058,7 +2077,7 @@
           "w": 12,
           "h": 19,
           "name": {"en": "Sound", "fr": "Son"},
-          "hint": {"en": "Sound has nothing to do with sending. Which indicators are about the network?", "fr": "Le son n’a rien à voir avec l’envoi. Quels indicateurs concernent le réseau?"}
+          "hint": {"en": "Sound has nothing to do with sending messages. Which indicators concern the network?", "fr": "Le son n’a rien à voir avec l’envoi des messages. Quels indicateurs concernent le réseau?"}
         },
         {
           "id": "email",
@@ -2068,7 +2087,7 @@
           "w": 34,
           "h": 37,
           "name": {"en": "The email", "fr": "Le courriel"},
-          "hint": {"en": "The message is waiting. That is a symptom, not the cause. Check the top of the screen.", "fr": "Le message attend. C’est un symptôme, pas la cause. Vérifie le haut de l’écran."}
+          "hint": {"en": "The waiting message is a symptom, not the cause. Check the top of the screen.", "fr": "Le message en attente est un symptôme, pas la cause. Vérifie le haut de l’écran."}
         },
         {
           "id": "ring",
@@ -2078,10 +2097,10 @@
           "w": 13,
           "h": 20,
           "name": {"en": "The waiting ring", "fr": "Le cercle d’attente"},
-          "hint": {"en": "The ring only shows that the tablet is still trying. Why can't it finish?", "fr": "Le cercle montre seulement que la tablette essaie encore. Pourquoi n’y arrive-t-elle pas?"}
+          "hint": {"en": "The ring only shows that the tablet is still trying, so why can't it finish?", "fr": "Le cercle montre seulement que la tablette essaie encore, alors pourquoi n’y arrive-t-elle pas?"}
         }
       ],
-      "success": {"en": "Solved! Checking the network indicators is a good first step when something will not send or load.", "fr": "Résolu! Vérifier les indicateurs de réseau est une bonne première étape quand quelque chose ne s’envoie pas ou ne se charge pas."},
+      "success": {"en": "Solved! Checking the network indicators is a smart first step whenever something won't send or load.", "fr": "Résolu! Vérifier les indicateurs de réseau est une bonne première étape chaque fois que quelque chose ne s’envoie pas ou ne se charge pas."},
       "flag": "pip_network_ok",
       "teacherNote": {"en": "Ask: what could you check on your own when a page or a file will not load?", "fr": "Demandez : que pourriez-vous vérifier par vous-mêmes quand une page ou un fichier ne se charge pas?"}
     },
@@ -2123,7 +2142,7 @@
       "dcf": ["D1"],
       "type": "sort",
       "application": {"en": "Recognize the technological mechanisms that shape and guide their digital consumption, such as notifications and recommendation algorithms.", "fr": "Reconnaître des mécanismes technologiques façonnant et orientant sa consommation du numérique, comme des notifications et des algorithmes de recommandation."},
-      "prompt": {"en": "Why is it so hard for Bruno to stop? Sort each feature.", "fr": "Pourquoi Bruno a-t-il tant de mal à arrêter? Classe chaque fonction."},
+      "prompt": {"en": "Why is it so difficult for Bruno to stop playing? Sort each feature of the game.", "fr": "Pourquoi Bruno a-t-il tant de difficulté à arrêter de jouer? Classe chaque fonction du jeu."},
       "bins": [
         {
           "id": "pull",
@@ -2145,31 +2164,31 @@
           "icon": "play",
           "text": {"en": "The next video starts by itself in 5 seconds.", "fr": "La vidéo suivante démarre toute seule dans 5 secondes."},
           "bin": "pull",
-          "hint": {"en": "Bruno did not choose the next video. What does the app want him to do?", "fr": "Bruno n’a pas choisi la vidéo suivante. Que veut l’application?"}
+          "hint": {"en": "Bruno didn't choose the next video, so what does the app want him to do?", "fr": "Bruno n’a pas choisi la vidéo suivante, alors que veut l’application?"}
         },
         {
           "id": "timer",
           "icon": "bread",
           "text": {"en": "The oven timer Bruno set for 15 minutes", "fr": "La minuterie du four que Bruno a réglée à 15 minutes"},
           "bin": "tool",
-          "hint": {"en": "Bruno set this one himself, for his own goal. Who is in control?", "fr": "Bruno l’a réglée lui-même, pour son propre but. Qui contrôle?"}
+          "hint": {"en": "Bruno set this one himself, for his own purpose, so who is in control?", "fr": "Bruno l’a réglée lui-même, pour son propre but, alors qui contrôle?"}
         },
         {
           "id": "reco",
           "icon": "star",
           "text": {"en": "\"Recommended for you: 20 more bread videos\"", "fr": "« Recommandé pour toi : 20 autres vidéos de pain »"},
           "bin": "pull",
-          "hint": {"en": "A recommendation algorithm picks what is most likely to keep him watching.", "fr": "Un algorithme de recommandation choisit ce qui a le plus de chances de le garder devant l’écran."}
+          "hint": {"en": "A recommendation algorithm selects whatever is most likely to keep him watching.", "fr": "Un algorithme de recommandation choisit ce qui a le plus de chances de le garder devant l’écran."}
         },
         {
           "id": "limit",
           "icon": "lock",
           "text": {"en": "A daily time limit Bruno chose for the game", "fr": "Une limite de temps par jour que Bruno a choisie pour le jeu"},
           "bin": "tool",
-          "hint": {"en": "This setting helps Bruno keep a balance. Who decided on it?", "fr": "Ce réglage aide Bruno à garder un équilibre. Qui l’a décidé?"}
+          "hint": {"en": "This setting helps Bruno keep a healthy balance, so who decided on it?", "fr": "Ce réglage aide Bruno à garder un bon équilibre, alors qui l’a décidé?"}
         }
       ],
-      "success": {"en": "Well spotted! Notifications, streaks, autoplay and recommendations are designed to hold attention. Turning off notifications is one way to take back control.", "fr": "Bien vu! Les notifications, les séries, la lecture automatique et les recommandations sont conçues pour retenir l’attention. Désactiver les notifications est une façon de reprendre le contrôle."},
+      "success": {"en": "Well spotted! Notifications, streaks, autoplay and recommendations are designed to hold your attention. Turning off notifications helps you take back control.", "fr": "Bien vu! Les notifications, les séries, la lecture automatique et les recommandations sont conçues pour retenir l’attention. Désactiver les notifications aide à reprendre le contrôle."},
       "flag": "bruno_notify_ok",
       "teacherNote": {"en": "Ask: which of these mechanisms have you noticed in the apps you use? How do they change your habits?", "fr": "Demandez : lesquels de ces mécanismes avez-vous remarqués dans les applications que vous utilisez? Comment changent-ils vos habitudes?"}
     },
@@ -2225,7 +2244,7 @@
       "dcf": ["D2"],
       "type": "match",
       "application": {"en": "Use assistive features, such as text-to-speech or voice dictation, to support text comprehension or production.", "fr": "Utiliser des fonctions d’aide, par exemple la synthèse vocale ou la dictée vocale, pour soutenir sa compréhension ou sa production de textes."},
-      "prompt": {"en": "Match each need with the assistive feature that supports it.", "fr": "Associe chaque besoin à la fonction d’aide qui y répond."},
+      "prompt": {"en": "Match each need with the assistive feature that best supports it.", "fr": "Associe chaque besoin à la fonction d’aide qui y répond le mieux."},
       "leftTitle": {"en": "Need", "fr": "Besoin"},
       "rightTitle": {"en": "Assistive feature", "fr": "Fonction d’aide"},
       "pairs": [
@@ -2236,7 +2255,7 @@
             "text": {"en": "Understand a long text without reading every word on the screen", "fr": "Comprendre un long texte sans lire chaque mot à l’écran"}
           },
           "right": {"text": {"en": "Text-to-speech", "fr": "Synthèse vocale"}},
-          "hint": {"en": "Which feature turns written text into spoken words?", "fr": "Quelle fonction transforme un texte écrit en paroles?"}
+          "hint": {"en": "Which feature converts written text into spoken words?", "fr": "Quelle fonction transforme un texte écrit en paroles?"}
         },
         {
           "id": "talk",
@@ -2245,7 +2264,7 @@
             "text": {"en": "Write a reply without typing", "fr": "Rédiger une réponse sans taper au clavier"}
           },
           "right": {"text": {"en": "Voice dictation", "fr": "Dictée vocale"}},
-          "hint": {"en": "Which feature turns spoken words into written text?", "fr": "Quelle fonction transforme les paroles en texte écrit?"}
+          "hint": {"en": "Which feature converts spoken words into written text?", "fr": "Quelle fonction transforme les paroles en texte écrit?"}
         },
         {
           "id": "big",
@@ -2254,7 +2273,7 @@
             "text": {"en": "Read small letters more easily", "fr": "Lire plus facilement de petits caractères"}
           },
           "right": {"text": {"en": "Zoom or larger text size", "fr": "Zoom ou texte plus gros"}},
-          "hint": {"en": "Which setting changes how big things look on the screen?", "fr": "Quel réglage change la grosseur de ce qu’on voit à l’écran?"}
+          "hint": {"en": "Which setting changes how large things appear on the screen?", "fr": "Quel réglage change la grosseur de ce qu’on voit à l’écran?"}
         },
         {
           "id": "captions",
@@ -2263,10 +2282,10 @@
             "text": {"en": "Follow a video in a noisy room", "fr": "Suivre une vidéo dans un endroit bruyant"}
           },
           "right": {"text": {"en": "Captions", "fr": "Sous-titres"}},
-          "hint": {"en": "Which feature shows spoken words as text on the screen?", "fr": "Quelle fonction affiche à l’écran les paroles sous forme de texte?"}
+          "hint": {"en": "Which feature displays spoken words as text on the screen?", "fr": "Quelle fonction affiche à l’écran les paroles sous forme de texte?"}
         }
       ],
-      "success": {"en": "Well matched! Assistive features support understanding and writing text. Anyone can use them when they help.", "fr": "Bien associé! Les fonctions d’aide soutiennent la compréhension et la production de textes. Tout le monde peut les utiliser quand elles sont utiles."},
+      "success": {"en": "Well matched! Assistive features support reading and writing, and anyone can use them whenever they're helpful.", "fr": "Bien associé! Les fonctions d’aide soutiennent la lecture et l’écriture, et tout le monde peut les utiliser quand elles sont utiles."},
       "flag": "rosa_voice_ok",
       "teacherNote": {"en": "Ask: when would text-to-speech or voice dictation help you in your schoolwork?", "fr": "Demandez : dans quels travaux scolaires la synthèse vocale ou la dictée vocale vous aideraient-elles?"}
     }
@@ -2388,7 +2407,7 @@
   "reflections": [
     {
       "id": "r_hub_fixit_c2", "family": "r_hub_fixit", "tiers": ["E2"], "element": "4b", "after": "fixer_done", "speaker": "fixer",
-      "prompt": {"en": "My tablet works again! Which step do you think will help you the most next time something stops working?", "fr": "Ma tablette fonctionne de nouveau! Selon toi, quelle étape t’aidera le plus la prochaine fois que quelque chose cessera de fonctionner?"},
+      "prompt": {"en": "My tablet works again! Next time something stops working, which step will help you most?", "fr": "Ma tablette fonctionne de nouveau! La prochaine fois qu’une chose ne marche plus, quelle étape t’aidera le plus?"},
       "options": [
         {"id": "a", "text": {"en": "Trying to find the problem by myself.", "fr": "Essayer de trouver le problème par moi-même."}},
         {"id": "b", "text": {"en": "Looking in the Help section.", "fr": "Regarder dans la section « Aide »."}},
@@ -2398,16 +2417,16 @@
     },
     {
       "id": "r_hub_fixit_c3", "family": "r_hub_fixit", "tiers": ["E3"], "element": "4b", "after": "fixer_done", "speaker": "fixer",
-      "prompt": {"en": "You followed a plan to fix my app. When a tool stops working for you, which part of the plan is the hardest to remember?", "fr": "Tu as suivi un plan pour réparer mon application. Quand un outil cesse de fonctionner, quelle partie du plan est la plus difficile à retenir pour toi?"},
+      "prompt": {"en": "You followed a plan to repair my app. When a tool stops working for you, which part of the plan is the hardest to remember?", "fr": "Tu as suivi un plan pour réparer mon application. Quand un outil cesse de fonctionner, quelle partie du plan est la plus difficile à retenir pour toi?"},
       "options": [
-        {"id": "a", "text": {"en": "Trying on my own before I ask someone.", "fr": "Essayer par moi-même avant de demander à quelqu’un."}},
+        {"id": "a", "text": {"en": "Trying on my own before I ask somebody.", "fr": "Essayer par moi-même avant de demander à quelqu’un."}},
         {"id": "b", "text": {"en": "Checking the Help section.", "fr": "Consulter la section « Aide »."}},
         {"id": "c", "text": {"en": "Asking a classmate before the teacher.", "fr": "Demander à un ou une camarade avant l’enseignant ou l’enseignante."}},
-        {"id": "d", "text": {"en": "I already use all of these steps.", "fr": "J’utilise déjà toutes ces étapes."}}
+        {"id": "d", "text": {"en": "I already use every one of these steps.", "fr": "J’utilise déjà chacune de ces étapes."}}
       ]
     },
     {
-      "id": "r_hub_sound",
+      "id": "r_hub_sound_c2", "family": "r_hub_sound", "tiers": ["E2"],
       "element": "3a",
       "after": "q_sound_done",
       "speaker": "gus",
@@ -2425,7 +2444,25 @@
       ]
     },
     {
-      "id": "r_hub_kind",
+      "id": "r_hub_sound_c3", "family": "r_hub_sound", "tiers": ["E3"],
+      "element": "3a",
+      "after": "q_sound_done",
+      "speaker": "gus",
+      "prompt": {"en": "Gus learned that each part of a device has its own job. Which part would you like to understand better?", "fr": "Gus a appris que chaque partie d’un appareil a son rôle. Quelle partie aimerais-tu mieux comprendre?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "The keyboard and its shortcut keys", "fr": "Le clavier et ses raccourcis"}
+        },
+        {"id": "b", "text": {"en": "The speakers, the sound settings and the volume", "fr": "Les haut-parleurs, les réglages du son et le volume"}},
+        {
+          "id": "c",
+          "text": {"en": "The status icons, like the battery and the Wi-Fi", "fr": "Les icônes d’état, comme la pile et le Wi-Fi"}
+        }
+      ]
+    },
+    {
+      "id": "r_hub_kind_c2", "family": "r_hub_kind", "tiers": ["E2"],
       "element": "1a",
       "after": "q_kind_done",
       "speaker": "noor",
@@ -2446,7 +2483,28 @@
       ]
     },
     {
-      "id": "r_hub_files",
+      "id": "r_hub_kind_c3", "family": "r_hub_kind", "tiers": ["E3"],
+      "element": "1a",
+      "after": "q_kind_done",
+      "speaker": "noor",
+      "prompt": {"en": "Before you post a comment or send a message, what helps you choose respectful words?", "fr": "Avant de publier un commentaire ou d’envoyer un message, qu’est-ce qui t’aide à choisir des mots respectueux?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "I imagine how the other person will feel when they read it.", "fr": "J’imagine comment l’autre personne se sentira en le lisant."}
+        },
+        {
+          "id": "b",
+          "text": {"en": "I reread it before I press Send.", "fr": "Je le relis avant d’appuyer sur Envoyer."}
+        },
+        {
+          "id": "c",
+          "text": {"en": "I ask myself whether I would say it face to face.", "fr": "Je me demande si je le dirais en personne."}
+        }
+      ]
+    },
+    {
+      "id": "r_hub_files_c2", "family": "r_hub_files", "tiers": ["E2"],
       "element": "4a",
       "after": "q_files_done",
       "speaker": "zoe",
@@ -2464,7 +2522,25 @@
       ]
     },
     {
-      "id": "r_hub_green",
+      "id": "r_hub_files_c3", "family": "r_hub_files", "tiers": ["E3"],
+      "element": "4a",
+      "after": "q_files_done",
+      "speaker": "zoe",
+      "prompt": {"en": "Which strategy helps you find your work quickly on a device?", "fr": "Quelle stratégie t’aide à retrouver ton travail rapidement sur un appareil?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "I give my files clear names that describe what is inside.", "fr": "Je donne à mes fichiers des noms clairs qui décrivent leur contenu."}
+        },
+        {"id": "b", "text": {"en": "I organize my files in folders.", "fr": "Je range mes fichiers dans des dossiers."}},
+        {
+          "id": "c",
+          "text": {"en": "I use the search bar, or I ask for help.", "fr": "J’utilise la barre de recherche ou je demande de l’aide."}
+        }
+      ]
+    },
+    {
+      "id": "r_hub_green_c2", "family": "r_hub_green", "tiers": ["E2"],
       "element": "1b",
       "after": "q_green_done",
       "speaker": "fern",
@@ -2485,7 +2561,28 @@
       ]
     },
     {
-      "id": "r_hub_real",
+      "id": "r_hub_green_c3", "family": "r_hub_green", "tiers": ["E3"],
+      "element": "1b",
+      "after": "q_green_done",
+      "speaker": "fern",
+      "prompt": {"en": "Devices use energy and materials from the earth. Which habit could you try this week?", "fr": "Les appareils utilisent de l’énergie et des matériaux de la Terre. Quel geste pourrais-tu essayer cette semaine?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "Turn off the screen or put it to sleep when I finish.", "fr": "Éteindre l’écran ou le mettre en veille quand j’ai fini."}
+        },
+        {
+          "id": "b",
+          "text": {"en": "Take care of my device so it lasts longer.", "fr": "Prendre soin de mon appareil pour qu’il dure plus longtemps."}
+        },
+        {
+          "id": "c",
+          "text": {"en": "Find out where my town recycles old devices.", "fr": "Trouver où ma ville recycle les vieux appareils."}
+        }
+      ]
+    },
+    {
+      "id": "r_hub_real_c2", "family": "r_hub_real", "tiers": ["E2"],
       "element": "1a",
       "after": "q_real_done",
       "speaker": "sami",
@@ -2506,7 +2603,28 @@
       ]
     },
     {
-      "id": "r_hub_wifi",
+      "id": "r_hub_real_c3", "family": "r_hub_real", "tiers": ["E3"],
+      "element": "1a",
+      "after": "q_real_done",
+      "speaker": "sami",
+      "prompt": {"en": "When you see a surprising image online, what could you do before you believe it or share it?", "fr": "Quand tu vois une image surprenante en ligne, que pourrais-tu faire avant de la croire ou de la partager?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "Look closely for details that don't make sense.", "fr": "Chercher les détails qui n’ont pas de sens."}
+        },
+        {
+          "id": "b",
+          "text": {"en": "Find out who made the image and where it comes from.", "fr": "Trouver qui a créé l’image et d’où elle vient."}
+        },
+        {
+          "id": "c",
+          "text": {"en": "Ask a trusted adult what they think.", "fr": "Demander à un adulte de confiance ce qu’il en pense."}
+        }
+      ]
+    },
+    {
+      "id": "r_hub_wifi_c2", "family": "r_hub_wifi", "tiers": ["E2"],
       "element": "3a",
       "after": "q_wifi_done",
       "speaker": "pip",
@@ -2518,7 +2636,19 @@
       ]
     },
     {
-      "id": "r_hub_ding",
+      "id": "r_hub_wifi_c3", "family": "r_hub_wifi", "tiers": ["E3"],
+      "element": "3a",
+      "after": "q_wifi_done",
+      "speaker": "pip",
+      "prompt": {"en": "When a page or a message will not load, what do you check first?", "fr": "Quand une page ou un message ne se charge pas, que vérifies-tu en premier?"},
+      "options": [
+        {"id": "a", "text": {"en": "The Wi-Fi icon, to see if the connection works", "fr": "L’icône Wi-Fi, pour voir si la connexion fonctionne"}},
+        {"id": "b", "text": {"en": "I wait a moment, then I try again.", "fr": "J’attends un moment, puis je réessaie."}},
+        {"id": "c", "text": {"en": "I am not sure yet.", "fr": "Je ne sais pas encore."}}
+      ]
+    },
+    {
+      "id": "r_hub_ding_c2", "family": "r_hub_ding", "tiers": ["E2"],
       "element": "1c",
       "after": "q_ding_done",
       "speaker": "bruno",
@@ -2537,7 +2667,26 @@
       ]
     },
     {
-      "id": "r_hub_voice",
+      "id": "r_hub_ding_c3", "family": "r_hub_ding", "tiers": ["E3"],
+      "element": "1c",
+      "after": "q_ding_done",
+      "speaker": "bruno",
+      "prompt": {"en": "Many apps are designed to grab your attention. What pulls you back to a screen most often?", "fr": "Beaucoup d’applications sont conçues pour attirer ton attention. Qu’est-ce qui te ramène le plus souvent vers un écran?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "Sounds and notifications", "fr": "Les sons et les notifications"}
+        },
+        {
+          "id": "b",
+          "text": {"en": "Autoplay: the next video or the next level starts by itself", "fr": "La lecture automatique : la vidéo ou le niveau suivant commence tout seul"}
+        },
+        {"id": "c", "text": {"en": "My friends are online there.", "fr": "Mes amis sont en ligne."}},
+        {"id": "d", "text": {"en": "I am not sure.", "fr": "Je ne sais pas trop."}}
+      ]
+    },
+    {
+      "id": "r_hub_voice_c2", "family": "r_hub_voice", "tiers": ["E2"],
       "element": "3b",
       "after": "q_voice_done",
       "speaker": "elder",
@@ -2552,6 +2701,24 @@
           "text": {"en": "Voice dictation (I talk, it writes)", "fr": "La dictée vocale (je parle, elle écrit)"}
         },
         {"id": "c", "text": {"en": "Bigger text", "fr": "Un texte plus gros"}}
+      ]
+    },
+    {
+      "id": "r_hub_voice_c3", "family": "r_hub_voice", "tiers": ["E3"],
+      "element": "3b",
+      "after": "q_voice_done",
+      "speaker": "elder",
+      "prompt": {"en": "Accessibility tools can help everyone, not just some people. Which one would you like to try?", "fr": "Les outils d’accessibilité peuvent aider tout le monde, pas seulement certaines personnes. Lequel aimerais-tu essayer?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "Text-to-speech (it reads the text aloud)", "fr": "La synthèse vocale (elle lit le texte à voix haute)"}
+        },
+        {
+          "id": "b",
+          "text": {"en": "Voice dictation (I speak and it types)", "fr": "La dictée vocale (je parle et elle écrit)"}
+        },
+        {"id": "c", "text": {"en": "Zoom or bigger text", "fr": "Le zoom ou un texte plus gros"}}
       ]
     }
   ],

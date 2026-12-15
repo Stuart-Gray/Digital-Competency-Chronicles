@@ -4,17 +4,17 @@ Cycle 2 and Cycle 3 players should feel they are reading a game written for them
 cycle its own voice, with numbers the content checker can measure. It applies to every line a player reads
 in `content/hub.json` and `content/areaN.json`: dialogue, puzzles, hints, feedback and Thinking time.
 
-Status: **agreed with Stuart, 14 December 2026.** Cycle 2 (Grades 3 and 4) is written at a Grade 2 to 3 reading
-level and Cycle 3 (Grades 5 and 6) at a Grade 5 to 6 reading level, so every player can read comfortably.
+Status: **agreed with Stuart, 14 December 2026.** Cycle 2 (Grades 3 and 4) is written at about a Grade 2 reading
+level and Cycle 3 (Grades 5 and 6) at about a Grade 4.5 reading level, so every player can read comfortably.
 The numbers live in `src/systems/language.js` (`LANGUAGE_TARGETS`) and can be tuned after teacher feedback.
 
 ## The two voices
 
 | | Cycle 2 (Grades 3 and 4, ages 8 to 10) | Cycle 3 (Grades 5 and 6, ages 10 to 12) |
 | --- | --- | --- |
-| Reading level (English) | Grade 2 to 3 (a little easier is fine) | Grade 5 to 6 |
-| Reading level (French, LIX) | 33 or less | 36 to 46 |
-| Sentence length | About 6 to 7 words; at most 14 (French 16) | About 10 to 13 words; at most 25 (French 28) |
+| Reading level (English) | About Grade 2 (1.5 to 3) | About Grade 4.5 (4 to 5) |
+| Reading level (French, LIX) | 33 or less | 34 to 42 |
+| Sentence length | About 6 to 7 words; at most 14 (French 16) | About 8 to 12 words; at most 25 (French 28) |
 | Sentence shape | One idea per sentence. "Do this." "What should Kai do?" | Joins ideas with *because*, *if*, *unless*, *even though*. Asks *why* and *which is best*. |
 | Tech words | Everyday words first. A new word gets a picture or a short meaning the first time ("an app, a program on the tablet"). | The correct term, without a meaning once it has been met: algorithm, notification, geolocation, phishing, consent, recipient, version history, licence. |
 | Settings | Classroom, home, family, the class tablet, a friend next door | Group chats, online games, the class blog, shared documents, streaming, team projects, reputation with friends |
@@ -70,13 +70,19 @@ English reading grade and French LIX for each area, from `node tools/language.mj
 | Area | Who sees it | Before the language pass (14 Dec 2026) | After |
 | --- | --- | --- | --- |
 | Dungeon 2 | Cycle 2 only | Grade 1.8, LIX 29.5 | Grade 1.8, LIX 29.9 |
-| Dungeon 2 | Cycle 3 only | Grade 2.7, LIX 32.4 | Grade 5.7, LIX 38.9 |
+| Dungeon 2 | Cycle 3 only | Grade 2.7, LIX 32.4 | Grade 4.5, LIX 35.8 |
 | Dungeon 2 | Both | Grade 1.1, LIX 32.8 | Grade 1.0, LIX 32.5 |
-| Village | Cycle 2 only | Grade 1.7, LIX 31.6 | to do |
-| Village | Cycle 3 only | Grade 2.9, LIX 34.4 | to do |
-| Village | Both | Grade 1.3, LIX 28.1 | to do |
+| Village | Cycle 2 only | Grade 1.7, LIX 31.6 | Grade 1.6, LIX 31.4 |
+| Village | Cycle 3 only | Grade 2.9, LIX 34.4 | Grade 4.1, LIX 36.8 |
+| Village | Both | Grade 1.3, LIX 28.1 | Grade 1.4, LIX 27.6 |
 
 What changed in Dungeon 2 for Cycle 3: richer words (reveal, identify, reputation, permission, reasonable),
-hints written as one joined sentence ("Since the comment mentions a street and a routine, what could a stranger
+hints that give a reason before the question ("The comment mentions a street and a routine. What could a stranger
 figure out?"), and the lines that teach or react (Juno's avatar, Nova's apps, the Mask Merchant) now have their
 own Cycle 3 version. Puzzles, answers and pictures did not change.
+
+What changed in the village: every Cycle 3 task (prompts, answers, hints, success lines) was rewritten with the
+same approach. The eight thinking-time questions after the village tasks, which both cycles shared, now have a
+Cycle 3 version each (same family and answer ids, so saved answers and progress codes still match). Théo's
+help steps, Gus's speaker line and Sami's two questions also got a Cycle 3 version. Three Cycle 2 sentences that
+ran past 14 words were split. Story lines (greetings, jokes, notice board) stay shared and short.
