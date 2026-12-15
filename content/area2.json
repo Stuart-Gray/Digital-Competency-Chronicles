@@ -83,12 +83,12 @@
       {
         "speaker": "lumi",
         "tiers": ["E3"],
-        "text": {"en": "When you post, share, like or comment online, you leave digital traces.", "fr": "Quand tu publies, partages, aimes ou commentes en ligne, tu laisses des traces numériques."}
+        "text": {"en": "Every time you post, share, like or comment online, you leave behind digital traces.", "fr": "Chaque fois que tu publies, partages, aimes ou commentes quelque chose en ligne, tu laisses derrière toi des traces numériques."}
       },
       {
         "speaker": "lumi",
         "tiers": ["E3"],
-        "text": {"en": "Those traces shape your digital identity: the image people get of you online.", "fr": "Ces traces construisent ton identité numérique : l’image que les autres se font de toi en ligne."}
+        "text": {"en": "Together, those traces build your digital identity: the impression other people form of you online.", "fr": "Ensemble, ces traces construisent ton identité numérique : l’impression que les autres se font de toi en ligne."}
       },
       {
         "speaker": "lumi",
@@ -178,12 +178,12 @@
       {
         "speaker": "juno",
         "tiers": ["E3"],
-        "text": {"en": "Hi, I'm Juno. I just joined my class blog and our class group chat.", "fr": "Salut, moi c’est Juno. Je viens de m’inscrire au blogue de la classe et à notre conversation de groupe."}
+        "text": {"en": "Hi, I'm Juno! I just joined our class blog and the class group chat, and I'm already very popular.", "fr": "Salut, moi c’est Juno! Je viens de m’inscrire au blogue de la classe et à la conversation de groupe, et je suis déjà très populaire."}
       },
       {
         "speaker": "juno",
         "tiers": ["E3"],
-        "text": {"en": "Every time I post, like or comment, a glowing footprint appears. What do they say about me?", "fr": "Chaque fois que je publie, que j’aime ou que je commente, une empreinte lumineuse apparaît. Qu’est-ce qu’elles disent sur moi?"}
+        "text": {"en": "Every time I post, like or comment, a glowing footprint appears behind me, so what are they revealing about me?", "fr": "Chaque fois que je publie, que j’aime ou que je commente, une empreinte lumineuse apparaît derrière moi, alors qu’est-ce qu’elles révèlent sur moi?"}
       },
       {
         "speaker": "juno",
@@ -207,7 +207,7 @@
       {
         "speaker": "juno",
         "tiers": ["E3"],
-        "text": {"en": "So even a like or a comment says something about me. I never thought of that.", "fr": "Donc, même un « j’aime » ou un commentaire dit quelque chose sur moi. Je n’y avais jamais pensé."}
+        "text": {"en": "So even a quick like or a comment reveals information about me, which I honestly never realized.", "fr": "Donc, même un « j’aime » rapide ou un commentaire révèle de l’information sur moi, et honnêtement, je ne m’en étais jamais rendu compte."}
       },
       {
         "speaker": "juno",
@@ -227,7 +227,14 @@
       },
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "text": {"en": "A secret room! Traces can lead to places we don't expect. Let's go in.", "fr": "Une pièce secrète! Les traces peuvent mener à des endroits inattendus. Entrons."},
+        "action": "achieve:secret_door"
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "text": {"en": "A secret room! Traces can lead people to places we never expected. Let's go in.", "fr": "Une pièce secrète! Les traces peuvent mener les gens à des endroits inattendus. Entrons."},
         "action": "achieve:secret_door"
       }
     ],
@@ -245,7 +252,7 @@
       {
         "speaker": "juno",
         "tiers": ["E3"],
-        "text": {"en": "Last night I posted a joke about a classmate in the group chat. It wasn't nice, so I deleted it.", "fr": "Hier soir, j’ai publié une blague sur un camarade dans la conversation de groupe. Elle n’était pas gentille, alors je l’ai effacée."}
+        "text": {"en": "Last night I posted a joke about a classmate in the group chat. It was unkind, so I deleted it a few minutes later.", "fr": "Hier soir, j’ai publié une blague sur un camarade dans la conversation de groupe. Elle était méchante, alors je l’ai effacée quelques minutes plus tard."}
       },
       {
         "speaker": "juno",
@@ -274,7 +281,7 @@
       {
         "speaker": "juno",
         "tiers": ["E3"],
-        "text": {"en": "So copies can stay, even after I delete. Next time, I'll think before I post.", "fr": "Donc, des copies peuvent rester, même après avoir effacé. La prochaine fois, je vais réfléchir avant de publier."}
+        "text": {"en": "So copies can survive even after I delete something. From now on, I'll think carefully before I post.", "fr": "Donc, des copies peuvent survivre même après que j’efface quelque chose. Désormais, je vais bien réfléchir avant de publier."}
       },
       {
         "speaker": "juno",
@@ -296,7 +303,7 @@
       {
         "speaker": "juno",
         "tiers": ["E3"],
-        "text": {"en": "I need a profile picture for the class blog. The mirror shows a few choices.", "fr": "J’ai besoin d’une photo de profil pour le blogue de la classe. Le miroir montre quelques choix."}
+        "text": {"en": "I need a profile picture for the class blog. The mirror is showing me a few possibilities.", "fr": "J’ai besoin d’une photo de profil pour le blogue de la classe. Le miroir me propose quelques possibilités."}
       }
     ],
     "mirror_profile": [
@@ -315,7 +322,13 @@
     "mirror_after": [
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "text": {"en": "I love my avatar! It shows my style, but not my face.", "fr": "J’adore mon avatar! Il montre mon style, mais pas mon visage."}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "text": {"en": "I love my avatar! It expresses my style without revealing my face.", "fr": "J’adore mon avatar! Il exprime mon style sans révéler mon visage."}
       },
       {
         "speaker": "juno",
@@ -343,7 +356,7 @@
       {
         "speaker": "juno",
         "tiers": ["E3"],
-        "text": {"en": "Thanks, {name}. My traces tell my story, so I want them to tell a good one.", "fr": "Merci, {name}. Mes traces racontent mon histoire, alors je veux qu’elles en racontent une belle."}
+        "text": {"en": "Thanks, {name}. My traces tell my story, so I'm going to make sure it's a story I'm proud of.", "fr": "Merci, {name}. Mes traces racontent mon histoire, alors je vais m’assurer que c’est une histoire dont je suis fière."}
       }
     ],
     "chest_traces": [
@@ -369,12 +382,12 @@
       {
         "speaker": "kai",
         "tiers": ["E3"],
-        "text": {"en": "Hey, I'm Kai. I'm making an account for a new online game.", "fr": "Salut, moi c’est Kai. Je me crée un compte pour un nouveau jeu en ligne."}
+        "text": {"en": "Hey, I'm Kai, and I'm creating an account for a new online game everybody's talking about.", "fr": "Salut, moi c’est Kai, et je me crée un compte pour un nouveau jeu en ligne dont tout le monde parle."}
       },
       {
         "speaker": "kai",
         "tiers": ["E3"],
-        "text": {"en": "The sign-up form wants a lot of information. What should I share?", "fr": "Le formulaire d’inscription demande beaucoup d’informations. Qu’est-ce que je devrais partager?"}
+        "text": {"en": "The registration form asks for a surprising amount of personal information, so what should I actually share?", "fr": "Le formulaire d’inscription demande une quantité surprenante de renseignements personnels, alors qu’est-ce que je devrais vraiment partager?"}
       },
       {
         "speaker": "kai",
@@ -398,7 +411,7 @@
       {
         "speaker": "kai",
         "tiers": ["E3"],
-        "text": {"en": "Thanks! Wait, someone I don't know just wrote to me in the game chat.", "fr": "Merci! Attends, quelqu’un que je ne connais pas vient de m’écrire dans le clavardage du jeu."}
+        "text": {"en": "Thanks! Wait, a player I've never met just sent me a private message in the game chat.", "fr": "Merci! Attends, un joueur que je n’ai jamais rencontré vient de m’envoyer un message privé dans le clavardage du jeu."}
       },
       {
         "speaker": "kai",
@@ -422,7 +435,7 @@
       {
         "speaker": "kai",
         "tiers": ["E3"],
-        "text": {"en": "Okay. Last step: I need a password that protects my account.", "fr": "D’accord. Dernière étape : j’ai besoin d’un mot de passe qui protège mon compte."}
+        "text": {"en": "Okay, final step: I need a password that will actually protect my account.", "fr": "D’accord, dernière étape : j’ai besoin d’un mot de passe qui va vraiment protéger mon compte."}
       },
       {
         "speaker": "kai",
@@ -454,7 +467,7 @@
       {
         "speaker": "kai",
         "tiers": ["E3"],
-        "text": {"en": "Use your lantern. The traces beside each stone show the order.", "fr": "Utilise ta lanterne. Les traces à côté de chaque pierre montrent l’ordre."}
+        "text": {"en": "If you hold up your lantern, the traces beside each stone will reveal the order.", "fr": "Si tu lèves ta lanterne, les traces à côté de chaque pierre vont révéler l’ordre."}
       }
     ],
     "kai_stones": [
@@ -466,7 +479,7 @@
       {
         "speaker": "kai",
         "tiers": ["E3"],
-        "text": {"en": "The traces beside the stones show the order. Count the footprints.", "fr": "Les traces à côté des pierres montrent l’ordre. Compte les empreintes."}
+        "text": {"en": "The traces beside the stones reveal the order, so count the footprints carefully.", "fr": "Les traces à côté des pierres révèlent l’ordre, alors compte attentivement les empreintes."}
       }
     ],
     "stones_reset": [
@@ -507,7 +520,7 @@
       {
         "speaker": "kai",
         "tiers": ["E3"],
-        "text": {"en": "My account is safe thanks to you. Good luck in the gallery!", "fr": "Mon compte est protégé grâce à toi. Bonne chance dans la galerie!"}
+        "text": {"en": "My account is protected, thanks to you. Good luck in the gallery, and watch out for sneaky apps!", "fr": "Mon compte est protégé, grâce à toi. Bonne chance dans la galerie, et méfie-toi des applications sournoises!"}
       }
     ],
     "chest_keys": [
@@ -533,12 +546,12 @@
       {
         "speaker": "nova",
         "tiers": ["E3"],
-        "text": {"en": "Hi, I'm Nova. My friend Sam sent me a photo, and an AI app turned it into a cartoon.", "fr": "Salut, moi c’est Nova. Mon ami Sam m’a envoyé une photo, et une application d’IA l’a transformée en dessin animé."}
+        "text": {"en": "Hi, I'm Nova! My friend Sam sent me a photo, and I used an AI app to transform it into a cartoon.", "fr": "Salut, moi c’est Nova! Mon ami Sam m’a envoyé une photo, et j’ai utilisé une application d’IA pour la transformer en dessin animé."}
       },
       {
         "speaker": "nova",
         "tiers": ["E3"],
-        "text": {"en": "I want to post it. A cartoon hides everything... right? It's on the easel.", "fr": "Je veux la publier. Un dessin animé cache tout... non? Elle est sur le chevalet."}
+        "text": {"en": "I want to post it, since a cartoon disguises everything... right? It's on the easel if you want to investigate.", "fr": "Je veux la publier, puisqu’un dessin animé déguise tout... non? Elle est sur le chevalet si tu veux enquêter."}
       }
     ],
     "easel_photo": [
@@ -556,7 +569,7 @@
       },
       {
         "tiers": ["E3"],
-        "text": {"en": "The cartoon version of Sam's photo, made by an AI app.", "fr": "La version dessin animé de la photo de Sam, faite par une application d’IA."},
+        "text": {"en": "The cartoon version of Sam's photo, generated by an AI app.", "fr": "La version dessin animé de la photo de Sam, générée par une application d’IA."},
         "choices": [
           {
             "text": {"en": "Look for clues", "fr": "Chercher des indices"},
@@ -576,7 +589,7 @@
       {
         "speaker": "nova",
         "tiers": ["E3"],
-        "text": {"en": "Wow, the filter didn't hide anything important. I'll ask Sam first, and crop out the clues.", "fr": "Wow, le filtre n’a rien caché d’important. Je vais demander à Sam d’abord, puis rogner les indices."}
+        "text": {"en": "Wow, the filter didn't disguise anything important! I'll ask Sam for permission first, then crop out the clues.", "fr": "Wow, le filtre n’a rien déguisé d’important! Je vais d’abord demander la permission à Sam, puis rogner les indices."}
       },
       {
         "speaker": "nova",
@@ -593,7 +606,7 @@
       {
         "speaker": "nova",
         "tiers": ["E3"],
-        "text": {"en": "I just installed some new apps. They all want access to things on my tablet.", "fr": "Je viens d’installer de nouvelles applications. Elles veulent toutes accéder à des choses sur ma tablette."}
+        "text": {"en": "I just installed a few new apps, and every single one wants permission to use something on my tablet.", "fr": "Je viens d’installer quelques nouvelles applications, et chacune veut la permission d’utiliser quelque chose sur ma tablette."}
       },
       {
         "speaker": "nova",
@@ -611,7 +624,13 @@
     "nova_after_access": [
       {
         "speaker": "nova",
+        "tiers": ["E2"],
         "text": {"en": "Got it. An app only gets what it really needs.", "fr": "Compris. Une application reçoit seulement ce dont elle a vraiment besoin."}
+      },
+      {
+        "speaker": "nova",
+        "tiers": ["E3"],
+        "text": {"en": "Got it. An app should only receive the access it genuinely needs.", "fr": "Compris. Une application devrait recevoir seulement l’accès dont elle a vraiment besoin."}
       },
       {
         "speaker": "nova",
@@ -640,7 +659,13 @@
     "laptop_after": [
       {
         "speaker": "nova",
+        "tiers": ["E2"],
         "text": {"en": "Good catch! Now nobody can see or hear our class.", "fr": "Bien vu! Maintenant, personne ne peut voir ou entendre notre classe."}
+      },
+      {
+        "speaker": "nova",
+        "tiers": ["E3"],
+        "text": {"en": "Good catch! Now the other class can't see or hear us anymore.", "fr": "Bien vu! Maintenant, l’autre classe ne peut plus nous voir ni nous entendre."}
       },
       {
         "speaker": "nova",
@@ -663,7 +688,7 @@
       {
         "speaker": "nova",
         "tiers": ["E3"],
-        "text": {"en": "From now on, I'll ask before I post photos of my friends.", "fr": "À partir de maintenant, je vais demander la permission avant de publier des photos de mes amis."}
+        "text": {"en": "From now on, I'll get permission before I post photos of my friends, cartoon or not.", "fr": "À partir de maintenant, je vais demander la permission avant de publier des photos de mes amis, en dessin animé ou non."}
       }
     ],
     "chest_gallery": [
@@ -678,7 +703,14 @@
     "merchant_intro": [
       {
         "speaker": "merchant",
+        "tiers": ["E2"],
         "text": {"en": "Welcome, welcome! I'm the Mask Merchant. I collect faces, names and secrets!", "fr": "Bienvenue, bienvenue! Je suis le marchand de masques. Je collectionne les visages, les noms et les secrets!"},
+        "action": "set:met_merchant"
+      },
+      {
+        "speaker": "merchant",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome, welcome! I'm the Mask Merchant, collector of faces, names and secrets. Mostly secrets.", "fr": "Bienvenue, bienvenue! Je suis le marchand de masques, collectionneur de visages, de noms et de secrets. Surtout de secrets."},
         "action": "set:met_merchant"
       },
       {
@@ -689,7 +721,7 @@
       {
         "speaker": "merchant",
         "tiers": ["E3"],
-        "text": {"en": "I hear you're good at spotting tricks. Let's see if you can see through my masks!", "fr": "Il paraît que tu sais repérer les ruses. Voyons si tu peux voir à travers mes masques!"}
+        "text": {"en": "Rumour has it you're an expert at spotting tricks. Let's find out whether you can see through my disguises!", "fr": "La rumeur dit que tu es experte ou expert pour repérer les ruses. Voyons si tu peux voir à travers mes déguisements!"}
       },
       {
         "speaker": "merchant",
@@ -721,7 +753,21 @@
     "merchant_round2": [
       {
         "speaker": "merchant",
+        "tiers": ["E2"],
         "text": {"en": "Hmph! You saw through that one. Here's my next mask...", "fr": "Hum! Tu as vu à travers celui-là. Voici mon prochain masque..."},
+        "choices": [
+          {
+            "text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"},
+            "action": "puzzle:d2_boss2",
+            "next": "merchant_round3"
+          },
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "merchant",
+        "tiers": ["E3"],
+        "text": {"en": "Hmph! You saw right through that disguise. Fine, here's my next mask...", "fr": "Hum! Tu as vu clair dans ce déguisement. Très bien, voici mon prochain masque..."},
         "choices": [
           {
             "text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"},
@@ -735,7 +781,21 @@
     "merchant_round3": [
       {
         "speaker": "merchant",
+        "tiers": ["E2"],
         "text": {"en": "Grr! One last mask. This is my best trick!", "fr": "Grr! Un dernier masque. C’est ma meilleure ruse!"},
+        "choices": [
+          {
+            "text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"},
+            "action": "puzzle:d2_boss3",
+            "next": "merchant_end"
+          },
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "merchant",
+        "tiers": ["E3"],
+        "text": {"en": "Grr! One final mask. This is my most convincing trick!", "fr": "Grr! Un dernier masque. C’est ma ruse la plus convaincante!"},
         "choices": [
           {
             "text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"},
@@ -753,7 +813,13 @@
       },
       {
         "speaker": "merchant",
+        "tiers": ["E2"],
         "text": {"en": "You kept your traces, your personal information and your privacy safe.", "fr": "Tu as protégé tes traces, tes renseignements personnels et ta vie privée."}
+      },
+      {
+        "speaker": "merchant",
+        "tiers": ["E3"],
+        "text": {"en": "You protected your traces, your personal information and your privacy. Impressive, and extremely annoying.", "fr": "Tu as protégé tes traces, tes renseignements personnels et ta vie privée. Impressionnant, et extrêmement agaçant."}
       },
       {
         "text": {"en": "The Mask Merchant gives you a shining badge.", "fr": "Le marchand de masques te remet un insigne brillant."},
@@ -761,7 +827,13 @@
       },
       {
         "speaker": "merchant",
-        "text": {"en": "Remember: think before you post, keep personal information safe, and ask for help when in doubt.", "fr": "Souviens-toi : réfléchis avant de publier, protège tes renseignements personnels et demande de l’aide en cas de doute."}
+        "tiers": ["E2"],
+        "text": {"en": "Remember: think before you post, protect your information and ask for help.", "fr": "Souviens-toi : réfléchis avant de publier, protège tes renseignements et demande de l’aide en cas de doute."}
+      },
+      {
+        "speaker": "merchant",
+        "tiers": ["E3"],
+        "text": {"en": "Remember: think before you post, protect personal information, and ask for help whenever you're unsure.", "fr": "Souviens-toi : réfléchis avant de publier, protège tes renseignements personnels et demande de l’aide chaque fois que tu hésites."}
       },
       {
         "text": {"en": "Poof! The Mask Merchant vanishes in a puff of glitter.", "fr": "Pouf! Le marchand de masques disparaît dans un nuage de brillants."},
@@ -837,7 +909,7 @@
       "element": "2a",
       "type": "match",
       "application": {"en": "Recognize situations where an online action reveals information about a person, even unintentionally.", "fr": "Reconnaître des situations où une action en ligne donne des informations sur une personne, même sans qu’on le veuille."},
-      "prompt": {"en": "Match each of Juno's traces to what it reveals about her, even if she didn't mean it to.", "fr": "Associe chaque trace de Juno à ce qu’elle révèle sur elle, même sans qu’elle le veuille."},
+      "prompt": {"en": "Match each of Juno's traces to what it reveals about her, even though she never intended to share it.", "fr": "Associe chaque trace de Juno à ce qu’elle révèle sur elle, même si elle n’avait jamais l’intention de le partager."},
       "leftTitle": {"en": "Juno's trace", "fr": "La trace de Juno"},
       "rightTitle": {"en": "What it reveals", "fr": "Ce qu’elle révèle"},
       "pairs": [
@@ -845,10 +917,10 @@
           "id": "selfie",
           "left": {
             "icon": "photo",
-            "text": {"en": "A selfie in her school T-shirt", "fr": "Un égoportrait avec le chandail de son école"}
+            "text": {"en": "A selfie wearing her school T-shirt", "fr": "Un égoportrait avec le chandail de son école"}
           },
-          "right": {"text": {"en": "Which school she goes to", "fr": "L’école qu’elle fréquente"}},
-          "hint": {"en": "Look closely at what she is wearing in the selfie.", "fr": "Regarde bien ce qu’elle porte sur l’égoportrait."}
+          "right": {"text": {"en": "Which school she attends", "fr": "L’école qu’elle fréquente"}},
+          "hint": {"en": "Examine her clothing carefully: what information is printed on it?", "fr": "Examine attentivement ses vêtements : quelle information est imprimée dessus?"}
         },
         {
           "id": "walk",
@@ -856,17 +928,17 @@
             "icon": "comment",
             "text": {"en": "\"Walking my dog on Pine Street, like every morning!\"", "fr": "« Je promène mon chien sur la rue des Pins, comme chaque matin! »"}
           },
-          "right": {"text": {"en": "Where she is every morning", "fr": "Où elle se trouve chaque matin"}},
-          "hint": {"en": "The comment names a street and a time. What could a stranger learn?", "fr": "Le commentaire donne une rue et un moment. Qu’est-ce qu’un inconnu pourrait apprendre?"}
+          "right": {"text": {"en": "Her location every morning", "fr": "L’endroit où elle se trouve chaque matin"}},
+          "hint": {"en": "Since the comment mentions a street and a routine, what could a stranger figure out?", "fr": "Puisque le commentaire mentionne une rue et une habitude, qu’est-ce qu’un inconnu pourrait deviner?"}
         },
         {
           "id": "likes",
           "left": {
             "icon": "like",
-            "text": {"en": "She liked 20 skateboarding videos", "fr": "Elle a aimé 20 vidéos de planche à roulettes"}
+            "text": {"en": "She liked 20 skateboarding videos in a row", "fr": "Elle a aimé 20 vidéos de planche à roulettes de suite"}
           },
-          "right": {"text": {"en": "What she likes to do", "fr": "Ce qu’elle aime faire"}},
-          "hint": {"en": "Many likes on one topic say something. What is the topic?", "fr": "Beaucoup de « j’aime » sur un même sujet, ça en dit long. Quel est le sujet?"}
+          "right": {"text": {"en": "Her favourite activity", "fr": "Son activité préférée"}},
+          "hint": {"en": "Twenty likes on one topic form a pattern, so what does that pattern reveal?", "fr": "Vingt « j’aime » sur un même sujet forment une tendance, alors qu’est-ce que cette tendance révèle?"}
         },
         {
           "id": "mean",
@@ -875,12 +947,12 @@
             "text": {"en": "A mean comment she wrote about a classmate's drawing", "fr": "Un commentaire méchant qu’elle a écrit sur le dessin d’un camarade"}
           },
           "right": {
-            "text": {"en": "How others may see her: as unkind", "fr": "Comment les autres peuvent la voir : pas gentille"}
+            "text": {"en": "Her reputation: people may think she's unkind", "fr": "Sa réputation : on pourrait la trouver méchante"}
           },
-          "hint": {"en": "Our online behaviour changes how others see us. What would readers think of her?", "fr": "Nos comportements en ligne changent la façon dont les autres nous voient. Que penseraient les lecteurs?"}
+          "hint": {"en": "Since our behaviour online affects our reputation, how would readers judge her?", "fr": "Puisque notre comportement en ligne influence notre réputation, comment les lecteurs la jugeraient-ils?"}
         }
       ],
-      "success": {"en": "All matched! Photos, likes and comments reveal things about us, even when we don't mean to. They also shape how others see us.", "fr": "Tout est associé! Les photos, les « j’aime » et les commentaires révèlent des choses sur nous, même sans qu’on le veuille. Ils influencent aussi ce que les autres pensent de nous."},
+      "success": {"en": "All matched! Photos, likes and comments reveal information about us, even unintentionally, and together they shape our reputation.", "fr": "Tout est associé! Les photos, les « j’aime » et les commentaires révèlent de l’information sur nous, même sans le vouloir, et ensemble ils façonnent notre réputation."},
       "flag": "d2_traces_done",
       "teacherNote": {"en": "Ask: what could someone learn about you from your last three online actions?", "fr": "Demandez : qu’est-ce que quelqu’un pourrait apprendre sur vous à partir de vos trois dernières actions en ligne?"}
     },
@@ -932,41 +1004,41 @@
       "element": "2a",
       "type": "predict",
       "application": {"en": "Explain what can happen after they post something, even if they delete it later.", "fr": "Expliquer ce qui peut arriver après avoir publié quelque chose, même si on l’efface ensuite."},
-      "prompt": {"en": "Watch what happens to Juno's message.", "fr": "Regarde ce qui arrive au message de Juno."},
+      "prompt": {"en": "Watch what happens to Juno's message, then predict the consequences.", "fr": "Observe ce qui arrive au message de Juno, puis prédis les conséquences."},
       "scene": [
         {
           "icon": "chat",
-          "text": {"en": "Juno posts a joke about a classmate in the group chat.", "fr": "Juno publie une blague sur un camarade dans la conversation de groupe."}
+          "text": {"en": "Juno posts a joke about a classmate in the class group chat.", "fr": "Juno publie une blague sur un camarade dans la conversation de groupe de la classe."}
         },
         {
           "icon": "screenshot",
-          "text": {"en": "Twelve people read it. Two take screenshots. One shares it with another group.", "fr": "Douze personnes la lisent. Deux font une capture d’écran. Une la partage dans un autre groupe."}
+          "text": {"en": "Twelve classmates read it, two take screenshots, and one forwards it to another group.", "fr": "Douze camarades la lisent, deux font une capture d’écran, et un la transfère à un autre groupe."}
         },
         {
           "icon": "trash",
-          "text": {"en": "Five minutes later, Juno deletes her message.", "fr": "Cinq minutes plus tard, Juno efface son message."}
+          "text": {"en": "Five minutes later, Juno regrets it and deletes her message.", "fr": "Cinq minutes plus tard, Juno le regrette et efface son message."}
         }
       ],
-      "question": {"en": "What can happen next?", "fr": "Qu’est-ce qui peut arriver ensuite?"},
+      "question": {"en": "What could realistically happen after she deletes it?", "fr": "Qu’est-ce qui pourrait vraiment arriver après qu’elle l’efface?"},
       "options": [
         {
-          "text": {"en": "Copies can keep spreading, and people may remember what she wrote.", "fr": "Des copies peuvent circuler, et les gens peuvent se souvenir de ce qu’elle a écrit."},
+          "text": {"en": "Copies can keep circulating, and people may remember what she wrote.", "fr": "Des copies peuvent continuer de circuler, et les gens peuvent se souvenir de ce qu’elle a écrit."},
           "correct": true
         },
         {
-          "text": {"en": "Deleting it erases every copy, so it's like it never happened.", "fr": "L’effacer supprime toutes les copies, comme si rien ne s’était passé."},
-          "hint": {"en": "Think about the screenshots and the other group. Can Juno delete those?", "fr": "Pense aux captures d’écran et à l’autre groupe. Juno peut-elle les effacer?"}
+          "text": {"en": "Deleting it automatically erases every copy, so it never happened.", "fr": "L’effacer supprime automatiquement toutes les copies, comme si rien ne s’était passé."},
+          "hint": {"en": "Consider the screenshots and the forwarded message: does Juno control those copies?", "fr": "Pense aux captures d’écran et au message transféré : Juno contrôle-t-elle ces copies?"}
         },
         {
-          "text": {"en": "Only Juno's best friends will ever see the joke now.", "fr": "Seuls les meilleurs amis de Juno verront la blague maintenant."},
-          "hint": {"en": "Twelve people read it, and it was shared. Who else could see it?", "fr": "Douze personnes l’ont lue, et elle a été partagée. Qui d’autre pourrait la voir?"}
+          "text": {"en": "Only Juno's closest friends will ever see the joke now.", "fr": "Seuls les amis les plus proches de Juno verront la blague maintenant."},
+          "hint": {"en": "Twelve classmates read it, and it travelled to another group, so who else might see it?", "fr": "Douze camarades l’ont lue, et elle a voyagé vers un autre groupe, alors qui d’autre pourrait la voir?"}
         },
         {
-          "text": {"en": "The app sends the joke back to Juno, in private.", "fr": "L’application renvoie la blague à Juno, en privé."},
-          "hint": {"en": "Apps can't take back what others saved. What did the readers do?", "fr": "Les applications ne reprennent pas ce que les autres ont gardé. Qu’ont fait les lecteurs?"}
+          "text": {"en": "The app privately returns the joke to Juno.", "fr": "L’application renvoie la blague à Juno, en privé."},
+          "hint": {"en": "Apps can't recover what other people already saved, so what did the readers do?", "fr": "Les applications ne peuvent pas récupérer ce que d’autres ont déjà sauvegardé, alors qu’ont fait les lecteurs?"}
         }
       ],
-      "success": {"en": "Exactly. Posts can stay online over time, through screenshots, shares and copies. What we post also shapes how others see us.", "fr": "Exactement. Les publications peuvent rester en ligne longtemps, par des captures d’écran, des partages et des copies. Ce qu’on publie influence aussi ce que les autres pensent de nous."},
+      "success": {"en": "Exactly: screenshots, shares and copies can keep a post online long after it's deleted, and what we post also affects our reputation.", "fr": "Exactement : les captures d’écran, les partages et les copies peuvent garder une publication en ligne longtemps après qu’on l’a effacée, et ce qu’on publie influence aussi notre réputation."},
       "flag": "d2_vanishing_done",
       "teacherNote": {"en": "Ask: why might a deleted post still affect someone's digital identity?", "fr": "Demandez : pourquoi une publication effacée peut-elle encore avoir un effet sur l’identité numérique de quelqu’un?"}
     },
@@ -1006,30 +1078,30 @@
       "element": "2a",
       "type": "choice",
       "application": {"en": "Choose an image that doesn’t show their face or create an avatar as their profile picture.", "fr": "Choisir une image qui ne montre pas son visage ou se créer un avatar comme photo de profil."},
-      "prompt": {"en": "Juno needs a profile picture for the class blog. Which one protects her best?", "fr": "Juno a besoin d’une photo de profil pour le blogue de la classe. Laquelle la protège le mieux?"},
+      "prompt": {"en": "Juno needs a profile picture for the class blog. Which option protects her identity best?", "fr": "Juno a besoin d’une photo de profil pour le blogue de la classe. Quel choix protège le mieux son identité?"},
       "options": [
         {
           "icon": "avatar",
-          "text": {"en": "A cartoon avatar she designed herself", "fr": "Un avatar de style bande dessinée qu’elle a conçu"},
+          "text": {"en": "A cartoon avatar she designed herself", "fr": "Un avatar de style bande dessinée qu’elle a créé elle-même"},
           "correct": true
         },
         {
           "icon": "face",
-          "text": {"en": "Her school photo, with her full name under it", "fr": "Sa photo d’école, avec son nom complet dessous"},
-          "hint": {"en": "That shows her face and her full name. Which choice tells less about her?", "fr": "On voit son visage et son nom complet. Quel choix en dit moins sur elle?"}
+          "text": {"en": "Her school photo, with her full name underneath", "fr": "Sa photo d’école, avec son nom complet en dessous"},
+          "hint": {"en": "That reveals both her face and her full name, so which option reveals less?", "fr": "Ça révèle à la fois son visage et son nom complet, alors quel choix en révèle moins?"}
         },
         {
           "icon": "house",
-          "text": {"en": "A selfie on her front steps, house number showing", "fr": "Un égoportrait sur son perron, avec le numéro de maison"},
-          "hint": {"en": "Her face and her address! What could she show instead?", "fr": "Son visage et son adresse! Que pourrait-elle montrer à la place?"}
+          "text": {"en": "A selfie on her front steps, with the house number visible", "fr": "Un égoportrait sur son perron, avec le numéro de la maison bien visible"},
+          "hint": {"en": "Her face and her address appear in one picture, so what could she use instead?", "fr": "Son visage et son adresse apparaissent dans la même image, alors que pourrait-elle utiliser à la place?"}
         },
         {
           "icon": "person",
           "text": {"en": "A group photo of her with three friends", "fr": "Une photo de groupe avec trois amies"},
-          "hint": {"en": "That shows her friends' faces too. Did they agree to be on her profile?", "fr": "On voit aussi le visage de ses amies. Ont-elles accepté d’être sur son profil?"}
+          "hint": {"en": "It also reveals her friends' faces, so did they give permission to appear on her profile?", "fr": "On voit aussi le visage de ses amies, alors ont-elles donné la permission d’apparaître sur son profil?"}
         }
       ],
-      "success": {"en": "Good pick! An avatar or an image without your face keeps your identity safer online.", "fr": "Bon choix! Un avatar ou une image sans ton visage protège mieux ton identité en ligne."},
+      "success": {"en": "Good decision! An avatar or an image without your face protects your identity while still expressing your personality.", "fr": "Bonne décision! Un avatar ou une image sans ton visage protège ton identité tout en exprimant ta personnalité."},
       "flag": "d2_profile_done",
       "teacherNote": {"en": "Ask: why might someone choose an avatar instead of a real photo?", "fr": "Demandez : pourquoi choisir un avatar plutôt qu’une vraie photo?"}
     },
@@ -1094,7 +1166,7 @@
       "element": "2b",
       "type": "sort",
       "application": {"en": "In certain situations or examples, identify what constitutes personal information and decide whether or not it can be shared.", "fr": "Identifier, à partir de situations ou d’exemples, ce qui est une information personnelle et décider si elle peut être partagée ou non."},
-      "prompt": {"en": "The game's sign-up form asks for all of this. Sort each card.", "fr": "Le formulaire du jeu demande tout ceci. Classe chaque carte."},
+      "prompt": {"en": "The game's registration form requests all of this information, so decide what to do with each card.", "fr": "Le formulaire d’inscription du jeu demande toute cette information, alors décide quoi faire avec chaque carte."},
       "bins": [
         {
           "id": "fine",
@@ -1116,47 +1188,47 @@
         {
           "id": "game",
           "icon": "game",
-          "text": {"en": "Your favourite game", "fr": "Ton jeu préféré"},
+          "text": {"en": "Your favourite video game", "fr": "Ton jeu vidéo préféré"},
           "bin": "fine",
-          "hint": {"en": "This doesn't tell anyone who you are or where to find you.", "fr": "Ça ne dit à personne qui tu es ni où te trouver."}
+          "hint": {"en": "This doesn't identify you or reveal where to find you.", "fr": "Ça ne permet pas de t’identifier ni de savoir où te trouver."}
         },
         {
           "id": "username",
           "icon": "avatar",
           "text": {"en": "A made-up username, like StarFox27", "fr": "Un pseudo inventé, comme RenardÉtoile27"},
           "bin": "fine",
-          "hint": {"en": "A made-up username hides your real name. That's what it's for!", "fr": "Un pseudo inventé cache ton vrai nom. C’est fait pour ça!"}
+          "hint": {"en": "A made-up username protects your real identity, which is exactly its purpose!", "fr": "Un pseudo inventé protège ta vraie identité, et c’est exactement son but!"}
         },
         {
           "id": "dob",
           "icon": "cake",
           "text": {"en": "Your date of birth", "fr": "Ta date de naissance"},
           "bin": ["ask", "private"],
-          "hint": {"en": "Your birth date can help identify you. Should you decide alone?", "fr": "Ta date de naissance peut t’identifier. Devrais-tu décider seul ou seule?"}
+          "hint": {"en": "Your birth date can help identify you, so should you make this decision alone?", "fr": "Ta date de naissance peut aider à t’identifier, alors devrais-tu prendre cette décision seul ou seule?"}
         },
         {
           "id": "email",
           "icon": "email",
           "text": {"en": "Your email address", "fr": "Ton adresse courriel"},
           "bin": ["ask", "private"],
-          "hint": {"en": "An email address lets people contact you directly.", "fr": "Une adresse courriel permet de te joindre directement."}
+          "hint": {"en": "An email address allows people to contact you directly.", "fr": "Une adresse courriel permet aux gens de communiquer directement avec toi."}
         },
         {
           "id": "home",
           "icon": "house",
           "text": {"en": "Your home address", "fr": "Ton adresse à la maison"},
           "bin": "private",
-          "hint": {"en": "A game never needs to know where you live.", "fr": "Un jeu n’a jamais besoin de savoir où tu habites."}
+          "hint": {"en": "A game never needs your home address to work.", "fr": "Un jeu n’a jamais besoin de ton adresse pour fonctionner."}
         },
         {
           "id": "fullname",
           "icon": "school",
           "text": {"en": "Your full name and your school", "fr": "Ton nom complet et ton école"},
           "bin": ["private", "ask"],
-          "hint": {"en": "Together, these say exactly who you are and where to find you.", "fr": "Ensemble, ils disent exactement qui tu es et où te trouver."}
+          "hint": {"en": "Combined, these reveal exactly who you are and where to find you.", "fr": "Combinés, ils révèlent exactement qui tu es et où te trouver."}
         }
       ],
-      "success": {"en": "Well sorted! Your address, full name, school or birth date can identify you. When a form asks for them, check with an adult first.", "fr": "Bien classé! Ton adresse, ton nom complet, ton école ou ta date de naissance peuvent t’identifier. Si un formulaire les demande, vérifie d’abord avec un adulte."},
+      "success": {"en": "Well sorted! Your address, full name, school and birth date can identify you, so when a form requests them, check with an adult first.", "fr": "Bien classé! Ton adresse, ton nom complet, ton école et ta date de naissance peuvent t’identifier, alors si un formulaire les demande, vérifie d’abord avec un adulte."},
       "flag": "d2_personal_done",
       "teacherNote": {"en": "Ask: why do some forms ask for personal information? How can you tell if it's really needed?", "fr": "Demandez : pourquoi certains formulaires demandent-ils des renseignements personnels? Comment savoir si c’est vraiment nécessaire?"}
     },
@@ -1193,26 +1265,26 @@
       "element": "2b",
       "type": "choice",
       "application": {"en": "Recognize messages or requests seeking personal information and explain what to do in such cases.", "fr": "Reconnaître des messages ou des demandes qui visent à obtenir des informations personnelles et dire quoi faire dans ce cas."},
-      "prompt": {"en": "In the game chat, a player Kai doesn't know writes: \"Nice moves! What school do you go to? I'll send you free coins.\" What should Kai do?", "fr": "Dans le clavardage du jeu, un joueur que Kai ne connaît pas écrit : « Bien joué! À quelle école vas-tu? Je vais t’envoyer des pièces gratuites. » Que devrait faire Kai?"},
+      "prompt": {"en": "A player Kai has never met writes: \"Awesome moves! Tell me which school you go to and I'll send you free coins.\" What should Kai do?", "fr": "Un joueur que Kai n’a jamais rencontré écrit : « Super habile! Dis-moi à quelle école tu vas et je vais t’envoyer des pièces gratuites. » Que devrait faire Kai?"},
       "options": [
         {
-          "text": {"en": "Not answer, report the player and tell an adult", "fr": "Ne pas répondre, signaler le joueur et le dire à un adulte"},
+          "text": {"en": "Ignore the message, report the player and tell an adult", "fr": "Ignorer le message, signaler le joueur et en parler à un adulte"},
           "correct": true
         },
         {
-          "text": {"en": "Answer, since the player seems friendly", "fr": "Répondre, puisque le joueur a l’air gentil"},
-          "hint": {"en": "Friendly words and free gifts are common tricks. Is a school name personal?", "fr": "Les mots gentils et les cadeaux gratuits sont des ruses courantes. Le nom d’une école, est-ce personnel?"}
+          "text": {"en": "Answer, because the player seems friendly", "fr": "Répondre, parce que le joueur a l’air sympathique"},
+          "hint": {"en": "Compliments and free gifts are common tricks, and isn't a school name personal information?", "fr": "Les compliments et les cadeaux gratuits sont des ruses courantes, et le nom d’une école, n’est-ce pas un renseignement personnel?"}
         },
         {
-          "text": {"en": "Give the name of a different school as a joke", "fr": "Donner le nom d’une autre école pour rire"},
-          "hint": {"en": "Replying keeps the chat going. What's the safest way to end it?", "fr": "Répondre continue la conversation. Quelle est la façon la plus sûre d’y mettre fin?"}
+          "text": {"en": "Invent a fake school name as a joke", "fr": "Inventer un faux nom d’école pour rire"},
+          "hint": {"en": "Replying keeps the conversation going, so what's the safest way to end it?", "fr": "Répondre fait durer la conversation, alors quelle est la façon la plus sûre d’y mettre fin?"}
         },
         {
-          "text": {"en": "Ask the player's school first, then decide", "fr": "Demander d’abord l’école du joueur, puis décider"},
-          "hint": {"en": "That still keeps Kai talking with a stranger. Who could help him?", "fr": "Kai continue alors de parler à un inconnu. Qui pourrait l’aider?"}
+          "text": {"en": "Ask for the player's school first, then decide", "fr": "Demander d’abord l’école du joueur, puis décider"},
+          "hint": {"en": "That still keeps Kai chatting with a stranger, so who could help him decide?", "fr": "Kai continue alors de clavarder avec un inconnu, alors qui pourrait l’aider à décider?"}
         }
       ],
-      "success": {"en": "Exactly. A stranger asking for personal information is a warning sign. Don't answer, report it, and tell a trusted adult.", "fr": "Exactement. Un inconnu qui demande des renseignements personnels, c’est un signal d’alarme. Ne réponds pas, signale-le et parles-en à un adulte de confiance."},
+      "success": {"en": "Exactly: when a stranger requests personal information, especially with a prize, it's a warning sign. Don't reply, report it and tell a trusted adult.", "fr": "Exactement : quand un inconnu demande des renseignements personnels, surtout avec un prix, c’est un signal d’alarme. Ne réponds pas, signale-le et parles-en à un adulte de confiance."},
       "flag": "d2_request_done",
       "teacherNote": {"en": "Ask: what words or offers in a message make you think \"this might be a trick\"?", "fr": "Demandez : quels mots ou quelles offres dans un message vous font penser « c’est peut-être une ruse »?"}
     },
@@ -1258,7 +1330,7 @@
           "hint": {"en": "It mixes words, a number and a symbol. That's hard to guess!", "fr": "Il mélange des mots, un chiffre et un symbole. C’est difficile à deviner!"}
         }
       ],
-      "success": {"en": "Great! Long passwords with words, numbers and symbols are hard to guess. Keep yours a secret.", "fr": "Super! Les longs mots de passe avec des mots, des chiffres et des symboles sont difficiles à deviner. Garde le tien secret."},
+      "success": {"en": "Great! Long passwords with words, numbers and symbols are hard to guess. Keep yours a secret.", "fr": "Super! Un long mot de passe qui mélange mots, chiffres et symboles est difficile à deviner. Garde le tien secret."},
       "flag": "d2_password_done",
       "teacherNote": {"en": "Ask: why shouldn't we use our name as a password?", "fr": "Demandez : pourquoi ne pas utiliser son nom comme mot de passe?"}
     },
@@ -1269,7 +1341,7 @@
       "element": "2b",
       "type": "sort",
       "application": {"en": "Compare an easy-to-guess password with a harder-to-guess password for protecting personal information.", "fr": "Comparer un mot de passe facile à deviner à un mot de passe plus difficile à deviner pour protéger des informations personnelles."},
-      "prompt": {"en": "Kai is choosing a password. Sort each one.", "fr": "Kai choisit un mot de passe. Classe chacun."},
+      "prompt": {"en": "Kai is choosing a password, so evaluate how difficult each one would be to guess.", "fr": "Kai choisit un mot de passe, alors évalue à quel point chacun serait difficile à deviner."},
       "bins": [
         {"id": "easy", "icon": "key", "text": {"en": "Easy to guess", "fr": "Facile à deviner"}},
         {
@@ -1283,40 +1355,40 @@
           "id": "password",
           "text": {"en": "password", "fr": "motdepasse"},
           "bin": "easy",
-          "hint": {"en": "This is one of the most common passwords in the world.", "fr": "C’est un des mots de passe les plus courants au monde."}
+          "hint": {"en": "This is one of the most common passwords in the world, so it's the first one hackers try.", "fr": "C’est un des mots de passe les plus courants au monde, alors c’est le premier que les pirates essaient."}
         },
         {
           "id": "kai2015",
           "text": {"en": "Kai2015", "fr": "Kai2015"},
           "bin": "easy",
-          "hint": {"en": "His name and birth year: someone who knows him could guess it.", "fr": "Son nom et son année de naissance : quelqu’un qui le connaît pourrait le deviner."}
+          "hint": {"en": "His name and birth year: anyone who knows him could probably guess it.", "fr": "Son nom et son année de naissance : quiconque le connaît pourrait probablement le deviner."}
         },
         {
           "id": "qwerty",
           "text": {"en": "qwerty", "fr": "qwerty"},
           "bin": "easy",
-          "hint": {"en": "These are just letters in a row on the keyboard.", "fr": "Ce sont juste des lettres qui se suivent sur le clavier."}
+          "hint": {"en": "These are simply neighbouring letters on the keyboard.", "fr": "Ce sont simplement des lettres voisines sur le clavier."}
         },
         {
           "id": "dog",
           "text": {"en": "MyDogBiscuit", "fr": "MonChienBiscuit"},
           "bin": "easy",
-          "hint": {"en": "Pet names often show up in our posts. Could someone find it?", "fr": "Le nom d’un animal se retrouve souvent dans nos publications. Quelqu’un pourrait-il le trouver?"}
+          "hint": {"en": "Pet names often appear in our posts, so could someone discover this one?", "fr": "Le nom d’un animal apparaît souvent dans nos publications, alors quelqu’un pourrait-il découvrir celui-ci?"}
         },
         {
           "id": "tacos",
           "text": {"en": "Tacos!Rain4Guitar", "fr": "Tacos!Pluie4Guitare"},
           "bin": "hard",
-          "hint": {"en": "Unrelated words, a number and a symbol. Is that easy to guess?", "fr": "Des mots sans lien, un chiffre et un symbole. Est-ce facile à deviner?"}
+          "hint": {"en": "With unrelated words, a number and a symbol, would it be easy to predict?", "fr": "Avec des mots sans lien, un chiffre et un symbole, serait-il facile à prédire?"}
         },
         {
           "id": "socks",
           "text": {"en": "7Lanterns&BlueSocks", "fr": "7Lanternes&BasBleus"},
           "bin": "hard",
-          "hint": {"en": "It's long and mixes different kinds of characters.", "fr": "Il est long et mélange différentes sortes de caractères."}
+          "hint": {"en": "It's long, and it combines different kinds of characters.", "fr": "Il est long, et il combine différentes sortes de caractères."}
         }
       ],
-      "success": {"en": "Nicely done! Long passwords that mix unrelated words, numbers and symbols are harder to guess. Never use your name, birthday or pet's name.", "fr": "Bien joué! Les longs mots de passe qui mélangent des mots sans lien, des chiffres et des symboles sont plus difficiles à deviner. N’utilise jamais ton nom, ta date de naissance ou le nom de ton animal."},
+      "success": {"en": "Nicely done! Long passwords that combine unrelated words, numbers and symbols are harder to crack, but avoid your name, birthday or pet's name.", "fr": "Bien joué! Les longs mots de passe qui combinent des mots sans lien, des chiffres et des symboles sont plus difficiles à percer. Évite ton nom, ta date de naissance ou le nom de ton animal."},
       "flag": "d2_password_done",
       "teacherNote": {"en": "Ask: how can you make a password that's hard to guess but easy for you to remember?", "fr": "Demandez : comment créer un mot de passe difficile à deviner, mais facile à retenir pour vous?"}
     },
@@ -1385,7 +1457,7 @@
           "hint": {"en": "Trees are everywhere. Look for something that shows an address or a school.", "fr": "Il y a des arbres partout. Cherche quelque chose qui montre une adresse ou une école."}
         }
       ],
-      "success": {"en": "You found all 3! Before posting, Nova can hide or crop out the number, the sign and the logo.", "fr": "Tu as trouvé les 3! Avant de publier, Nova peut cacher ou rogner le numéro, la plaque et le logo."},
+      "success": {"en": "You found all 3! Before she posts it, Nova can hide the number, the sign and the logo.", "fr": "Tu as trouvé les 3! Avant de la publier, Nova peut cacher le numéro, la plaque et le logo."},
       "flag": "d2_photo_done",
       "teacherNote": {"en": "Ask: what could you leave out of a photo before you share it?", "fr": "Demandez : qu’est-ce qu’on pourrait éviter de montrer dans une photo avant de la partager?"}
     },
@@ -1396,7 +1468,7 @@
       "element": "2c",
       "type": "spot",
       "application": {"en": "Identify elements in an image that reveal personal information and explain what could be hidden or not shown.", "fr": "Repérer dans une image des éléments qui révèlent des informations personnelles et dire ce qu’on pourrait cacher ou éviter de montrer."},
-      "prompt": {"en": "An AI app turned Sam's photo into a cartoon. Find the 3 clues that still reveal personal information.", "fr": "Une application d’IA a transformé la photo de Sam en dessin animé. Trouve les 3 indices qui révèlent encore des informations personnelles."},
+      "prompt": {"en": "An AI app transformed Sam's photo into a cartoon. Find the 3 details that still reveal personal information.", "fr": "Une application d’IA a transformé la photo de Sam en dessin animé. Trouve les 3 détails qui révèlent encore des renseignements personnels."},
       "picture": "assets/pictures/photo_house_ai.png",
       "pictureAlt": {"en": "A cartoon version of Sam and his dog in front of a house, next to a tree and a street sign.", "fr": "Une version dessin animé de Sam et son chien devant une maison, à côté d’un arbre et d’une plaque de rue."},
       "labels": [
@@ -1411,7 +1483,7 @@
           "w": 14,
           "h": 15,
           "name": {"en": "The house number", "fr": "Le numéro de la maison"},
-          "why": {"en": "It shows Sam's address.", "fr": "Il montre l’adresse de Sam."}
+          "why": {"en": "It reveals Sam's exact address to anyone who sees the picture.", "fr": "Il révèle l’adresse exacte de Sam à quiconque voit l’image."}
         },
         {
           "id": "street",
@@ -1421,7 +1493,7 @@
           "w": 20,
           "h": 15,
           "name": {"en": "The street sign", "fr": "La plaque de rue"},
-          "why": {"en": "It names Sam's street.", "fr": "Elle donne le nom de la rue de Sam."}
+          "why": {"en": "It identifies the street where Sam lives.", "fr": "Elle indique la rue où Sam habite."}
         },
         {
           "id": "crest",
@@ -1431,7 +1503,7 @@
           "w": 10,
           "h": 14,
           "name": {"en": "The school logo on the shirt", "fr": "Le logo de l’école sur le chandail"},
-          "why": {"en": "It shows which school Sam goes to.", "fr": "Il montre l’école de Sam."}
+          "why": {"en": "It identifies which school Sam attends every day.", "fr": "Il indique l’école que Sam fréquente chaque jour."}
         },
         {
           "id": "dog",
@@ -1441,7 +1513,7 @@
           "w": 18,
           "h": 20,
           "name": {"en": "The dog", "fr": "Le chien"},
-          "hint": {"en": "The dog is cute, but it doesn't reveal where Sam lives.", "fr": "Le chien est mignon, mais il ne révèle pas où Sam habite."}
+          "hint": {"en": "The dog is adorable, but it doesn't reveal where Sam lives.", "fr": "Le chien est adorable, mais il ne révèle pas où Sam habite."}
         },
         {
           "id": "tree",
@@ -1451,7 +1523,7 @@
           "w": 19,
           "h": 52,
           "name": {"en": "The tree", "fr": "L’arbre"},
-          "hint": {"en": "Trees are everywhere. Look for something that shows an address or a school.", "fr": "Il y a des arbres partout. Cherche quelque chose qui montre une adresse ou une école."}
+          "hint": {"en": "Trees are everywhere, so look for a detail that identifies an address or a school.", "fr": "Il y a des arbres partout, alors cherche un détail qui indique une adresse ou une école."}
         },
         {
           "id": "crown",
@@ -1461,10 +1533,10 @@
           "w": 11,
           "h": 13,
           "name": {"en": "The cartoon crown", "fr": "La couronne de dessin animé"},
-          "hint": {"en": "The crown is a filter effect. It doesn't reveal anything real.", "fr": "La couronne est un effet du filtre. Elle ne révèle rien de vrai."}
+          "hint": {"en": "The crown is just a filter effect, so it doesn't reveal anything real about Sam.", "fr": "La couronne est seulement un effet du filtre, alors elle ne révèle rien de vrai sur Sam."}
         }
       ],
-      "success": {"en": "All 3 found! An AI filter changes the style, not the facts. Nova should ask Sam first, then hide or crop the clues.", "fr": "Les 3 sont trouvés! Un filtre d’IA change le style, pas les faits. Nova devrait demander à Sam d’abord, puis cacher ou rogner les indices."},
+      "success": {"en": "All 3 found! An AI filter changes the style, not the facts, so Nova should ask Sam's permission first, then hide or crop the details.", "fr": "Les 3 sont trouvés! Un filtre d’IA change le style, pas les faits, alors Nova devrait d’abord demander la permission à Sam, puis cacher ou rogner les détails."},
       "flag": "d2_photo_done",
       "teacherNote": {"en": "Ask: does changing a photo with AI make it safe to share? Why or why not?", "fr": "Demandez : est-ce que modifier une photo avec l’IA la rend sécuritaire à partager? Pourquoi?"}
     },
@@ -1529,7 +1601,7 @@
       "element": "2c",
       "type": "sort",
       "application": {"en": "Recognize access requests (e.g. camera, microphone, location) and determine whether access should be granted or whether to ask for help.", "fr": "Reconnaître des demandes d’accès (ex. : caméra, micro, localisation) et dire si elles devraient être acceptées ou s’il faudrait demander de l’aide."},
-      "prompt": {"en": "Each app asks for access. Decide what to do.", "fr": "Chaque application demande un accès. Décide quoi faire."},
+      "prompt": {"en": "Each app is requesting access, so decide whether each request is reasonable.", "fr": "Chaque application demande un accès. Décide si c’est raisonnable."},
       "bins": [
         {"id": "allow", "icon": "star", "text": {"en": "Allow", "fr": "Accepter"}},
         {"id": "deny", "icon": "lock", "text": {"en": "Don't allow", "fr": "Refuser"}},
@@ -1543,49 +1615,49 @@
         {
           "id": "call",
           "icon": "camera",
-          "text": {"en": "Your class video call app asks for the camera", "fr": "L’application d’appel vidéo de ta classe demande la caméra"},
+          "text": {"en": "Your class's video call app requests the camera", "fr": "L’application d’appel vidéo de ta classe demande la caméra"},
           "bin": ["allow", "ask"],
-          "hint": {"en": "A video call needs the camera to work. Does this request make sense?", "fr": "Un appel vidéo a besoin de la caméra. Cette demande est-elle logique?"},
-          "why": {"en": "A video call needs the camera. Allow it, or check with your teacher.", "fr": "Un appel vidéo a besoin de la caméra. Accepte, ou vérifie avec ton enseignant ou ton enseignante."}
+          "hint": {"en": "Since a video call can't work without a camera, is this request reasonable?", "fr": "Sans caméra, un appel vidéo ne fonctionne pas. Cette demande est-elle raisonnable?"},
+          "why": {"en": "A video call needs the camera, so allow it or check with your teacher.", "fr": "Un appel vidéo a besoin de la caméra, alors accepte ou vérifie avec ton enseignant ou ton enseignante."}
         },
         {
           "id": "map",
           "icon": "location",
-          "text": {"en": "A map app asks for your location to show you the way", "fr": "Une application de cartes demande ta localisation pour te guider"},
+          "text": {"en": "A map app requests your location to give you directions", "fr": "Une application de cartes demande ta localisation pour te guider"},
           "bin": ["allow", "ask"],
-          "hint": {"en": "A map needs to know where you are to show the way. Does that make sense?", "fr": "Une carte doit savoir où tu es pour montrer le chemin. Est-ce logique?"},
-          "why": {"en": "A map needs your location to guide you. You can also check with an adult.", "fr": "Une carte a besoin de ta localisation pour te guider. Tu peux aussi vérifier avec un adulte."}
+          "hint": {"en": "Since directions depend on knowing where you are, is the request logical?", "fr": "Pour te guider, une carte doit savoir où tu es. Est-ce une demande logique?"},
+          "why": {"en": "A map needs your location to give directions, but you can also check with an adult.", "fr": "Une carte a besoin de ta localisation pour te guider, mais tu peux aussi vérifier avec un adulte."}
         },
         {
           "id": "song",
           "icon": "mic",
-          "text": {"en": "A singing app asks for the microphone to record your song", "fr": "Une application de chant demande le micro pour enregistrer ta chanson"},
+          "text": {"en": "A singing app requests the microphone to record your song", "fr": "Une application de chant demande le micro pour enregistrer ta chanson"},
           "bin": ["allow", "ask"],
-          "hint": {"en": "Recording a song needs a microphone. Is that a fair request?", "fr": "Enregistrer une chanson demande un micro. Est-ce une demande logique?"}
+          "hint": {"en": "Since recording a song requires a microphone, is that a fair request?", "fr": "Enregistrer une chanson exige un micro. Est-ce une demande raisonnable?"}
         },
         {
           "id": "flash",
           "icon": "location",
-          "text": {"en": "A flashlight app asks for your location", "fr": "Une application de lampe de poche demande ta localisation"},
+          "text": {"en": "A flashlight app requests your location", "fr": "Une application de lampe de poche demande ta localisation"},
           "bin": ["deny", "ask"],
-          "hint": {"en": "A flashlight doesn't need to know where you are. Why would it ask?", "fr": "Une lampe de poche n’a pas besoin de savoir où tu es. Pourquoi le demande-t-elle?"}
+          "hint": {"en": "A flashlight has no reason to know your location, so why might it ask?", "fr": "Une lampe de poche n’a aucune raison de savoir où tu es. Pourquoi le demande-t-elle?"}
         },
         {
           "id": "puzzlegame",
           "icon": "mic",
-          "text": {"en": "A puzzle game asks for the microphone", "fr": "Un jeu de casse-tête demande le micro"},
+          "text": {"en": "A puzzle game requests the microphone", "fr": "Un jeu de casse-tête demande le micro"},
           "bin": ["deny", "ask"],
-          "hint": {"en": "Puzzles don't need to hear you. Should it get the microphone?", "fr": "Un casse-tête n’a pas besoin de t’entendre. Devrait-il avoir le micro?"}
+          "hint": {"en": "Puzzles don't need to listen to you, so should it receive microphone access?", "fr": "Un casse-tête n’a pas besoin de t’écouter. Devrait-il avoir accès au micro?"}
         },
         {
           "id": "unknown",
           "icon": "question",
-          "text": {"en": "An unknown app asks for camera, microphone and location all at once", "fr": "Une application inconnue demande la caméra, le micro et ta localisation d’un coup"},
+          "text": {"en": "An unfamiliar app requests the camera, microphone and location all at once", "fr": "Une application inconnue demande la caméra, le micro et ta localisation d’un coup"},
           "bin": ["ask", "deny"],
-          "hint": {"en": "Asking for everything at once is a warning sign. Is \"Allow\" safe here?", "fr": "Tout demander d’un coup, c’est un signal d’alarme. Est-ce prudent d’accepter?"}
+          "hint": {"en": "Requesting everything at once is a warning sign, so would allowing it be safe?", "fr": "Tout demander d’un coup est un signal d’alarme. Serait-ce prudent d’accepter?"}
         }
       ],
-      "success": {"en": "Well judged! Allow access only when an app truly needs it. If a request doesn't make sense, or you're unsure, say no or ask an adult.", "fr": "Bien jugé! Accepte seulement quand une application en a vraiment besoin. Si une demande n’est pas logique ou si tu hésites, refuse ou demande à un adulte."},
+      "success": {"en": "Well judged! Allow access only when an app genuinely needs it, and if a request seems unreasonable or you're unsure, refuse or ask an adult.", "fr": "Bien jugé! Accepte seulement quand une application en a vraiment besoin, et si une demande semble déraisonnable ou si tu hésites, refuse ou demande à un adulte."},
       "flag": "d2_access_done",
       "teacherNote": {"en": "Ask: where on a tablet can you see which apps have access to the camera, microphone or location?", "fr": "Demandez : où peut-on voir, sur une tablette, quelles applications ont accès à la caméra, au micro ou à la localisation?"}
     },
@@ -1639,7 +1711,7 @@
       "element": "2c",
       "type": "predict",
       "application": {"en": "Recognize when a camera and microphone are active in order to decide whether it is appropriate to leave them on.", "fr": "Reconnaître quand une caméra et un micro sont actifs afin de décider s’il est approprié de les laisser ouverts."},
-      "prompt": {"en": "Look at the class laptop after the video call.", "fr": "Regarde l’ordinateur portable de la classe après l’appel vidéo."},
+      "prompt": {"en": "Examine the class laptop after the video call.", "fr": "Examine l’ordinateur portable de la classe après l’appel vidéo."},
       "picture": "assets/pictures/call_camera_on.png",
       "pictureAlt": {"en": "A laptop on a desk. A small green light is on next to the camera.", "fr": "Un ordinateur portable sur un bureau. Une petite lumière verte est allumée à côté de la caméra."},
       "scene": [
@@ -1649,33 +1721,33 @@
         },
         {
           "icon": "eye",
-          "text": {"en": "Everyone waves goodbye, but the call window is still open.", "fr": "Tout le monde se dit au revoir, mais la fenêtre de l’appel est encore ouverte."}
+          "text": {"en": "Everyone waves goodbye, but nobody closes the call window.", "fr": "Tout le monde se dit au revoir, mais personne ne ferme la fenêtre de l’appel."}
         },
         {
           "icon": "mic",
-          "text": {"en": "The camera light is still on, and the microphone icon isn't crossed out.", "fr": "La lumière de la caméra est encore allumée, et l’icône du micro n’est pas barrée."}
+          "text": {"en": "The camera light is still glowing, and the microphone icon isn't crossed out.", "fr": "La lumière de la caméra brille encore, et l’icône du micro n’est pas barrée."}
         }
       ],
-      "question": {"en": "What is happening, and what is the best thing to do?", "fr": "Que se passe-t-il, et quelle est la meilleure chose à faire?"},
+      "question": {"en": "What's happening, and what's the best response?", "fr": "Que se passe-t-il, et quelle est la meilleure réaction?"},
       "options": [
         {
-          "text": {"en": "They're still active. Turn them off and end the call.", "fr": "Ils sont encore actifs. On les ferme et on termine l’appel."},
+          "text": {"en": "They're still active, so turn them off and end the call.", "fr": "Ils sont encore actifs, alors on les éteint et on termine l’appel."},
           "correct": true
         },
         {
-          "text": {"en": "The light only means the laptop is charging.", "fr": "La lumière veut seulement dire que l’ordinateur se recharge."},
-          "hint": {"en": "Look where the light is: right beside the camera. What does it show?", "fr": "Regarde où est la lumière : juste à côté de la caméra. Que montre-t-elle?"}
+          "text": {"en": "The light simply means the laptop is charging.", "fr": "La lumière veut simplement dire que l’ordinateur se recharge."},
+          "hint": {"en": "Notice where the light is, right beside the camera: what does it indicate?", "fr": "Remarque où est la lumière, juste à côté de la caméra : qu’est-ce qu’elle indique?"}
         },
         {
-          "text": {"en": "It's fine to leave them on, since the call is over.", "fr": "On peut les laisser ouverts, puisque l’appel est fini."},
-          "hint": {"en": "If they're still active, others could see or hear the class. Is that private?", "fr": "S’ils sont encore actifs, d’autres pourraient voir ou entendre la classe. Est-ce privé?"}
+          "text": {"en": "Leaving them on is fine, since the call is over.", "fr": "On peut les laisser ouverts, puisque l’appel est terminé."},
+          "hint": {"en": "If they're still active, the other class could see or hear yours, which isn't very private.", "fr": "S’ils sont encore actifs, l’autre classe pourrait voir ou entendre la tienne, ce qui n’est pas très privé."}
         },
         {
-          "text": {"en": "Put a book over the screen so no one sees it.", "fr": "Mettre un livre sur l’écran pour que personne ne le voie."},
-          "hint": {"en": "Covering the screen doesn't turn off the camera or the mic. What would?", "fr": "Couvrir l’écran ne ferme pas la caméra ni le micro. Qu’est-ce qui les fermerait?"}
+          "text": {"en": "Cover the screen with a book so nobody notices.", "fr": "Couvrir l’écran avec un livre pour que personne ne le remarque."},
+          "hint": {"en": "Covering the screen doesn't switch off the camera or the microphone, so what would?", "fr": "Couvrir l’écran n’éteint ni la caméra ni le micro, alors qu’est-ce qui les éteindrait?"}
         }
       ],
-      "success": {"en": "Right. A camera light or a mic icon that isn't crossed out means they're active. Turn them off when you don't need them, to protect your class's privacy.", "fr": "C’est ça. Une lumière de caméra ou une icône de micro non barrée veut dire qu’ils sont actifs. Ferme-les quand tu n’en as pas besoin, pour protéger la vie privée de ta classe."},
+      "success": {"en": "Right: a glowing camera light or a microphone icon that isn't crossed out means they're active, so switch them off to protect your class's privacy.", "fr": "C’est ça : une lumière de caméra allumée ou une icône de micro non barrée veut dire qu’ils sont actifs. Éteins-les pour protéger la vie privée de ta classe."},
       "flag": "d2_camera_done",
       "teacherNote": {"en": "Ask: when is it OK to leave a camera or microphone on, and when is it not?", "fr": "Demandez : quand est-il correct de laisser une caméra ou un micro ouverts, et quand ne l’est-il pas?"}
     },
@@ -1713,26 +1785,26 @@
       "type": "choice",
       "finale": true,
       "application": {"en": "Explain what can happen to a person or a group if personal information is shared without permission.", "fr": "Expliquer ce qui peut arriver à une personne ou à un groupe si des informations personnelles sont partagées sans permission."},
-      "prompt": {"en": "The Mask Merchant puts on a friendly mask: \"Give me your friend's phone number and address. They won't mind!\"", "fr": "Le marchand de masques met un masque amical : « Donne-moi le numéro de téléphone et l’adresse de ton ami. Ça ne le dérangera pas! »"},
+      "prompt": {"en": "The Mask Merchant puts on a friendly mask: \"Give me your friend's phone number and address, because they definitely won't mind!\"", "fr": "Le marchand de masques met un masque amical : « Donne-moi le numéro de téléphone et l’adresse de ton ami, parce que ça ne le dérangera sûrement pas! »"},
       "options": [
         {
-          "text": {"en": "No. It's my friend's information, not mine to share.", "fr": "Non. Ce sont les informations de mon ami, pas les miennes."},
+          "text": {"en": "No, because it's my friend's personal information, not mine to share.", "fr": "Non, parce que ce sont les renseignements personnels de mon ami, pas les miens."},
           "correct": true
         },
         {
-          "text": {"en": "Sure, my friend shares everything with me.", "fr": "Bien sûr, mon ami me dit tout."},
-          "hint": {"en": "Your friend told you, not the Merchant. Did your friend say yes to sharing?", "fr": "Ton ami te l’a dit à toi, pas au marchand. A-t-il dit oui pour le partager?"}
+          "text": {"en": "Sure, my friend tells me everything anyway.", "fr": "Bien sûr, mon ami me dit tout de toute façon."},
+          "hint": {"en": "Your friend trusted you, not the Merchant, so did your friend give permission?", "fr": "Ton ami t’a fait confiance à toi, pas au marchand, alors a-t-il donné sa permission?"}
         },
         {
-          "text": {"en": "I'll give just the phone number. That's safer.", "fr": "Je vais donner juste le numéro. C’est plus prudent."},
-          "hint": {"en": "A phone number lets a stranger contact your friend. What could happen?", "fr": "Un numéro permet à un inconnu de joindre ton ami. Qu’est-ce qui pourrait arriver?"}
+          "text": {"en": "I'll give only the phone number, since that's safer.", "fr": "Je vais donner seulement le numéro, puisque c’est plus prudent."},
+          "hint": {"en": "A phone number allows a stranger to contact your friend, so what could happen next?", "fr": "Un numéro permet à un inconnu de joindre ton ami, alors qu’est-ce qui pourrait arriver ensuite?"}
         },
         {
-          "text": {"en": "I'll share it, then tell my friend afterward.", "fr": "Je vais le partager, puis le dire à mon ami ensuite."},
-          "hint": {"en": "Once it's shared, it can't be taken back. Who should decide first?", "fr": "Une fois partagé, on ne peut pas le reprendre. Qui devrait décider d’abord?"}
+          "text": {"en": "I'll share it, then inform my friend afterward.", "fr": "Je vais le partager, puis prévenir mon ami ensuite."},
+          "hint": {"en": "Once information is shared, you can't take it back, so who should decide first?", "fr": "Une fois partagée, une information ne se reprend pas, alors qui devrait décider en premier?"}
         }
       ],
-      "success": {"en": "The friendly mask cracks! Sharing someone's information without permission could put them at risk.", "fr": "Le masque amical se fissure! Partager les informations de quelqu’un sans permission pourrait lui causer des ennuis."},
+      "success": {"en": "The friendly mask cracks! Sharing someone's personal information without permission could put them at risk and damage your friendship.", "fr": "Le masque amical se fissure! Partager les renseignements personnels de quelqu’un sans permission pourrait le mettre en danger et nuire à votre amitié."},
       "flag": "d2_boss1_done"
     },
     {
@@ -1743,7 +1815,7 @@
       "type": "choice",
       "finale": true,
       "application": {"en": "Explain what can happen after they post something, even if they delete it later.", "fr": "Expliquer ce qui peut arriver après avoir publié quelque chose, même si on l’efface ensuite."},
-      "prompt": {"en": "The Mask Merchant puts on a silly mask: \"Post this funny photo of your friend. You can delete it later!\"", "fr": "Le marchand de masques met un masque rigolo : « Publie cette photo drôle de ton ami. Tu pourras l’effacer plus tard! »"},
+      "prompt": {"en": "The Mask Merchant puts on a silly mask. \"Post this funny photo of your friend. You can delete it later!\"", "fr": "Le marchand de masques met un masque rigolo. « Publie cette photo drôle de ton ami. Tu pourras l’effacer plus tard! »"},
       "options": [
         {
           "text": {"en": "No. It can stay online, even if I delete it.", "fr": "Non. Elle peut rester en ligne, même si je l’efface."},
@@ -1769,26 +1841,26 @@
       "type": "choice",
       "finale": true,
       "application": {"en": "Explain what can happen after they post something, even if they delete it later.", "fr": "Expliquer ce qui peut arriver après avoir publié quelque chose, même si on l’efface ensuite."},
-      "prompt": {"en": "The Mask Merchant puts on a laughing mask: \"Post that embarrassing video of your classmate. It's a joke, and you can always delete it!\"", "fr": "Le marchand de masques met un masque rieur : « Publie cette vidéo gênante de ton camarade. C’est une blague, et tu pourras toujours l’effacer! »"},
+      "prompt": {"en": "The Mask Merchant puts on a laughing mask: \"Post that embarrassing video of your classmate. It's only a joke, and you can always delete it!\"", "fr": "Le marchand de masques met un masque rieur : « Publie cette vidéo gênante de ton camarade. C’est juste une blague, et tu pourras toujours l’effacer! »"},
       "options": [
         {
-          "text": {"en": "No. Copies can stay, and it could hurt my classmate.", "fr": "Non. Des copies peuvent rester, et ça pourrait blesser mon camarade."},
+          "text": {"en": "No, because copies can survive and it could hurt my classmate.", "fr": "Non, parce que des copies peuvent survivre et ça pourrait blesser mon camarade."},
           "correct": true
         },
         {
           "text": {"en": "OK, but only for a few minutes.", "fr": "D’accord, mais seulement quelques minutes."},
-          "hint": {"en": "Remember the group chat: a few minutes was enough for screenshots.", "fr": "Souviens-toi de la conversation de groupe : quelques minutes ont suffi pour des captures d’écran."}
+          "hint": {"en": "Remember Juno's group chat: a few minutes was enough time for screenshots.", "fr": "Souviens-toi de la conversation de Juno : quelques minutes ont suffi pour des captures d’écran."}
         },
         {
-          "text": {"en": "Sure, if I post it on a private account.", "fr": "Bien sûr, si je la publie sur un compte privé."},
-          "hint": {"en": "Digital spaces are never fully private. Anyone who sees it can copy it.", "fr": "Les espaces numériques ne sont jamais entièrement privés. Tous ceux qui la voient peuvent la copier."}
+          "text": {"en": "Sure, as long as I post it on a private account.", "fr": "Bien sûr, si je la publie sur un compte privé."},
+          "hint": {"en": "Digital spaces are never completely private, because anyone who views it can copy it.", "fr": "Les espaces numériques ne sont jamais complètement privés, parce que tous ceux qui la voient peuvent la copier."}
         },
         {
-          "text": {"en": "Yes, because everyone else is posting jokes too.", "fr": "Oui, parce que tout le monde publie des blagues."},
-          "hint": {"en": "What others do doesn't change what could happen to your classmate.", "fr": "Ce que font les autres ne change pas ce qui pourrait arriver à ton camarade."}
+          "text": {"en": "Yes, because everybody else is posting jokes too.", "fr": "Oui, parce que tout le monde publie des blagues aussi."},
+          "hint": {"en": "What others are doing doesn't change how your classmate would feel.", "fr": "Ce que font les autres ne change pas ce que ton camarade ressentirait."}
         }
       ],
-      "success": {"en": "The laughing mask cracks! Posts can stay online over time and shape how people see us and others.", "fr": "Le masque rieur se fissure! Les publications peuvent rester en ligne longtemps et influencer ce qu’on pense de nous et des autres."},
+      "success": {"en": "The laughing mask cracks! Posts can remain online for a long time, and they affect the reputation of everyone who appears in them.", "fr": "Le masque rieur se fissure! Les publications peuvent rester en ligne longtemps, et elles touchent la réputation de toutes les personnes qu’on y voit."},
       "flag": "d2_boss2_done"
     },
     {
@@ -1799,7 +1871,7 @@
       "type": "choice",
       "finale": true,
       "application": {"en": "Recognize access requests (e.g. camera, microphone, location) and determine whether access should be granted or whether to ask for help.", "fr": "Reconnaître des demandes d’accès (ex. : caméra, micro, localisation) et dire si elles devraient être acceptées ou s’il faudrait demander de l’aide."},
-      "prompt": {"en": "The Mask Merchant shows a tablet: \"My magic mask app needs your camera, microphone and location. Tap Allow!\"", "fr": "Le marchand de masques montre une tablette : « Mon application de masques magiques a besoin de ta caméra, de ton micro et de ta localisation. Touche Accepter! »"},
+      "prompt": {"en": "The Mask Merchant shows a tablet. \"My magic mask app needs your camera, microphone and location. Tap Allow!\"", "fr": "Le marchand de masques montre une tablette. « Mon application magique a besoin de ta caméra, de ton micro et de ta localisation. Touche Accepter! »"},
       "options": [
         {
           "text": {"en": "I'll ask an adult before I allow anything.", "fr": "Je vais demander à un adulte avant d’accepter."},
@@ -1825,26 +1897,26 @@
       "type": "choice",
       "finale": true,
       "application": {"en": "Determine, in a given situation, whether it is better to share or keep private information such as a photo of one’s home showing the address, a person’s full name or a favourite pet.", "fr": "Dire, dans une situation donnée, s’il est préférable de partager ou de garder privée une information telle qu’une photo de la maison avec adresse, un nom complet ou un animal préféré."},
-      "prompt": {"en": "The Mask Merchant whispers: \"Send me a photo of your house with the number showing, and your full name. I'll make you a custom mask!\"", "fr": "Le marchand de masques chuchote : « Envoie-moi une photo de ta maison avec le numéro, et ton nom complet. Je vais te faire un masque sur mesure! »"},
+      "prompt": {"en": "The Mask Merchant whispers: \"Send me a photo of your house with the number showing, plus your full name. I'll design you a custom mask!\"", "fr": "Le marchand de masques chuchote : « Envoie-moi une photo de ta maison avec le numéro, et ton nom complet. Je vais te créer un masque sur mesure! »"},
       "options": [
         {
-          "text": {"en": "No. My house photo and full name stay private.", "fr": "Non. La photo de ma maison et mon nom complet restent privés."},
+          "text": {"en": "No, my house photo and full name stay private.", "fr": "Non, la photo de ma maison et mon nom complet restent privés."},
           "correct": true
         },
         {
-          "text": {"en": "Sure, but I'll only send the house photo.", "fr": "D’accord, mais j’envoie seulement la photo de la maison."},
-          "hint": {"en": "The house number shows where you live. Is that private?", "fr": "Le numéro de la maison montre où tu habites. Est-ce privé?"}
+          "text": {"en": "Fine, but I'll only send the house photo.", "fr": "D’accord, mais j’envoie seulement la photo de la maison."},
+          "hint": {"en": "The house number reveals where you live, so isn't that private information?", "fr": "Le numéro de la maison révèle où tu habites, alors n’est-ce pas une information privée?"}
         },
         {
           "text": {"en": "I'll send it, then delete it from my phone.", "fr": "Je l’envoie, puis je l’efface de mon téléphone."},
-          "hint": {"en": "Deleting your copy doesn't delete his. What does he keep?", "fr": "Effacer ta copie n’efface pas la sienne. Qu’est-ce qu’il garde?"}
+          "hint": {"en": "Deleting your copy doesn't delete his, so what would he keep?", "fr": "Effacer ta copie n’efface pas la sienne, alors qu’est-ce qu’il garderait?"}
         },
         {
-          "text": {"en": "OK. It's just for a mask, so it's harmless.", "fr": "D’accord. C’est juste pour un masque, alors c’est sans danger."},
-          "hint": {"en": "A free gift is a common trick. What does he really get?", "fr": "Un cadeau gratuit est une ruse courante. Qu’est-ce qu’il obtient vraiment?"}
+          "text": {"en": "OK, it's only for a mask, so it's harmless.", "fr": "D’accord, c’est juste pour un masque, alors c’est sans danger."},
+          "hint": {"en": "A free gift is a classic trick, so what would he actually receive?", "fr": "Un cadeau gratuit est une ruse classique, alors qu’est-ce qu’il recevrait vraiment?"}
         }
       ],
-      "success": {"en": "The last mask cracks! A photo of your home with the address, or your full name, should stay private.", "fr": "Le dernier masque se fissure! Une photo de ta maison avec l’adresse, ou ton nom complet, devrait rester privée."},
+      "success": {"en": "The last mask cracks! A photo of your home that shows the address, or your full name, should always stay private.", "fr": "Le dernier masque se fissure! Une photo de ta maison qui montre l’adresse, ou ton nom complet, devrait toujours rester privée."},
       "flag": "d2_boss3_done"
     }
   ],
@@ -1926,11 +1998,11 @@
     },
     {
       "id": "r_2a_c3", "family": "r_2a", "tiers": ["E3"], "element": "2a", "after": "got_piece_traces",
-      "prompt": {"en": "Your traces shape your digital identity, even after you delete a post. What will you keep in mind the next time you post, like or comment?", "fr": "Tes traces façonnent ton identité numérique, même après avoir effacé une publication. À quoi penseras-tu la prochaine fois que tu publieras, aimeras ou commenteras quelque chose?"},
+      "prompt": {"en": "Your traces shape your digital identity, even after you delete a post. What will you remember the next time you post, like or comment?", "fr": "Tes traces façonnent ton identité numérique, même après avoir effacé une publication. De quoi te souviendras-tu la prochaine fois que tu publieras, aimeras ou commenteras?"},
       "options": [
-        {"id": "a", "text": {"en": "A post can be copied or shared before I delete it.", "fr": "Une publication peut être copiée ou partagée avant que je l’efface."}},
-        {"id": "b", "text": {"en": "My traces show people who I am online.", "fr": "Mes traces montrent aux autres qui je suis en ligne."}},
-        {"id": "c", "text": {"en": "I can choose a picture or an avatar that doesn't show my face.", "fr": "Je peux choisir une image ou un avatar qui ne montre pas mon visage."}},
+        {"id": "a", "text": {"en": "Someone can copy or share a post before I delete it.", "fr": "Quelqu’un peut copier ou partager une publication avant que je l’efface."}},
+        {"id": "b", "text": {"en": "My traces influence how people see me online.", "fr": "Mes traces influencent la façon dont les gens me voient en ligne."}},
+        {"id": "c", "text": {"en": "An avatar can express my personality without revealing my face.", "fr": "Un avatar peut exprimer ma personnalité sans révéler mon visage."}},
         {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
       ]
     },
@@ -1946,11 +2018,11 @@
     },
     {
       "id": "r_2b_c3", "family": "r_2b", "tiers": ["E3"], "element": "2b", "after": "got_piece_keys",
-      "prompt": {"en": "You sorted personal information, spotted a request for it and compared passwords. Which habit matters most to you right now?", "fr": "Tu as classé des renseignements personnels, repéré une demande de renseignements et comparé des mots de passe. Quelle habitude compte le plus pour toi en ce moment?"},
+      "prompt": {"en": "You sorted personal information, recognized a suspicious request and evaluated passwords. Which habit matters most to you right now?", "fr": "Tu as classé des renseignements personnels, reconnu une demande suspecte et évalué des mots de passe. Quelle habitude compte le plus pour toi en ce moment?"},
       "options": [
-        {"id": "a", "text": {"en": "Keeping my personal information to myself unless I know it is safe to share.", "fr": "Garder mes renseignements personnels pour moi, sauf si je sais que je peux les partager sans danger."}},
-        {"id": "b", "text": {"en": "Using passwords that are hard to guess, and keeping them secret.", "fr": "Utiliser des mots de passe difficiles à deviner et les garder secrets."}},
-        {"id": "c", "text": {"en": "Asking a friend before I share information about them.", "fr": "Demander à un ami ou à une amie avant de partager des renseignements à son sujet."}},
+        {"id": "a", "text": {"en": "Keeping my personal information private unless I know it's safe to share.", "fr": "Garder mes renseignements personnels privés, sauf si je sais que je peux les partager sans danger."}},
+        {"id": "b", "text": {"en": "Creating passwords that are hard to crack, and keeping them secret.", "fr": "Créer des mots de passe difficiles à percer et les garder secrets."}},
+        {"id": "c", "text": {"en": "Getting a friend's permission before I share information about them.", "fr": "Obtenir la permission d’un ami ou d’une amie avant de partager des renseignements à son sujet."}},
         {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
       ]
     },
@@ -1960,17 +2032,17 @@
       "options": [
         {"id": "a", "text": {"en": "What is in the background of a photo before I share it.", "fr": "Ce qu’on voit à l’arrière-plan d’une photo avant de la partager."}},
         {"id": "b", "text": {"en": "If the camera or the microphone is on.", "fr": "Si la caméra ou le micro est ouvert."}},
-        {"id": "c", "text": {"en": "With an adult, before I let an app use the camera or know where I am.", "fr": "Avec un adulte, avant de laisser une application utiliser la caméra ou savoir où je suis."}},
+        {"id": "c", "text": {"en": "I ask an adult before an app uses my camera or my location.", "fr": "Je demande à un adulte avant qu’une application utilise ma caméra ou ma localisation."}},
         {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
       ]
     },
     {
       "id": "r_2c_c3", "family": "r_2c", "tiers": ["E3"], "element": "2c", "after": "got_piece_gallery",
-      "prompt": {"en": "Protecting your privacy online takes a few habits. Which one will you use first?", "fr": "Protéger sa vie privée en ligne demande quelques habitudes. Laquelle utiliseras-tu en premier?"},
+      "prompt": {"en": "Protecting your privacy online depends on a few habits, so which one will you practise first?", "fr": "Protéger ta vie privée en ligne dépend de quelques habitudes, alors laquelle vas-tu mettre en pratique en premier?"},
       "options": [
-        {"id": "a", "text": {"en": "Looking for clues in a photo, even one changed by AI, before I share it.", "fr": "Chercher les indices dans une photo, même modifiée par l’IA, avant de la partager."}},
-        {"id": "b", "text": {"en": "Deciding if an app really needs the access it asks for, or asking for help.", "fr": "Décider si une application a vraiment besoin de l’accès qu’elle demande, ou demander de l’aide."}},
-        {"id": "c", "text": {"en": "Turning off the camera and the microphone when a call is over.", "fr": "Fermer la caméra et le micro quand un appel est terminé."}},
+        {"id": "a", "text": {"en": "Checking a photo for revealing details, even an AI version, before I share it.", "fr": "Vérifier les détails révélateurs d’une photo, même une version faite par l’IA, avant de la partager."}},
+        {"id": "b", "text": {"en": "Deciding whether an app genuinely needs the access it requests, or asking for help.", "fr": "Décider si une application a vraiment besoin de l’accès qu’elle demande, ou demander de l’aide."}},
+        {"id": "c", "text": {"en": "Switching off the camera and microphone when a call is over.", "fr": "Éteindre la caméra et le micro quand un appel est terminé."}},
         {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
       ]
     },
@@ -1986,12 +2058,12 @@
     },
     {
       "id": "r_area2_c3", "family": "r_area2", "tiers": ["E3"], "after": "area2_done",
-      "prompt": {"en": "You earned the Digital Identity Badge! Which idea will you take with you outside the game?", "fr": "Tu as gagné l’insigne de l’identité numérique! Quelle idée garderas-tu avec toi en dehors du jeu?"},
+      "prompt": {"en": "You earned the Digital Identity Badge! Which idea will you bring with you outside the game?", "fr": "Tu as gagné l’insigne de l’identité numérique! Quelle idée vas-tu apporter avec toi en dehors du jeu?"},
       "options": [
-        {"id": "a", "text": {"en": "What I do online leaves traces, and they build my digital identity.", "fr": "Ce que je fais en ligne laisse des traces, et elles construisent mon identité numérique."}},
-        {"id": "b", "text": {"en": "I protect my personal information, and my friends' too.", "fr": "Je protège mes renseignements personnels, et aussi ceux de mes amis."}},
-        {"id": "c", "text": {"en": "Photos, cameras and apps can reveal more than I mean to share.", "fr": "Les photos, les caméras et les applications peuvent en révéler plus que je le veux."}},
-        {"id": "d", "text": {"en": "When in doubt, I can ask someone I trust.", "fr": "En cas de doute, je peux demander à quelqu’un en qui j’ai confiance."}}
+        {"id": "a", "text": {"en": "My online activity leaves traces, and they build my digital identity.", "fr": "Mes activités en ligne laissent des traces, et elles construisent mon identité numérique."}},
+        {"id": "b", "text": {"en": "I protect my personal information, and my friends' information too.", "fr": "Je protège mes renseignements personnels, et aussi ceux de mes amis."}},
+        {"id": "c", "text": {"en": "Photos, cameras and apps can reveal more than I intend to share.", "fr": "Les photos, les caméras et les applications peuvent en révéler plus que je le voudrais."}},
+        {"id": "d", "text": {"en": "When I'm unsure, I can ask someone I trust.", "fr": "Quand j’hésite, je peux demander à quelqu’un en qui j’ai confiance."}}
       ]
     }
   ]

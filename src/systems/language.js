@@ -21,10 +21,10 @@ export const LANGUAGE_TARGETS = {
   },
   E3: {
     label: 'Cycle 3',
-    maxWords: { en: 22, fr: 26 },
-    avgWords: { en: [9, 13], fr: [9.5, 15] },
-    grade: [3.5, 5.5],
-    lix: [33, 42],
+    maxWords: { en: 25, fr: 28 },
+    avgWords: { en: [10, 15], fr: [11, 17] },
+    grade: [5, 6.5],
+    lix: [36, 46],
   },
 };
 
