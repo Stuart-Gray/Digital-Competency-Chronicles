@@ -81,6 +81,9 @@ English reading grade and French LIX for each area, from `node tools/language.mj
 | Dungeon 1 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.7, LIX 28.8 |
 | Dungeon 1 | Cycle 3 only | | Grade 4.1, LIX 35.6 |
 | Dungeon 1 | Both (labels, names and item descriptions only) | | 30 labels |
+| Dungeon 6 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.7, LIX 28.4 |
+| Dungeon 6 | Cycle 3 only | | Grade 4.1, LIX 35.9 |
+| Dungeon 6 | Both (labels, names and item descriptions only) | | 29 labels |
 
 What changed in Dungeon 2 for Cycle 3: richer words (reveal, identify, reputation, permission, reasonable),
 hints that give a reason before the question ("The comment mentions a street and a routine. What could a stranger
@@ -117,3 +120,11 @@ bell notifications and two-word button labels. Cycle 2 reached Grade 1.7 by join
 Cycle 3 reached Grade 4.1 with richer words (transparent, consecutive, manufactured, recommend, verify)
 and, in hints, a reason first and then the question, as two sentences ("A popular picture isn't
 automatically true. How could you verify it?").
+
+Dungeon 6, the Lighthouse Post (15 Dec 2026), followed the same path. The first draft read Cycle 2
+Grade 1.0 and Cycle 3 Grade 3.5. Cycle 2 reached Grade 1.7 by joining lines with "and", "so" or
+"because" ("You have two lenses, so the door to Bottle Cove is open now."), while splitting the few
+that then ran past 14 words. Cycle 3 reached Grade 4.1 with richer words (recipient, appropriate,
+consent, reputation, permanent, reasonable) and reason-then-question hints. Times are written
+"9 at night", not "9 p.m.", because the reading measure counts each dot in "p.m." as the end of a
+sentence.

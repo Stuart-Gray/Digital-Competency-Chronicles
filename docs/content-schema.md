@@ -178,6 +178,8 @@ fit. As a guide, in either language:
 | One side of a pair (`match`), at most 5 pairs | 95 characters |
 | A step (`sequence`), at most 5 steps | 80 characters |
 | A clue's `why` (`spot`), at most 3 clues | 120 characters |
+| A part's name (`compose`), at most 6 parts | 24 characters |
+| A choice in a part (`compose`), at most 3 per part | 70 characters |
 
 French runs about a fifth longer than English, so write the French first when a card is full.
 `node tools/validate.mjs` warns when a text is over these limits. The real check is
@@ -289,6 +291,28 @@ instruction line. The robot and the checker share one simulator, `src/systems/ro
 "commands": ["up", "down", "left", "right"], "slots": 8,
 "solution": { "main": ["down", "down", "right", "right", "right", "up", "right"] },
 "hint": { … }, "hints": { "wall": { … }, "short": { … } }
+```
+
+**`compose`**: the Message Builder (sheet 6). The player builds a message from its parts, one
+row per part (who it goes to, a copy, the subject, a greeting, the words, an emoji, a picture or
+an attachment, a closing), taps one choice in each row, and presses Send. Right parts lock in;
+the first wrong part shows its hint and that choice is crossed out. A part with `text` instead of
+`options` is already written and only shown (for example the words of the message, when the
+puzzle is about who gets it). Choices are shuffled unless the part (or the puzzle) has
+`"shuffle": false`. Every part needs at least one right choice, and every wrong choice a hint.
+`sendLabel` can replace the Send button's word, and `help` the instruction line. At most 6 parts
+and 3 choices per part, so the card fits one screen.
+
+```json
+"type": "compose",
+"parts": [
+  { "id": "to", "label": { … }, "icon": "person", "options": [
+    { "id": "roy", "text": { … }, "icon": "person", "correct": true },
+    { "id": "class", "text": { … }, "icon": "group", "hint": { … } }
+  ] },
+  { "id": "words", "label": { … }, "text": { … } },
+  { "id": "pic", "label": { … }, "shuffle": false, "options": [ … ] }
+]
 ```
 
 ### Type still to come
@@ -522,6 +546,9 @@ and never copy a melody from an existing game or song.
 | `title` | Title screen and menus | Bright, hopeful |
 | `village` | The digital village (a waltz, 3 beats a bar) | Friendly, easy-going |
 | `temple` | Dungeon 2, the Temple of Traces | Mysterious but calm, never scary |
+| `foundry` | Dungeon 7, the Robot Foundry ("Gears in Motion") | Busy, bouncy, curious |
+| `arcade` | Dungeon 1, the Echo Arcade ("Neon Echoes") | Bright, bouncy, a little cheeky |
+| `lighthouse` | Dungeon 6, the Lighthouse Post ("Signals at Sea", a waltz) | A gentle sea waltz, a lamp blinking across the bay |
 
 A scene picks its song with the `music` option in its `src/scenes/*.js` file. Changing places
 fades one song out and the next one in.
@@ -627,7 +654,12 @@ tiles in foundry colours, plus conveyors, gear walls, buttons, workbenches, crat
 Dungeon 1 uses `assets/tiles/arcade.png` (the dungeon tiles in neon colours, plus bells, arcade
 cabinets, a wall of video screens, a recycling bin, a forge, a repair bench, neon carpet, theatre
 seats, popcorn, the big screen and a pile of old electronics), and its map is made by
-`tools/art/make_area1_map.py`.
+`tools/art/make_area1_map.py`. Dungeon 6 uses `assets/tiles/lighthouse.png` (the dungeon tiles in
+whitewash and sea colours, plus water, sand, a pier, signal lamps dark and lit, Omar's switchboard,
+the tool desk, pigeonholes, Lila's workbench, bottles, rocks, mailbags, the recycling bin with the
+chain note, the great lamp dark and lit, and the Parrot's perch), and its map is made by
+`tools/art/make_area6_map.py`. A signal lamp is a `sign` on a lamp tile plus a `deco` with the lit
+tile and `ifFlag` (the lamp's puzzle flag), so it lights up when its message is sent.
 
 ### Adding a dungeon
 

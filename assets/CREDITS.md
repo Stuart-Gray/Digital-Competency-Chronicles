@@ -7,14 +7,14 @@ Add a line here whenever an asset is added or replaced.
 |---|---|---|
 | `tiles/village.png` | Drawn for this project by `tools/art/make_placeholder_art.py` (placeholder art, 2026) | CC0 1.0 (public domain) |
 | `sprites/hero.png` | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
-| `sprites/npcs.png` (includes Tink, Rivet, Dot, Mira, the Copycat, Bolt the robot, Wren, Kofi, Ines, Jade and the Autoplay Baron) | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
+| `sprites/npcs.png` (includes Tink, Rivet, Dot, Mira, the Copycat, Bolt the robot, Wren, Kofi, Ines, Jade, the Autoplay Baron, Marisol, Omar, Lila, Finn and the Gossip Parrot) | Drawn for this project by `tools/art/make_placeholder_art.py` | CC0 1.0 |
 | `sprites/hero_parts.png` (the avatar maker's parts: head, six outfits, wheelchair, eight hairstyles, five hats and head coverings, glasses; drawn in marker colours that the game swaps for the player's colours) | Drawn for this project by `tools/art/make_hero_parts.py` | CC0 1.0 |
 | `tiles/hub.png` (the village tiles: the `village.png` tiles plus landmarks, garden, bakery, mail stall, hidden grove) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `sprites/villagers.png` (Gus, Noor, Zoé, Fern, Pip, Sami, Bruno) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `sprites/critters.png` (ducks, Pixel the cat, chickens, butterflies, a pigeon) | Drawn for this project by `tools/art/make_village_art.py` | CC0 1.0 |
 | `../maps/hub.tmj` | Built for this project by `tools/art/make_hub_map.py`; editable in Tiled | CC0 1.0 |
 | `tiles/dungeon.png` | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
-| `sprites/fx.png` (traces, lantern, badge pieces, the command scroll, the three gears, the Quiet Charm, the three tokens, the Balance Badge and the bell's note) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
+| `sprites/fx.png` (traces, lantern, badge pieces, the command scroll, the three gears, the Quiet Charm, the three tokens, the Balance Badge, the bell's note, the Message Builder, the three lenses and the Beacon Badge) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `sprites/icons.png` (puzzle card icons, including the robot commands) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `pictures/*.png` (puzzle pictures; no words in them, text is laid over from `/content`) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `../maps/area2.tmj` | Built for this project by `tools/art/make_area2_map.py`; editable in Tiled | CC0 1.0 |
@@ -22,6 +22,8 @@ Add a line here whenever an asset is added or replaced.
 | `../maps/area7.tmj` | Built for this project by `tools/art/make_area7_map.py`; editable in Tiled | CC0 1.0 |
 | `tiles/arcade.png` (Dungeon 1, the Echo Arcade: the dungeon tiles in neon colours, plus bells, arcade cabinets, a screen wall, a recycling bin, a forge, a repair bench, neon carpet, theatre seats, popcorn, the big screen and old electronics) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
 | `../maps/area1.tmj` | Built for this project by `tools/art/make_area1_map.py`; editable in Tiled | CC0 1.0 |
+| `tiles/lighthouse.png` (Dungeon 6, the Lighthouse Post: the dungeon tiles in whitewash and sea colours, plus water, sand, a pier, signal lamps, a switchboard, a tool desk, pigeonholes, a workbench, bottles, rocks, mailbags, a recycling bin, the great lamp and the Parrot's perch) | Drawn for this project by `tools/art/make_dungeon_art.py` | CC0 1.0 |
+| `../maps/area6.tmj` | Built for this project by `tools/art/make_area6_map.py`; editable in Tiled | CC0 1.0 |
 | `fonts/atkinson-hyperlegible-*.woff2` | Atkinson Hyperlegible by the Braille Institute of America, via Fontsource (`@fontsource/atkinson-hyperlegible` 5.x) | SIL OFL 1.1 (`fonts/OFL-AtkinsonHyperlegible.txt`) |
 | `fonts/press-start-2p-*.woff2` | Press Start 2P by CodeMan38, via Fontsource (`@fontsource/press-start-2p` 5.3.0) | SIL OFL 1.1 (`fonts/OFL-PressStart2P.txt`) |
 | `fonts/opendyslexic-latin-*-normal.woff2` (Dyslexia-friendly letter style) | OpenDyslexic by Abbie Gonzalez, via Fontsource (`@fontsource/opendyslexic` 5.3.0) | SIL OFL 1.1 (`fonts/OFL-OpenDyslexic.txt`) |

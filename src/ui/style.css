@@ -540,3 +540,36 @@ body.hc .prog-grid .cell { border-color: #000; }
 body.hc .prog-grid .cell.crate { background: #555; }
 body.hc .prog-grid .cell.goal { background: #ffe600; }
 body.hc .card.pz .prog-row .step.now { outline-color: #000; background: #ffe600; }
+
+/* ---------- compose cards: the Message Builder (src/systems/composePuzzle.js) ----------
+   One row per part of the message: its name on the left, its choices on the right.
+   Every size comes from the card's own --u or em, so the card can be made a little smaller to fit. */
+.card.pz .body.compose { gap: calc(var(--u) * 2); }
+.card.pz .msg {
+  display: grid; grid-template-columns: max-content 1fr; gap: calc(var(--u) * 1.2) calc(var(--u) * 3);
+  background: #fff; border: calc(var(--u) * .75) solid var(--ink); border-radius: calc(var(--u) * 2);
+  padding: calc(var(--u) * 2) calc(var(--u) * 2.5);
+}
+.card.pz .msg .part { display: contents; }
+.card.pz .msg .part-label {
+  display: flex; align-items: center; gap: calc(var(--u) * 1); align-self: center;
+  font-weight: 700; font-size: .8em; text-transform: uppercase; letter-spacing: .04em; --icon: calc(var(--u) * 6);
+}
+.card.pz .msg .chips { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.2); align-items: center; padding: calc(var(--u) * .6) 0; border-bottom: calc(var(--u) * .4) dashed #c9bfa8; }
+.card.pz .msg .part:last-child .chips, .card.pz .msg .part:last-child .fixed-text { border-bottom: 0; }
+.card.pz .msg .fixed-text { padding: calc(var(--u) * .6) 0; border-bottom: calc(var(--u) * .4) dashed #c9bfa8; font-style: italic; }
+.card.pz .msg .chip { font-weight: 400; text-align: left; padding: calc(var(--u) * 1) calc(var(--u) * 2.2); --icon: calc(var(--u) * 6); }
+.card.pz .msg .chip[aria-pressed="true"] { background: var(--gold); outline: calc(var(--u) * .75) solid var(--edge); }
+.card.pz .msg .chip.tried { text-decoration: line-through; opacity: .6; }
+.card.pz .msg .chip.tried::before { content: "✗"; font-weight: 700; color: #c0453b; }
+.card.pz .msg .chip:disabled { cursor: default; }
+.card.pz .msg .part.ok .chip:not(.ok) { opacity: .35; }
+.card.pz .msg .chip.ok { opacity: 1; background: #e3f4dc; outline: calc(var(--u) * .75) solid var(--good); }
+.card.pz .msg .chip.ok::before { content: "✓"; font-weight: 700; color: var(--good); }
+.card.pz .msg.sent { box-shadow: 0 0 0 calc(var(--u) * 1.2) rgba(255, 216, 74, .8); }
+body.hc .card.pz .msg { border-color: #000; }
+body.hc .card.pz .msg .chips, body.hc .card.pz .msg .fixed-text { border-bottom-color: #000; }
+body.hc .card.pz .msg .chip[aria-pressed="true"] { background: #ffe600; color: #000; outline: calc(var(--u) * .8) solid #000; }
+body.hc .card.pz .msg .chip.ok { background: #fff; color: #000; outline: calc(var(--u) * .8) solid #006400; }
+body.hc .card.pz .msg .part.ok .chip:not(.ok) { opacity: .5; }
+body.hc .card.pz .msg.sent { box-shadow: 0 0 0 calc(var(--u) * 1.2) #ffe600; }

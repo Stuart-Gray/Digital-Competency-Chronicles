@@ -19,6 +19,7 @@ The village grows with the story. Things that appear later are objects with an
     area2_done     flowers and butterflies around the plaza, Théo's shop opens, the Robot Foundry gate opens
     saw_bolt_visit Bolt the robot visits the plaza (after the Robot Foundry, Dungeon 7)
     saw_jade_visit Jade does a word search by the pond (after the Echo Arcade, Dungeon 1)
+    saw_parrot_visit the Gossip Parrot shares kind news by the gates (after the Lighthouse Post, Dungeon 6)
 
 The saw_grow_N flags are set by the "arrivals" scenes in content/hub.json: each needs a
 story flag from the dungeon AND room in the village (never more than "questsAtOnce"
@@ -101,6 +102,7 @@ for x in range(2, W - 2):
 # the game swaps its tile between closedTile and openTile.
 GATE_X = [5, 10, 15, 20, 25, 30, 35]
 GATE_TALK = {1: dict(dialogue="gate1_open", closedDialogue="gate1_closed"), 2: dict(dialogue="gate2_open"),
+             6: dict(dialogue="gate6_open", closedDialogue="gate6_closed"),
              7: dict(dialogue="gate7_open", closedDialogue="gate7_closed")}
 for area, gx in enumerate(GATE_X, start=1):
     s(gx, 3, GATE_C)
@@ -301,6 +303,7 @@ obj("butterfly4", "critter", 4, 26, kind=3, move="flutter", range=1, frames="2,3
 obj("player", "spawn", 20, 18)
 obj("from_dungeon2", "spawn", 10, 5, facing="down")
 obj("from_dungeon1", "spawn", 5, 5, facing="down")
+obj("from_dungeon6", "spawn", 30, 5, facing="down")
 obj("from_dungeon7", "spawn", 35, 5, facing="down")
 obj("guide", "npc", 21, 14, npc="guide", sprite=0, dialogue="guide_intro")
 obj("kid", "npc", 13, 5, npc="kid", sprite=2, dialogue="kid_gates")
@@ -309,6 +312,8 @@ obj("elder", "npc", 14, 19, npc="elder", sprite=3, dialogue="elder_pond")
 obj("bolt", "npc", 24, 11, npc="bolt", sprite=14, ifFlag="saw_bolt_visit")
 # Jade comes from the Echo Arcade (Dungeon 1) with a puzzle book, to watch the ducks
 obj("jade", "npc", 5, 17, npc="jade", sprite=18, ifFlag="saw_jade_visit")
+# The Gossip Parrot comes from the Lighthouse Post (Dungeon 6) and shares kind news by the gates
+obj("parrot", "npc", 27, 6, npc="parrot", sprite=24, ifFlag="saw_parrot_visit")
 
 # Keep the spawn and NPC tiles free of structures
 for o in objects:

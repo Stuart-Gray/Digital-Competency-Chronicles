@@ -44,7 +44,7 @@ for (const f of readdirSync(join(root, 'maps')).filter((n) => n.endsWith('.tmj')
   files[`maps/${f}`] = JSON.parse(readFileSync(join(root, 'maps', f), 'utf8'));
 }
 const art = [
-  'assets/tiles/hub.png', 'assets/tiles/dungeon.png', 'assets/tiles/foundry.png', 'assets/tiles/arcade.png',
+  'assets/tiles/hub.png', 'assets/tiles/dungeon.png', 'assets/tiles/foundry.png', 'assets/tiles/arcade.png', 'assets/tiles/lighthouse.png',
   'assets/sprites/hero.png', 'assets/sprites/hero_parts.png', 'assets/sprites/npcs.png', 'assets/sprites/fx.png',
   'assets/sprites/villagers.png', 'assets/sprites/critters.png',
   ...readdirSync(join(root, 'assets/pictures')).filter((n) => n.endsWith('.png')).map((n) => `assets/pictures/${n}`),

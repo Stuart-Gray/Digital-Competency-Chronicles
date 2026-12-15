@@ -213,6 +213,10 @@ player or their progress to the link. It is meant for teachers and consultants, 
 | Echo Arcade, Recycling Forge (one session) | 1b Recognize the environmental impacts of digital technology | Put a tablet's life in order, from the mine to recycling (Cycle 3: predict what happens to a cracked phone thrown in the garbage); sort what a tablet is made of (Cycle 3: match lithium, glass, copper, oil and electricity with their job); choose a habit that saves energy (Cycle 3: sort habits by the energy data centres use) | Where does an old device go in our town? What could our class do to make our devices last longer? |
 | Echo Arcade, Endless Feed (one session) | 1c Understand the factors that influence digital habits | Sort what Jade chose and what pulled her back (Cycle 3: match autoplay, streaks, likes, endless scroll and notifications with how they work); predict what her video feed shows next; choose a screen-free activity (Cycle 3: the best goal for balancing screens) | What pulls you back to a game or a video? What could you do instead of one more video? |
 | Echo Arcade, the Baron's Theatre | 1a, 1b, 1c review | Answer the Autoplay Baron's three tricks: stopping autoplay (Cycle 3: a 99-day streak), asking before posting a friend's photo (Cycle 3: "Is this real?" about an AI picture), what to do with an old tablet | Is this real? How could this picture influence other people? |
+| Lighthouse Post, Channel Tower (one session) | 6a Explore digital communication channels for interaction | Sort messages for one person or for a group; match what you want to do with a tool (Cycle 3: choose the best tool to talk with the teacher about a project); build a message for the team with the Message Builder (Cycle 3: one message that reaches the whole group, Noah included) | When do you send a message to one person, and when to a group? Which tool do we use in our class for each? |
+| Lighthouse Post, Message Workshop (one session) | 6a Explore digital communication channels for interaction | Choose a kind comment for a drawing (Cycle 3: sort messages by the tone that suits the teacher, a close friend or the class); put the steps of an email in order (Cycle 3: build the whole email: to, copy, subject, greeting, attachment, closing); build a birthday message with an emoji and a picture (Cycle 3: match chat features with situations) | What changes when you write to a teacher instead of a friend? What does a good subject line say? |
+| Lighthouse Post, Bottle Cove (one session) | 6b Understand the impact of digital behaviours | Decide what can happen to a silly voice message (Cycle 3: watch a "disappearing" message get screenshotted); watch what happens to a photo shared without asking (Cycle 3: match actions with their impact on privacy, reputation, relationships and respect); check who gets a message before sending (Cycle 3: Reply or Reply all, and a look-alike address) | Can a message really disappear? Why do we ask before sharing a photo of someone? |
+| Lighthouse Post, the Parrot's Perch | 6a, 6b review | Help the Gossip Parrot: sort good and poor ways to talk online, rewrite a mean (Cycle 3: a shouting, private-number) message, and choose the message that helps a friend | What would you change in a message before you press Send? |
 
 ### Helping the villagers (side quests)
 
@@ -257,6 +261,17 @@ digital use start in Grade 4, so they are Cycle 3 ideas; Cycle 2 only takes a fi
 Jade chose and what the app did, what comes after a few cat videos). Ringing bells in the arcade
 pull the player toward them until the Quiet Charm silences them, like turning off notifications:
 a good moment to show where notifications are turned off on your class devices.
+
+The Lighthouse Post follows the WQSB Progression for sheet 6. Writing messages with emojis,
+pictures and voice notes, kind words (netiquette) and asking before sharing a photo of someone are
+full in Cycle 2. Email and its parts, choosing a tool, checking who will get a message and knowing
+that messages can be saved and shared are guided in Cycle 2 and full in Cycle 3. Adapting the
+level of language and the tone to the reader, and protecting other people's privacy in a group
+message, start in Grade 4, so they are Cycle 3 ideas. The new **Message Builder** card lets
+students put a message together piece by piece (who it goes to, a copy, the subject, the words,
+an emoji or an attachment) and send it; parts that are right stay, and a hint explains the first
+part to change. Every name, address and phone number in the game is invented. The Lighthouse Post
+gate opens after the Echo Arcade.
 
 The same discussion questions, the before and after prompts for each sheet, and the look-fors by
 element are in the dashboard's **Prompts and look-fors** view, in English and French, for Cycle 2

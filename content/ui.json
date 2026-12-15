@@ -191,6 +191,12 @@
           "gear": {"en": "Got a gear!", "fr": "Un engrenage de plus!"},
           "stopped": {"en": "The robot stopped at row {row}, square {col}.", "fr": "Le robot s’est arrêté à la rangée {row}, case {col}."}
         }
+      },
+      "compose": {
+        "message": {"en": "Your message", "fr": "Ton message"},
+        "help": {"en": "Choose one in each line, then press Send.", "fr": "Choisis un élément par ligne, puis appuie sur Envoyer."},
+        "send": {"en": "Send", "fr": "Envoyer"},
+        "pickAll": {"en": "Choose one in every line first.", "fr": "Choisis d’abord un élément dans chaque ligne."}
       }
     },
     "touch": {
@@ -208,6 +214,9 @@
     },
     "area1": {
       "place": {"en": "Echo Arcade", "fr": "Arcade des échos"}
+    },
+    "area6": {
+      "place": {"en": "Lighthouse Post", "fr": "Phare des messages"}
     },
     "world": {
       "chestEmpty": {"en": "The chest is empty.", "fr": "Le coffre est vide."},
@@ -405,6 +414,34 @@
     "screen_free": {
       "name": {"en": "Screen-free fun", "fr": "Plaisir sans écran"},
       "desc": {"en": "You did a word search with Jade in the village.", "fr": "Tu as fait des mots cachés avec Jade au village."}
+    },
+    "builder_ready": {
+      "name": {"en": "Message maker", "fr": "Créateur de messages"},
+      "desc": {"en": "Marisol gave you the Message Builder.", "fr": "Marisol t’a confié le créateur de messages."}
+    },
+    "wing_tower": {
+      "name": {"en": "Right channel", "fr": "Le bon canal"},
+      "desc": {"en": "You helped Omar send messages the right way.", "fr": "Tu as aidé Omar à envoyer les messages par le bon chemin."}
+    },
+    "wing_workshop": {
+      "name": {"en": "Clear writer", "fr": "Message clair"},
+      "desc": {"en": "You helped Lila write clear, kind messages.", "fr": "Tu as aidé Lila à écrire des messages clairs et gentils."}
+    },
+    "wing_cove": {
+      "name": {"en": "Respect keeper", "fr": "Gardien du respect"},
+      "desc": {"en": "You helped Finn think before sharing in Bottle Cove.", "fr": "Tu as aidé Finn à réfléchir avant de partager dans l’anse aux bouteilles."}
+    },
+    "area6_badge": {
+      "name": {"en": "Beacon Badge", "fr": "Insigne du phare"},
+      "desc": {"en": "You taught the Gossip Parrot to think before it squawks.", "fr": "Tu as appris au perroquet placoteux à réfléchir avant de jacasser."}
+    },
+    "chain_breaker": {
+      "name": {"en": "Chain breaker", "fr": "Chaîne brisée"},
+      "desc": {"en": "You stopped a chain message instead of passing it on.", "fr": "Tu as arrêté un message en chaîne au lieu de le faire suivre."}
+    },
+    "parrot_pal": {
+      "name": {"en": "Parrot pal", "fr": "Ami du perroquet"},
+      "desc": {"en": "The Gossip Parrot asked before sharing, and it listened to your answer.", "fr": "Le perroquet placoteux a demandé avant de partager, et il a écouté ta réponse."}
     }
   }
 }

@@ -104,6 +104,10 @@ contrast on and off, and fails if a card needs scrolling at the normal text size
   reader hears *A bell is ringing nearby* once. A ringing bell pulls a walking player gently toward
   it; with *Reduce motion* there is no pull and the note appears without floating. Bells never
   move the player while they stand still or read.
+- **The Message Builder** (Dungeon 6) is rows of buttons, one row per part of the message, each
+  row named for a screen reader ("To", "Subject"); a chosen button is announced as pressed. After
+  Send, right parts show a **✓** and lock, and the crossed-out wrong choice shows an **✗** as well
+  as a line through it.
 - **Colour is never the only signal.** Hints show a **?**, solved puzzles a **✓**, notes an **i**;
   the selected option in Settings has a **✓**; found clues get a **✓**; steps in the right place are
   numbered with a **✓**; a tap that can't be reached shows a red **X** (not just a red ring); paired

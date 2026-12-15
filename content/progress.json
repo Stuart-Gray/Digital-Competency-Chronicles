@@ -17,7 +17,11 @@
       "d1_echo", "d1_help", "d1_learn",
       "d1_cycle", "d1_inside", "d1_habits",
       "d1_pull", "d1_feed", "d1_balance",
-      "d1_boss1", "d1_boss2", "d1_boss3"
+      "d1_boss1", "d1_boss2", "d1_boss3",
+      "d6_who", "d6_tool", "d6_tower",
+      "d6_tone", "d6_email", "d6_party",
+      "d6_saved", "d6_consent", "d6_check",
+      "d6_boss1", "d6_boss2", "d6_boss3"
     ],
     "reflections": [
       "r_hub_fixit",
@@ -25,13 +29,15 @@
       "r_hub_sound", "r_hub_kind", "r_hub_files", "r_hub_green",
       "r_hub_real", "r_hub_wifi", "r_hub_ding", "r_hub_voice",
       "r_7_program", "r_7_debug", "r_7_studio", "r_area7",
-      "r_1_echoes", "r_1_forge", "r_1_feed", "r_area1"
+      "r_1_echoes", "r_1_forge", "r_1_feed", "r_area1",
+      "r_6_tower", "r_6_workshop", "r_6_cove", "r_area6"
     ],
     "items": [
       "lantern", "piece_traces", "piece_keys", "piece_gallery", "badge_2",
       "golden_feather",
       "scroll", "piece_program", "piece_debug", "piece_studio", "badge_7",
-      "charm", "piece_echoes", "piece_forge", "piece_feed", "badge_1"
+      "charm", "piece_echoes", "piece_forge", "piece_feed", "badge_1",
+      "builder", "piece_tower", "piece_workshop", "piece_cove", "badge_6"
     ],
     "achievements": [
       "first_steps", "first_fix", "meet_everyone", "lantern_lit", "secret_door",
@@ -39,7 +45,8 @@
       "deep_thinker",
       "good_helper", "village_friend", "duck_friend", "lantern_secret", "cat_nap",
       "scroll_ready", "wing_program", "wing_debug", "wing_studio", "area7_badge", "bolt_friend",
-      "charm_ready", "wing_echoes", "wing_forge", "wing_feed", "area1_badge", "quiet_please", "screen_free"
+      "charm_ready", "wing_echoes", "wing_forge", "wing_feed", "area1_badge", "quiet_please", "screen_free",
+      "builder_ready", "wing_tower", "wing_workshop", "wing_cove", "area6_badge", "chain_breaker", "parrot_pal"
     ]
   }
 }

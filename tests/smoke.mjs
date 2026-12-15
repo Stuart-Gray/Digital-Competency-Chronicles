@@ -40,6 +40,7 @@ const hub = JSON.parse(await readFile(join(root, 'content/hub.json'), 'utf8'));
 const area2 = JSON.parse(await readFile(join(root, 'content/area2.json'), 'utf8'));
 const area7 = JSON.parse(await readFile(join(root, 'content/area7.json'), 'utf8'));
 const area1 = JSON.parse(await readFile(join(root, 'content/area1.json'), 'utf8'));
+const area6 = JSON.parse(await readFile(join(root, 'content/area6.json'), 'utf8'));
 const robot = await import('../src/systems/robot.js');
 const browser = await chromium.launch();
 let failures = 0;
@@ -547,7 +548,7 @@ async function avatarCheck() {
 async function solvePuzzle(page, tier, problems) {
   const card = page.locator('#panel [data-puzzle]');
   const id = await card.getAttribute('data-puzzle');
-  const p = [area2, area7, area1, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
+  const p = [area2, area7, area1, area6, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
   if (!p) throw new Error('unknown puzzle on screen: ' + id);
   if (p.tiers && !p.tiers.includes(tier)) throw new Error(`${id} is not written for ${tier}`);
   const hint = () => page.locator('#panel .feedback:not(.good):not(.note)').waitFor({ timeout: 2000 });
@@ -620,6 +621,18 @@ async function solvePuzzle(page, tier, problems) {
       await page.click('[data-test=program-run]');
     }
     await page.locator('[data-test=puzzle-continue]').waitFor({ timeout: 15000 });
+  } else if (p.type === 'compose') {
+    // One wrong choice first (its hint shows and the right parts lock in), then the right ones.
+    const open = p.parts.filter((part) => part.options);
+    const wrongPart = open.find((part) => part.options.some((o) => !o.correct));
+    for (const part of open) {
+      const o = part === wrongPart ? part.options.find((x) => !x.correct) : part.options.find((x) => x.correct);
+      await page.click(`#panel [data-part="${part.id}"][data-option="${o.id}"]`);
+    }
+    await page.click('[data-test=compose-send]');
+    await hint();
+    await page.click(`#panel [data-part="${wrongPart.id}"][data-option="${wrongPart.options.find((x) => x.correct).id}"]`);
+    await page.click('[data-test=compose-send]');
   } else {
     throw new Error('test does not know puzzle type ' + p.type);
   }
@@ -1067,10 +1080,131 @@ async function arcade(lang, tier) {
   }
 }
 
+async function lighthouse(lang, tier) {
+  const { context, page, problems } = await newPage(lang, { settings: { allGates: true } });
+  const step = (s) => console.log(`  [lighthouse ${lang}/${tier}] ${s}`);
+  const solved = [];
+  const flags = () => page.evaluate(() => window.DCC.debug.flags());
+  const go = async (name) => {
+    const ok = await page.evaluate((n) => window.DCC.debug.goTo(n), name);
+    if (!ok) throw new Error('could not stand by ' + name);
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Space');
+    await converse(page, tier, solved, problems);
+  };
+  const need = async (flag) => { if (!(await flags())[flag]) throw new Error('flag not set: ' + flag); };
+  try {
+    await page.goto(base);
+    await page.locator('[data-test=play]').waitFor({ timeout: 15000 });
+    await page.click('[data-test=play]');
+    await page.click('[data-test=slot-0]');
+    await page.click('[data-test=avatar-2]');
+    await page.click('[data-test=look-done]');
+    await page.click('[data-test=skip-name]');
+    await page.click(`[data-test=cycle-${tier}]`);
+    await page.waitForFunction(() => window.DCC && window.DCC.debug.scene === 'Hub', null, { timeout: 10000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await go('gate6');
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Dungeon6', null, { timeout: 5000 });
+    await page.waitForFunction(() => window.DCC.music().playing === 'lighthouse', null, { timeout: 5000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await need('got_builder');
+    await need('met_marisol');
+    await shot(page, `l-${lang}-${tier}-1-hall`);
+    step('entered the Lighthouse Post, got the Message Builder');
+
+    // Channel Tower (6a)
+    await go('omar');
+    await need('d6_who_done');
+    await go('tool_desk');
+    await need('d6_tool_done');
+    await go('lamp_tower');
+    await need('d6_tower_done');
+    await shot(page, `l-${lang}-${tier}-2-tower`);
+    await go('chest_tower');
+    await need('got_piece_tower');
+    step('Channel Tower done');
+
+    // Message Workshop (6a)
+    await go('lila');
+    await need('d6_tone_done');
+    await go('workbench');
+    await need('d6_email_done');
+    await go('lamp_workshop');
+    await need('d6_party_done');
+    await shot(page, `l-${lang}-${tier}-3-workshop`);
+    await go('chest_workshop');
+    await need('got_piece_workshop');
+    step('Message Workshop done');
+
+    // Bottle Cove (6b)
+    await go('finn');
+    await need('d6_saved_done');
+    await go('bottle_pile');
+    await need('d6_consent_done');
+    await go('lamp_cove');
+    await need('d6_check_done');
+    await shot(page, `l-${lang}-${tier}-4-cove`);
+    await go('chest_cove');
+    await need('got_piece_cove');
+    // The chain message in the hall: put it in the recycling bin (the second choice)
+    if (!(await page.evaluate(() => window.DCC.debug.goTo('chain_note')))) throw new Error('could not stand by chain_note');
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Space');
+    for (let i = 0; i < 10 && !(await page.locator('#dialogue .choices button').count()); i++) { await page.keyboard.press('Space'); await page.waitForTimeout(120); }
+    await page.locator('#dialogue .choices button').nth(1).click();
+    await converse(page, tier, solved, problems);
+    await need('chain_stopped');
+    step('Bottle Cove done');
+
+    // The Parrot's Perch
+    await go('parrot');
+    await need('area6_done');
+    const slot = await page.evaluate(() => window.DCC.debug.slot());
+    if (!slot.items.includes('badge_6')) throw new Error('no badge');
+    const missing = area6.puzzles.filter((p) => p.tiers.includes(tier)).map((p) => p.id).filter((id) => !slot.puzzles[id]);
+    if (missing.length) throw new Error('puzzles not solved: ' + missing.join(', '));
+    for (const el of ['6a', '6b']) if (!slot.hints[el]) throw new Error('hints not counted for ' + el);
+    for (const a of ['builder_ready', 'wing_tower', 'wing_workshop', 'wing_cove', 'area6_badge', 'chain_breaker']) if (!slot.achievements[a]) throw new Error('missing achievement ' + a);
+    await go('marisol_end');
+    await go('finn_end');
+    await go('great_lamp');
+    await shot(page, `l-${lang}-${tier}-5-perch`);
+    step(`perch done, ${solved.length} puzzles solved`);
+
+    // Home: the Gossip Parrot comes to the village with kind news
+    await page.evaluate(() => window.DCC.debug.walkTo('exit_c'));
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Hub', null, { timeout: 5000 });
+    await page.waitForTimeout(800);
+    for (let i = 0; i < 3 && !(await flags()).saw_parrot_visit; i++) { await converse(page, tier, solved, problems); await page.waitForTimeout(1200); }
+    await need('saw_parrot_visit');
+    await go('parrot');
+    await go('parrot');
+    if (!(await page.evaluate(() => window.DCC.debug.slot())).achievements.parrot_pal) throw new Error('missing achievement parrot_pal');
+    await go('parrot');
+    if ((await flags()).parrot_kind_1) throw new Error("the Parrot's news should start again after the third talk");
+    await shot(page, `l-${lang}-${tier}-6-village`);
+    step('the Parrot visits the village');
+
+    if (problems.length) throw new Error(problems.join('\n'));
+    console.log(`PASS lighthouse ${lang}/${tier}`);
+  } catch (e) {
+    failures++;
+    console.error(`FAIL lighthouse ${lang}/${tier}: ${e.message}`);
+    if (problems.length) console.error(problems.join('\n'));
+    await shot(page, `l-${lang}-${tier}-fail`);
+  } finally {
+    await context.close();
+  }
+}
+
 // SMOKE_ONLY=dungeon runs just the dungeon play-throughs, and SMOKE_ONE=1 only the first of those
 // (faster while fixing a bug there); SMOKE_ONLY=touch runs just the tablet check, SMOKE_ONLY=a11y
 // just the accessibility options, SMOKE_ONLY=avatar just the avatar maker, SMOKE_ONLY=village just
-// the village start (Théo, Gus, Noor, the well), SMOKE_ONLY=foundry just Dungeon 7, SMOKE_ONLY=arcade just Dungeon 1
+// the village start (Théo, Gus, Noor, the well), SMOKE_ONLY=foundry just Dungeon 7, SMOKE_ONLY=arcade just Dungeon 1,
+// SMOKE_ONLY=lighthouse just Dungeon 6
 const only = process.env.SMOKE_ONLY;
 if (only === 'touch') {
   await touchCheck();
@@ -1082,6 +1216,8 @@ if (only === 'touch') {
   for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await foundry(lang, tier);
 } else if (only === 'arcade') {
   for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await arcade(lang, tier);
+} else if (only === 'lighthouse') {
+  for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await lighthouse(lang, tier);
 } else if (only === 'village') {
   await run('en', 'E3');
   await run('fr', 'E2');
@@ -1096,6 +1232,7 @@ if (only !== 'dungeon') {
 for (const [lang, tier] of (process.env.SMOKE_ONE ? [['en','E2']] : [['en', 'E2'], ['en', 'E3'], ['fr', 'E2'], ['fr', 'E3']])) await dungeon(lang, tier);
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await foundry(lang, tier);
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E3'], ['fr', 'E2']]) await arcade(lang, tier);
+if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await lighthouse(lang, tier);
 }
 await browser.close();
 server.close();

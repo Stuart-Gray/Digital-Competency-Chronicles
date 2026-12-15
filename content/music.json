@@ -137,6 +137,32 @@
           "noise": "k - h - s - h - | k - h - s - h h | k - h - s - h - | k - h k s - s s | k - h - s - h - | k - h - s - h h | k - h - s - h - | k - h k s:4"
         }
       }
+    },
+    "lighthouse": {
+      "name": "Signals at Sea",
+      "mood": "a gentle sea waltz: waves rolling in, a lamp blinking across the bay, a parrot somewhere being cheeky",
+      "bpm": 96, "stepsPerBeat": 2, "beatsPerBar": 3,
+      "channels": {
+        "pulse1": {"duty": 0.25, "volume": 0.24, "gate": 0.75},
+        "pulse2": {"duty": 0.125, "volume": 0.09, "gate": 0.5},
+        "triangle": {"wave": "triangle", "volume": 0.42, "gate": 0.8},
+        "noise": {"wave": "noise", "volume": 0.08}
+      },
+      "order": ["A", "B"],
+      "parts": {
+        "A": {
+          "pulse1": "D5:2 F#5 A5 A5:2 | B5:2 A5 F#5 E5:2 | D5:2 E5 F#5 G5 E5 | F#5:4 -:2 | G5:2 B5 G5 F#5 E5 | A5:2 F#5 D5 E5:2 | F#5:2 E5 D5 C#5 E5 | D5:4 -:2",
+          "pulse2": "- A4 - A4 - A4 | - B4 - B4 - G4 | - A4 - A4 - B4 | - A4 - C#5 - A4 | - B4 - B4 - G4 | - A4 - F#4 - A4 | - C#5 - A4 - G4 | - F#4 - A4 F#4 -",
+          "triangle": "D3:2 A3:2 A3:2 | G2:2 D3:2 D3:2 | D3:2 A3:2 A3:2 | A2:2 E3:2 E3:2 | G2:2 D3:2 D3:2 | D3:2 A3:2 A3:2 | A2:2 E3:2 E3:2 | D3:2 A2:2 D3:2",
+          "noise": "k - h - h - | k - h - h - | k - h - h - | k - h - s - | k - h - h - | k - h - h - | k - h - h - | k - h - s -"
+        },
+        "B": {
+          "pulse1": "B5:2 A5 F#5 D5:2 | G5:2 F#5 E5 D5:2 | E5:2 F#5 G5 A5 B5 | A5:4 -:2 | B5:2 C#6 D6 B5:2 | A5:2 F#5 D5 E5:2 | F#5 A5 G5 E5 C#5 E5 | D5:4 -:2",
+          "pulse2": "- D5 - D5 - B4 | - B4 - B4 - G4 | - G4 - B4 - G4 | - C#5 - E5 - C#5 | - D5 - B4 - G4 | - F#4 - A4 - F#4 | - A4 - C#5 - G4 | - F#4 - A4 D4 -",
+          "triangle": "B2:2 F#3:2 F#3:2 | G2:2 D3:2 D3:2 | E2:2 B2:2 B2:2 | A2:2 E3:2 E3:2 | G2:2 D3:2 D3:2 | D3:2 A3:2 A3:2 | A2:2 E3:2 C#3:2 | D3:2 A2:2 D3:2",
+          "noise": "k - h - h - | k - h - h - | k - h - h - | k - h - s - | k - h - h - | k - h - h - | k - h - h - | k - h - s -"
+        }
+      }
     }
   }
 }

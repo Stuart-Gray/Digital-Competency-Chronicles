@@ -103,6 +103,14 @@
         {"if": "jade_ws_1", "node": "jade_village_2"},
         {"node": "jade_village_1"}
       ]
+    },
+    "parrot": {
+      "name": {"en": "Gossip Parrot", "fr": "Perroquet placoteux"},
+      "dialogue": [
+        {"if": "parrot_kind_2", "node": "parrot_village_3"},
+        {"if": "parrot_kind_1", "node": "parrot_village_2"},
+        {"node": "parrot_village_1"}
+      ]
     }
   },
   "dialogue": {
@@ -653,6 +661,192 @@
         "tiers": ["E3"],
         "text": {"en": "The gate at the far left end of the wall has opened, and it leads to the Echo Arcade.", "fr": "La porte tout au bout du mur, à gauche, s’est ouverte, et elle mène à l’arcade des échos."},
         "action": "set:saw_gate1"
+      }
+    ],
+    "gate6_open": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear waves and a parrot squawking.", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des vagues et un perroquet qui crie."},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon6:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear waves, seagulls and a very talkative parrot. Would you like to step through?", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des vagues, des goélands et un perroquet très bavard. Veux-tu la traverser?"},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon6:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      }
+    ],
+    "gate6_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's locked for now. Finish the Echo Arcade first.", "fr": "La porte vers : {area}. Elle est verrouillée pour l’instant. Termine d’abord l’arcade des échos."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's sealed for now, but it will open once you finish the Echo Arcade.", "fr": "La porte vers : {area}. Elle est scellée pour l’instant, mais elle s’ouvrira quand tu auras terminé l’arcade des échos."}
+      }
+    ],
+    "gate6_news": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Squawk, squawk! Far away, a parrot is shouting the news.", "fr": "Couac, couac! Au loin, un perroquet crie les nouvelles."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A loud squawk echoes across the village, followed by what sounds like someone's breakfast menu.", "fr": "Un grand cri de perroquet résonne dans le village, suivi de ce qui ressemble au menu du déjeuner de quelqu’un."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The second gate from the right is open now. It goes to the Lighthouse Post!", "fr": "La deuxième porte à partir de la droite est ouverte maintenant. Elle mène au phare des messages!"},
+        "action": "set:saw_gate6"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The second gate from the right end of the wall has opened, and it leads to the Lighthouse Post.", "fr": "La deuxième porte à partir de la droite du mur s’est ouverte, et elle mène au phare des messages."},
+        "action": "set:saw_gate6"
+      }
+    ],
+    "parrot_visit": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A red and green parrot flies into the village and lands near the gates.", "fr": "Un perroquet rouge et vert arrive au village et se pose près des portes."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A flash of red and green swoops over the rooftops: the Gossip Parrot has followed you from the Lighthouse Post.", "fr": "Un éclair rouge et vert passe au-dessus des toits : le perroquet placoteux t’a suivi ou suivie depuis le phare des messages."}
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Squawk! I only share kind news now, and I always ask first!", "fr": "Couac! Maintenant, je partage seulement des nouvelles gentilles, et je demande toujours avant!"},
+        "action": "set:saw_parrot_visit"
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Squawk! I'm the village's new news parrot. From now on, I check my facts and ask permission before I repeat anything.", "fr": "Couac! Je suis le nouveau perroquet des nouvelles du village. Maintenant, je vérifie mes informations et je demande la permission avant de répéter quoi que ce soit."},
+        "action": "set:saw_parrot_visit"
+      }
+    ],
+    "parrot_village_1": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Here is today's news: Bruno's bread is warm, and the ducks say hello!", "fr": "Les nouvelles du jour : le pain de Bruno est chaud, et les canards disent bonjour!"},
+        "action": "set:parrot_kind_1"
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Today's headlines: Bruno's bread is fresh, the ducks are well, and Théo fixed a printer without shouting at it.", "fr": "Les nouvelles du jour : le pain de Bruno est frais, les canards vont bien, et Théo a réparé une imprimante sans crier après."},
+        "action": "set:parrot_kind_1"
+      }
+    ],
+    "parrot_village_2": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Mika told me a secret. I will keep it, because it is not mine to share!", "fr": "Mika m’a dit un secret. Je vais le garder, parce qu’il n’est pas à moi!"}
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Mika told me a secret this morning. I'm keeping it safe, because a secret isn't mine to share. It's very hard for a parrot.", "fr": "Mika m’a confié un secret ce matin. Je le garde précieusement, parce qu’il ne m’appartient pas. C’est très difficile pour un perroquet."}
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Can I tell everyone that you helped me? I will only say it if you say yes.", "fr": "Est-ce que je peux dire à tout le monde que tu m’as aidé? Je vais le dire seulement si tu es d’accord."},
+        "choices": [
+          {"text": {"en": "Yes, you can", "fr": "Oui, tu peux"}, "next": "parrot_yes"},
+          {"text": {"en": "No, thanks", "fr": "Non, merci"}, "next": "parrot_no"}
+        ]
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "May I tell the whole village that you helped me change? I'll only share it if you give me permission.", "fr": "Est-ce que je peux dire à tout le village que tu m’as aidé à changer? Je vais le partager seulement si tu me donnes la permission."},
+        "choices": [
+          {"text": {"en": "Yes, you can", "fr": "Oui, tu peux"}, "next": "parrot_yes"},
+          {"text": {"en": "No, thanks", "fr": "Non, merci"}, "next": "parrot_no"}
+        ]
+      }
+    ],
+    "parrot_yes": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Squawk! Big news: {name} is a great friend! Thank you for saying yes.", "fr": "Couac! Grande nouvelle : {name} est une personne formidable! Merci d’avoir dit oui."},
+        "action": "achieve:parrot_pal"
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Squawk! Breaking news: {name} is a wonderful friend! Thanks for giving me permission to say so.", "fr": "Couac! Nouvelle de dernière heure : {name} est une personne formidable! Merci de m’avoir donné la permission de le dire."},
+        "action": "achieve:parrot_pal"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Parrot looks very proud.", "fr": "Le perroquet a l’air très fier."},
+        "action": "set:parrot_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Parrot puffs up its feathers, looking extremely proud of its responsible reporting.", "fr": "Le perroquet gonfle ses plumes, très fier de son reportage responsable."},
+        "action": "set:parrot_kind_2"
+      }
+    ],
+    "parrot_no": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Okay! Then I won't say it. Thank you for telling me.", "fr": "D’accord! Alors, je ne vais pas le dire. Merci de me l’avoir dit."},
+        "action": "achieve:parrot_pal"
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "No problem! When someone says no, I don't share it. That's the new me.", "fr": "Pas de problème! Quand quelqu’un dit non, je ne partage pas. C’est le nouveau moi."},
+        "action": "achieve:parrot_pal"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Parrot shuts its beak. Well, it tries to.", "fr": "Le perroquet ferme son bec. Enfin, il essaie."},
+        "action": "set:parrot_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Parrot attempts to zip its beak, which is surprisingly difficult for a professional talker.", "fr": "Le perroquet essaie de fermer son bec, ce qui est étonnamment difficile pour un bavard professionnel."},
+        "action": "set:parrot_kind_2"
+      }
+    ],
+    "parrot_village_3": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "I am learning a new word: PLEASE. Please, please, please!", "fr": "J’apprends un nouveau mot : S’IL TE PLAÎT. S’il te plaît, s’il te plaît!"},
+        "action": "unset:parrot_kind_1"
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "I've been practising a new word all week: PERMISSION. Per-mis-sion. That's a lot of syllables for a beak.", "fr": "Je pratique un nouveau mot toute la semaine : PERMISSION. Per-mis-sion. C’est beaucoup de syllabes pour un bec."},
+        "action": "unset:parrot_kind_1"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Parrot hums a little song about the sea.", "fr": "Le perroquet fredonne une petite chanson sur la mer."},
+        "action": "unset:parrot_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Parrot hums a sea shanty, politely, and only after checking that nobody minds.", "fr": "Le perroquet fredonne une chanson de marin, poliment, et seulement après avoir vérifié que personne n’est dérangé."},
+        "action": "unset:parrot_kind_2"
       }
     ],
     "jade_visit": [
@@ -3420,7 +3614,9 @@
     {"if": "saw_village_grow", "seen": "saw_gate7", "node": "gate7_news"},
     {"if": "area7_done", "seen": "saw_bolt_visit", "node": "bolt_visit"},
     {"if": "area7_done", "seen": "saw_gate1", "node": "gate1_news"},
-    {"if": "area1_done", "seen": "saw_jade_visit", "node": "jade_visit"}
+    {"if": "area1_done", "seen": "saw_jade_visit", "node": "jade_visit"},
+    {"if": "area1_done", "seen": "saw_gate6", "node": "gate6_news"},
+    {"if": "area6_done", "seen": "saw_parrot_visit", "node": "parrot_visit"}
   ],
   "quests": {
     "q_fixit": {

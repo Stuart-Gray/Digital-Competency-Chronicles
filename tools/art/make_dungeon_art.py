@@ -9,6 +9,7 @@ Needs Pillow. Writes:
     assets/tiles/dungeon.png      16x16 dungeon tiles, 8 per row (index list in TILES)
     assets/tiles/foundry.png      the Robot Foundry (Dungeon 7): the same tiles recoloured, then FOUNDRY_EXTRA
     assets/tiles/arcade.png       the Echo Arcade (Dungeon 1): the same tiles recoloured, then ARCADE_EXTRA
+    assets/tiles/lighthouse.png   the Lighthouse Post (Dungeon 6): the same tiles recoloured, then LIGHTHOUSE_EXTRA
     assets/sprites/fx.png         16x16 world sprites: traces, key stones, lantern, pieces
     assets/sprites/icons.png      16x16 icons used in puzzle cards (names in ICONS)
     assets/pictures/*.png         pictures for "spot" and "predict" puzzles (no words in
@@ -471,6 +472,36 @@ def fx_ding():
     return outline(im)
 
 
+def fx_builder():
+    """The Message Builder: an envelope with a pencil."""
+    im = tile()
+    rect(im, 1, 5, 12, 13, P["wh"])
+    for i in range(6):
+        put(im, 1 + i, 5 + i, P["r3"]); put(im, 12 - i, 5 + i, P["r3"])
+    for i in range(7):
+        rect(im, 8 + i, 7 - i, 9 + i, 8 - i, P["ye"])
+    put(im, 8, 9, P["k"]); put(im, 15, 1, P["pk"])
+    return outline(im)
+
+
+def fx_lens(i):
+    """One of the three lenses of the great lamp: blue, gold or green glass in a brass ring."""
+    im = tile()
+    colours = [hexc("3ab0e8"), hexc("ffd84a"), hexc("6ad04a")]
+    circle(im, 7.5, 7.5, 6.5, hexc("b8902a")); circle(im, 7.5, 7.5, 5, colours[i % 3])
+    put(im, 5, 4, P["wh"]); put(im, 4, 5, P["wh"]); put(im, 6, 4, P["wh"])
+    return outline(im)
+
+
+def fx_badge6():
+    """The Beacon Badge: a lighthouse with its light on."""
+    im = tile()
+    circle(im, 7.5, 7.5, 6.5, D["rg"]); circle(im, 7.5, 7.5, 5, hexc("1d3466"))
+    rect(im, 6, 6, 9, 12, P["wh"]); rect(im, 6, 8, 9, 9, P["ro"]); rect(im, 6, 4, 9, 5, P["ye"])
+    put(im, 4, 4, P["ye"]); put(im, 11, 4, P["ye"]); put(im, 3, 3, P["ye"]); put(im, 12, 3, P["ye"])
+    return outline(im)
+
+
 FX = [
     ("traces1", lambda: fx_footprints(1)),   # 0
     ("traces2", lambda: fx_footprints(2)),   # 1
@@ -501,6 +532,12 @@ FX = [
     ("token2", lambda: fx_token(2)),         # 24
     ("badge1", fx_badge1),                   # 25
     ("ding", fx_ding),                       # 26
+    # Dungeon 6, the Lighthouse Post
+    ("builder", fx_builder),                 # 27
+    ("lens0", lambda: fx_lens(0)),           # 28
+    ("lens1", lambda: fx_lens(1)),           # 29
+    ("lens2", lambda: fx_lens(2)),           # 30
+    ("badge6", fx_badge6),                   # 31
 ]
 
 
@@ -1030,6 +1067,73 @@ def i_moon():
     return outline(im)
 
 
+def i_group():
+    im = ic()
+    circle(im, 4.5, 5, 2.3, P["d3"]); circle(im, 11, 5, 2.3, P["d1"]); circle(im, 7.5, 7, 2.5, P["d2"])
+    rect(im, 1, 9, 6, 13, P["g2"]); rect(im, 9, 9, 14, 13, P["ro"]); rect(im, 4, 10, 11, 14, P["bl"])
+    return outline(im)
+
+
+def i_video():
+    im = ic(); rect(im, 1, 4, 10, 12, P["bl"]); rect(im, 2, 5, 9, 11, P["w4"])
+    ImageDraw.Draw(im).polygon([(10, 7), (14, 4), (14, 12), (10, 9)], fill=P["bl"])
+    circle(im, 5.5, 7, 1.3, P["d3"]); rect(im, 4, 9, 7, 11, P["ro"])
+    return outline(im)
+
+
+def i_bottle():
+    im = ic()
+    rect(im, 6, 1, 9, 2, P["wd"]); rect(im, 6, 3, 9, 5, hexc("8fd1c0")); rect(im, 4, 6, 11, 14, hexc("8fd1c0"))
+    rect(im, 5, 8, 10, 11, P["wh"]); rect(im, 6, 9, 9, 9, P["r3"]); rect(im, 6, 10, 8, 10, P["r3"])
+    return outline(im)
+
+
+def i_angry():
+    im = ic(); circle(im, 7.5, 7.5, 6.5, P["ro"])
+    for i in range(3):
+        put(im, 3 + i, 4 + i, P["k"]); put(im, 12 - i, 4 + i, P["k"])
+    put(im, 5, 7, P["k"]); put(im, 10, 7, P["k"]); rect(im, 5, 11, 10, 11, P["k"]); put(im, 4, 12, P["k"]); put(im, 11, 12, P["k"])
+    return outline(im)
+
+
+def i_sad():
+    im = ic(); circle(im, 7.5, 7.5, 6.5, hexc("8fc0f0")); circle(im, 5, 6, 1, P["k"]); circle(im, 10, 6, 1, P["k"])
+    rect(im, 5, 10, 10, 10, P["k"]); put(im, 4, 11, P["k"]); put(im, 11, 11, P["k"]); rect(im, 4, 8, 4, 9, P["bl"])
+    return outline(im)
+
+
+def i_clip():
+    im = ic()
+    for y in range(3, 13):
+        put(im, 4, y, P["r3"]); put(im, 10, y, P["r3"])
+    for y in range(5, 11):
+        put(im, 7, y, P["r3"])
+    rect(im, 5, 2, 9, 2, P["r3"]); rect(im, 5, 13, 9, 13, P["r3"]); put(im, 8, 4, P["r3"]); put(im, 8, 11, P["r3"])
+    rect(im, 4, 12, 4, 12, P["r3"])
+    return im
+
+
+def i_send():
+    im = ic()
+    ImageDraw.Draw(im).polygon([(1, 2), (14, 8), (1, 14), (3, 8)], fill=P["bL"])
+    rect(im, 3, 8, 8, 8, P["wh"])
+    return outline(im)
+
+
+def i_turtle():
+    im = ic()
+    circle(im, 7, 8, 4.8, P["g3"]); circle(im, 7, 8, 3, P["g2"])
+    circle(im, 13, 9, 1.8, P["g4"]); put(im, 13, 8, P["k"])
+    rect(im, 3, 12, 4, 13, P["g4"]); rect(im, 9, 12, 10, 13, P["g4"]); rect(im, 0, 9, 1, 9, P["g4"])
+    return outline(im)
+
+
+def i_bus():
+    im = ic(); rect(im, 1, 3, 14, 11, P["ye"]); rect(im, 2, 4, 5, 7, P["w4"]); rect(im, 7, 4, 9, 7, P["w4"]); rect(im, 11, 4, 13, 7, P["w4"])
+    rect(im, 1, 9, 14, 9, P["k"]); circle(im, 4, 12, 1.6, P["k"]); circle(im, 11, 12, 1.6, P["k"])
+    return outline(im)
+
+
 ICONS = [
     ("post", i_post), ("like", i_like), ("comment", i_comment), ("photo", i_photo),
     ("game", i_game), ("house", i_house), ("cake", i_cake), ("star", i_star),
@@ -1056,6 +1160,10 @@ ICONS = [
     ("recycle", i_recycle), ("wrench", i_wrench), ("flame", i_flame), ("factory", i_factory),
     ("truck", i_truck), ("pickaxe", i_pickaxe), ("block", i_block), ("heart", i_heart),
     ("adult", i_adult), ("scroll", i_scrollfeed), ("ad", i_ad), ("moon", i_moon),
+    # Dungeon 6, the Lighthouse Post: groups, channels and feelings
+    ("group", i_group), ("video", i_video), ("bottle", i_bottle), ("angry", i_angry),
+    ("sad", i_sad), ("clip", i_clip), ("send", i_send), ("turtle", i_turtle),
+    ("bus", i_bus),
 ]
 
 
@@ -1552,11 +1660,207 @@ def build_arcade():
     return path
 
 
+# ---------------------------------------------------------------- the Lighthouse Post (Dungeon 6)
+# Same tile numbers as dungeon.png (0-24, recoloured to whitewashed stone and sea blue), then the post's pieces.
+LIGHTHOUSE_COLOURS = {
+    "f1": hexc("b8a888"), "f2": hexc("a89878"), "f3": hexc("c8b898"),
+    "wt": hexc("2a3a4a"), "wT": hexc("3a4e60"),
+    "b1": hexc("d8d4c8"), "b2": hexc("bcb6a8"), "b3": hexc("ece8dc"),
+    "ru": hexc("27458a"), "rU": hexc("3a64b8"), "rg": hexc("e0b440"),
+    "pl": hexc("8a6a46"), "pL": hexc("a4825a"), "pD": hexc("6a5034"),
+    "vt": hexc("7a8a9a"), "vT": hexc("8a9aaa"), "vD": hexc("5a6a7a"),
+}
+SEA, SEA2, FOAM = hexc("2a6ab0"), hexc("3a80c8"), hexc("a8d4ff")
+LAMP_GLOW = hexc("ffe680")
+
+
+def l_water():
+    im = tile(lambda x, y: SEA2 if (x + 2 * y) % 11 == 0 else SEA)
+    for (x, y) in [(2, 3), (3, 3), (9, 9), (10, 9), (12, 13), (13, 13), (5, 12)]:
+        put(im, x, y, FOAM)
+    return im
+
+
+def l_sand():
+    r = random.Random(61)
+    return tile(lambda x, y: r.choices([hexc("e8d4a0"), hexc("dcc690"), hexc("f2e2b4")], [70, 20, 10])[0])
+
+
+def l_lamp(lit=False):
+    """A signal lamp on a stand: dark, or shining once its message is sent."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 6, 10, 9, 15, P["r3"]); rect(top, 4, 14, 11, 15, P["r3"])
+    rect(top, 3, 2, 12, 9, P["k"]); rect(top, 4, 3, 11, 8, LAMP_GLOW if lit else hexc("4a4a5a"))
+    rect(top, 5, 4, 6, 5, P["wh"] if lit else hexc("6c6e78"))
+    if lit:
+        for (x, y) in [(1, 1), (14, 1), (0, 5), (15, 5), (1, 9), (14, 9)]:
+            put(top, x, y, LAMP_GLOW)
+    outline(top)
+    return over(im, top)
+
+
+def l_switchboard():
+    """Omar's switchboard: rows of plugs and tangled wires on the wall."""
+    im = bricks()
+    rect(im, 1, 1, 14, 13, hexc("5a3a20")); rect(im, 2, 2, 13, 12, hexc("2a2a34"))
+    for y in (3, 6, 9):
+        for x in range(3, 13, 2):
+            put(im, x, y, P["ye"])
+    for (x, y, c) in [(4, 4, "ro"), (5, 5, "ro"), (6, 7, "bl"), (8, 8, "bl"), (9, 10, "g2"), (11, 11, "g2"), (7, 4, "ye"), (10, 5, "ye")]:
+        put(im, x, y, P[c])
+    return im
+
+
+def l_tool_desk():
+    """The tool desk: a phone, a tablet showing a video call, and a letter."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 6, 14, 9, P["wd"]); rect(top, 2, 10, 3, 15, P["wD"]); rect(top, 12, 10, 13, 15, P["wD"])
+    rect(top, 2, 2, 4, 5, P["k"]); rect(top, 6, 1, 10, 5, P["k"]); rect(top, 7, 2, 9, 4, hexc("8fc0f0"))
+    rect(top, 11, 3, 14, 5, P["wh"]); put(top, 12, 4, P["r3"])
+    outline(top)
+    return over(im, top)
+
+
+def l_mail_shelf():
+    """Pigeonholes full of letters, on the wall."""
+    im = bricks()
+    rect(im, 1, 1, 14, 14, P["wd"])
+    for y in (2, 7):
+        for x in (2, 6, 10):
+            rect(im, x, y, x + 3, y + 4, P["wD"]); rect(im, x, y + 2, x + 2, y + 4, P["wh"])
+    return im
+
+
+def l_workbench():
+    """Lila's writing bench: paper, an envelope and a big stamp."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 5, 14, 8, P["wd"]); rect(top, 2, 9, 3, 15, P["wD"]); rect(top, 12, 9, 13, 15, P["wD"])
+    rect(top, 2, 2, 6, 5, P["wh"]); rect(top, 3, 3, 5, 3, P["r3"])
+    rect(top, 8, 2, 12, 5, hexc("f2e2b4")); put(top, 10, 3, P["ro"])
+    rect(top, 13, 1, 14, 4, P["ro"])
+    outline(top)
+    return over(im, top)
+
+
+def l_bottles():
+    """A pile of messages in bottles, washed up on the sand."""
+    im = l_sand()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    for (x, y, c) in [(1, 8, "8fd1c0"), (6, 10, "6ab0a0"), (10, 7, "8fd1c0"), (4, 4, "6ab0a0")]:
+        rect(top, x, y, x + 4, y + 2, hexc(c)); put(top, x + 5, y + 1, P["wd"]); put(top, x + 1, y + 1, P["wh"]); put(top, x + 2, y + 1, P["wh"])
+    outline(top)
+    return over(im, top)
+
+
+def l_great_lamp(lit=False):
+    """The great lamp at the top of the lighthouse, with its three lens holders."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 2, 12, 13, 15, P["r3"]); rect(top, 3, 1, 12, 11, hexc("b8902a"))
+    rect(top, 4, 2, 11, 10, LAMP_GLOW if lit else hexc("4a4a5a"))
+    for i, c in enumerate((hexc("3ab0e8"), hexc("ffd84a"), hexc("6ad04a"))):
+        cx = 5 + i * 3
+        if lit:
+            rect(top, cx - 1, 5, cx, 7, c)
+        else:
+            rect(top, cx - 1, 5, cx, 7, P["k"])
+    outline(top)
+    return over(im, top)
+
+
+def l_perch():
+    """The Parrot's perch: a wooden stand with a seed cup."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 7, 3, 8, 14, P["wd"]); rect(top, 2, 3, 13, 4, P["wd"]); rect(top, 4, 14, 11, 15, P["wD"])
+    rect(top, 11, 6, 13, 8, P["ro"]); put(top, 12, 6, P["ye"])
+    outline(top)
+    return over(im, top)
+
+
+def l_mailbags():
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    for (x0, y0) in ((1, 6), (8, 5)):
+        rect(top, x0, y0, x0 + 6, y0 + 8, hexc("a4825a")); rect(top, x0 + 2, y0 - 2, x0 + 4, y0 - 1, hexc("8a6a46"))
+        rect(top, x0 + 1, y0 + 3, x0 + 5, y0 + 4, P["wh"])
+    outline(top)
+    return over(im, top)
+
+
+def l_rocks():
+    im = l_sand()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    circle(top, 5, 9, 4, hexc("7a7a86")); circle(top, 11, 10, 3.5, hexc("8d8f99")); circle(top, 8, 6, 3, hexc("6c6e78"))
+    put(top, 7, 4, P["wh"]); put(top, 10, 8, hexc("a9abb5"))
+    outline(top)
+    return over(im, top)
+
+
+def l_note_bin():
+    """A recycling bin with a single note in it (for the chain message)."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 3, 5, 12, 15, hexc("2f6b2c")); rect(top, 2, 4, 13, 6, hexc("3f8a37"))
+    rect(top, 6, 1, 10, 5, P["wh"]); rect(top, 7, 2, 9, 2, P["r3"]); rect(top, 7, 3, 8, 3, P["r3"])
+    rect(top, 6, 9, 9, 9, P["wh"]); rect(top, 5, 10, 5, 12, P["wh"]); rect(top, 10, 10, 10, 12, P["wh"])
+    outline(top)
+    return over(im, top)
+
+
+def l_pier():
+    im = tile(lambda x, y: hexc("a4825a") if y % 4 else hexc("6a5034"))
+    rect(im, 0, 0, 0, 15, hexc("6a5034")); rect(im, 15, 0, 15, 15, hexc("6a5034"))
+    return im
+
+
+LIGHTHOUSE_EXTRA = [
+    ("water", l_water, True),              # 25
+    ("sand", l_sand, False),               # 26
+    ("lamp", l_lamp, True),                # 27
+    ("lamp_lit", lambda: l_lamp(True), True),  # 28
+    ("switchboard", l_switchboard, True),  # 29
+    ("tool_desk", l_tool_desk, True),      # 30
+    ("mail_shelf", l_mail_shelf, True),    # 31
+    ("workbench", l_workbench, True),      # 32
+    ("bottles", l_bottles, True),          # 33
+    ("great_lamp", l_great_lamp, True),    # 34
+    ("great_lamp_lit", lambda: l_great_lamp(True), True),  # 35
+    ("perch", l_perch, True),              # 36
+    ("mailbags", l_mailbags, True),        # 37
+    ("rocks", l_rocks, True),              # 38
+    ("note_bin", l_note_bin, True),        # 39
+    ("pier", l_pier, False),               # 40
+]
+
+
+def build_lighthouse():
+    """assets/tiles/lighthouse.png: the dungeon tiles recoloured, then the Lighthouse Post's own pieces."""
+    saved = dict(D)
+    D.update(LIGHTHOUSE_COLOURS)
+    try:
+        allt = TILES + LIGHTHOUSE_EXTRA
+        cols = 8
+        rows = (len(allt) + cols - 1) // cols
+        sheet = Image.new("RGBA", (cols * T, rows * T), (0, 0, 0, 0))
+        for i, (_, fn, _) in enumerate(allt):
+            sheet.paste(fn(), ((i % cols) * T, (i // cols) * T))
+    finally:
+        D.clear(); D.update(saved)
+    path = os.path.join(ROOT, "assets", "tiles", "lighthouse.png")
+    sheet.save(path)
+    return path
+
+
 if __name__ == "__main__":
-    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade()]:
+    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade(), build_lighthouse()]:
         print("wrote", os.path.relpath(p, ROOT))
     print("dungeon tiles:", ", ".join(f"{i}={n}" for i, (n, _, _) in enumerate(TILES)))
     print("colliding:", [i for i, (_, _, c) in enumerate(TILES) if c])
     print("fx:", ", ".join(f"{i}={n}" for i, (n, _) in enumerate(FX)))
     print("foundry tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(FOUNDRY_EXTRA)))
     print("arcade tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(ARCADE_EXTRA)))
+    print("lighthouse tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(LIGHTHOUSE_EXTRA)))

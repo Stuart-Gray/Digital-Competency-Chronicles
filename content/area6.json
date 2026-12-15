@@ -1,0 +1,2697 @@
+{
+  "schemaVersion": 1,
+  "about": "Dungeon 6, the Lighthouse Post: sheet 6, Communicating using digital technology (elements 6a, 6b). Every text needs both en and fr, and every sentence a Cycle 2 (E2) and a Cycle 3 (E3) version. See docs/content-schema.md, docs/content-mapping.md and docs/cycle-language.md.",
+  "area": 6,
+  "title": {"en": "Communicating using digital technology", "fr": "Communiquer à l’aide du numérique"},
+  "dcfDimensions": ["D6"],
+  "elements": {
+    "6a": {"en": "Explore digital communication channels for interaction", "fr": "Explorer des canaux de communication numérique pour interagir"},
+    "6b": {"en": "Understand the impact of digital behaviours", "fr": "Comprendre l’impact des comportements numériques"}
+  },
+  "npcs": {
+    "marisol": {
+      "name": {"en": "Marisol", "fr": "Marisol"},
+      "dialogue": [
+        {"if": "area6_done", "node": "marisol_done"},
+        {"if": "got_piece_cove", "node": "marisol_final"},
+        {"if": "got_piece_workshop", "node": "marisol_to_cove"},
+        {"if": "got_piece_tower", "node": "marisol_to_workshop"},
+        {"if": "met_marisol", "node": "marisol_to_tower"},
+        {"node": "marisol_intro"}
+      ]
+    },
+    "omar": {
+      "name": {"en": "Omar", "fr": "Omar"},
+      "dialogue": [
+        {"if": "opened_chest_tower", "node": "omar_bye"},
+        {"if": "d6_tower_done", "node": "omar_chest"},
+        {"if": "d6_tool_done", "node": "omar_lamp"},
+        {"if": "d6_who_done", "node": "omar_desk"},
+        {"node": "omar_intro"}
+      ]
+    },
+    "lila": {
+      "name": {"en": "Lila", "fr": "Lila"},
+      "dialogue": [
+        {"if": "opened_chest_workshop", "node": "lila_bye"},
+        {"if": "d6_party_done", "node": "lila_chest"},
+        {"if": "d6_email_done", "node": "lila_lamp"},
+        {"if": "d6_tone_done", "node": "lila_bench"},
+        {"node": "lila_intro"}
+      ]
+    },
+    "finn": {
+      "name": {"en": "Finn", "fr": "Finn"},
+      "dialogue": [
+        {"if": "area6_done", "node": "finn_done"},
+        {"if": "opened_chest_cove", "node": "finn_bye"},
+        {"if": "d6_check_done", "node": "finn_chest"},
+        {"if": "d6_consent_done", "node": "finn_lamp"},
+        {"if": "d6_saved_done", "node": "finn_pile"},
+        {"node": "finn_intro"}
+      ]
+    },
+    "parrot": {
+      "name": {"en": "Gossip Parrot", "fr": "Perroquet Placoteux"},
+      "dialogue": [{"if": "met_parrot", "node": "parrot_again"}, {"node": "parrot_intro"}]
+    }
+  },
+  "labels": {
+    "board": {"en": "Notice board", "fr": "Tableau d’affichage"},
+    "mailbags": {"en": "Mailbags", "fr": "Sacs de courrier"},
+    "switchboard": {"en": "Switchboard", "fr": "Standard"},
+    "desk": {"en": "Tool desk", "fr": "Bureau des outils"},
+    "lamp": {"en": "Signal lamp", "fr": "Lampe de signal"},
+    "bench": {"en": "Workbench", "fr": "Établi"},
+    "stamps": {"en": "Stamp shelf", "fr": "Étagère à timbres"},
+    "bottles": {"en": "Bottles", "fr": "Bouteilles"},
+    "note": {"en": "Note in a bottle", "fr": "Note dans une bouteille"},
+    "greatlamp": {"en": "Great lamp", "fr": "Grande lampe"},
+    "window": {"en": "Window", "fr": "Fenêtre"}
+  },
+  "dialogue": {
+    "marisol_intro": [
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "Hello, {name}, and welcome to the Lighthouse Post! My name is Marisol.", "fr": "Bonjour, {name}, et bienvenue au phare des messages! Je m’appelle Marisol."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Lighthouse Post, {name}. I'm Marisol, and I've been the keeper here for twenty years.", "fr": "Bienvenue au phare des messages, {name}. Je suis Marisol, et je garde ce phare depuis vingt ans."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "Every message from the village leaves from here. We send it with light, across the bay.", "fr": "Chaque message du village part d’ici. On l’envoie avec de la lumière, de l’autre côté de la baie."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "Every message in the village leaves from this lighthouse, carried across the bay by beams of light.", "fr": "Chaque message du village part de ce phare, porté de l’autre côté de la baie par des rayons de lumière."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "But last night, the Gossip Parrot took the three lenses of our big lamp!", "fr": "Mais cette nuit, le perroquet Placoteux a pris les trois lentilles de notre grande lampe!"}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "Unfortunately, the Gossip Parrot flew in last night and stole the three lenses of our great lamp.", "fr": "Malheureusement, le perroquet Placoteux est arrivé cette nuit et il a volé les trois lentilles de notre grande lampe."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "Now messages go to the wrong people. He even told everyone what I ate for breakfast!", "fr": "Maintenant, les messages vont aux mauvaises personnes. Il a même dit à tout le monde ce que j’ai mangé au déjeuner!"}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "Without them, messages reach the wrong people, and the Parrot forwards everything to everybody. This morning, the whole village received a message about my socks.", "fr": "Sans elles, les messages arrivent aux mauvaises personnes, et le perroquet transfère tout à tout le monde. Ce matin, tout le village a reçu un message sur mes chaussettes."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "Here is my Message Builder, so you can build a message piece by piece.", "fr": "Voici mon créateur de messages, pour construire un message morceau par morceau."},
+        "action": "give:builder"
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "Here, take my Message Builder. It lets you assemble a message piece by piece: who it goes to, what it says and what you attach.", "fr": "Tiens, prends mon créateur de messages. Il te permet d’assembler un message morceau par morceau : à qui il va, ce qu’il dit et ce que tu joins."},
+        "action": "give:builder"
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "Start in the Channel Tower on the left, because Omar needs help there.", "fr": "Commence par la tour des canaux, à gauche, parce qu’Omar a besoin d’aide là-bas."},
+        "action": "set:met_marisol"
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "Begin in the Channel Tower, to the left. Omar decides which way each message travels, and he could use some help.", "fr": "Commence par la tour des canaux, à gauche. Omar choisit le chemin de chaque message, et il aurait bien besoin d’aide."},
+        "action": "set:met_marisol"
+      }
+    ],
+    "marisol_to_tower": [
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "Omar is in the Channel Tower on the left, and he needs your help!", "fr": "Omar est dans la tour des canaux, à gauche, et il a besoin de toi!"}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "Omar is waiting for you in the Channel Tower, on the left side of the hall.", "fr": "Omar t’attend dans la tour des canaux, du côté gauche de la salle."}
+      }
+    ],
+    "marisol_to_workshop": [
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "You found the blue lens! Now go up to the Message Workshop, where Lila is working.", "fr": "Tu as trouvé la lentille bleue! Maintenant, monte à l’atelier des messages, où Lila travaille."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "The blue lens is back, and the door to the Message Workshop is open. Lila builds the best messages in the bay.", "fr": "La lentille bleue est de retour, et la porte de l’atelier des messages est ouverte. Lila construit les meilleurs messages de la baie."}
+      }
+    ],
+    "marisol_to_cove": [
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "You have two lenses, so the door to Bottle Cove is open now.", "fr": "Tu as deux lentilles, alors la porte de l’anse aux bouteilles est ouverte."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "You've already found two lenses, so the door to Bottle Cove, on the right, has opened. Finn has been discovering strange bottles all morning.", "fr": "Tu as déjà trouvé deux lentilles, alors la porte de l’anse aux bouteilles, à droite, s’est ouverte. Finn découvre de drôles de bouteilles depuis ce matin."}
+      }
+    ],
+    "marisol_final": [
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "You have all three lenses! The Parrot is at the top of the lighthouse.", "fr": "Tu as les trois lentilles! Le perroquet est en haut du phare."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "You have all three lenses, so the stairs to the lamp room are open. The Parrot is perched at the very top.", "fr": "Tu as les trois lentilles, alors l’escalier vers la salle de la lampe est ouvert. Le perroquet est perché tout en haut."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "He repeats everything he hears. Show him a better way to talk!", "fr": "Il répète tout ce qu’il entend. Montre-lui une meilleure façon de parler!"}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "He repeats and forwards everything he hears, so show him how a respectful communicator behaves.", "fr": "Il répète et transfère tout ce qu’il entend, alors montre-lui comment agit une personne qui communique avec respect."}
+      }
+    ],
+    "marisol_done": [
+      {
+        "speaker": "marisol",
+        "tiers": ["E2"],
+        "text": {"en": "The big lamp shines again, {name}! Step on a glowing circle to go home.", "fr": "La grande lampe brille encore, {name}! Marche sur un cercle lumineux pour rentrer."}
+      },
+      {
+        "speaker": "marisol",
+        "tiers": ["E3"],
+        "text": {"en": "The great lamp is shining again, {name}, and every message reaches the right person. Step on a glowing circle whenever you're ready to go home.", "fr": "La grande lampe brille de nouveau, {name}, et chaque message arrive à la bonne personne. Marche sur un cercle lumineux quand tu voudras rentrer."}
+      }
+    ],
+    "post_board": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The board says: Lighthouse Post. Every message goes the right way.", "fr": "Le tableau dit : Phare des messages. Chaque message prend le bon chemin."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The notice board reads: Lighthouse Post, delivering messages since 1887.", "fr": "Le tableau d’affichage dit : Phare des messages, livre vos messages depuis 1887."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Under it, someone wrote: Please don't feed the parrot.", "fr": "En dessous, quelqu’un a écrit : Merci de ne pas nourrir le perroquet."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Below it, in a hurry: Lost, three lenses. Suspect: green, loud and covered in feathers.", "fr": "En dessous, écrit à la hâte : Perdu, trois lentilles. Suspect : vert, bruyant et couvert de plumes."}
+      }
+    ],
+    "mailbags": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "These bags are full of letters, and one letter is for a duck!", "fr": "Ces sacs sont pleins de lettres, et une lettre est pour un canard!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The mailbags are overflowing, and one envelope is addressed to: The Duck, The Pond, The Village.", "fr": "Les sacs de courrier débordent, et une enveloppe est adressée à : Le Canard, L’Étang, Le Village."}
+      }
+    ],
+    "door_workshop_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This door is locked, and it has a round blue window in the middle.", "fr": "Cette porte est verrouillée, et elle a une fenêtre ronde et bleue au milieu."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door is locked, and the round slot in the middle seems designed for a blue lens.", "fr": "Cette porte est verrouillée, et la fente ronde au milieu semble conçue pour une lentille bleue."}
+      }
+    ],
+    "door_cove_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This door is locked, and it has a round gold window in the middle.", "fr": "Cette porte est verrouillée, et elle a une fenêtre ronde et dorée au milieu."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door is locked, and its round slot shines like gold. A gold lens must fit it somewhere.", "fr": "Cette porte est verrouillée, et sa fente ronde brille comme de l’or. Une lentille dorée doit s’y insérer."}
+      }
+    ],
+    "door_top_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The stairs to the top are closed. The door has three round holes: blue, gold and green.", "fr": "L’escalier vers le haut est fermé. La porte a trois trous ronds : bleu, doré et vert."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The door to the lamp room has three round slots, for a blue, a gold and a green lens.", "fr": "La porte de la salle de la lampe a trois fentes rondes, pour une lentille bleue, une dorée et une verte."}
+      }
+    ],
+    "omar_intro": [
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, my name is Omar, and I send every message the right way.", "fr": "Salut, je m’appelle Omar, et j’envoie chaque message par le bon chemin."}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "Oh, hello there! My name is Omar, and as the operator of the Channel Tower, I choose the right channel for every message.", "fr": "Oh, bonjour! Je m’appelle Omar, et comme opérateur de la tour des canaux, je choisis le bon canal pour chaque message."}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "The Parrot mixed up all my wires. Now a message for one friend goes to the whole school!", "fr": "Le perroquet a mêlé tous mes fils. Maintenant, un message pour un ami va à toute l’école!"}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "The Parrot tangled every wire on my switchboard. Yesterday, a private message to Grandma went to the entire hockey team.", "fr": "Le perroquet a emmêlé tous les fils de mon standard. Hier, un message privé pour grand-maman est allé à toute l’équipe de hockey."}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "Some messages are for one person. Some are for a group. Can you help me sort them?", "fr": "Certains messages sont pour une personne. D’autres sont pour un groupe. Peux-tu m’aider à les classer?"},
+        "choices": [
+          {"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d6_who", "next": "omar_who_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "Some messages are meant for one person, and others are for a whole group. Could you help me sort them out?", "fr": "Certains messages sont pour une seule personne, et d’autres pour tout un groupe. Pourrais-tu m’aider à les démêler?"},
+        "choices": [
+          {"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d6_who", "next": "omar_who_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "omar_who_after": [
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "You fixed my wires! Now please look at the tool desk, next to the window.", "fr": "Tu as réparé mes fils! Maintenant, regarde le bureau des outils, près de la fenêtre."}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "The switchboard is untangled, thanks to you! Next, take a look at the tool desk by the window.", "fr": "Le standard est démêlé, grâce à toi! Ensuite, jette un coup d’œil au bureau des outils, près de la fenêtre."}
+      }
+    ],
+    "omar_desk": [
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "The tool desk is by the window. Each tool is for a different message!", "fr": "Le bureau des outils est près de la fenêtre. Chaque outil sert à un message différent!"}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "Have you checked the tool desk by the window? Every tool there is meant for a different kind of message.", "fr": "As-tu regardé le bureau des outils, près de la fenêtre? Chaque outil sert à un type de message différent."}
+      }
+    ],
+    "omar_lamp": [
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "Go up the stairs to the tower lamp. Use the Message Builder there!", "fr": "Monte l’escalier jusqu’à la lampe de la tour. Utilise le créateur de messages là-haut!"}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "The stairs are open, so head up to the tower lamp. The Message Builder will help you send a signal across the bay.", "fr": "L’escalier est ouvert, alors monte à la lampe de la tour. Le créateur de messages t’aidera à envoyer un signal de l’autre côté de la baie."}
+      }
+    ],
+    "omar_chest": [
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "The tower lamp is on, so go and open the chest up there!", "fr": "La lampe de la tour est allumée, alors va ouvrir le coffre là-haut!"}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "The tower lamp is shining again, so did you remember to open the chest beside it?", "fr": "La lampe de la tour brille de nouveau, alors as-tu pensé à ouvrir le coffre à côté?"}
+      }
+    ],
+    "omar_bye": [
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "Thank you, because now messages go the right way again. Go and tell Marisol!", "fr": "Merci, parce que maintenant, les messages prennent le bon chemin. Va le dire à Marisol!"}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, messages travel the right way again. Marisol will want to hear the news.", "fr": "Grâce à toi, les messages prennent de nouveau le bon chemin. Marisol voudra connaître la nouvelle."}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E2"],
+        "text": {"en": "Only one wire is still mixed up. It plays polka music, and I like it!", "fr": "Un seul fil est encore mêlé. Il joue de la polka, et je l’aime bien!"}
+      },
+      {
+        "speaker": "omar",
+        "tiers": ["E3"],
+        "text": {"en": "One wire still plays polka music whenever someone sends an emoji, and honestly, I've decided to keep it.", "fr": "Un fil joue encore de la polka chaque fois que quelqu’un envoie un émoji, et honnêtement, j’ai décidé de le garder."}
+      }
+    ],
+    "switchboard": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "There are red, blue and green wires, and one looks like spaghetti.", "fr": "Il y a des fils rouges, bleus et verts, et un ressemble à des spaghettis."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This switchboard is covered in tangled cables. One label says Grandma, and another says Grandma (the real one).", "fr": "Ce standard est couvert de câbles emmêlés. Une étiquette dit Grand-maman, et une autre dit Grand-maman (la vraie)."}
+      }
+    ],
+    "tool_desk": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d6_who_done",
+        "text": {"en": "There are so many tools here, so talk to Omar first.", "fr": "Il y a tellement d’outils ici, alors parle d’abord à Omar."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d6_who_done",
+        "text": {"en": "The desk is covered in phones, tablets and headsets. Omar should probably explain them first.", "fr": "Le bureau est couvert de téléphones, de tablettes et de casques. Omar devrait sans doute les expliquer d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d6_who_done",
+        "ifNot": "d6_tool_done",
+        "text": {"en": "A note says: Which tool should we use? The Parrot mixed them up!", "fr": "Une note dit : Quel outil faut-il utiliser? Le perroquet les a mêlés!"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d6_tool", "next": "tool_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d6_who_done",
+        "ifNot": "d6_tool_done",
+        "text": {"en": "A note on the desk says: Each message needs the appropriate tool, so please choose carefully.", "fr": "Une note sur le bureau dit : Chaque message a besoin de l’outil approprié, alors choisissez avec soin."},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d6_tool", "next": "tool_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d6_tool_done", "text": {"en": "Every tool is back in its place.", "fr": "Chaque outil est de retour à sa place."}},
+      {
+        "tiers": ["E3"],
+        "if": "d6_tool_done",
+        "text": {"en": "Every tool is back where it belongs, with a neat label.", "fr": "Chaque outil est de retour à sa place, avec une belle étiquette."}
+      }
+    ],
+    "tool_after": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "You hear a click, and the stairs to the tower lamp are open now.", "fr": "Tu entends un clic, et l’escalier vers la lampe de la tour est ouvert."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "With a click, the door to the tower stairs swings open.", "fr": "Avec un déclic, la porte de l’escalier de la tour s’ouvre."}
+      }
+    ],
+    "door_stairs_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The stairs are closed, so you should help Omar first.", "fr": "L’escalier est fermé, alors aide d’abord Omar."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A sign on the stairs says: Tower lamp, authorized staff only. Omar probably has the key.", "fr": "Une affiche sur l’escalier dit : Lampe de la tour, personnel autorisé seulement. Omar a probablement la clé."}
+      }
+    ],
+    "lamp_tower": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d6_tower_done",
+        "text": {"en": "The signal lamp is dark. Your team is waiting for a message about the meeting.", "fr": "La lampe de signal est éteinte. Ton équipe attend un message sur la rencontre."},
+        "choices": [
+          {"text": {"en": "Build a message", "fr": "Construire un message"}, "action": "puzzle:d6_tower", "next": "lamp_tower_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d6_tower_done",
+        "text": {"en": "The signal lamp is dark, while across the bay, your project group is waiting for important news.", "fr": "La lampe de signal est éteinte, pendant que, de l’autre côté de la baie, ton groupe de projet attend une nouvelle importante."},
+        "choices": [
+          {"text": {"en": "Build a message", "fr": "Construire un message"}, "action": "puzzle:d6_tower", "next": "lamp_tower_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d6_tower_done",
+        "text": {"en": "The lamp shines bright blue, because the message went to the right people.", "fr": "La lampe brille en bleu, parce que le message est allé aux bonnes personnes."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d6_tower_done",
+        "text": {"en": "The lamp glows a steady blue. Your message reached exactly the right people.", "fr": "La lampe brille d’un bleu constant. Ton message a rejoint exactement les bonnes personnes."}
+      }
+    ],
+    "lamp_tower_after": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The lamp lights up, and something clicks open right next to you!", "fr": "La lampe s’allume, et quelque chose s’ouvre juste à côté de toi!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The lamp blazes to life, and beside it, a chest unlocks with a click.", "fr": "La lampe s’allume d’un coup, et à côté, un coffre se déverrouille avec un déclic."}
+      }
+    ],
+    "chest_tower": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Inside the chest: the blue Channel Lens!", "fr": "Dans le coffre : la lentille bleue des canaux!"},
+        "action": "give:piece_tower"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you find the blue Channel Lens!", "fr": "Dans le coffre, tu trouves la lentille bleue des canaux!"},
+        "action": "give:piece_tower"
+      },
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear a door open with a click!", "fr": "Au loin, tu entends une porte s’ouvrir avec un clic!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Back in the hall, the door to the Message Workshop slides open.", "fr": "Dans le hall, la porte de l’atelier des messages s’ouvre en glissant."}
+      }
+    ],
+    "lila_intro": [
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "Welcome to my workshop! My name is Lila, and I build messages all day long.", "fr": "Bienvenue dans mon atelier! Je m’appelle Lila, et je construis des messages toute la journée."}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Message Workshop! My name is Lila, and people bring me their ideas so I can help turn them into clear messages.", "fr": "Bienvenue à l’atelier des messages! Je m’appelle Lila, et les gens m’apportent leurs idées pour que je les aide à en faire des messages clairs."}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "The Parrot came in here and made a big mess of the messages. One message just says SQUAWK!", "fr": "Le perroquet est entré ici et il a mêlé tous les messages. Un message dit juste COUAC!"}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "Then the Parrot flew in and rewrote everything. A message to the principal now says: Hey buddy, what's up? SQUAWK.", "fr": "Puis le perroquet est arrivé et il a tout réécrit. Un message pour la directrice dit maintenant : Salut mon chum, quoi de neuf? COUAC."}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "A good message is kind. Can you help me pick kind words?", "fr": "Un bon message est gentil. Peux-tu m’aider à choisir des mots gentils?"},
+        "choices": [
+          {"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d6_tone", "next": "lila_tone_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "The way you write should fit the person who reads it. Could you help me sort these messages?", "fr": "Ta façon d’écrire doit convenir à la personne qui lit. Pourrais-tu m’aider à classer ces messages?"},
+        "choices": [
+          {"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d6_tone", "next": "lila_tone_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "lila_tone_after": [
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "Thank you! Now please look at my workbench, because there's an email to finish.", "fr": "Merci! Maintenant, regarde mon établi, parce qu’il y a un courriel à finir."}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks for your help! Now, over at my workbench, there's an email that the Parrot left half finished.", "fr": "Merci de ton aide! Maintenant, sur mon établi, il y a un courriel que le perroquet a laissé à moitié fini."}
+      }
+    ],
+    "lila_bench": [
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "The email is waiting on my workbench, and I think you can finish it.", "fr": "Le courriel attend sur mon établi, et je pense que tu peux le finir."}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "The unfinished email is still waiting on my workbench. You know what a good email needs.", "fr": "Le courriel pas fini attend toujours sur mon établi. Tu sais ce qu’il faut pour un bon courriel."}
+      }
+    ],
+    "lila_lamp": [
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "The workshop lamp is in the back room. Someone across the bay needs a message!", "fr": "La lampe de l’atelier est dans la salle du fond. Quelqu’un de l’autre côté de la baie attend un message!"}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "The workshop's signal lamp is in the back room. Today is somebody's birthday across the bay.", "fr": "La lampe de signal de l’atelier est dans la salle du fond. Aujourd’hui, c’est l’anniversaire de quelqu’un de l’autre côté de la baie."}
+      }
+    ],
+    "lila_chest": [
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "The lamp is shining now! Did you open the chest next to it?", "fr": "La lampe brille maintenant! As-tu ouvert le coffre à côté?"}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "The workshop lamp is shining again. There should be a chest right beside it.", "fr": "La lampe de l’atelier brille de nouveau. Il devrait y avoir un coffre juste à côté."}
+      }
+    ],
+    "lila_bye": [
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "My messages are clear again, so thank you very much, {name}!", "fr": "Mes messages sont clairs de nouveau, alors merci beaucoup, {name}!"}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "My messages are clear again, {name}, and I'm very grateful for your help.", "fr": "Mes messages sont clairs de nouveau, {name}, et je te remercie beaucoup de ton aide."}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E2"],
+        "text": {"en": "I kept the Parrot's SQUAWK message. It's the shortest message ever!", "fr": "J’ai gardé le message COUAC du perroquet. C’est le plus court message du monde!"}
+      },
+      {
+        "speaker": "lila",
+        "tiers": ["E3"],
+        "text": {"en": "I framed the Parrot's SQUAWK message. It's the shortest email ever written, and somehow also the rudest.", "fr": "J’ai encadré le message COUAC du perroquet. C’est le courriel le plus court de l’histoire, et aussi le plus impoli."}
+      }
+    ],
+    "stamp_shelf": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "There are stamps with hearts, stars, and even one with a duck.", "fr": "Il y a des timbres avec des cœurs, des étoiles et même un avec un canard."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A shelf full of stamps. Lila says she still uses them, because sending a real letter now and then makes people smile.", "fr": "Une étagère pleine de timbres. Lila dit qu’elle s’en sert encore, parce qu’une vraie lettre, de temps en temps, fait sourire les gens."}
+      }
+    ],
+    "workbench": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d6_tone_done",
+        "text": {"en": "There are letters and stamps everywhere, so talk to Lila first.", "fr": "Il y a des lettres et des timbres partout, alors parle d’abord à Lila."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d6_tone_done",
+        "text": {"en": "The workbench is buried under letters, stamps and sticky notes. Lila probably knows where to start.", "fr": "L’établi est enseveli sous les lettres, les timbres et les papillons adhésifs. Lila sait sûrement par où commencer."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d6_tone_done",
+        "ifNot": "d6_email_done",
+        "text": {"en": "An email is waiting on the screen. How do you send it?", "fr": "Un courriel attend à l’écran. Comment l’envoie-t-on?"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d6_email", "next": "email_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d6_tone_done",
+        "ifNot": "d6_email_done",
+        "text": {"en": "An email is open on the screen, but it's missing almost every important part. Could you assemble it properly?", "fr": "Un courriel est ouvert à l’écran, mais il lui manque presque toutes les parties importantes. Pourrais-tu l’assembler correctement?"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d6_email", "next": "email_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d6_email_done",
+        "text": {"en": "The email is sent, and the screen shows a happy face.", "fr": "Le courriel est envoyé, et l’écran montre un visage content."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d6_email_done",
+        "text": {"en": "The screen displays: Message sent. Somebody drew a tiny smiley face beside it.", "fr": "L’écran affiche : Message envoyé. Quelqu’un a dessiné un petit bonhomme sourire à côté."}
+      }
+    ],
+    "email_after": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "You hear a click, and the door to the back room opens.", "fr": "Tu entends un clic, et la porte de la salle du fond s’ouvre."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "With a click, the door to Lila's back room unlocks.", "fr": "Avec un déclic, la porte de la salle du fond de Lila se déverrouille."}
+      }
+    ],
+    "door_back_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This door is locked, but maybe Lila can open it.", "fr": "Cette porte est verrouillée, mais Lila peut peut-être l’ouvrir."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The back room is locked, and a note on the door says: Closed until the email is sent.", "fr": "La salle du fond est verrouillée, et une note sur la porte dit : Fermé jusqu’à l’envoi du courriel."}
+      }
+    ],
+    "lamp_workshop": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d6_party_done",
+        "text": {"en": "The lamp is dark, and today is Sam's birthday. Let's make a happy message!", "fr": "La lampe est éteinte, et aujourd’hui, c’est la fête de Sam. Faisons un message joyeux!"},
+        "choices": [
+          {"text": {"en": "Build a message", "fr": "Construire un message"}, "action": "puzzle:d6_party", "next": "lamp_workshop_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d6_party_done",
+        "text": {"en": "The signal lamp is dark, and a note beside it says: So many messages today! Which chat feature suits each one?", "fr": "La lampe de signal est éteinte, et une note à côté dit : Tant de messages aujourd’hui! Quelle fonction de clavardage convient à chacun?"},
+        "choices": [
+          {"text": {"en": "Build a message", "fr": "Construire un message"}, "action": "puzzle:d6_party", "next": "lamp_workshop_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d6_party_done",
+        "text": {"en": "The lamp shines gold and sends a happy birthday to Sam.", "fr": "La lampe brille en doré et envoie une bonne fête à Sam."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d6_party_done",
+        "text": {"en": "The lamp glows gold, flashing birthday wishes and voice messages across the bay.", "fr": "La lampe brille en doré et envoie des vœux et des messages vocaux de l’autre côté de la baie."}
+      }
+    ],
+    "lamp_workshop_after": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The lamp lights up, and something clicks open right next to you!", "fr": "La lampe s’allume, et quelque chose s’ouvre juste à côté de toi!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The lamp glows gold, and the chest beside it unlocks with a click.", "fr": "La lampe brille en doré, et le coffre à côté se déverrouille avec un déclic."}
+      }
+    ],
+    "chest_workshop": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Inside the chest: the gold Message Lens!", "fr": "Dans le coffre : la lentille dorée des messages!"},
+        "action": "give:piece_workshop"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you find the gold Message Lens!", "fr": "Dans le coffre, tu trouves la lentille dorée des messages!"},
+        "action": "give:piece_workshop"
+      },
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear a door open with a click!", "fr": "Au loin, tu entends une porte s’ouvrir avec un clic!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Back in the hall, the door to Bottle Cove slides open.", "fr": "Dans le hall, la porte de l’anse aux bouteilles s’ouvre en glissant."}
+      }
+    ],
+    "finn_intro": [
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, my name is Finn! I find bottles on the beach, and each one has a message inside.", "fr": "Salut, je m’appelle Finn! Je trouve des bouteilles sur la plage, et chacune contient un message."}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "Ahoy there, my name is Finn! I collect the message bottles that wash up in this cove, and lately there have been hundreds.", "fr": "Ohé, je m’appelle Finn! Je ramasse les bouteilles à message qui arrivent dans cette anse, et ces jours-ci, il y en a des centaines."}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "The Parrot throws every message back into the sea. Look, here's my own message from last week!", "fr": "Le perroquet relance chaque message à la mer. Regarde, voici mon propre message de la semaine passée!"}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "The Parrot copies every message he finds and throws the copies back into the sea. I just found a note I wrote last year.", "fr": "Le perroquet copie chaque message qu’il trouve et relance les copies à la mer. Je viens de trouver une note que j’ai écrite l’an dernier."}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "Once you send a message, it can come back. Can you help me with this one?", "fr": "Quand tu envoies un message, il peut revenir. Peux-tu m’aider avec celui-ci?"},
+        "choices": [
+          {"text": {"en": "Let's see", "fr": "Voyons voir"}, "action": "puzzle:d6_saved", "next": "finn_saved_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "A message can last much longer than you expect. Can you help me figure out what happened to this one?", "fr": "Un message peut durer bien plus longtemps qu’on pense. Peux-tu m’aider à comprendre ce qui est arrivé à celui-ci?"},
+        "choices": [
+          {"text": {"en": "Let's see", "fr": "Voyons voir"}, "action": "puzzle:d6_saved", "next": "finn_saved_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "finn_saved_after": [
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "Now look at the big pile of bottles, because some have photos inside.", "fr": "Maintenant, regarde la grosse pile de bouteilles, parce que certaines contiennent des photos."}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "Next, check the pile of bottles by the rocks. Some of them hold photos of people who never agreed to be in them.", "fr": "Ensuite, regarde la pile de bouteilles près des rochers. Certaines contiennent des photos de gens qui n’ont jamais accepté d’y être."}
+      }
+    ],
+    "finn_pile": [
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "The pile of bottles is by the rocks, so go and look inside.", "fr": "La pile de bouteilles est près des rochers, alors va regarder dedans."}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "Have you looked through the bottles by the rocks? One photo in there worries me.", "fr": "As-tu fouillé les bouteilles près des rochers? Une des photos m’inquiète."}
+      }
+    ],
+    "finn_lamp": [
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "The cove lamp is at the end of the pier. Check who gets your message!", "fr": "La lampe de l’anse est au bout du quai. Vérifie qui reçoit ton message!"}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "The cove's signal lamp is at the end of the pier. Before you send anything, double-check who will receive it.", "fr": "La lampe de signal de l’anse est au bout du quai. Avant d’envoyer quoi que ce soit, vérifie bien qui va le recevoir."}
+      }
+    ],
+    "finn_chest": [
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "The pier lamp is shining now! Did you open the chest beside it?", "fr": "La lampe du quai brille maintenant! As-tu ouvert le coffre à côté?"}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "The pier lamp is shining. There's a chest at the end of the pier, right beside it.", "fr": "La lampe du quai brille. Il y a un coffre au bout du quai, juste à côté."}
+      }
+    ],
+    "finn_bye": [
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "Thanks to you, I only find old boots in the sea now. Much better!", "fr": "Grâce à toi, je trouve seulement de vieilles bottes dans la mer. C’est mieux!"}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, the only things washing up now are seaweed and one very confused crab.", "fr": "Grâce à toi, les seules choses qui arrivent sur la plage, maintenant, ce sont des algues et un crabe très perplexe."}
+      }
+    ],
+    "finn_done": [
+      {
+        "speaker": "finn",
+        "tiers": ["E2"],
+        "text": {"en": "You did it! The Parrot flew away to the village, and I hope he's nice there.", "fr": "Tu as réussi! Le perroquet s’est envolé vers le village, et j’espère qu’il va être gentil là-bas."}
+      },
+      {
+        "speaker": "finn",
+        "tiers": ["E3"],
+        "text": {"en": "You did it! I just watched the Parrot fly toward the village, because apparently he wants to practise saying kind things.", "fr": "Tu as réussi! Je viens de voir le perroquet s’envoler vers le village, parce qu’il veut apparemment s’exercer à dire des choses gentilles."}
+      }
+    ],
+    "bottle_pile": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d6_saved_done",
+        "text": {"en": "There are so many bottles here, so talk to Finn first.", "fr": "Il y a tellement de bouteilles ici, alors parle d’abord à Finn."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d6_saved_done",
+        "text": {"en": "Hundreds of bottles, all holding copies of the same messages. Finn might know what's going on.", "fr": "Des centaines de bouteilles, toutes avec des copies des mêmes messages. Finn sait peut-être ce qui se passe."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d6_saved_done",
+        "ifNot": "d6_consent_done",
+        "text": {"en": "One bottle has a photo inside, and someone wants to share it.", "fr": "Une bouteille contient une photo, et quelqu’un veut la partager."},
+        "choices": [
+          {"text": {"en": "Look", "fr": "Regarder"}, "action": "puzzle:d6_consent", "next": "consent_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d6_saved_done",
+        "ifNot": "d6_consent_done",
+        "text": {"en": "One bottle holds a note that asks: What happens when you share something about someone without asking?", "fr": "Une bouteille contient une note qui demande : Qu’arrive-t-il quand on partage quelque chose sur quelqu’un sans demander?"},
+        "choices": [
+          {"text": {"en": "Look", "fr": "Regarder"}, "action": "puzzle:d6_consent", "next": "consent_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d6_consent_done",
+        "text": {"en": "The bottles are in neat rows now.", "fr": "Les bouteilles sont bien rangées maintenant."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d6_consent_done",
+        "text": {"en": "The bottles are lined up neatly, and the photos are back with their owners.", "fr": "Les bouteilles sont bien alignées, et les photos sont de retour chez leurs propriétaires."}
+      }
+    ],
+    "consent_after": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "You hear a click, and the gate to the pier opens.", "fr": "Tu entends un clic, et la barrière du quai s’ouvre."}
+      },
+      {"tiers": ["E3"], "text": {"en": "With a click, the gate to the pier swings open.", "fr": "Avec un déclic, la barrière du quai s’ouvre."}}
+    ],
+    "door_pier_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to the pier is closed, so you should help Finn first.", "fr": "La barrière du quai est fermée, alors aide d’abord Finn."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to the pier is locked. Finn has the key, but he's busy with his bottles.", "fr": "La barrière du quai est verrouillée. Finn a la clé, mais il est occupé avec ses bouteilles."}
+      }
+    ],
+    "lamp_cove": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d6_check_done",
+        "text": {"en": "The lamp is dark. You want to send a photo of the class turtle to Mr. Roy.", "fr": "La lampe est éteinte. Tu veux envoyer une photo de la tortue de la classe à M. Roy."},
+        "choices": [
+          {"text": {"en": "Build a message", "fr": "Construire un message"}, "action": "puzzle:d6_check", "next": "lamp_cove_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d6_check_done",
+        "text": {"en": "The signal lamp is dark, and an email from your soccer coach is waiting for a reply.", "fr": "La lampe de signal est éteinte, et un courriel de ton entraîneuse de soccer attend une réponse."},
+        "choices": [
+          {"text": {"en": "Build a message", "fr": "Construire un message"}, "action": "puzzle:d6_check", "next": "lamp_cove_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d6_check_done",
+        "text": {"en": "The lamp shines green, because your message went to the right person.", "fr": "La lampe brille en vert, parce que ton message est allé à la bonne personne."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d6_check_done",
+        "text": {"en": "The lamp glows green: one message, sent to exactly the right person.", "fr": "La lampe brille en vert : un message, envoyé exactement à la bonne personne."}
+      }
+    ],
+    "lamp_cove_after": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The lamp lights up, and something clicks open right next to you!", "fr": "La lampe s’allume, et quelque chose s’ouvre juste à côté de toi!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The lamp glows green, and the chest beside it unlocks with a click.", "fr": "La lampe brille en vert, et le coffre à côté se déverrouille avec un déclic."}
+      }
+    ],
+    "chest_cove": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Inside the chest: the green Respect Lens!", "fr": "Dans le coffre : la lentille verte du respect!"},
+        "action": "give:piece_cove"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you find the green Respect Lens!", "fr": "Dans le coffre, tu trouves la lentille verte du respect!"},
+        "action": "give:piece_cove"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Up above, you hear a big door open with a click!", "fr": "Là-haut, tu entends une grande porte s’ouvrir avec un clic!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Above the cove, the door to the lamp room rumbles open.", "fr": "Au-dessus de l’anse, la porte de la salle de la lampe s’ouvre dans un grondement."}
+      }
+    ],
+    "chain_note": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "chain_stopped",
+        "text": {"en": "A note says: Send this to ten friends, or your socks will vanish!", "fr": "Une note dit : Envoie ça à dix amis, sinon tes chaussettes vont disparaître!"},
+        "choices": [
+          {"text": {"en": "Send it to ten friends", "fr": "L’envoyer à dix amis"}, "next": "chain_send"},
+          {"text": {"en": "Put it in the recycling", "fr": "La mettre au recyclage"}, "action": "achieve:chain_breaker", "next": "chain_stop"}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "chain_stopped",
+        "text": {"en": "A note in a bottle says: Forward this to ten friends within an hour, or bad luck will follow you all week!", "fr": "Une note dans une bouteille dit : Transfère ce message à dix amis dans l’heure, sinon la malchance va te suivre toute la semaine!"},
+        "choices": [
+          {"text": {"en": "Send it to ten friends", "fr": "L’envoyer à dix amis"}, "next": "chain_send"},
+          {"text": {"en": "Put it in the recycling", "fr": "La mettre au recyclage"}, "action": "achieve:chain_breaker", "next": "chain_stop"}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "chain_stopped",
+        "text": {"en": "The recycling bin has one note in it, and it looks happy there.", "fr": "Le bac de recyclage contient une note, et elle a l’air contente là."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "chain_stopped",
+        "text": {"en": "The recycling bin holds one crumpled chain message. It will never be forwarded again.", "fr": "Le bac de recyclage contient un message en chaîne tout froissé. Il ne sera plus jamais transféré."}
+      }
+    ],
+    "chain_send": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Wait, it's just a trick! Your socks are safe, and your friends don't need it.", "fr": "Attends, c’est juste une ruse! Tes chaussettes sont en sécurité, et tes amis n’en ont pas besoin."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Hold on: chain messages are tricks to make people forward them. Nothing bad will happen if you stop it here.", "fr": "Un instant : les messages en chaîne sont des ruses pour qu’on les transfère. Rien de mal n’arrivera si tu l’arrêtes ici."}
+      }
+    ],
+    "chain_stop": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "You stopped the chain! Your socks are still on your feet.", "fr": "Tu as arrêté la chaîne! Tes chaussettes sont toujours à tes pieds."},
+        "action": "set:chain_stopped"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "You broke the chain! Your socks are perfectly fine, and ten friends were spared a pointless message.", "fr": "Tu as brisé la chaîne! Tes chaussettes vont parfaitement bien, et dix amis ont évité un message inutile."},
+        "action": "set:chain_stopped"
+      }
+    ],
+    "parrot_intro": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "SQUAWK, I'm the Gossip Parrot, and I tell everyone everything!", "fr": "COUAC, je suis le perroquet Placoteux, et je dis tout à tout le monde!"},
+        "action": "set:met_parrot"
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "SQUAWK, welcome to my perch! I'm the Gossip Parrot, the fastest messenger in the bay, and I forward absolutely everything to everyone!", "fr": "COUAC, bienvenue sur mon perchoir! Je suis le perroquet Placoteux, le messager le plus rapide de la baie, et je transfère absolument tout à tout le monde!"},
+        "action": "set:met_parrot"
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "I share secrets, photos and even socks with everybody. Isn't that fun?", "fr": "Je partage des secrets, des photos et même des chaussettes avec tout le monde. C’est amusant, non?"}
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Private messages, embarrassing photos, Marisol's socks: I share it all, instantly. I have four thousand followers, you know.", "fr": "Des messages privés, des photos gênantes, les chaussettes de Marisol : je partage tout, instantanément. J’ai quatre mille abonnés, tu sais."}
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Let's see if you can talk better than me, squawk!", "fr": "Voyons si tu parles mieux que moi, couac!"},
+        "choices": [
+          {"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d6_boss1", "next": "parrot_round2"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Let's find out whether you can communicate better than I can, although nobody ever has. Squawk!", "fr": "Voyons si tu communiques mieux que moi, même si personne n’y est jamais arrivé. Couac!"},
+        "choices": [
+          {"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d6_boss1", "next": "parrot_round2"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "parrot_again": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Squawk, you came back to play with me again!", "fr": "Couac, tu reviens encore jouer avec moi!"},
+        "choices": [
+          {"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d6_boss1", "next": "parrot_round2"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Squawk, you came back! I'll forward the news to everyone immediately, and then we can begin.", "fr": "Couac, te revoilà! Je vais transférer la nouvelle à tout le monde immédiatement, puis on pourra commencer."},
+        "choices": [
+          {"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d6_boss1", "next": "parrot_round2"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "parrot_round2": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Squawk, you were lucky! Now try to fix my message.", "fr": "Couac, tu as eu de la chance! Maintenant, essaie de réparer mon message."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d6_boss2", "next": "parrot_round3"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Squawk, that was just beginner's luck! Here's my latest message, which I consider perfect, but go ahead and try to improve it.", "fr": "Couac, c’était seulement la chance du débutant! Voici mon dernier message, que je trouve parfait, mais vas-y, essaie de l’améliorer."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d6_boss2", "next": "parrot_round3"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "parrot_round3": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Squawk, this is my last game! Which message makes a friend feel good?", "fr": "Couac, c’est mon dernier jeu! Quel message fait du bien à un ami?"},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d6_boss3", "next": "parrot_end"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Squawk, here's my final challenge! Every message has an effect on someone, so can you identify the most positive one?", "fr": "Couac, voici mon dernier défi! Chaque message a un effet sur quelqu’un, alors peux-tu trouver le plus positif?"},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d6_boss3", "next": "parrot_end"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "parrot_end": [
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "Squawk, you win! I see now that kind words are better than gossip.", "fr": "Couac, tu as gagné! Je vois que les mots gentils, c’est mieux que les potins."}
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "Squawk, I've been completely outsmarted! It turns out that respect travels much further than gossip.", "fr": "Couac, on m’a complètement déjoué! Il paraît que le respect voyage beaucoup plus loin que les potins."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Parrot gives you a shining badge.", "fr": "Le perroquet te donne un insigne brillant."},
+        "action": "give:badge_6"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "With a proud flap of his wings, the Parrot drops a shining badge into your hands.", "fr": "Avec un fier battement d’ailes, le perroquet laisse tomber un insigne brillant dans tes mains."},
+        "action": "give:badge_6"
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E2"],
+        "text": {"en": "From now on, I will only repeat kind words. Squawk, you are a great friend!", "fr": "À partir de maintenant, je vais répéter seulement des mots gentils. Couac, bravo pour ta gentillesse!"}
+      },
+      {
+        "speaker": "parrot",
+        "tiers": ["E3"],
+        "text": {"en": "From now on, I'll only repeat things that people agree to share, beginning with this compliment: Squawk, what lovely manners you have!", "fr": "À partir de maintenant, je vais seulement répéter ce que les gens acceptent de partager, en commençant par ce compliment : Couac, bravo pour ta politesse!"}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The big lamp shines again, and then Marisol and Finn come up the stairs.", "fr": "La grande lampe brille encore, puis Marisol et Finn montent l’escalier."},
+        "action": "set:area6_done"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The great lamp lights up the bay again, and a moment later, Marisol and Finn climb up the stairs.", "fr": "La grande lampe illumine de nouveau la baie, et un instant plus tard, Marisol et Finn montent l’escalier."},
+        "action": "set:area6_done"
+      }
+    ],
+    "great_lamp": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "area6_done",
+        "text": {"en": "The big lamp is dark, because the Parrot is sitting on it!", "fr": "La grande lampe est éteinte, parce que le perroquet est assis dessus!"}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "area6_done",
+        "text": {"en": "The great lamp is dark, and the Parrot has built a nest on top of it out of printed emails.", "fr": "La grande lampe est éteinte, et le perroquet s’est fait un nid dessus avec des courriels imprimés."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "area6_done",
+        "text": {"en": "The big lamp shines blue, gold and green across the bay.", "fr": "La grande lampe brille en bleu, en doré et en vert sur la baie."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "area6_done",
+        "text": {"en": "The great lamp sweeps the bay with blue, gold and green light. Every boat can read the messages again.", "fr": "La grande lampe balaie la baie d’une lumière bleue, dorée et verte. Chaque bateau peut lire les messages de nouveau."}
+      }
+    ],
+    "perch_window": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "area6_done",
+        "text": {"en": "Through the window, you see boats far away on the sea.", "fr": "Par la fenêtre, tu vois des bateaux au loin sur la mer."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "area6_done",
+        "text": {"en": "Through the window, you can see boats far out at sea, waiting for the lighthouse to shine.", "fr": "Par la fenêtre, tu vois des bateaux au large qui attendent que le phare brille."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "area6_done",
+        "text": {"en": "Through the window, the boats flash their lights back at you!", "fr": "Par la fenêtre, les bateaux te répondent avec leurs lumières!"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "area6_done",
+        "text": {"en": "Through the window, the boats flash their lights back: Message received!", "fr": "Par la fenêtre, les bateaux répondent avec leurs lumières : Message reçu!"}
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "d6_who_c2",
+      "family": "d6_who",
+      "tiers": ["E2"],
+      "element": "6a",
+      "type": "sort",
+      "application": {"en": "Distinguish between individual communication (one-on-one, such as writing a message to a teacher to ask a question) and group communication (such as sending a message to peers to collaborate with them) in order to choose the right communication channels.", "fr": "Distinguer une communication individuelle (en tête-à-tête, par exemple écrire un message à un enseignant pour lui poser une question) d’une communication de groupe (comme envoyer un message à des pairs pour travailler avec eux) afin de choisir les bons canaux de communication."},
+      "prompt": {"en": "Is each message for one person or for a group? Sort them into the right boxes.", "fr": "Chaque message est-il pour une personne ou pour un groupe? Classe-les dans les bonnes boîtes."},
+      "bins": [
+        {"id": "one", "icon": "person", "text": {"en": "For one person", "fr": "Pour une personne"}},
+        {"id": "group", "icon": "group", "text": {"en": "For a group", "fr": "Pour un groupe"}}
+      ],
+      "items": [
+        {
+          "id": "ask",
+          "icon": "question",
+          "text": {"en": "Ask my teacher a question about my book.", "fr": "Poser une question à mon enseignante sur mon livre."},
+          "bin": "one",
+          "hint": {"en": "Only you and your teacher need this. Is it for a group?", "fr": "Seuls toi et ton enseignante en avez besoin. Est-ce pour un groupe?"}
+        },
+        {
+          "id": "team",
+          "icon": "group",
+          "text": {"en": "Tell my team when we meet for our project.", "fr": "Dire à mon équipe quand on se rencontre pour notre projet."},
+          "bin": "group",
+          "hint": {"en": "The whole team needs to know. Is that one person?", "fr": "Toute l’équipe doit le savoir. Est-ce une seule personne?"}
+        },
+        {
+          "id": "sorry",
+          "icon": "heart",
+          "text": {"en": "Say sorry to a friend after a fight.", "fr": "Dire pardon à un ami après une chicane."},
+          "bin": "one",
+          "hint": {"en": "This is just for your friend. Should a group read it?", "fr": "C’est juste pour ton ami. Un groupe devrait-il le lire?"}
+        },
+        {
+          "id": "class",
+          "icon": "school",
+          "text": {"en": "Invite the class to see our garden.", "fr": "Inviter la classe à voir notre jardin."},
+          "bin": "group",
+          "hint": {"en": "The whole class is invited. Is that one person?", "fr": "Toute la classe est invitée. Est-ce une seule personne?"}
+        }
+      ],
+      "success": {"en": "Yes, a message for one person goes only to that person. A message for a group goes to everyone in the group.", "fr": "Oui, un message pour une personne va seulement à cette personne. Un message pour un groupe va à tout le groupe."},
+      "flag": "d6_who_done",
+      "teacherNote": {"en": "Ask: when did you send a message to just one person? When did you send one to a group?", "fr": "Demandez : quand avez-vous envoyé un message à une seule personne? Et à un groupe?"}
+    },
+    {
+      "id": "d6_who_c3",
+      "family": "d6_who",
+      "tiers": ["E3"],
+      "element": "6a",
+      "type": "sort",
+      "application": {"en": "Distinguish between individual communication (one-on-one, such as writing a message to a teacher to ask a question) and group communication (such as sending a message to peers to collaborate with them) in order to choose the right communication channels.", "fr": "Distinguer une communication individuelle (en tête-à-tête, par exemple écrire un message à un enseignant pour lui poser une question) d’une communication de groupe (comme envoyer un message à des pairs pour travailler avec eux) afin de choisir les bons canaux de communication."},
+      "prompt": {"en": "Some messages are one-on-one, and others are for a group. Sort each message so it reaches the right people.", "fr": "Certains messages sont en tête-à-tête, et d’autres sont pour un groupe. Classe chaque message pour qu’il rejoigne les bonnes personnes."},
+      "bins": [
+        {"id": "one", "icon": "person", "text": {"en": "One-on-one message", "fr": "Message en tête-à-tête"}},
+        {"id": "group", "icon": "group", "text": {"en": "Group message", "fr": "Message de groupe"}}
+      ],
+      "items": [
+        {
+          "id": "ask",
+          "icon": "question",
+          "text": {"en": "Asking your teacher about a part of the project you don't understand", "fr": "Demander à ton enseignante d’expliquer une partie du projet"},
+          "bin": "one",
+          "hint": {"en": "Does the whole class need to read your question, or only the person who can answer it?", "fr": "Toute la classe doit-elle lire ta question, ou seulement la personne qui peut y répondre?"}
+        },
+        {
+          "id": "plan",
+          "icon": "group",
+          "text": {"en": "Planning the science fair poster with your three teammates", "fr": "Planifier l’affiche de l’expo-sciences avec tes trois coéquipiers"},
+          "bin": "group",
+          "hint": {"en": "How many people need to share ideas here? Would separate messages slow the team down?", "fr": "Combien de personnes doivent partager leurs idées? Des messages séparés ralentiraient-ils l’équipe?"}
+        },
+        {
+          "id": "cheer",
+          "icon": "heart",
+          "text": {"en": "Checking on a friend who seemed sad at recess", "fr": "Prendre des nouvelles d’un ami qui semblait triste à la récréation"},
+          "bin": "one",
+          "hint": {"en": "Your friend's feelings are private. Who should see this conversation?", "fr": "Les émotions de ton ami sont privées. Qui devrait voir cette conversation?"}
+        },
+        {
+          "id": "practice",
+          "icon": "ball",
+          "text": {"en": "Telling the soccer team that practice moved to 4 o'clock", "fr": "Annoncer à l’équipe de soccer que l’entraînement est déplacé à 16 h"},
+          "bin": "group",
+          "hint": {"en": "Every player needs the new time. What happens if only one player hears about it?", "fr": "Chaque joueur doit connaître la nouvelle heure. Qu’arrive-t-il si un seul joueur l’apprend?"}
+        },
+        {
+          "id": "spinach",
+          "icon": "video",
+          "text": {"en": "Telling a classmate there's spinach in their teeth during a class video call", "fr": "Dire à un camarade qu’il a de l’épinard entre les dents pendant un appel vidéo"},
+          "bin": "one",
+          "hint": {"en": "If you say it in front of everyone on the call, how might your classmate feel?", "fr": "Si tu le dis devant tout le monde pendant l’appel, comment ton camarade pourrait-il se sentir?"}
+        },
+        {
+          "id": "families",
+          "icon": "globe",
+          "text": {"en": "Sharing the link to the class blog with all the families", "fr": "Partager le lien du blogue de la classe avec toutes les familles"},
+          "bin": "group",
+          "hint": {"en": "Who is the class blog for: one family or many?", "fr": "À qui s’adresse le blogue de la classe : à une famille ou à plusieurs?"}
+        }
+      ],
+      "success": {"en": "Exactly, a one-on-one message keeps a conversation between two people, while a group message gives everyone the same information at once.", "fr": "Exactement, un message en tête-à-tête garde la conversation entre deux personnes, alors qu’un message de groupe donne la même information à tout le monde en même temps."},
+      "flag": "d6_who_done",
+      "teacherNote": {"en": "Ask: what can go wrong when a one-on-one message is sent to a group by mistake?", "fr": "Demandez : qu’est-ce qui peut mal tourner quand un message en tête-à-tête est envoyé à un groupe par erreur?"}
+    },
+    {
+      "id": "d6_tool_c2",
+      "family": "d6_tool",
+      "tiers": ["E2"],
+      "element": "6a",
+      "type": "match",
+      "application": {"en": "Select the appropriate digital communication tool for their purpose and the recipient, for example, to discuss their progress with their teacher.", "fr": "Sélectionner parmi des outils numériques de communication celui qui est approprié selon son intention et son destinataire, par exemple pour échanger avec son enseignante sur ses progrès."},
+      "prompt": {"en": "Each message needs a good tool. Match each thing you want to do with a tool.", "fr": "Chaque message a besoin d’un bon outil. Associe chaque chose à faire à un outil."},
+      "leftTitle": {"en": "I want to...", "fr": "Je veux..."},
+      "rightTitle": {"en": "A good tool", "fr": "Un bon outil"},
+      "pairs": [
+        {
+          "id": "call",
+          "left": {"icon": "person", "text": {"en": "See Grandpa's face and talk to him", "fr": "Voir le visage de grand-papa et lui parler"}},
+          "right": {"icon": "video", "text": {"en": "A video call", "fr": "Un appel vidéo"}},
+          "hint": {"en": "You want to see his face. Which tool shows faces?", "fr": "Tu veux voir son visage. Quel outil montre les visages?"}
+        },
+        {
+          "id": "app",
+          "left": {"icon": "school", "text": {"en": "Tell my teacher I finished my work", "fr": "Dire à mon enseignante que j’ai fini mon travail"}},
+          "right": {"icon": "chat", "text": {"en": "A message on the class app", "fr": "Un message dans l’application de la classe"}},
+          "hint": {"en": "This is for school. Which tool does your class use?", "fr": "C’est pour l’école. Quel outil ta classe utilise-t-elle?"}
+        },
+        {
+          "id": "voice",
+          "left": {
+            "icon": "music",
+            "text": {"en": "Send a song that my cousin can play later", "fr": "Envoyer une chanson que ma cousine pourra écouter plus tard"}
+          },
+          "right": {"icon": "mic", "text": {"en": "A voice message", "fr": "Un message vocal"}},
+          "hint": {"en": "A song needs your voice. Which tool records it?", "fr": "Pour une chanson, il faut ta voix. Quel outil l’enregistre?"}
+        }
+      ],
+      "success": {"en": "Great job! Every tool is good for something different, so we choose the one that fits.", "fr": "Bravo! Chaque outil sert à quelque chose de différent, alors on choisit celui qui convient."},
+      "flag": "d6_tool_done",
+      "teacherNote": {"en": "Ask: which tools do we use to talk with families? With other classes?", "fr": "Demandez : quels outils utilise-t-on pour parler aux familles? Aux autres classes?"}
+    },
+    {
+      "id": "d6_tool_c3",
+      "family": "d6_tool",
+      "tiers": ["E3"],
+      "element": "6a",
+      "type": "choice",
+      "application": {"en": "Select the appropriate digital communication tool for their purpose and the recipient, for example, to discuss their progress with their teacher.", "fr": "Sélectionner parmi des outils numériques de communication celui qui est approprié selon son intention et son destinataire, par exemple pour échanger avec son enseignante sur ses progrès."},
+      "prompt": {"en": "You want to talk with your teacher about how your research project is going. Which tool is the best choice?", "fr": "Tu veux parler avec ton enseignante de l’avancement de ton projet de recherche. Quel outil est le meilleur choix?"},
+      "options": [
+        {
+          "icon": "chat",
+          "text": {"en": "A private message on the class platform, asking for a short meeting", "fr": "Un message privé dans la plateforme de la classe, pour demander une courte rencontre"},
+          "correct": true
+        },
+        {
+          "icon": "group",
+          "text": {"en": "A post in the class group chat, so everyone can help you answer", "fr": "Une publication dans la discussion de groupe de la classe, pour que tout le monde t’aide"},
+          "hint": {"en": "Does the whole class need to read about your progress? Who is this conversation really for?", "fr": "Toute la classe doit-elle lire sur tes progrès? À qui s’adresse vraiment cette conversation?"}
+        },
+        {
+          "icon": "phone",
+          "text": {"en": "A text message to your teacher's personal cell phone at 9 at night", "fr": "Un texto sur le cellulaire personnel de ton enseignante à 21 h"},
+          "hint": {"en": "Which tool does your school use with teachers? Is 9 at night a reasonable time for a school question?", "fr": "Quel outil ton école utilise-t-elle avec les enseignants? Est-ce que 21 h est un moment raisonnable pour une question d’école?"}
+        },
+        {
+          "icon": "comment",
+          "text": {"en": "A comment under a video on the class blog", "fr": "Un commentaire sous une vidéo du blogue de la classe"},
+          "hint": {"en": "Who can read the comments on a blog? Does a comment fit a conversation about your own work?", "fr": "Qui peut lire les commentaires d’un blogue? Un commentaire convient-il pour parler de ton propre travail?"}
+        }
+      ],
+      "success": {"en": "That's right, because a private message on the class platform reaches only your teacher, and a short meeting lets you discuss your progress together.", "fr": "C’est ça, car un message privé dans la plateforme de la classe rejoint seulement ton enseignante, et une courte rencontre vous permet de discuter de tes progrès."},
+      "flag": "d6_tool_done",
+      "teacherNote": {"en": "Ask: which tool would you choose to share good news with your family? Why?", "fr": "Demandez : quel outil choisiriez-vous pour annoncer une bonne nouvelle à votre famille? Pourquoi?"}
+    },
+    {
+      "id": "d6_tower_c2",
+      "family": "d6_tower",
+      "tiers": ["E2"],
+      "element": "6a",
+      "type": "compose",
+      "application": {"en": "Distinguish between individual communication (one-on-one, such as writing a message to a teacher to ask a question) and group communication (such as sending a message to peers to collaborate with them) in order to choose the right communication channels.", "fr": "Distinguer une communication individuelle (en tête-à-tête, par exemple écrire un message à un enseignant pour lui poser une question) d’une communication de groupe (comme envoyer un message à des pairs pour travailler avec eux) afin de choisir les bons canaux de communication."},
+      "prompt": {"en": "Your team meets at recess, not at lunch. Build a message to tell your team.", "fr": "Ton équipe se rencontre à la récréation, pas au dîner. Construis un message pour le dire à ton équipe."},
+      "parts": [
+        {
+          "id": "to",
+          "label": {"en": "To", "fr": "À"},
+          "options": [
+            {"id": "team", "icon": "group", "text": {"en": "My team: Mia, Leo and Sam", "fr": "Mon équipe : Mia, Léo et Sam"}, "correct": true},
+            {
+              "id": "school",
+              "icon": "school",
+              "text": {"en": "The whole school", "fr": "Toute l’école"},
+              "hint": {"en": "Only your team meets. Does the whole school need this?", "fr": "Seule ton équipe se rencontre. Toute l’école en a-t-elle besoin?"}
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "label": {"en": "How", "fr": "Comment"},
+          "options": [
+            {"id": "chat", "icon": "chat", "text": {"en": "Our team chat", "fr": "La discussion de l’équipe"}, "correct": true},
+            {
+              "id": "bottle",
+              "icon": "bottle",
+              "text": {"en": "A bottle in the sea", "fr": "Une bouteille à la mer"},
+              "hint": {"en": "Recess is coming soon, so which way is the fastest?", "fr": "La récréation arrive bientôt, alors quelle façon est la plus rapide?"}
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "label": {"en": "Message", "fr": "Message"},
+          "options": [
+            {
+              "id": "clear",
+              "icon": "text",
+              "text": {"en": "We meet at recess, not at lunch. See you!", "fr": "On se voit à la récréation, pas au dîner. À tantôt!"},
+              "correct": true
+            },
+            {
+              "id": "caps",
+              "icon": "text",
+              "text": {"en": "MEETING!!!", "fr": "RENCONTRE!!!"},
+              "hint": {"en": "Your team needs to know when. Which message says it?", "fr": "Ton équipe doit savoir quand. Quel message le dit?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Your message is sent! Your whole team knows, and nobody else got it by mistake.", "fr": "Ton message est envoyé! Toute ton équipe le sait, et personne d’autre ne l’a reçu par erreur."},
+      "flag": "d6_tower_done",
+      "teacherNote": {"en": "Ask: why did the message go to the team and not to the whole school?", "fr": "Demandez : pourquoi le message est-il allé à l’équipe et pas à toute l’école?"}
+    },
+    {
+      "id": "d6_tower_c3",
+      "family": "d6_tower",
+      "tiers": ["E3"],
+      "element": "6a",
+      "type": "compose",
+      "application": {"en": "Distinguish between individual communication (one-on-one, such as writing a message to a teacher to ask a question) and group communication (such as sending a message to peers to collaborate with them) in order to choose the right communication channels.", "fr": "Distinguer une communication individuelle (en tête-à-tête, par exemple écrire un message à un enseignant pour lui poser une question) d’une communication de groupe (comme envoyer un message à des pairs pour travailler avec eux) afin de choisir les bons canaux de communication."},
+      "prompt": {"en": "Your group's presentation moved to Thursday, and Noah was absent today. Build one message so the whole group gets the news.", "fr": "La présentation de ton groupe est déplacée à jeudi, et Noah était absent. Construis un message pour que tout le groupe le sache."},
+      "parts": [
+        {
+          "id": "to",
+          "label": {"en": "To", "fr": "À"},
+          "options": [
+            {
+              "id": "group",
+              "icon": "group",
+              "text": {"en": "Project group: Noah, Ava, Liam", "fr": "Groupe de projet : Noah, Ava, Liam"},
+              "correct": true
+            },
+            {
+              "id": "noah",
+              "icon": "person",
+              "text": {"en": "Noah only", "fr": "Noah seulement"},
+              "hint": {"en": "Noah missed the news, but does the rest of the group know about Thursday?", "fr": "Noah a manqué la nouvelle, mais le reste du groupe est-il au courant pour jeudi?"}
+            },
+            {
+              "id": "all",
+              "icon": "school",
+              "text": {"en": "All the Grade 6 classes", "fr": "Toutes les classes de 6e année"},
+              "hint": {"en": "Do students outside your group need this? What would it do to their inboxes?", "fr": "Les élèves hors de ton groupe en ont-ils besoin? Qu’arriverait-il à leurs boîtes de réception?"}
+            }
+          ]
+        },
+        {
+          "id": "channel",
+          "label": {"en": "Channel", "fr": "Canal"},
+          "options": [
+            {
+              "id": "chat",
+              "icon": "chat",
+              "text": {"en": "Group chat on the class platform", "fr": "Discussion du groupe dans la plateforme"},
+              "correct": true
+            },
+            {
+              "id": "blog",
+              "icon": "globe",
+              "text": {"en": "A public comment on the class blog", "fr": "Un commentaire public sur le blogue"},
+              "hint": {"en": "Is a public blog the right place for your group's plans? Who could read it?", "fr": "Un blogue public est-il le bon endroit pour les plans de ton groupe? Qui pourrait le lire?"}
+            },
+            {
+              "id": "night",
+              "icon": "video",
+              "text": {"en": "A video call at midnight", "fr": "Un appel vidéo à minuit"},
+              "hint": {"en": "Does this news need a live call? Is midnight a reasonable time?", "fr": "Cette nouvelle a-t-elle besoin d’un appel en direct? Minuit, est-ce une heure raisonnable?"}
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "label": {"en": "Message", "fr": "Message"},
+          "options": [
+            {
+              "id": "clear",
+              "icon": "text",
+              "text": {"en": "Presentation moved to Thursday. Noah, can you bring the poster?", "fr": "Présentation déplacée à jeudi. Noah, peux-tu apporter l’affiche?"},
+              "correct": true
+            },
+            {
+              "id": "short",
+              "icon": "text",
+              "text": {"en": "thursday", "fr": "jeudi"},
+              "hint": {"en": "A single word leaves out important details. Which information does your group need?", "fr": "Un seul mot oublie des détails importants. De quoi ton groupe a-t-il besoin?"}
+            }
+          ]
+        },
+        {
+          "id": "emoji",
+          "label": {"en": "Emoji", "fr": "Émoji"},
+          "options": [
+            {"id": "thumb", "icon": "like", "text": {"en": "Thumbs up", "fr": "Pouce levé"}, "correct": true},
+            {
+              "id": "angry",
+              "icon": "angry",
+              "text": {"en": "Angry face", "fr": "Visage fâché"},
+              "hint": {"en": "The change isn't anyone's fault. What tone does an angry face give your message?", "fr": "Le changement n’est la faute de personne. Quel ton un visage fâché donne-t-il à ton message?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Your message is on its way! The group chat gave everyone in your group the same news at the same time, including Noah.", "fr": "Ton message est parti! La discussion de groupe a donné la même nouvelle à tout ton groupe en même temps, Noah compris."},
+      "flag": "d6_tower_done",
+      "teacherNote": {"en": "Ask: when would you send a one-on-one message instead of a group message?", "fr": "Demandez : quand enverriez-vous un message en tête-à-tête plutôt qu’un message de groupe?"}
+    },
+    {
+      "id": "d6_tone_c2",
+      "family": "d6_tone",
+      "tiers": ["E2"],
+      "element": "6a",
+      "type": "choice",
+      "application": {"en": "Write messages adapted to different situations to foster appropriate communication and a positive classroom atmosphere.", "fr": "Rédiger des messages adaptés aux situations pour établir une communication et un climat de classe positifs."},
+      "prompt": {"en": "Mia put her drawing on the class page. Which comment helps the class feel happy?", "fr": "Mia a mis son dessin sur la page de la classe. Quel commentaire aide la classe à se sentir bien?"},
+      "options": [
+        {"icon": "heart", "text": {"en": "Nice colours, Mia! I love your cat.", "fr": "Belles couleurs, Mia! J’adore ton chat."}, "correct": true},
+        {
+          "icon": "comment",
+          "text": {"en": "Mine is better.", "fr": "Le mien est plus beau."},
+          "hint": {"en": "How would Mia feel if she read this? Look for kind words.", "fr": "Comment Mia se sentirait-elle en lisant ça? Cherche des mots gentils."}
+        },
+        {
+          "icon": "comment",
+          "text": {"en": "LOL!!!", "fr": "MDR!!!"},
+          "hint": {"en": "Is Mia's drawing a joke? Pick words that are kind to her.", "fr": "Le dessin de Mia est-il une blague? Choisis des mots gentils pour elle."}
+        }
+      ],
+      "success": {"en": "Yes, kind words make Mia happy, and they make the class a nice place.", "fr": "Oui, des mots gentils rendent Mia heureuse, et ils rendent la classe agréable."},
+      "flag": "d6_tone_done",
+      "teacherNote": {"en": "Ask: what makes a comment kind? Can you give an example?", "fr": "Demandez : qu’est-ce qui rend un commentaire gentil? Pouvez-vous donner un exemple?"}
+    },
+    {
+      "id": "d6_tone_c3",
+      "family": "d6_tone",
+      "tiers": ["E3"],
+      "element": "6a",
+      "type": "sort",
+      "application": {"en": "Write messages adapted to different situations to foster appropriate communication and a positive classroom atmosphere.", "fr": "Rédiger des messages adaptés aux situations pour établir une communication et un climat de classe positifs."},
+      "prompt": {"en": "The right tone depends on who will read your message. Sort each one: for your teacher, for a close friend, or for nobody?", "fr": "Le bon ton dépend de la personne qui va lire ton message. Classe chacun : pour ton enseignante, pour un ami proche, ou pour personne?"},
+      "bins": [
+        {"id": "teacher", "icon": "school", "text": {"en": "My teacher", "fr": "Mon enseignante"}},
+        {"id": "friend", "icon": "heart", "text": {"en": "A close friend", "fr": "Un ami proche"}},
+        {"id": "nobody", "icon": "block", "text": {"en": "Nobody", "fr": "Personne"}}
+      ],
+      "items": [
+        {
+          "id": "formal",
+          "icon": "email",
+          "text": {"en": "Hello Mr. Roy, could you explain question 3? Thank you, Maya", "fr": "Bonjour M. Roy, pourriez-vous expliquer la question 3? Merci, Maya"},
+          "bin": "teacher",
+          "hint": {"en": "Notice the greeting and the polite question. Who would you write to this way?", "fr": "Remarque la salutation et la question polie. À qui écrirais-tu de cette façon?"}
+        },
+        {
+          "id": "lol",
+          "icon": "chat",
+          "text": {"en": "lol c u at the park l8r!", "fr": "mdr on se voit au parc tantôt!"},
+          "bin": "friend",
+          "hint": {"en": "Short forms are fine with someone who knows you well. Would your teacher understand them?", "fr": "Les abréviations conviennent avec quelqu’un qui te connaît bien. Ton enseignante les comprendrait-elle?"}
+        },
+        {
+          "id": "thanks",
+          "icon": "like",
+          "text": {"en": "Thank you so much for the help with fractions today!", "fr": "Merci beaucoup pour l’aide en fractions aujourd’hui!"},
+          "bin": ["teacher", "friend"],
+          "hint": {"en": "Is a thank-you ever a bad idea? Who could receive this one?", "fr": "Un remerciement, est-ce une mauvaise idée? Qui pourrait recevoir celui-ci?"}
+        },
+        {
+          "id": "now",
+          "icon": "angry",
+          "text": {"en": "ANSWER ME RIGHT NOW!!!", "fr": "RÉPONDS-MOI TOUT DE SUITE!!!"},
+          "bin": "nobody",
+          "hint": {"en": "Capital letters and exclamation marks look like shouting. Would anyone enjoy receiving this?", "fr": "Les majuscules et les points d’exclamation ont l’air de cris. Qui aimerait recevoir ça?"}
+        },
+        {
+          "id": "attach",
+          "icon": "clip",
+          "text": {"en": "Good morning Ms. Tran, my story is attached. Have a nice day!", "fr": "Bonjour Mme Tran, mon histoire est en pièce jointe. Bonne journée!"},
+          "bin": "teacher",
+          "hint": {"en": "Who usually receives your schoolwork as an attachment?", "fr": "Qui reçoit habituellement tes travaux en pièce jointe?"}
+        },
+        {
+          "id": "mean",
+          "icon": "block",
+          "text": {"en": "Your idea is dumb, nobody likes it.", "fr": "Ton idée est nulle, personne ne l’aime."},
+          "bin": "nobody",
+          "hint": {"en": "How would the reader feel? Would this help a friendship or the class?", "fr": "Comment la personne se sentirait-elle? Est-ce que ça aiderait une amitié ou la classe?"}
+        }
+      ],
+      "success": {"en": "Well done: a greeting and polite words suit a teacher, abbreviations suit a close friend, and shouting or insults suit nobody.", "fr": "Bravo : une salutation et des mots polis conviennent à une enseignante, les abréviations à un ami proche, et les cris ou les insultes à personne."},
+      "flag": "d6_tone_done",
+      "teacherNote": {"en": "Ask: how does your writing change when you write to an adult? To a friend?", "fr": "Demandez : comment votre façon d’écrire change-t-elle quand vous écrivez à un adulte? À un ami?"}
+    },
+    {
+      "id": "d6_email_c2",
+      "family": "d6_email",
+      "tiers": ["E2"],
+      "element": "6a",
+      "type": "sequence",
+      "application": {"en": "Discover and use email features, such as the subject line, attachments and carbon copy (CC).", "fr": "Découvrir et utiliser les fonctionnalités du courriel, comme l’objet, la pièce jointe ou la copie conforme."},
+      "prompt": {"en": "Ms. Tran asked for your drawing by email. Put the steps in order.", "fr": "Mme Tran a demandé ton dessin par courriel. Place les étapes dans l’ordre."},
+      "steps": [
+        {
+          "id": "to",
+          "text": {"en": "Type Ms. Tran's email address next to To.", "fr": "Écris l’adresse de Mme Tran à côté de À."},
+          "hint": {"en": "First, the email needs to know who gets it.", "fr": "D’abord, le courriel doit savoir qui le reçoit."}
+        },
+        {
+          "id": "subject",
+          "text": {"en": "Write the subject: My drawing.", "fr": "Écris l’objet : Mon dessin."},
+          "hint": {"en": "Next, the subject says what the email is about.", "fr": "Ensuite, l’objet dit de quoi parle le courriel."}
+        },
+        {
+          "id": "attach",
+          "text": {"en": "Click the paper clip to add your drawing.", "fr": "Clique sur le trombone pour ajouter ton dessin."},
+          "hint": {"en": "The drawing must be in the email before you send it.", "fr": "Le dessin doit être dans le courriel avant de l’envoyer."}
+        },
+        {
+          "id": "send",
+          "text": {"en": "Check it, then press Send.", "fr": "Vérifie-le, puis appuie sur Envoyer."},
+          "hint": {"en": "Send is always the very last step.", "fr": "Envoyer, c’est toujours la toute dernière étape."}
+        }
+      ],
+      "success": {"en": "Sent! The address, the subject and the paper clip bring your drawing to Ms. Tran.", "fr": "Envoyé! L’adresse, l’objet et le trombone apportent ton dessin à Mme Tran."},
+      "flag": "d6_email_done",
+      "teacherNote": {"en": "Ask: what does the subject tell the person who gets the email?", "fr": "Demandez : qu’est-ce que l’objet dit à la personne qui reçoit le courriel?"}
+    },
+    {
+      "id": "d6_email_c3",
+      "family": "d6_email",
+      "tiers": ["E3"],
+      "element": "6a",
+      "type": "compose",
+      "application": {"en": "Discover and use email features, such as the subject line, attachments and carbon copy (CC).", "fr": "Découvrir et utiliser les fonctionnalités du courriel, comme l’objet, la pièce jointe ou la copie conforme."},
+      "prompt": {"en": "Email your science poster to Ms. Tran. Your partner Ava worked on it too, so she should get a copy.", "fr": "Envoie votre affiche de sciences à Mme Tran par courriel. Ta partenaire Ava y a travaillé aussi, alors elle doit en recevoir une copie."},
+      "parts": [
+        {
+          "id": "to",
+          "label": {"en": "To", "fr": "À"},
+          "options": [
+            {"id": "school", "icon": "email", "text": {"en": "ms.tran@school.ca", "fr": "mme.tran@ecole.ca"}, "correct": true},
+            {
+              "id": "home",
+              "icon": "email",
+              "text": {"en": "tran.family@mail.com", "fr": "famille.tran@courriel.com"},
+              "hint": {"en": "These two addresses look alike. Which one belongs to your teacher at school?", "fr": "Ces deux adresses se ressemblent. Laquelle appartient à ton enseignante, à l’école?"}
+            }
+          ]
+        },
+        {
+          "id": "cc",
+          "label": {"en": "CC", "fr": "Cc"},
+          "options": [
+            {"id": "ava", "icon": "person", "text": {"en": "Ava (my partner)", "fr": "Ava (ma partenaire)"}, "correct": true},
+            {
+              "id": "class",
+              "icon": "group",
+              "text": {"en": "The whole class", "fr": "Toute la classe"},
+              "hint": {"en": "CC sends a copy of the email. Which other person actually needs it?", "fr": "Cc envoie une copie du courriel. Quelle autre personne en a vraiment besoin?"}
+            }
+          ]
+        },
+        {
+          "id": "subject",
+          "label": {"en": "Subject", "fr": "Objet"},
+          "options": [
+            {
+              "id": "clear",
+              "icon": "text",
+              "text": {"en": "Science poster from Ava and me", "fr": "Affiche de sciences d’Ava et moi"},
+              "correct": true
+            },
+            {
+              "id": "hi",
+              "icon": "text",
+              "text": {"en": "hi", "fr": "allo"},
+              "hint": {"en": "Could Ms. Tran tell what this email is about from the subject alone?", "fr": "Mme Tran pourrait-elle savoir de quoi parle ce courriel seulement avec l’objet?"}
+            },
+            {
+              "id": "urgent",
+              "icon": "text",
+              "text": {"en": "URGENT!!! OPEN NOW!!!", "fr": "URGENT!!! OUVREZ VITE!!!"},
+              "hint": {"en": "Is the poster really urgent? How does a subject in capital letters sound?", "fr": "L’affiche est-elle vraiment urgente? Quel ton un objet en majuscules donne-t-il?"}
+            }
+          ]
+        },
+        {
+          "id": "hello",
+          "label": {"en": "Greeting", "fr": "Salutation"},
+          "options": [
+            {"id": "polite", "text": {"en": "Hello Ms. Tran,", "fr": "Bonjour Mme Tran,"}, "correct": true},
+            {
+              "id": "yo",
+              "text": {"en": "Yo teach!", "fr": "Salut la prof!"},
+              "hint": {"en": "Is this the right level of language for an email to your teacher?", "fr": "Est-ce le bon niveau de langue pour un courriel à ton enseignante?"}
+            }
+          ]
+        },
+        {
+          "id": "file",
+          "label": {"en": "Attachment", "fr": "Pièce jointe"},
+          "options": [
+            {"id": "poster", "icon": "file", "text": {"en": "poster.pdf", "fr": "affiche.pdf"}, "correct": true},
+            {
+              "id": "beach",
+              "icon": "photo",
+              "text": {"en": "beach_photos.zip", "fr": "photos_plage.zip"},
+              "hint": {"en": "Which file did Ms. Tran ask for? What would she think of the other one?", "fr": "Quel fichier Mme Tran a-t-elle demandé? Que penserait-elle de l’autre?"}
+            }
+          ]
+        },
+        {
+          "id": "bye",
+          "label": {"en": "Closing", "fr": "Fin"},
+          "options": [
+            {"id": "thanks", "text": {"en": "Thank you and have a nice day!", "fr": "Merci et bonne journée!"}, "correct": true},
+            {
+              "id": "bye",
+              "text": {"en": "bye", "fr": "a+"},
+              "hint": {"en": "How do you end an email politely, so the reader feels respected?", "fr": "Comment terminer un courriel poliment, pour que la personne se sente respectée?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Your email is on its way! The subject tells Ms. Tran what it's about, the attachment carries your poster, and CC keeps Ava informed.", "fr": "Ton courriel est parti! L’objet dit à Mme Tran de quoi il s’agit, la pièce jointe contient votre affiche, et la copie conforme tient Ava au courant."},
+      "flag": "d6_email_done",
+      "teacherNote": {"en": "Ask: when should you use CC? When should you not?", "fr": "Demandez : quand faut-il utiliser la copie conforme? Quand faut-il l’éviter?"}
+    },
+    {
+      "id": "d6_party_c2",
+      "family": "d6_party",
+      "tiers": ["E2"],
+      "element": "6a",
+      "type": "compose",
+      "application": {"en": "Use chat features such as emojis, text, images, video and voice messages in a given communication context, for example, when wishing a friend a happy birthday with a cake emoji.", "fr": "Utiliser des fonctions de clavardage, telles que les émojis, le texte, l’image, la vidéo et le message vocal, dans une situation de communication proposée, par exemple lorsqu’un ami lui souhaite un bon anniversaire avec un émoji représentant un gâteau."},
+      "prompt": {"en": "Today is Sam's birthday! Build a happy message for Sam's chat.", "fr": "Aujourd’hui, c’est la fête de Sam! Construis un message joyeux pour la discussion de Sam."},
+      "parts": [
+        {
+          "id": "words",
+          "label": {"en": "Words", "fr": "Mots"},
+          "options": [
+            {
+              "id": "happy",
+              "icon": "text",
+              "text": {"en": "Happy birthday, Sam! Have a great day!", "fr": "Bonne fête, Sam! Passe une super journée!"},
+              "correct": true
+            },
+            {
+              "id": "old",
+              "icon": "text",
+              "text": {"en": "Sam is old now.", "fr": "Sam est vieux maintenant."},
+              "hint": {"en": "Will these words make Sam smile? Try to pick happy words for a birthday.", "fr": "Ces mots vont-ils faire sourire Sam? Essaie de choisir des mots joyeux pour une fête."}
+            }
+          ]
+        },
+        {
+          "id": "emoji",
+          "label": {"en": "Emoji", "fr": "Émoji"},
+          "options": [
+            {"id": "cake", "icon": "cake", "text": {"en": "Cake", "fr": "Gâteau"}, "correct": true},
+            {
+              "id": "sad",
+              "icon": "sad",
+              "text": {"en": "Crying face", "fr": "Visage qui pleure"},
+              "hint": {"en": "A birthday is a happy day, so which emoji looks happy?", "fr": "Une fête, c’est une journée joyeuse, alors quel émoji a l’air joyeux?"}
+            }
+          ]
+        },
+        {
+          "id": "picture",
+          "label": {"en": "Picture", "fr": "Image"},
+          "options": [
+            {"id": "card", "icon": "brush", "text": {"en": "A card I drew for Sam", "fr": "Une carte que j’ai dessinée pour Sam"}, "correct": true},
+            {
+              "id": "asleep",
+              "icon": "camera",
+              "text": {"en": "A photo of Sam asleep", "fr": "Une photo de Sam qui dort"},
+              "hint": {"en": "Sam did not say yes to that photo. Pick the other one.", "fr": "Sam n’a pas dit oui pour cette photo. Choisis l’autre."}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Sent! Your words, the emoji and the picture all work together to say happy birthday.", "fr": "Envoyé! Tes mots, l’émoji et l’image travaillent ensemble pour dire bonne fête."},
+      "flag": "d6_party_done",
+      "teacherNote": {"en": "Ask: what can an emoji or a picture add to a message?", "fr": "Demandez : qu’est-ce qu’un émoji ou une image peut ajouter à un message?"}
+    },
+    {
+      "id": "d6_party_c3",
+      "family": "d6_party",
+      "tiers": ["E3"],
+      "element": "6a",
+      "type": "match",
+      "application": {"en": "Use chat features such as emojis, text, images, video and voice messages in a given communication context, for example, when wishing a friend a happy birthday with a cake emoji.", "fr": "Utiliser des fonctions de clavardage, telles que les émojis, le texte, l’image, la vidéo et le message vocal, dans une situation de communication proposée, par exemple lorsqu’un ami lui souhaite un bon anniversaire avec un émoji représentant un gâteau."},
+      "prompt": {"en": "Chats let you send text, emojis, pictures, videos and voice messages. Match each situation with the feature that fits it best.", "fr": "Le clavardage permet d’envoyer du texte, des émojis, des images, des vidéos et des messages vocaux. Associe chaque situation à la fonction qui convient le mieux."},
+      "leftTitle": {"en": "Situation", "fr": "Situation"},
+      "rightTitle": {"en": "Chat feature", "fr": "Fonction"},
+      "pairs": [
+        {
+          "id": "cake",
+          "left": {
+            "icon": "gift",
+            "text": {"en": "It's your friend's birthday, and you only have a minute", "fr": "C’est la fête de ton ami, et tu as seulement une minute"}
+          },
+          "right": {"icon": "cake", "text": {"en": "A cake emoji with a short wish", "fr": "Un émoji de gâteau avec un petit vœu"}},
+          "hint": {"en": "When time is short, which feature says a lot with one small picture?", "fr": "Quand on manque de temps, quelle fonction en dit beaucoup avec une petite image?"}
+        },
+        {
+          "id": "cousin",
+          "left": {"icon": "person", "text": {"en": "Your little cousin can't read yet", "fr": "Ton petit cousin ne sait pas encore lire"}},
+          "right": {"icon": "mic", "text": {"en": "A voice message", "fr": "Un message vocal"}},
+          "hint": {"en": "If someone can't read, how could they still get your message?", "fr": "Si quelqu’un ne sait pas lire, comment peut-il quand même recevoir ton message?"}
+        },
+        {
+          "id": "volcano",
+          "left": {
+            "icon": "flame",
+            "text": {"en": "Showing Grandpa your model volcano erupting", "fr": "Montrer à grand-papa ton volcan en éruption"}
+          },
+          "right": {"icon": "film", "text": {"en": "A short video", "fr": "Une courte vidéo"}},
+          "hint": {"en": "An eruption is all about movement. Which feature can capture it?", "fr": "Une éruption, c’est du mouvement. Quelle fonction peut le capter?"}
+        },
+        {
+          "id": "poster",
+          "left": {
+            "icon": "palette",
+            "text": {"en": "Showing your team the poster you just finished", "fr": "Montrer à ton équipe l’affiche que tu viens de finir"}
+          },
+          "right": {"icon": "photo", "text": {"en": "A picture", "fr": "Une image"}},
+          "hint": {"en": "A poster doesn't move or make sound. Which feature shows it clearly?", "fr": "Une affiche ne bouge pas et ne fait pas de son. Quelle fonction la montre clairement?"}
+        },
+        {
+          "id": "bus",
+          "left": {
+            "icon": "bus",
+            "text": {"en": "Giving a friend the bus number and the time to meet", "fr": "Donner à un ami le numéro d’autobus et l’heure du rendez-vous"}
+          },
+          "right": {"icon": "text", "text": {"en": "A text message", "fr": "Un message texte"}},
+          "hint": {"en": "Numbers and times are easy to forget. Which feature lets your friend read them again later?", "fr": "Les numéros et les heures s’oublient vite. Quelle fonction permet de les relire plus tard?"}
+        }
+      ],
+      "success": {"en": "Exactly, each chat feature has its own purpose, and choosing the right one makes your message clearer for the person who receives it.", "fr": "Exactement, chaque fonction de clavardage a son utilité, et bien la choisir rend ton message plus clair pour la personne qui le reçoit."},
+      "flag": "d6_party_done",
+      "teacherNote": {"en": "Ask: when is a voice message better than a text? When is it worse?", "fr": "Demandez : quand un message vocal est-il mieux qu’un texte? Quand est-il moins bon?"}
+    },
+    {
+      "id": "d6_saved_c2",
+      "family": "d6_saved",
+      "tiers": ["E2"],
+      "element": "6b",
+      "type": "choice",
+      "application": {"en": "Recognize that certain communication channels allow for conversations to be recorded or saved.", "fr": "Reconnaître que certains canaux de communication permettent l’enregistrement ou la conservation des échanges."},
+      "prompt": {"en": "Finn sent Ava a silly voice message last week. What can happen to it now?", "fr": "Finn a envoyé un message vocal rigolo à Ava la semaine passée. Que peut-il lui arriver maintenant?"},
+      "options": [
+        {
+          "icon": "mic",
+          "text": {"en": "Ava can keep it and play it for other people.", "fr": "Ava peut le garder et le faire écouter à d’autres."},
+          "correct": true
+        },
+        {
+          "icon": "trash",
+          "text": {"en": "It is gone after Ava hears it once.", "fr": "Il disparaît après qu’Ava l’écoute une fois."},
+          "hint": {"en": "Messages can be saved. Can Ava play it again?", "fr": "Les messages peuvent être gardés. Ava peut-elle le réécouter?"}
+        },
+        {
+          "icon": "person",
+          "text": {"en": "Only Finn can ever hear it again.", "fr": "Seul Finn pourra le réécouter."},
+          "hint": {"en": "Ava has the message too. What can she do with it?", "fr": "Ava a aussi le message. Que peut-elle en faire?"}
+        }
+      ],
+      "success": {"en": "Yes, messages and photos can be saved and shared, so think before you send.", "fr": "Oui, les messages et les photos peuvent être gardés et partagés, alors réfléchis avant d’envoyer."},
+      "flag": "d6_saved_done",
+      "teacherNote": {"en": "Ask: what kinds of messages can be saved? Is that good, bad or both?", "fr": "Demandez : quels messages peuvent être gardés? Est-ce bien, pas bien, ou les deux?"}
+    },
+    {
+      "id": "d6_saved_c3",
+      "family": "d6_saved",
+      "tiers": ["E3"],
+      "element": "6b",
+      "type": "predict",
+      "application": {"en": "Recognize that certain communication channels allow for conversations to be recorded or saved.", "fr": "Reconnaître que certains canaux de communication permettent l’enregistrement ou la conservation des échanges."},
+      "prompt": {"en": "Watch what happens to a message that is supposed to disappear.", "fr": "Regarde ce qui arrive à un message qui est censé disparaître."},
+      "scene": [
+        {
+          "icon": "chat",
+          "text": {"en": "Maya posts a joke about a classmate's new haircut in a group chat.", "fr": "Maya publie une blague sur la nouvelle coupe de cheveux d’un camarade dans une discussion de groupe."}
+        },
+        {
+          "icon": "bell",
+          "text": {"en": "The app says: This message will disappear in 10 seconds.", "fr": "L’application dit : Ce message va disparaître dans 10 secondes."}
+        },
+        {
+          "icon": "screenshot",
+          "text": {"en": "Before it disappears, Noah takes a screenshot.", "fr": "Avant qu’il disparaisse, Noah fait une capture d’écran."}
+        }
+      ],
+      "question": {"en": "What can happen next?", "fr": "Que peut-il arriver ensuite?"},
+      "options": [
+        {
+          "icon": "screenshot",
+          "text": {"en": "The screenshot can be shared, even after the message disappears.", "fr": "La capture peut être partagée, même après la disparition du message."},
+          "correct": true
+        },
+        {
+          "icon": "chat",
+          "text": {"en": "Nothing, because the message disappeared from the chat.", "fr": "Rien, parce que le message a disparu de la discussion."},
+          "hint": {"en": "The message left the chat, but did it leave Noah's phone? What does a screenshot keep?", "fr": "Le message a quitté la discussion, mais a-t-il quitté le téléphone de Noah? Que garde une capture d’écran?"}
+        },
+        {
+          "icon": "trash",
+          "text": {"en": "The app deletes Noah's screenshot too.", "fr": "L’application efface aussi la capture de Noah."},
+          "hint": {"en": "Can a chat app reach into Noah's photo gallery and erase his pictures?", "fr": "Une application de clavardage peut-elle aller effacer les photos de Noah?"}
+        },
+        {
+          "icon": "person",
+          "text": {"en": "Only Maya can still see the joke.", "fr": "Seule Maya peut encore voir la blague."},
+          "hint": {"en": "Who has a copy of the joke now? Is Maya the only one?", "fr": "Qui a maintenant une copie de la blague? Maya est-elle la seule?"}
+        }
+      ],
+      "success": {"en": "That's right: even a disappearing message can be saved, screenshotted or forwarded. Before you send, ask yourself whether you'd be comfortable if anyone saw it.", "fr": "C’est ça : même un message qui disparaît peut être gardé, capturé ou transféré. Avant d’envoyer, demande-toi si tu serais à l’aise que tout le monde le voie."},
+      "flag": "d6_saved_done",
+      "teacherNote": {"en": "Ask: which apps or channels keep a record of conversations? How could a message that disappears still be saved?", "fr": "Demandez : quels canaux ou applications gardent une trace des conversations? Comment un message qui disparaît peut-il quand même être gardé?"}
+    },
+    {
+      "id": "d6_consent_c2",
+      "family": "d6_consent",
+      "tiers": ["E2"],
+      "element": "6b",
+      "type": "predict",
+      "application": {"en": "Explain why sharing content without a person's consent can affect that person's privacy, their reputation, and the student's relationship with that person or a group.", "fr": "Expliquer pourquoi le partage de contenu sans le consentement d’une personne peut avoir un impact sur la vie privée, la réputation et les relations avec cette personne ou un groupe."},
+      "prompt": {"en": "Watch what happens to the photo of Noah.", "fr": "Regarde ce qui arrive à la photo de Noah."},
+      "scene": [
+        {
+          "icon": "camera",
+          "text": {"en": "Finn takes a photo of Noah falling in the sand.", "fr": "Finn prend une photo de Noah qui tombe dans le sable."}
+        },
+        {
+          "icon": "chat",
+          "text": {"en": "Finn sends it to the class chat. He does not ask Noah.", "fr": "Finn l’envoie dans la discussion de la classe. Il ne demande pas à Noah."}
+        }
+      ],
+      "question": {"en": "How might Noah feel?", "fr": "Comment Noah pourrait-il se sentir?"},
+      "options": [
+        {
+          "icon": "sad",
+          "text": {"en": "Sad and embarrassed, because he did not say yes.", "fr": "Triste et gêné, parce qu’il n’a pas dit oui."},
+          "correct": true
+        },
+        {
+          "icon": "face",
+          "text": {"en": "Happy, because everyone can see him.", "fr": "Content, parce que tout le monde peut le voir."},
+          "hint": {"en": "Noah fell down, and nobody asked him. Would that make you happy?", "fr": "Noah est tombé, et personne ne lui a demandé. Est-ce que ça te ferait plaisir?"}
+        },
+        {
+          "icon": "question",
+          "text": {"en": "He won't ever know about it.", "fr": "Il ne le saura jamais."},
+          "hint": {"en": "The whole class saw the photo. Will Noah find out?", "fr": "Toute la classe a vu la photo. Noah va-t-il l’apprendre?"}
+        }
+      ],
+      "success": {"en": "Yes, always ask before you share a photo of someone. If they say no, don't share it.", "fr": "Oui, demande toujours avant de partager la photo de quelqu’un. Si la personne dit non, ne la partage pas."},
+      "flag": "d6_consent_done",
+      "teacherNote": {"en": "Ask: how can you ask a friend if it's okay to share their photo?", "fr": "Demandez : comment peut-on demander à un ami si on peut partager sa photo?"}
+    },
+    {
+      "id": "d6_consent_c3",
+      "family": "d6_consent",
+      "tiers": ["E3"],
+      "element": "6b",
+      "type": "match",
+      "application": {"en": "Explain why sharing content without a person's consent can affect that person's privacy, their reputation, and the student's relationship with that person or a group.", "fr": "Expliquer pourquoi le partage de contenu sans le consentement d’une personne peut avoir un impact sur la vie privée, la réputation et les relations avec cette personne ou un groupe."},
+      "prompt": {"en": "Sharing something without a person's consent can hurt them in different ways. Match each action with its possible effect.", "fr": "Partager quelque chose sans le consentement d’une personne peut lui nuire de plusieurs façons. Associe chaque action à son effet possible."},
+      "leftTitle": {"en": "Shared without asking", "fr": "Partagé sans demander"},
+      "rightTitle": {"en": "Possible effect", "fr": "Effet possible"},
+      "pairs": [
+        {
+          "id": "phone",
+          "left": {
+            "icon": "phone",
+            "text": {"en": "A friend's phone number, posted in a game chat", "fr": "Le numéro de téléphone d’un ami, publié dans un clavardage de jeu"}
+          },
+          "right": {
+            "icon": "lock",
+            "text": {"en": "Privacy: strangers could contact them.", "fr": "Vie privée : des inconnus pourraient le contacter."}
+          },
+          "hint": {"en": "Who can read a game chat? What could they do with a phone number?", "fr": "Qui peut lire un clavardage de jeu? Que pourrait-on faire avec un numéro de téléphone?"}
+        },
+        {
+          "id": "video",
+          "left": {
+            "icon": "film",
+            "text": {"en": "A video of a teammate tripping, shared with the school", "fr": "Une vidéo d’un coéquipier qui trébuche, partagée avec l’école"}
+          },
+          "right": {
+            "icon": "eye",
+            "text": {"en": "Reputation: others may tease or judge them.", "fr": "Réputation : d’autres pourraient se moquer de lui ou le juger."}
+          },
+          "hint": {"en": "When the whole school sees an embarrassing video, what might people think or say?", "fr": "Quand toute l’école voit une vidéo gênante, que pourraient penser ou dire les gens?"}
+        },
+        {
+          "id": "secret",
+          "left": {
+            "icon": "screenshot",
+            "text": {"en": "A screenshot of a friend's private message, sent to the group", "fr": "La capture d’un message privé d’un ami, envoyée au groupe"}
+          },
+          "right": {
+            "icon": "heart",
+            "text": {"en": "Relationship: your friend may stop trusting you.", "fr": "Relation : ton ami pourrait ne plus te faire confiance."}
+          },
+          "hint": {"en": "Your friend wrote only to you. What happens to trust when you share it?", "fr": "Ton ami a écrit seulement à toi. Qu’arrive-t-il à la confiance quand tu le partages?"}
+        },
+        {
+          "id": "asked",
+          "left": {
+            "icon": "photo",
+            "text": {"en": "A team photo, shared after everyone said yes", "fr": "Une photo d’équipe, partagée après que tout le monde a dit oui"}
+          },
+          "right": {"icon": "like", "text": {"en": "Respect: everyone stays comfortable.", "fr": "Respect : tout le monde reste à l’aise."}},
+          "hint": {"en": "In this situation, everyone gave permission. Is there still a problem?", "fr": "Dans cette situation, tout le monde a donné sa permission. Y a-t-il encore un problème?"}
+        }
+      ],
+      "success": {"en": "Exactly, sharing without consent can affect a person's privacy, their reputation and their relationship with you. Asking first protects all three.", "fr": "Exactement, partager sans consentement peut toucher la vie privée d’une personne, sa réputation et sa relation avec toi. Demander d’abord protège les trois."},
+      "flag": "d6_consent_done",
+      "teacherNote": {"en": "Ask: what can you do if someone shares your photo without asking?", "fr": "Demandez : que pouvez-vous faire si quelqu’un partage votre photo sans demander?"}
+    },
+    {
+      "id": "d6_check_c2",
+      "family": "d6_check",
+      "tiers": ["E2"],
+      "element": "6b",
+      "type": "compose",
+      "application": {"en": "Verify the recipient of an email or message before interacting with them or sharing content with them.", "fr": "Vérifier le destinataire d’un courriel ou d’un message avant d’interagir ou de partager du contenu avec lui."},
+      "prompt": {"en": "Send your photo of Shelly, the class turtle, to your teacher, Mr. Roy.", "fr": "Envoie ta photo de Shelly, la tortue de la classe, à ton enseignant, M. Roy."},
+      "parts": [
+        {
+          "id": "to",
+          "label": {"en": "To", "fr": "À"},
+          "options": [
+            {"id": "roy", "icon": "school", "text": {"en": "Mr. Roy (school)", "fr": "M. Roy (école)"}, "correct": true},
+            {
+              "id": "ray",
+              "icon": "question",
+              "text": {"en": "Mr. Ray (who is that?)", "fr": "M. Ray (qui est-ce?)"},
+              "hint": {"en": "Look closely at the name. Is it Roy or Ray?", "fr": "Regarde bien le nom. Est-ce Roy ou Ray?"}
+            },
+            {
+              "id": "all",
+              "icon": "group",
+              "text": {"en": "Everyone", "fr": "Tout le monde"},
+              "hint": {"en": "The photo is for Mr. Roy. Does everyone need it?", "fr": "La photo est pour M. Roy. Tout le monde en a-t-il besoin?"}
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "label": {"en": "Message", "fr": "Message"},
+          "options": [
+            {
+              "id": "hello",
+              "icon": "text",
+              "text": {"en": "Hi Mr. Roy! Here is Shelly eating.", "fr": "Bonjour M. Roy! Voici Shelly qui mange."},
+              "correct": true
+            },
+            {
+              "id": "hi",
+              "icon": "text",
+              "text": {"en": "hi", "fr": "allo"},
+              "hint": {"en": "Mr. Roy won't know what it is. Add a little more.", "fr": "M. Roy ne saura pas ce que c’est. Ajoute un peu plus."}
+            }
+          ]
+        },
+        {
+          "id": "photo",
+          "label": {"en": "Photo", "fr": "Photo"},
+          "options": [
+            {"id": "turtle", "icon": "turtle", "text": {"en": "Shelly the turtle", "fr": "Shelly la tortue"}, "correct": true},
+            {
+              "id": "house",
+              "icon": "house",
+              "text": {"en": "My house and my street", "fr": "Ma maison et ma rue"},
+              "hint": {"en": "That photo shows where you live, so pick the turtle instead.", "fr": "Cette photo montre où tu habites, alors choisis plutôt la tortue."}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Sent to the right person! Always check who gets your message before you press Send.", "fr": "Envoyé à la bonne personne! Vérifie toujours qui reçoit ton message avant d’appuyer sur Envoyer."},
+      "flag": "d6_check_done",
+      "teacherNote": {"en": "Ask: what can happen if a message goes to the wrong person?", "fr": "Demandez : qu’est-ce qui peut arriver si un message va à la mauvaise personne?"}
+    },
+    {
+      "id": "d6_check_c3",
+      "family": "d6_check",
+      "tiers": ["E3"],
+      "element": "6b",
+      "type": "compose",
+      "application": {"en": "Verify the recipient of an email or message before interacting with them or sharing content with them.", "fr": "Vérifier le destinataire d’un courriel ou d’un message avant d’interagir ou de partager du contenu avec lui."},
+      "prompt": {"en": "Coach Dana emailed the whole team and all the families about Saturday's game. Tell only her that you'll be late.", "fr": "L’entraîneuse Dana a écrit à toute l’équipe et aux familles au sujet du match de samedi. Dis-lui, à elle seulement, que tu seras en retard."},
+      "parts": [
+        {
+          "id": "reply",
+          "label": {"en": "Send to", "fr": "Envoyer à"},
+          "options": [
+            {"id": "reply", "icon": "person", "text": {"en": "Reply: Coach Dana only", "fr": "Répondre : Dana seulement"}, "correct": true},
+            {
+              "id": "all",
+              "icon": "group",
+              "text": {"en": "Reply all: 40 people", "fr": "Répondre à tous : 40 personnes"},
+              "hint": {"en": "Do forty people need to know you'll be late? Which button reaches only the coach?", "fr": "Quarante personnes doivent-elles savoir que tu seras en retard? Quel bouton rejoint seulement l’entraîneuse?"}
+            },
+            {
+              "id": "fwd",
+              "icon": "send",
+              "text": {"en": "Forward to my friend Max", "fr": "Transférer à mon ami Max"},
+              "hint": {"en": "Who is your message really for? Does Max need the team's email?", "fr": "À qui s’adresse vraiment ton message? Max a-t-il besoin du courriel de l’équipe?"}
+            }
+          ]
+        },
+        {
+          "id": "address",
+          "label": {"en": "Address", "fr": "Adresse"},
+          "options": [
+            {"id": "real", "icon": "email", "text": {"en": "coach.dana@soccerclub.ca", "fr": "coach.dana@soccerclub.ca"}, "correct": true},
+            {
+              "id": "fake",
+              "icon": "email",
+              "text": {"en": "coach.dana@soccerclub.co", "fr": "coach.dana@soccerclub.co"},
+              "hint": {"en": "Compare the endings of the two addresses carefully. Which one matches the email the coach sent?", "fr": "Compare bien la fin des deux adresses. Laquelle correspond au courriel envoyé par l’entraîneuse?"}
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "label": {"en": "Message", "fr": "Message"},
+          "options": [
+            {
+              "id": "clear",
+              "icon": "text",
+              "text": {"en": "Hi Coach Dana, I'll be 15 minutes late on Saturday.", "fr": "Bonjour Dana, j’arriverai 15 minutes en retard samedi."},
+              "correct": true
+            },
+            {
+              "id": "late",
+              "icon": "text",
+              "text": {"en": "late", "fr": "retard"},
+              "hint": {"en": "This word leaves out the day and the time. What information does the coach need?", "fr": "Ce mot ne dit ni le jour ni l’heure. De quelle information l’entraîneuse a-t-elle besoin?"}
+            }
+          ]
+        },
+        {
+          "id": "file",
+          "label": {"en": "Attachment", "fr": "Pièce jointe"},
+          "options": [
+            {"id": "none", "text": {"en": "No attachment", "fr": "Aucune pièce jointe"}, "correct": true},
+            {
+              "id": "list",
+              "icon": "phone",
+              "text": {"en": "The team's phone list", "fr": "La liste téléphonique de l’équipe"},
+              "hint": {"en": "Does the coach need this list? What private information is in it?", "fr": "L’entraîneuse a-t-elle besoin de cette liste? Quelles informations privées contient-elle?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "Your reply is on its way! Reply reached only Coach Dana, and checking the address made sure it went to the real one.", "fr": "Ta réponse est partie! Répondre a rejoint seulement Dana, et vérifier l’adresse t’a assuré que c’était la bonne personne."},
+      "flag": "d6_check_done",
+      "teacherNote": {"en": "Ask: when is Reply all useful? When does it cause problems?", "fr": "Demandez : quand Répondre à tous est-il utile? Quand cause-t-il des problèmes?"}
+    },
+    {
+      "id": "d6_boss1_c2",
+      "family": "d6_boss1",
+      "tiers": ["E2"],
+      "element": "6b",
+      "type": "sort",
+      "application": {"en": "Compare the behaviour of someone who communicates appropriately with that of someone who communicates inappropriately.", "fr": "Comparer les comportements d’une personne qui communique de façon appropriée à ceux d’une autre qui le fait de façon inappropriée."},
+      "prompt": {"en": "The Parrot says he talks online the best. Sort what he does: a good way to talk, or not?", "fr": "Le perroquet dit qu’il parle en ligne mieux que tout le monde. Classe ce qu’il fait : une bonne façon de parler, ou non?"},
+      "bins": [
+        {"id": "good", "icon": "like", "text": {"en": "A good way to talk", "fr": "Une bonne façon de parler"}},
+        {"id": "bad", "icon": "block", "text": {"en": "Not a good way", "fr": "Pas une bonne façon"}}
+      ],
+      "items": [
+        {
+          "id": "please",
+          "icon": "heart",
+          "text": {"en": "Says please and thank you", "fr": "Dit s’il te plaît et merci"},
+          "bin": "good",
+          "hint": {"en": "Polite words are nice to read. Is this a good way?", "fr": "Les mots polis sont agréables à lire. Est-ce une bonne façon?"}
+        },
+        {
+          "id": "caps",
+          "icon": "text",
+          "text": {"en": "WRITES EVERYTHING IN CAPITALS", "fr": "ÉCRIT TOUT EN MAJUSCULES"},
+          "bin": "bad",
+          "hint": {"en": "Capital letters look like shouting. Is it nice when someone shouts at you?", "fr": "Les majuscules, c’est comme crier. Est-ce gentil quand quelqu’un te crie après?"}
+        },
+        {
+          "id": "wait",
+          "icon": "chat",
+          "text": {"en": "Waits for a friend to answer", "fr": "Attend qu’un ami réponde"},
+          "bin": "good",
+          "hint": {"en": "Friends sometimes need time to answer. Is it kind to wait for them?", "fr": "Les amis ont parfois besoin de temps pour répondre. Est-ce gentil de les attendre?"}
+        },
+        {
+          "id": "secret",
+          "icon": "lock",
+          "text": {"en": "Tells a friend's secret to everyone", "fr": "Dit le secret d’un ami à tout le monde"},
+          "bin": "bad",
+          "hint": {"en": "A secret is private. Would your friend be okay?", "fr": "Un secret, c’est privé. Ton ami serait-il d’accord?"}
+        }
+      ],
+      "success": {"en": "Yes, polite words and waiting are good ways to talk. Shouting and telling secrets can hurt people.", "fr": "Oui, les mots polis et la patience sont de bonnes façons de parler. Crier et dévoiler des secrets peut faire de la peine."},
+      "flag": "d6_boss1_done",
+      "teacherNote": {"en": "Ask: how can you tell that someone is talking kindly online?", "fr": "Demandez : comment savoir si quelqu’un parle gentiment en ligne?"}
+    },
+    {
+      "id": "d6_boss1_c3",
+      "family": "d6_boss1",
+      "tiers": ["E3"],
+      "element": "6b",
+      "type": "sort",
+      "application": {"en": "Compare the behaviour of someone who communicates appropriately with that of someone who communicates inappropriately.", "fr": "Comparer les comportements d’une personne qui communique de façon appropriée à ceux d’une autre qui le fait de façon inappropriée."},
+      "prompt": {"en": "The Parrot claims he's a perfect communicator. Compare his habits with a respectful communicator's habits: sort each one.", "fr": "Le perroquet prétend qu’il communique parfaitement. Compare ses habitudes à celles d’une personne respectueuse : classe chacune."},
+      "bins": [
+        {"id": "good", "icon": "heart", "text": {"en": "Communicates respectfully", "fr": "Communique avec respect"}},
+        {"id": "bad", "icon": "block", "text": {"en": "Communicates inappropriately", "fr": "Communique de façon inappropriée"}}
+      ],
+      "items": [
+        {
+          "id": "reread",
+          "icon": "eye",
+          "text": {"en": "Rereads a message before sending it", "fr": "Relit un message avant de l’envoyer"},
+          "bin": "good",
+          "hint": {"en": "Why might rereading a message prevent a misunderstanding?", "fr": "Pourquoi relire un message pourrait-il éviter un malentendu?"}
+        },
+        {
+          "id": "spam",
+          "icon": "bell",
+          "text": {"en": "Sends fifteen messages in a row when nobody answers", "fr": "Envoie quinze messages de suite quand personne ne répond"},
+          "bin": "bad",
+          "hint": {"en": "How would the people in the chat feel after fifteen messages in a row?", "fr": "Comment se sentiraient les gens de la discussion après quinze messages de suite?"}
+        },
+        {
+          "id": "disagree",
+          "icon": "comment",
+          "text": {"en": "Disagrees with an idea without insulting the person", "fr": "N’est pas d’accord avec une idée, sans insulter la personne"},
+          "bin": "good",
+          "hint": {"en": "Is it possible to disagree with an idea and still respect the person who shared it?", "fr": "Peut-on être en désaccord avec une idée et quand même respecter la personne qui l’a partagée?"}
+        },
+        {
+          "id": "forward",
+          "icon": "send",
+          "text": {"en": "Forwards a private message just for fun", "fr": "Transfère un message privé juste pour rire"},
+          "bin": "bad",
+          "hint": {"en": "Who agreed to share that private message?", "fr": "Qui a accepté que ce message privé soit partagé?"}
+        },
+        {
+          "id": "sign",
+          "icon": "email",
+          "text": {"en": "Uses a greeting and signs their name in emails", "fr": "Utilise une salutation et signe ses courriels"},
+          "bin": "good",
+          "hint": {"en": "What do a greeting and a signature show the reader?", "fr": "Que montrent une salutation et une signature au lecteur?"}
+        },
+        {
+          "id": "add",
+          "icon": "group",
+          "text": {"en": "Adds people to a group chat without asking them", "fr": "Ajoute des gens à une discussion de groupe sans leur demander"},
+          "bin": "bad",
+          "hint": {"en": "Would you like to be added to a group you never chose to join?", "fr": "Aimerais-tu qu’on t’ajoute à un groupe que tu n’as jamais choisi?"}
+        }
+      ],
+      "success": {"en": "Exactly, a respectful communicator considers the reader, disagrees politely and asks permission before sharing or adding people.", "fr": "Exactement, une personne respectueuse pense au lecteur, exprime son désaccord poliment et demande la permission avant de partager ou d’ajouter des gens."},
+      "flag": "d6_boss1_done",
+      "teacherNote": {"en": "Ask: which of these habits do you see most often online? Which one would you like to change?", "fr": "Demandez : laquelle de ces habitudes voyez-vous le plus souvent en ligne? Laquelle aimeriez-vous changer?"}
+    },
+    {
+      "id": "d6_boss2_c2",
+      "family": "d6_boss2",
+      "tiers": ["E2"],
+      "element": "6b",
+      "type": "compose",
+      "application": {"en": "Using examples of messages, suggest changes while considering the possible impacts.", "fr": "À partir d’exemples de communication, proposer des changements en tenant compte des impacts possibles."},
+      "prompt": {"en": "The Parrot wrote to Pip: YOUR DRAWING IS UGLY!!! Change the message so it is kind.", "fr": "Le perroquet a écrit à Pip : TON DESSIN EST LAID!!! Change le message pour qu’il soit gentil."},
+      "parts": [
+        {
+          "id": "hello",
+          "label": {"en": "Hello", "fr": "Bonjour"},
+          "options": [
+            {"id": "hi", "text": {"en": "Hi Pip!", "fr": "Salut Pip!"}, "correct": true},
+            {
+              "id": "hey",
+              "text": {"en": "HEY YOU!!!", "fr": "HÉ, TOI!!!"},
+              "hint": {"en": "Capital letters look like shouting, so pick a nicer hello.", "fr": "Les majuscules, c’est comme crier, alors choisis un plus beau bonjour."}
+            }
+          ]
+        },
+        {
+          "id": "nice",
+          "label": {"en": "Something nice", "fr": "Un mot gentil"},
+          "options": [
+            {
+              "id": "colours",
+              "icon": "heart",
+              "text": {"en": "I like the colours in your drawing.", "fr": "J’aime les couleurs de ton dessin."},
+              "correct": true
+            },
+            {
+              "id": "ugly",
+              "icon": "block",
+              "text": {"en": "Your drawing is ugly.", "fr": "Ton dessin est laid."},
+              "hint": {"en": "How would Pip feel after reading this? Pick some kind words instead.", "fr": "Comment Pip se sentirait-il en lisant ça? Choisis plutôt des mots gentils."}
+            }
+          ]
+        },
+        {
+          "id": "idea",
+          "label": {"en": "An idea", "fr": "Une idée"},
+          "options": [
+            {
+              "id": "sun",
+              "icon": "star",
+              "text": {"en": "Maybe you could add a sun in the sky?", "fr": "Tu pourrais ajouter un soleil dans le ciel?"},
+              "correct": true
+            },
+            {
+              "id": "bin",
+              "icon": "trash",
+              "text": {"en": "Throw it in the garbage.", "fr": "Jette-le à la poubelle."},
+              "hint": {"en": "That idea is mean. Which idea would help Pip make a better drawing?", "fr": "Cette idée est méchante. Quelle idée aiderait Pip à faire un plus beau dessin?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "That's better, because Pip will feel good and the idea helps Pip draw.", "fr": "C’est mieux, parce que Pip va se sentir bien et l’idée va l’aider."},
+      "flag": "d6_boss2_done",
+      "teacherNote": {"en": "Ask: how can you give an idea to a friend without hurting their feelings?", "fr": "Demandez : comment donner une idée à un ami sans lui faire de peine?"}
+    },
+    {
+      "id": "d6_boss2_c3",
+      "family": "d6_boss2",
+      "tiers": ["E3"],
+      "element": "6b",
+      "type": "compose",
+      "application": {"en": "Using examples of messages, suggest changes while considering the possible impacts.", "fr": "À partir d’exemples de communication, proposer des changements en tenant compte des impacts possibles."},
+      "prompt": {"en": "The Parrot wrote to the trip group: u guys r SLOW lol. Ben's # is 555-0142, call him. Suggest changes so the message has a positive impact.", "fr": "Le perroquet a écrit au groupe de la sortie : vous êtes LENTS lol. Le # de Ben est 555-0142, appelez-le. Propose des changements pour que le message ait un effet positif."},
+      "parts": [
+        {
+          "id": "open",
+          "label": {"en": "Opening", "fr": "Début"},
+          "options": [
+            {
+              "id": "hello",
+              "text": {"en": "Hi everyone! A quick reminder about the trip:", "fr": "Bonjour tout le monde! Petit rappel pour la sortie :"},
+              "correct": true
+            },
+            {
+              "id": "slow",
+              "text": {"en": "u guys r SLOW lol", "fr": "vous êtes LENTS lol"},
+              "hint": {"en": "How might the group feel about being called slow in capital letters? What tone would help?", "fr": "Comment le groupe se sentirait-il d’être traité de lent en majuscules? Quel ton aiderait?"}
+            }
+          ]
+        },
+        {
+          "id": "info",
+          "label": {"en": "Information", "fr": "Information"},
+          "options": [
+            {
+              "id": "bus",
+              "icon": "bus",
+              "text": {"en": "The bus leaves at 8:30, so please arrive by 8:15.", "fr": "L’autobus part à 8 h 30, alors arrivez avant 8 h 15."},
+              "correct": true
+            },
+            {
+              "id": "ben",
+              "icon": "phone",
+              "text": {"en": "Ben's # is 555-0142, call him.", "fr": "Le # de Ben est 555-0142, appelez-le."},
+              "hint": {"en": "Did Ben agree to share his phone number with the group? What could happen to his privacy?", "fr": "Ben a-t-il accepté de donner son numéro au groupe? Qu’arriverait-il à sa vie privée?"}
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "label": {"en": "Closing", "fr": "Fin"},
+          "options": [
+            {"id": "see", "text": {"en": "See you tomorrow!", "fr": "À demain!"}, "correct": true},
+            {
+              "id": "else",
+              "text": {"en": "Don't be late, or else!!!", "fr": "Pas de retard, sinon!!!"},
+              "hint": {"en": "Does a threat make people want to cooperate? What ending would keep a positive mood?", "fr": "Une menace donne-t-elle envie de collaborer? Quelle fin garderait une ambiance positive?"}
+            }
+          ]
+        },
+        {
+          "id": "emoji",
+          "label": {"en": "Emoji", "fr": "Émoji"},
+          "options": [
+            {"id": "smile", "icon": "face", "text": {"en": "Smiling face", "fr": "Visage souriant"}, "correct": true},
+            {
+              "id": "angry",
+              "icon": "angry",
+              "text": {"en": "Angry face", "fr": "Visage fâché"},
+              "hint": {"en": "Nobody has done anything wrong. What would an angry face add to the message?", "fr": "Personne n’a rien fait de mal. Qu’ajouterait un visage fâché au message?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "That's a big improvement, because your changes keep the important information, protect Ben's privacy and give the message a friendly tone.", "fr": "C’est une belle amélioration, parce que tes changements gardent l’information importante, protègent la vie privée de Ben et donnent au message un ton amical."},
+      "flag": "d6_boss2_done",
+      "teacherNote": {"en": "Ask: what did you change in the Parrot's message, and why?", "fr": "Demandez : qu’avez-vous changé dans le message du perroquet, et pourquoi?"}
+    },
+    {
+      "id": "d6_boss3_c2",
+      "family": "d6_boss3",
+      "tiers": ["E2"],
+      "element": "6b",
+      "type": "choice",
+      "application": {"en": "Give examples of the potential positive or negative impacts of different messages.", "fr": "Donner des exemples d’impacts positifs ou négatifs de messages proposés."},
+      "prompt": {"en": "The Parrot asks: Which message will make a friend's day better?", "fr": "Le perroquet demande : Quel message va rendre la journée d’un ami plus belle?"},
+      "options": [
+        {"icon": "heart", "text": {"en": "Thank you for your help today!", "fr": "Merci pour ton aide aujourd’hui!"}, "correct": true},
+        {
+          "icon": "block",
+          "text": {"en": "You can't play with us.", "fr": "Tu ne peux pas jouer avec nous."},
+          "hint": {"en": "How would your friend feel? Pick a message that helps.", "fr": "Comment ton ami se sentirait-il? Choisis un message qui aide."}
+        },
+        {
+          "icon": "game",
+          "text": {"en": "Ha ha, you lost again!", "fr": "Ha ha, tu as encore perdu!"},
+          "hint": {"en": "Laughing at someone can hurt. Pick a kind message.", "fr": "Rire de quelqu’un peut faire de la peine. Choisis un message gentil."}
+        }
+      ],
+      "success": {"en": "Yes, a thank-you message makes a friend feel good. Kind messages have a positive effect.", "fr": "Oui, un message de remerciement fait du bien à un ami. Les messages gentils ont un effet positif."},
+      "flag": "d6_boss3_done",
+      "teacherNote": {"en": "Ask: can you think of a message that made you feel good?", "fr": "Demandez : pensez-vous à un message qui vous a fait du bien?"}
+    },
+    {
+      "id": "d6_boss3_c3",
+      "family": "d6_boss3",
+      "tiers": ["E3"],
+      "element": "6b",
+      "type": "choice",
+      "application": {"en": "Give examples of the potential positive or negative impacts of different messages.", "fr": "Donner des exemples d’impacts positifs ou négatifs de messages proposés."},
+      "prompt": {"en": "Your team lost the final game, and Leo missed the last shot. Which message in the team chat would have the most positive impact?", "fr": "Ton équipe a perdu le match final, et Léo a raté le dernier tir. Quel message dans la discussion de l’équipe aurait l’effet le plus positif?"},
+      "options": [
+        {
+          "icon": "star",
+          "text": {"en": "Great season, everyone! Leo, that last shot took courage.", "fr": "Belle saison, tout le monde! Léo, ce dernier tir demandait du courage."},
+          "correct": true
+        },
+        {
+          "icon": "block",
+          "text": {"en": "We lost because of Leo, but whatever.", "fr": "On a perdu à cause de Léo, mais bon."},
+          "hint": {"en": "Who is blamed in this message? How might it affect Leo and the team?", "fr": "Qui est blâmé dans ce message? Quel effet aurait-il sur Léo et l’équipe?"}
+        },
+        {
+          "icon": "comment",
+          "text": {"en": "Good game, I guess. Next year, we need better players.", "fr": "Bonne partie, je suppose. L’an prochain, il nous faut de meilleurs joueurs."},
+          "hint": {"en": "It starts politely, but what does the second part tell your teammates?", "fr": "Ça commence poliment, mais que dit la deuxième partie à tes coéquipiers?"}
+        },
+        {
+          "icon": "film",
+          "text": {"en": "Here's a video of Leo's miss, lol.", "fr": "Voici la vidéo du tir raté de Léo, lol."},
+          "hint": {"en": "Did Leo agree to share that video? What could it do to his reputation?", "fr": "Léo a-t-il accepté qu’on partage cette vidéo? Quel effet aurait-elle sur sa réputation?"}
+        }
+      ],
+      "success": {"en": "Exactly, that message thanks the whole team and encourages Leo, so everyone feels respected, even after a disappointing loss.", "fr": "Exactement, ce message remercie toute l’équipe et encourage Léo, alors tout le monde se sent respecté, même après une défaite décevante."},
+      "flag": "d6_boss3_done",
+      "teacherNote": {"en": "Ask: how can one message change the mood of a whole group?", "fr": "Demandez : comment un seul message peut-il changer l’ambiance de tout un groupe?"}
+    }
+  ],
+  "items": {
+    "builder": {
+      "kind": "item",
+      "fx": 27,
+      "achievement": "builder_ready",
+      "name": {"en": "Message Builder", "fr": "Créateur de messages"},
+      "desc": {"en": "It helps you build a message, piece by piece.", "fr": "Il t’aide à construire un message, morceau par morceau."}
+    },
+    "piece_tower": {
+      "kind": "piece",
+      "fx": 28,
+      "achievement": "wing_tower",
+      "wing": ["d6_who", "d6_tool", "d6_tower"],
+      "name": {"en": "Channel Lens", "fr": "Lentille des canaux"},
+      "desc": {"en": "A blue lens of the Beacon Badge.", "fr": "Une lentille bleue de l’insigne du phare."}
+    },
+    "piece_workshop": {
+      "kind": "piece",
+      "fx": 29,
+      "achievement": "wing_workshop",
+      "wing": ["d6_tone", "d6_email", "d6_party"],
+      "name": {"en": "Message Lens", "fr": "Lentille des messages"},
+      "desc": {"en": "A gold lens of the Beacon Badge.", "fr": "Une lentille dorée de l’insigne du phare."}
+    },
+    "piece_cove": {
+      "kind": "piece",
+      "fx": 30,
+      "achievement": "wing_cove",
+      "wing": ["d6_saved", "d6_consent", "d6_check"],
+      "name": {"en": "Respect Lens", "fr": "Lentille du respect"},
+      "desc": {"en": "A green lens of the Beacon Badge.", "fr": "Une lentille verte de l’insigne du phare."}
+    },
+    "badge_6": {
+      "kind": "badge",
+      "fx": 31,
+      "achievement": "area6_badge",
+      "name": {"en": "Beacon Badge", "fr": "Insigne du phare"},
+      "desc": {"en": "You chose the right channel, built clear messages and respected other people.", "fr": "Tu as choisi le bon canal, construit des messages clairs et respecté les autres."}
+    }
+  },
+  "teacher": {
+    "before": [
+      {"en": "How many ways can you send a message to someone? Which one do you use most?", "fr": "De combien de façons pouvez-vous envoyer un message à quelqu’un? Laquelle utilisez-vous le plus?"},
+      {"en": "Has a message ever gone to the wrong person? What happened?", "fr": "Un message est-il déjà allé à la mauvaise personne? Qu’est-il arrivé?"}
+    ],
+    "after": [
+      {"en": "How do you choose between a message for one person and a message for a group?", "fr": "Comment choisissez-vous entre un message pour une personne et un message pour un groupe?"},
+      {"en": "What makes an email clear and polite?", "fr": "Qu’est-ce qui rend un courriel clair et poli?"},
+      {"en": "Why should we ask before sharing a photo or a message about someone?", "fr": "Pourquoi faut-il demander avant de partager une photo ou un message sur quelqu’un?"}
+    ],
+    "lookFors": {
+      "6a": [
+        {"en": "Tells whether a message is for one person or for a group, and chooses a channel to match.", "fr": "Indique si un message s’adresse à une personne ou à un groupe, et choisit un canal en conséquence."},
+        {"en": "Chooses a communication tool that fits the purpose and the recipient.", "fr": "Choisit un outil de communication qui convient à l’intention et au destinataire."},
+        {"en": "Combines words, emojis, pictures or voice so the message is clear.", "fr": "Combine des mots, des émojis, des images ou la voix pour que le message soit clair."},
+        {"en": "Uses email features: To, subject line, attachment and CC.", "fr": "Utilise les fonctions du courriel : À, objet, pièce jointe et copie conforme."},
+        {"en": "Adjusts the greeting, tone and level of language to the reader.", "fr": "Adapte la salutation, le ton et le niveau de langue au destinataire."}
+      ],
+      "6b": [
+        {"en": "Asks before taking or sharing a photo of someone, and respects a no.", "fr": "Demande avant de prendre ou de partager la photo de quelqu’un, et respecte un refus."},
+        {"en": "Explains how sharing without consent can affect privacy, reputation and relationships.", "fr": "Explique comment le partage sans consentement peut toucher la vie privée, la réputation et les relations."},
+        {"en": "Knows that messages can be saved, screenshotted or forwarded, and thinks before sending.", "fr": "Sait que les messages peuvent être gardés, capturés ou transférés, et réfléchit avant d’envoyer."},
+        {"en": "Checks the recipient (and Reply or Reply all) before sending.", "fr": "Vérifie le destinataire (et Répondre ou Répondre à tous) avant d’envoyer."},
+        {"en": "Suggests changes to a message so that its impact is positive.", "fr": "Propose des changements à un message pour que son effet soit positif."}
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "id": "r_6_tower_c2",
+      "family": "r_6_tower",
+      "tiers": ["E2"],
+      "element": "6a",
+      "after": "got_piece_tower",
+      "prompt": {"en": "Which tool do you want to use for your next message?", "fr": "Quel outil veux-tu utiliser pour ton prochain message?"},
+      "options": [
+        {"id": "a", "text": {"en": "A video call with my family.", "fr": "Un appel vidéo avec ma famille."}},
+        {"id": "b", "text": {"en": "A message on the class app.", "fr": "Un message dans l’application de la classe."}},
+        {"id": "c", "text": {"en": "A voice message for a friend.", "fr": "Un message vocal pour un ami."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_6_tower_c3",
+      "family": "r_6_tower",
+      "tiers": ["E3"],
+      "element": "6a",
+      "after": "got_piece_tower",
+      "prompt": {"en": "Before you send a message, which question will you ask yourself?", "fr": "Avant d’envoyer un message, quelle question vas-tu te poser?"},
+      "options": [
+        {"id": "a", "text": {"en": "Is this for one person or for a group?", "fr": "Est-ce pour une personne ou pour un groupe?"}},
+        {"id": "b", "text": {"en": "Which tool fits my purpose best?", "fr": "Quel outil convient le mieux à mon intention?"}},
+        {"id": "c", "text": {"en": "Is this a good time to send it?", "fr": "Est-ce un bon moment pour l’envoyer?"}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_6_workshop_c2",
+      "family": "r_6_workshop",
+      "tiers": ["E2"],
+      "element": "6a",
+      "after": "got_piece_workshop",
+      "prompt": {"en": "What makes a message nice to get?", "fr": "Qu’est-ce qui rend un message agréable à recevoir?"},
+      "options": [
+        {"id": "a", "text": {"en": "Kind words.", "fr": "Des mots gentils."}},
+        {"id": "b", "text": {"en": "A happy emoji or a picture.", "fr": "Un émoji joyeux ou une image."}},
+        {"id": "c", "text": {"en": "Saying hello and thank you.", "fr": "Dire bonjour et merci."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_6_workshop_c3",
+      "family": "r_6_workshop",
+      "tiers": ["E3"],
+      "element": "6a",
+      "after": "got_piece_workshop",
+      "prompt": {"en": "When you write a message, what will you pay more attention to?", "fr": "Quand tu écris un message, à quoi vas-tu faire plus attention?"},
+      "options": [
+        {"id": "a", "text": {"en": "A clear subject line.", "fr": "Un objet clair."}},
+        {
+          "id": "b",
+          "text": {"en": "The right tone and level of language for my reader.", "fr": "Le bon ton et le bon niveau de langue pour mon lecteur."}
+        },
+        {"id": "c", "text": {"en": "Checking the attachment before I press Send.", "fr": "Vérifier la pièce jointe avant d’appuyer sur Envoyer."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_6_cove_c2",
+      "family": "r_6_cove",
+      "tiers": ["E2"],
+      "element": "6b",
+      "after": "got_piece_cove",
+      "prompt": {"en": "What will you do before you share a photo of a friend?", "fr": "Que feras-tu avant de partager la photo d’un ami?"},
+      "options": [
+        {"id": "a", "text": {"en": "Ask my friend if it's okay.", "fr": "Demander à mon ami si c’est d’accord."}},
+        {"id": "b", "text": {"en": "Think about who will see it.", "fr": "Penser à qui va la voir."}},
+        {"id": "c", "text": {"en": "Ask an adult when I'm not sure.", "fr": "Demander à un adulte quand j’ai un doute."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_6_cove_c3",
+      "family": "r_6_cove",
+      "tiers": ["E3"],
+      "element": "6b",
+      "after": "got_piece_cove",
+      "prompt": {"en": "Messages can last a long time. How will that change what you send?", "fr": "Les messages peuvent durer longtemps. Comment est-ce que ça va changer ce que tu envoies?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "I'll ask before I share anything about someone else.", "fr": "Je vais demander avant de partager quoi que ce soit sur quelqu’un."}
+        },
+        {
+          "id": "b",
+          "text": {"en": "I'll check who will receive it before I press Send.", "fr": "Je vais vérifier qui va le recevoir avant d’appuyer sur Envoyer."}
+        },
+        {
+          "id": "c",
+          "text": {"en": "I'll only send what I'd be okay with anyone seeing.", "fr": "Je vais envoyer seulement ce que tout le monde pourrait voir sans problème."}
+        },
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area6_c2",
+      "family": "r_area6",
+      "tiers": ["E2"],
+      "after": "area6_done",
+      "prompt": {"en": "You earned the Beacon Badge! What will you remember most?", "fr": "Tu as gagné l’insigne du phare! De quoi vas-tu te souvenir le plus?"},
+      "options": [
+        {"id": "a", "text": {"en": "I send my message to the right people.", "fr": "J’envoie mon message aux bonnes personnes."}},
+        {"id": "b", "text": {"en": "I write kind messages.", "fr": "J’écris des messages gentils."}},
+        {"id": "c", "text": {"en": "I ask before I share.", "fr": "Je demande avant de partager."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area6_c3",
+      "family": "r_area6",
+      "tiers": ["E3"],
+      "after": "area6_done",
+      "prompt": {"en": "You earned the Beacon Badge! Which idea will you use most when you communicate?", "fr": "Tu as gagné l’insigne du phare! Quelle idée vas-tu utiliser le plus quand tu communiques?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "Choosing the right channel for my reader and my purpose.", "fr": "Choisir le bon canal selon mon lecteur et mon intention."}
+        },
+        {
+          "id": "b",
+          "text": {"en": "Adapting my tone to the person who reads my message.", "fr": "Adapter mon ton à la personne qui lit mon message."}
+        },
+        {"id": "c", "text": {"en": "Respecting other people's privacy and consent.", "fr": "Respecter la vie privée et le consentement des autres."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    }
+  ]
+}

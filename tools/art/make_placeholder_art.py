@@ -461,6 +461,12 @@ NPCS = [  # rows of npcs.png: the "sprite" property on the map picks a row
     dict(H="8f2e28", S="f2c8a0", E="1d1b26", C="3f8a37", D="2f6b2c", P="5a3a20", B="2a2a34", A="d77a6a", G="e8a33a", goggles=True),  # 17 Ines (Recycling Forge)
     dict(H="e0b440", S="f6d6b8", E="1d1b26", C="f27aa8", D="c0507e", P="4a4a5a", B="2a2a34", A="d77a6a", G="3a64b8", phones=True),  # 18 Jade (Endless Feed)
     dict(baron=True),  # 19 the Autoplay Baron
+    # Dungeon 6, the Lighthouse Post
+    dict(H="dcdcdc", S="c68c5e", E="1d1b26", C="27458a", D="1d3466", P="3a3a4a", B="2a2a34", A="9c5a4a", G="1d3466", beret=True),  # 20 Marisol (lighthouse keeper, navy cap)
+    dict(H="1d1b26", S="a86a44", E="1d1b26", C="c0453b", D="8f2e28", P="45506a", B="2a2a34", A="7a4030", G="e0b440", phones=True),  # 21 Omar (Channel Tower, headset)
+    dict(H="e8783a", S="f6d6b8", E="1d1b26", C="5b9cf0", D="3a64b8", P="5a3a20", B="2a2a34", A="d77a6a"),  # 22 Lila (Message Workshop)
+    dict(H="5a3a20", S="f2c8a0", E="1d1b26", C="ffd84a", D="e0b440", P="27458a", B="2a2a34", A="d77a6a", G="ffd84a", beret=True),  # 23 Finn (Bottle Cove, rain hat)
+    dict(parrot=True),  # 24 the Gossip Parrot
 ]
 
 # The Autoplay Baron: an old TV for a head (always playing), a top hat and a red cape
@@ -525,6 +531,28 @@ ROBOT = [
     "................",
 ]
 ROBOT_COLOURS = dict(A="c0453b", L="6c6e78", G="a9abb5", S="a8d4ff", E="1d1b26", M="3a64b8", H="6c6e78", B="8d8f99", Y="ffe680", K="1d1b26")
+
+
+# The Gossip Parrot: a green parrot with a red head and a yellow beak, always mid-squawk
+PARROT = [
+    "................",
+    ".....RRRR.......",
+    "....RRRRRR......",
+    "...RRWERRRYY....",
+    "...RRWWRRRYYY...",
+    "....RRRRRRYY....",
+    "....GGGGGRR.....",
+    "...GGGGGGGG.....",
+    "..BGGGLLGGGG....",
+    "..BBGGLLLGGG....",
+    "..BBBGGLLGG.....",
+    "...BBBGGGG......",
+    "....YY.GGG......",
+    "....OO..OO......",
+    "..KKKKKKKKKKKK..",
+    "................",
+]
+PARROT_COLOURS = dict(R="d8403a", W="ffffff", E="1d1b26", Y="ffd84a", G="3f9a37", L="8fd16a", B="3a64b8", O="e8783a", K="7a5230")
 
 
 def palette(d):
@@ -596,6 +624,8 @@ def build_npcs():
             c, base = palette(ROBOT_COLOURS), ROBOT
         elif n.get("baron"):
             c, base = palette(BARON_COLOURS), BARON
+        elif n.get("parrot"):
+            c, base = palette(PARROT_COLOURS), PARROT
         else:
             base = accessorised(DOWN, n)
         a = draw(base, c)

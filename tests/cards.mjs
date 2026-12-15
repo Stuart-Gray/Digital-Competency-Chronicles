@@ -45,7 +45,7 @@ const SIZES = QUICK ? ['normal'] : ['normal', 'large', 'larger'];
 const FONTS = ['default', 'dyslexia'];
 const CONTRAST = [false, true];
 const LANGS = ['en', 'fr'];
-const FILES = ['hub', 'area2', 'area7', 'area1'];
+const FILES = ['hub', 'area2', 'area7', 'area1', 'area6'];
 
 const allow = JSON.parse(await readFile(join(root, 'tests/cards-allow.json'), 'utf8')).allow || {};
 
@@ -163,6 +163,25 @@ async function measureAll({ lang, settings, files, only, shots }) {
       await probe(row, 'start');
       for (const s of p.spots.filter((x) => !x.clue)) { await click(`[data-spot="${s.id}"]`); await probe(row, 'hint'); }
       for (const s of p.spots.filter((x) => x.clue)) { await click(`[data-spot="${s.id}"]`); await probe(row, 'found'); }
+      await probe(row, 'solved');
+    },
+    async compose(p, row) {
+      await probe(row, 'start');
+      await click('[data-test=compose-send]'); await probe(row, 'note');
+      const open = p.parts.filter((part) => part.options);
+      const chip = (part, o) => panel.querySelector(`[data-part="${part.id}"][data-option="${o.id}"]`);
+      const choose = async (part, o) => { const b = chip(part, o); if (b && !b.disabled && b.getAttribute('aria-pressed') !== 'true') await click(b); };
+      // Every wrong choice once (so every hint is seen), with right choices everywhere else.
+      for (const part of open) {
+        for (const w of part.options.filter((o) => !o.correct)) {
+          for (const other of open) if (other !== part) await choose(other, other.options.find((o) => o.correct));
+          await choose(part, w);
+          await click('[data-test=compose-send]'); await probe(row, 'hint');
+        }
+      }
+      for (const part of open) await choose(part, part.options.find((o) => o.correct));
+      await probe(row, 'built');
+      await click('[data-test=compose-send]');
       await probe(row, 'solved');
     },
     async program(p, row) {

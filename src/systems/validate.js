@@ -4,7 +4,7 @@
 //
 // Errors must be fixed. Warnings are advice (for example two puzzles of the same type in a row).
 
-export const PUZZLE_TYPES = ['choice', 'sort', 'spot', 'sequence', 'match', 'predict', 'program', 'cocreate'];
+export const PUZZLE_TYPES = ['choice', 'sort', 'spot', 'sequence', 'match', 'predict', 'program', 'compose', 'cocreate'];
 export const KNOWN_TIERS = ['E2', 'E3', 'S1', 'S2', 'S3'];
 import { parseLine } from './music.js';
 import * as robot from './robot.js';
@@ -91,6 +91,7 @@ function checkPuzzle(p, where, errors) {
     });
   }
   if (p.type === 'program') checkProgram(p, where, errors);
+  if (p.type === 'compose') checkCompose(p, where, errors);
   if (p.type === 'spot') {
     if (!p.picture) errors.push(`${where}: a spot puzzle needs a "picture"`);
     if (!isText(p.pictureAlt)) errors.push(`${where}: a spot puzzle needs "pictureAlt" (what the picture shows, for screen readers)`);
@@ -151,6 +152,36 @@ function checkProgram(p, where, errors) {
     if (mode === 'predict' && r.outcome === 'wall') errors.push(`${where}: in a predict puzzle the robot should not bump into anything`);
   }
   if (!isText(p.hint) && !Object.values(p.hints || {}).some(isText)) errors.push(`${where}: a program puzzle needs a "hint" (or "hints" by outcome: wall, short, gears)`);
+}
+
+/** A message to build (src/systems/composePuzzle.js): rows of choices, each with a right answer. */
+function checkCompose(p, where, errors) {
+  const parts = p.parts;
+  if (!Array.isArray(parts) || parts.length < 2) { errors.push(`${where}: a compose puzzle needs at least 2 "parts"`); return; }
+  const ids = new Set();
+  let choosable = 0;
+  parts.forEach((part, i) => {
+    const w = `${where}.parts[${i}]`;
+    if (!part.id || !isText(part.label)) errors.push(`${w}: needs "id" and "label"`);
+    if (ids.has(part.id)) errors.push(`${w}: "id" ${part.id} is used twice`);
+    ids.add(part.id);
+    if (!part.options) {
+      if (!isText(part.text)) errors.push(`${w}: a part needs "options" to choose from, or "text" that is already written`);
+      return;
+    }
+    choosable++;
+    if (!Array.isArray(part.options) || part.options.length < 2 || part.options.length > 4) { errors.push(`${w}: give 2 to 4 "options"`); return; }
+    if (!part.options.some((o) => o.correct)) errors.push(`${w}: at least one option needs "correct": true`);
+    const oids = new Set();
+    part.options.forEach((o, j) => {
+      const ow = `${w}.options[${j}]`;
+      if (!o.id || !isText(o.text)) errors.push(`${ow}: needs "id" and "text"`);
+      if (oids.has(o.id)) errors.push(`${ow}: "id" ${o.id} is used twice in this part`);
+      oids.add(o.id);
+      if (!o.correct && !isText(o.hint)) errors.push(`${ow}: a wrong option needs a "hint"`);
+    });
+  });
+  if (!choosable) errors.push(`${where}: at least one part needs "options" to choose from`);
 }
 
 const MUSIC_CHANNELS = ['pulse1', 'pulse2', 'triangle', 'noise'];
@@ -307,6 +338,7 @@ export const FIT_LIMITS = {
   matchSide: 95, pairCount: 5,
   step: 80, stepCount: 5,
   clueWhy: 120, clueCount: 3,
+  partLabel: 24, partOption: 70, partCount: 6, partOptions: 3,
 };
 
 function checkLengths(files, warnings) {
@@ -334,6 +366,13 @@ function checkLengths(files, warnings) {
       many(where, 'items to sort', p.items, L.sortCount);
       many(where, 'boxes', p.bins, L.binCount);
       for (const it of p.items || []) { long(where, 'item', it.text, L.sortItem); long(where, 'hint', it.hint, L.hint); long(where, 'note', it.why, L.why); }
+      many(where, 'message parts', p.parts, L.partCount);
+      for (const part of p.parts || []) {
+        long(where, 'part label', part.label, L.partLabel);
+        long(where, 'written part', part.text, L.partOption * 2);
+        many(where, `choices in part ${part.id}`, part.options, L.partOptions);
+        for (const o of part.options || []) { long(where, 'choice', o.text, L.partOption); long(where, 'hint', o.hint, L.hint); }
+      }
       many(where, 'pairs', p.pairs, L.pairCount);
       for (const pr of p.pairs || []) {
         long(where, 'left side', pr.left && pr.left.text, L.matchSide);
