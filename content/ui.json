@@ -205,6 +205,27 @@
         "you": {"en": "You", "fr": "Toi"},
         "next": {"en": "Next turn", "fr": "Tour suivant"},
         "says": {"en": "{name}: {words}", "fr": "{name} : {words}"}
+      },
+      "files": {
+        "drive": {"en": "My files", "fr": "Mes fichiers"},
+        "folders": {"en": "Folders", "fr": "Dossiers"},
+        "help": {
+          "find": {"en": "Open folders on the left, then tap the file.", "fr": "Ouvre les dossiers à gauche, puis touche le fichier."},
+          "search": {"en": "Tap a word to search, then tap the file.", "fr": "Touche un mot à chercher, puis touche le fichier."},
+          "save": {"en": "Choose a name and a folder, then press Save.", "fr": "Choisis un nom et un dossier, puis appuie sur Enregistrer."}
+        },
+        "name": {"en": "File name", "fr": "Nom du fichier"},
+        "noName": {"en": "(no name yet)", "fr": "(pas encore de nom)"},
+        "save": {"en": "Save", "fr": "Enregistrer"},
+        "pickBoth": {"en": "Choose a name and open a folder first.", "fr": "Choisis d’abord un nom et ouvre un dossier."},
+        "empty": {"en": "This folder is empty.", "fr": "Ce dossier est vide."},
+        "opened": {"en": "{folder} is open: {n} things inside.", "fr": "{folder} est ouvert : {n} éléments à l’intérieur."},
+        "words": {"en": "Words to search", "fr": "Mots à chercher"},
+        "searchHere": {"en": "Search", "fr": "Rechercher"},
+        "searchFirst": {"en": "Tap a word to search.", "fr": "Touche un mot pour lancer la recherche."},
+        "results": {"en": "Results: {n}", "fr": "Résultats : {n}"},
+        "noResults": {"en": "Nothing found.", "fr": "Aucun résultat."},
+        "inFolder": {"en": "in {folder}", "fr": "dans {folder}"}
       }
     },
     "touch": {
@@ -228,6 +249,9 @@
     },
     "area5": {
       "place": {"en": "Treehouse Studio", "fr": "Atelier de la cabane"}
+    },
+    "area4": {
+      "place": {"en": "Great Archive", "fr": "Grandes Archives"}
     },
     "world": {
       "chestEmpty": {"en": "The chest is empty.", "fr": "Le coffre est vide."},
@@ -481,6 +505,34 @@
     "sprite_pal": {
       "name": {"en": "Sprite pal", "fr": "Ami du Lutin"},
       "desc": {"en": "The Sabotage Sprite asked how to join in kindly, and you helped.", "fr": "Le Lutin Saboteur t’a demandé comment participer gentiment, et tu l’as aidé."}
+    },
+    "lens_ready": {
+      "name": {"en": "Sharp seeker", "fr": "Fin limier"},
+      "desc": {"en": "Oona gave you the Search Lens.", "fr": "Oona t’a confié la loupe de recherche."}
+    },
+    "wing_names": {
+      "name": {"en": "Good names", "fr": "Bons noms"},
+      "desc": {"en": "You helped Tariq give files names that friends can find.", "fr": "Tu as aidé Tariq à donner aux fichiers des noms faciles à trouver."}
+    },
+    "wing_stacks": {
+      "name": {"en": "File finder", "fr": "Trouve-fichiers"},
+      "desc": {"en": "You helped Lucie find files with folders and search.", "fr": "Tu as aidé Lucie à trouver des fichiers avec les dossiers et la recherche."}
+    },
+    "wing_help": {
+      "name": {"en": "Help routine", "fr": "Démarche d’aide"},
+      "desc": {"en": "You helped Mei follow the steps to get unstuck.", "fr": "Tu as aidé Mei à suivre les étapes pour se débloquer."}
+    },
+    "area4_badge": {
+      "name": {"en": "Organizer Badge", "fr": "Insigne de l’organisation"},
+      "desc": {"en": "You helped the Clutter Dragon sort its hoard of untitled files.", "fr": "Tu as aidé le Dragon du Fouillis à trier son trésor de fichiers sans titre."}
+    },
+    "sharp_eye": {
+      "name": {"en": "Sharp eye", "fr": "Œil de lynx"},
+      "desc": {"en": "The Search Lens showed you a hidden shelf.", "fr": "La loupe de recherche t’a montré une tablette cachée."}
+    },
+    "dragon_pal": {
+      "name": {"en": "Dragon pal", "fr": "Ami du dragon"},
+      "desc": {"en": "You helped the Clutter Dragon name its party invitation.", "fr": "Tu as aidé le Dragon du Fouillis à nommer son invitation à la fête."}
     }
   }
 }

@@ -21,7 +21,8 @@
 // A person (npc) can also have route ("U2,R3": up 2 tiles, then right 3) and walkFlag: when the
 // flag is set, they walk that route and stay at its end (Bolt the robot in Dungeon 7).
 // Any object can have ifFlag / ifNotFlag (only there when a flag is / is not set)
-// and lantern (only seen and used in lantern light). Signs and critters can have "dialogues"
+// and lantern (only seen and used in lantern light; a string names another item that reveals it,
+// like "search_lens" in Dungeon 4). Signs and critters can have "dialogues"
 // (a list of nodes, said in turn) and "label" (a name from the content file's "labels").
 
 import { buildMap } from './world.js';
@@ -250,12 +251,13 @@ export default class World extends Phaser.Scene {
     return true;
   }
 
-  hasLantern() { return (state.slot.items || []).includes('lantern'); }
+  /** Does the player hold the lantern (or another item that reveals things, like the Search Lens)? */
+  hasLantern(item = 'lantern') { return (state.slot.items || []).includes(item); }
 
-  /** Inside the lantern's light right now? */
+  /** Inside the lantern's light right now? "lantern": true = the lantern; "lantern": "search_lens" = that item. */
   lit(o) {
     if (!o.props.lantern) return true;
-    if (!this.hasLantern()) return false;
+    if (!this.hasLantern(typeof o.props.lantern === 'string' ? o.props.lantern : 'lantern')) return false;
     const c = center(o);
     return Math.hypot(c.x - this.player.x, c.y - this.player.y) < LIGHT_LANTERN - 6;
   }

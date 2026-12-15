@@ -473,6 +473,12 @@ NPCS = [  # rows of npcs.png: the "sprite" property on the map picks a row
     dict(H="1d1b26", S="a86a44", E="1d1b26", C="7fc8f0", D="4a9ad0", P="45506a", B="2a2a34", A="7a4030"),  # 27 Ravi (Map Room)
     dict(H="e0b440", S="f2c8a0", E="1d1b26", C="a8d86a", D="6aa83a", P="3a3a4a", B="2a2a34", A="d77a6a", G="c0453b", beret=True),  # 28 Dash (Film Deck, red cap)
     dict(sprite=True),  # 29 the Sabotage Sprite
+    # Dungeon 4, the Great Archive
+    dict(H="b8b8c8", S="c68c5e", E="1d1b26", C="8f2e28", D="66302c", P="3a3a4a", B="2a2a34", A="9c5a4a", G="1d1b26", goggles=True),  # 30 Oona (librarian, glasses)
+    dict(H="1d1b26", S="a86a44", E="1d1b26", C="e0b440", D="b8902a", P="27458a", B="2a2a34", A="7a4030", G="3a64b8", beret=True),  # 31 Tariq (Hall of Names, blue cap)
+    dict(H="e8b07a", S="f6d6b8", E="1d1b26", C="a8d4ff", D="5b86d6", P="5a3a20", B="2a2a34", A="d77a6a"),  # 32 Lucie (Search Stacks)
+    dict(H="1d1b26", S="f2c8a0", E="1d1b26", C="2a9d8f", D="1d7268", P="45506a", B="2a2a34", A="d77a6a", G="e8783a", phones=True),  # 33 Mei (Help Desk, headset)
+    dict(dragon=True),  # 34 the Clutter Dragon
 ]
 
 # The Autoplay Baron: an old TV for a head (always playing), a top hat and a red cape
@@ -583,6 +589,28 @@ SPRITE = [
 SPRITE_COLOURS = dict(L="2f6b2c", A="57a84a", G="76c35a", W="ffffff", E="1d1b26", M="1d1b26", C="7a3a8a", R="f27aa8", K="3a2b5c")
 
 
+# The Clutter Dragon: a round, dusty purple dragon hugging a pile of untitled papers
+DRAGON = [
+    "...H......H.....",
+    "...HH....HH.....",
+    "..LLLLLLLLLL....",
+    ".LLLLLLLLLLLL...",
+    ".LLWELLLLWELL...",
+    ".LLLLLLLLLLLL.WW",
+    "..LLNNLLNNLL.WWW",
+    "..LLLLLLLLLLWWW.",
+    ".LLLGGGGGGLLLW..",
+    "LLLGPPPPPPGLLL..",
+    "LL.GPKPPKPG.LL..",
+    "LL.GPPPPPPG.LL..",
+    "...GGGGGGGG.....",
+    "...LLL..LLL.....",
+    "..LLLL..LLLL....",
+    "................",
+]
+DRAGON_COLOURS = dict(H="e0b440", L="8a4ab0", W="c8a0e8", E="1d1b26", N="5a2a6a", G="d8ccb0", P="f2ead6", K="8d8f99")
+
+
 def palette(d):
     return {k: hexc(v) for k, v in d.items() if isinstance(v, str)}
 
@@ -656,6 +684,8 @@ def build_npcs():
             c, base = palette(PARROT_COLOURS), PARROT
         elif n.get("sprite"):
             c, base = palette(SPRITE_COLOURS), SPRITE
+        elif n.get("dragon"):
+            c, base = palette(DRAGON_COLOURS), DRAGON
         else:
             base = accessorised(DOWN, n)
         a = draw(base, c)

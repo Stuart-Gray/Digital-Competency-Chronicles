@@ -631,3 +631,72 @@ body.hc .card.pz .turn .move { background: #fff; outline: calc(var(--u) * .5) so
 body.hc .card.pz .turn .options button.ok { background: #fff; color: #000; outline: calc(var(--u) * .8) solid #006400; }
 
 .card.pz .piece.gone { display: none; }
+
+/* ---------- files cards: the Search Lens (src/systems/filesPuzzle.js) ----------
+   A small file window: the folder tree on the left, the open folder on the right (or a search
+   bar and its results). Every folder's contents is built when the card opens and stacked in the
+   same grid cell, so the card is as tall as the fullest folder and never jumps; only the open one
+   is shown. Sizes come from the card's own --u or em. */
+.card.pz .body.files { gap: calc(var(--u) * 1.5); }
+.card.pz .fwin {
+  background: #fff; border: calc(var(--u) * .75) solid var(--ink); border-radius: calc(var(--u) * 2);
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+}
+.card.pz .fbar {
+  margin: 0; display: flex; align-items: center; gap: calc(var(--u) * 1.2); --icon: calc(var(--u) * 6);
+  padding: calc(var(--u) * .6) calc(var(--u) * 2.2); background: #e6eefc; font-weight: 700; font-size: .85em;
+  border-bottom: calc(var(--u) * .5) solid var(--ink);
+}
+.card.pz .fmain { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-width: 0; }
+.card.pz .files-search .fmain { grid-template-columns: minmax(0, 1fr); }
+.card.pz .ftree {
+  list-style: none; margin: 0; padding: calc(var(--u) * .8); display: flex; flex-direction: column; gap: calc(var(--u) * .3);
+  border-right: calc(var(--u) * .4) dashed #c9bfa8; background: #faf7ef;
+}
+.card.pz .fnode, .card.pz .fitem {
+  display: flex; align-items: center; gap: calc(var(--u) * 1); width: 100%; text-align: left; --icon: calc(var(--u) * 6);
+  font-weight: 400; padding: calc(var(--u) * .8) calc(var(--u) * 1.6); box-shadow: none;
+}
+.card.pz .fnode { font-size: .9em; }
+.card.pz .fnode[aria-pressed="true"] { background: var(--gold); outline: calc(var(--u) * .75) solid var(--edge); font-weight: 700; }
+.card.pz .fpanes { display: grid; min-width: 0; padding: calc(var(--u) * 1.2) calc(var(--u) * 1.6); }
+.card.pz .fpane { grid-area: 1 / 1; display: flex; flex-direction: column; gap: calc(var(--u) * .8); min-width: 0; }
+.card.pz .fpane:not(.now) { visibility: hidden; }
+.card.pz .fpath { margin: 0; font-size: .75em; font-weight: 700; opacity: .8; overflow-wrap: anywhere; }
+.card.pz .flist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * .8); }
+.card.pz .fitem.folder { background: #fff3c4; }
+.card.pz .fitem.still { border: calc(var(--u) * .4) solid #c9bfa8; border-radius: calc(var(--u) * 1.2); }
+.card.pz .fname { overflow-wrap: anywhere; min-width: 0; }
+.card.pz .fwhere { margin-left: auto; font-size: .75em; opacity: .75; white-space: nowrap; padding-left: calc(var(--u) * 1); }
+.card.pz .fitem.tried { text-decoration: line-through; opacity: .6; }
+.card.pz .fitem.ok { background: #e3f4dc; outline: calc(var(--u) * .75) solid var(--good); opacity: 1; }
+.card.pz .fempty { margin: 0; font-style: italic; opacity: .75; font-size: .9em; }
+/* The new file, waiting to be saved: dashed until it is saved here */
+.card.pz .fnew .fitem { border: calc(var(--u) * .5) dashed var(--good); border-radius: calc(var(--u) * 1.2); background: #f1f8ee; }
+.card.pz .fnew.saved .fitem { border-style: solid; background: #e3f4dc; }
+.card.pz .fnew .names { display: grid; }
+.card.pz .fnew .names > * { grid-area: 1 / 1; }
+.card.pz .fnew .names [data-ghost]:not(.on), .card.pz .fnew.named .names .none { visibility: hidden; }
+.card.pz .fnew .names .none { font-style: italic; opacity: .7; }
+/* The search bar */
+.card.pz .fsearch { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 1.2) calc(var(--u) * 1.6); border-bottom: calc(var(--u) * .4) dashed #c9bfa8; }
+.card.pz .fquery {
+  display: flex; align-items: center; gap: calc(var(--u) * 1); --icon: calc(var(--u) * 6); min-width: calc(var(--u) * 36);
+  padding: calc(var(--u) * .6) calc(var(--u) * 1.6); border: calc(var(--u) * .5) solid var(--ink); border-radius: calc(var(--u) * 6); background: #fff;
+}
+.card.pz .fbox { opacity: .6; font-style: italic; }
+.card.pz .fbox.typed { opacity: 1; font-style: normal; font-weight: 700; }
+.card.pz .fwords { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.2); }
+.card.pz .files .chip { font-weight: 400; padding: calc(var(--u) * 1) calc(var(--u) * 2.2); }
+.card.pz .files .chip[aria-pressed="true"] { background: var(--gold); outline: calc(var(--u) * .75) solid var(--edge); }
+.card.pz .files .chip.tried { text-decoration: line-through; opacity: .6; }
+.card.pz .files .chip.ok { background: #e3f4dc; outline: calc(var(--u) * .75) solid var(--good); opacity: 1; }
+/* Saving: what is being saved, and the name row */
+.card.pz .fsave { margin: 0; display: flex; align-items: center; gap: calc(var(--u) * 1.2); --icon: calc(var(--u) * 6); font-style: italic; }
+.card.pz .fnames { display: flex; align-items: center; gap: calc(var(--u) * 2); flex-wrap: wrap; }
+.card.pz .fnames .part-label { font-weight: 700; font-size: .8em; text-transform: uppercase; letter-spacing: .04em; }
+.card.pz .fnames .chips { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.2); }
+body.hc .card.pz .fwin, body.hc .card.pz .fquery { border-color: #000; }
+body.hc .card.pz .fbar, body.hc .card.pz .ftree, body.hc .card.pz .fitem.folder, body.hc .card.pz .fnew .fitem { background: #fff; }
+body.hc .card.pz .fnode[aria-pressed="true"], body.hc .card.pz .files .chip[aria-pressed="true"] { background: #ffe600; color: #000; outline: calc(var(--u) * .8) solid #000; }
+body.hc .card.pz .fitem.ok, body.hc .card.pz .files .chip.ok { background: #fff; color: #000; outline: calc(var(--u) * .8) solid #006400; }

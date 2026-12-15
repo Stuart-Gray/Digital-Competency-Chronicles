@@ -25,7 +25,11 @@
       "d5_rules", "d5_together", "d5_story",
       "d5_feedback", "d5_evidence", "d5_map",
       "d5_roles", "d5_suggest", "d5_film",
-      "d5_boss1", "d5_boss2", "d5_boss3"
+      "d5_boss1", "d5_boss2", "d5_boss3",
+      "d4_names", "d4_save", "d4_peer",
+      "d4_tree", "d4_cloud", "d4_search",
+      "d4_stuck", "d4_tutorial", "d4_ask",
+      "d4_boss1", "d4_boss2", "d4_boss3"
     ],
     "reflections": [
       "r_hub_fixit",
@@ -35,7 +39,8 @@
       "r_7_program", "r_7_debug", "r_7_studio", "r_area7",
       "r_1_echoes", "r_1_forge", "r_1_feed", "r_area1",
       "r_6_tower", "r_6_workshop", "r_6_cove", "r_area6",
-      "r_5_story", "r_5_map", "r_5_film", "r_area5"
+      "r_5_story", "r_5_map", "r_5_film", "r_area5",
+      "r_4_names", "r_4_stacks", "r_4_help", "r_area4"
     ],
     "items": [
       "lantern", "piece_traces", "piece_keys", "piece_gallery", "badge_2",
@@ -43,7 +48,8 @@
       "scroll", "piece_program", "piece_debug", "piece_studio", "badge_7",
       "charm", "piece_echoes", "piece_forge", "piece_feed", "badge_1",
       "builder", "piece_tower", "piece_workshop", "piece_cove", "badge_6",
-      "quill", "piece_story", "piece_map", "piece_film", "badge_5"
+      "quill", "piece_story", "piece_map", "piece_film", "badge_5",
+      "search_lens", "piece_names", "piece_stacks", "piece_help", "badge_4"
     ],
     "achievements": [
       "first_steps", "first_fix", "meet_everyone", "lantern_lit", "secret_door",
@@ -53,7 +59,8 @@
       "scroll_ready", "wing_program", "wing_debug", "wing_studio", "area7_badge", "bolt_friend",
       "charm_ready", "wing_echoes", "wing_forge", "wing_feed", "area1_badge", "quiet_please", "screen_free",
       "builder_ready", "wing_tower", "wing_workshop", "wing_cove", "area6_badge", "chain_breaker", "parrot_pal",
-      "quill_ready", "wing_story", "wing_map", "wing_film", "area5_badge", "kind_guest", "sprite_pal"
+      "quill_ready", "wing_story", "wing_map", "wing_film", "area5_badge", "kind_guest", "sprite_pal",
+      "lens_ready", "wing_names", "wing_stacks", "wing_help", "area4_badge", "sharp_eye", "dragon_pal"
     ]
   }
 }

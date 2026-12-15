@@ -3,7 +3,7 @@
 // Hints used are counted quietly for the teacher view.
 //
 // Built: choice, sequence, sort, match, spot, predict, program (src/systems/programPuzzle.js),
-// compose (src/systems/composePuzzle.js), cocreate (src/systems/cocreatePuzzle.js).
+// compose (src/systems/composePuzzle.js), cocreate (src/systems/cocreatePuzzle.js), files (src/systems/filesPuzzle.js).
 // See docs/content-schema.md for the data each type needs.
 //
 // Every card is laid out to fit one screen without scrolling (src/ui/cardFit.js). For that to
@@ -17,6 +17,7 @@ import { iconStyle, asset } from '../ui/art.js';
 import { renderProgram } from './programPuzzle.js';
 import { renderCompose } from './composePuzzle.js';
 import { renderCocreate } from './cocreatePuzzle.js';
+import { renderFiles } from './filesPuzzle.js';
 
 const el = layer.el;
 const TYPES = {};
@@ -412,3 +413,6 @@ register('compose', renderCompose);
 
 // ---------- cocreate: work with teammates in a shared space (src/systems/cocreatePuzzle.js) ----------
 register('cocreate', renderCocreate);
+
+// ---------- files: name, save, organize and find files (src/systems/filesPuzzle.js) ----------
+register('files', renderFiles);

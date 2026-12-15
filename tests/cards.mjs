@@ -45,7 +45,7 @@ const SIZES = QUICK ? ['normal'] : ['normal', 'large', 'larger'];
 const FONTS = ['default', 'dyslexia'];
 const CONTRAST = [false, true];
 const LANGS = ['en', 'fr'];
-const FILES = ['hub', 'area2', 'area7', 'area1', 'area6', 'area5'];
+const FILES = ['hub', 'area2', 'area7', 'area1', 'area6', 'area5', 'area4'];
 
 const allow = JSON.parse(await readFile(join(root, 'tests/cards-allow.json'), 'utf8')).allow || {};
 
@@ -194,6 +194,46 @@ async function measureAll({ lang, settings, files, only, shots }) {
         await probe(row, n < p.turns.length - 1 ? 'reply' : 'solved');
         if (n < p.turns.length - 1) { await click('[data-test=cocreate-next]'); await probe(row, 'turn'); }
       }
+    },
+    async files(p, row) {
+      // Every wrong try once (each hint), then the right way. The fullest moment is checked at each step.
+      const mode = p.mode || 'find';
+      const at = (f) => (f && f.in) || '';
+      await probe(row, 'start');
+      if (mode === 'find') {
+        for (const f of p.files.filter((x) => x.id !== p.target)) {
+          await click(`[data-folder="${at(f)}"]`); await probe(row, 'folder');
+          await click(`.fpane.now [data-file="${f.id}"]`); await probe(row, 'hint');
+        }
+        await click(`[data-folder="${at(p.files.find((f) => f.id === p.target))}"]`);
+        await click(`.fpane.now [data-file="${p.target}"]`);
+      } else if (mode === 'search') {
+        for (const w of p.search.filter((x) => x.hint)) { await click(`[data-word="${w.id}"]`); await probe(row, 'hint'); }
+        const good = p.search.filter((w) => !w.hint);
+        for (const w of good) {
+          await click(`[data-word="${w.id}"]`); await probe(row, 'results');
+          for (const id of (w.results || []).filter((x) => x !== p.target)) {
+            const b = panel.querySelector(`.fpane.now [data-file="${id}"]`);
+            if (b && !b.disabled) { await click(b); await probe(row, 'hint'); }
+          }
+        }
+        await click(`[data-word="${good.find((w) => (w.results || []).includes(p.target)).id}"]`);
+        await click(`.fpane.now [data-file="${p.target}"]`);
+      } else {
+        await click('[data-test=files-save]'); await probe(row, 'note');
+        for (const n of p.names.filter((x) => !x.correct)) {
+          await click(`[data-name="${n.id}"]`); await click(`[data-folder="${p.target}"]`);
+          await click('[data-test=files-save]'); await probe(row, 'hint');
+        }
+        await click(`[data-name="${p.names.find((n) => n.correct).id}"]`);
+        for (const f of p.folders.filter((x) => x.id !== p.target)) {
+          await click(`[data-folder="${f.id}"]`); await probe(row, 'folder');
+          await click('[data-test=files-save]'); await probe(row, 'hint');
+        }
+        await click(`[data-folder="${p.target}"]`);
+        await click('[data-test=files-save]');
+      }
+      await probe(row, 'solved');
     },
     async program(p, row) {
       const mode = p.mode || 'build';

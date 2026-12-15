@@ -87,6 +87,9 @@ English reading grade and French LIX for each area, from `node tools/language.mj
 | Dungeon 5 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.6, LIX 27.4 |
 | Dungeon 5 | Cycle 3 only | | Grade 4.1, LIX 36.6 |
 | Dungeon 5 | Both (labels, names and item descriptions only) | | 27 labels |
+| Dungeon 4 | Cycle 2 only | (written to the standard, 15 Dec 2026) | Grade 1.6, LIX 29.7 |
+| Dungeon 4 | Cycle 3 only | | Grade 4.2, LIX 36.8 |
+| Dungeon 4 | Both (labels, names and item descriptions only) | | 31 labels |
 
 What changed in Dungeon 2 for Cycle 3: richer words (reveal, identify, reputation, permission, reasonable),
 hints that give a reason before the question ("The comment mentions a street and a routine. What could a stranger
@@ -139,3 +142,12 @@ Grade 1.3 and Cycle 3 Grade 3.5, with eleven Cycle 2 sentences over 14 words. Cy
 richer words (identify, specific, constructive, responsible, informed, contribute) and hints that
 give a reason first ("Ravi would lose a whole chapter of his work. What could Pia do with her idea
 instead?"). Chapter titles are written "Chapter 3:", not "Ch. 3:", for the same reason as "p.m.".
+
+Dungeon 4, the Great Archive (15 Dec 2026), followed the same path. The first draft read Cycle 2
+Grade 1.2 and Cycle 3 Grade 3.2, with nine Cycle 2 sentences over 14 words. File names are part of
+the reason: the measure reads "water_cycle_report_v1" as four short words. Cycle 2 reached Grade 1.6
+by joining short lines with "and", "so" or "because" ("Names are boring, so I call all my files
+untitled!") and shortening the long ones. Cycle 3 reached Grade 4.2 with richer words (locate,
+appropriate, consult, automatically, temporarily, responsible) and reason-then-question hints ("The
+camera chose that number automatically. Does it describe what the photograph shows?"). Cycle 2 never
+says "cloud": the Sky Window talks about "your school account, online".

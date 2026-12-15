@@ -29,7 +29,7 @@ let failures = 0;
 const check = (ok, what) => { if (!ok) throw new Error(what); };
 
 const files = {};
-for (const n of ['ui', 'hub', 'area2', 'area7', 'area1', 'area6', 'area5', 'teacher', 'progress', 'framework']) files[n] = JSON.parse(await readFile(join(root, `content/${n}.json`), 'utf8'));
+for (const n of ['ui', 'hub', 'area2', 'area7', 'area1', 'area6', 'area5', 'area4', 'teacher', 'progress', 'framework']) files[n] = JSON.parse(await readFile(join(root, `content/${n}.json`), 'utf8'));
 const registry = files.progress.order;
 
 // ---------- 1. codes, without a browser ----------
@@ -74,7 +74,8 @@ function codecCheck() {
   const cat = model.buildCatalogue(files);
   for (const key of Object.keys(cat.families)) check(registry.puzzles.includes(key), 'registry is missing puzzle ' + key);
   for (const key of Object.keys(cat.reflections)) check(registry.reflections.includes(key), 'registry is missing reflection ' + key);
-  check(model.elementState(cat, back, '4b').state === 'done' && model.elementState(cat, back, '2c').state === 'none', 'element states');
+  // 4b now also has Dungeon 4 puzzles, so one village quest leaves it "exploring"; a finished family with a hint reads "done".
+  check(model.elementState(cat, back, '4b').state === 'exploring' && model.rollUp(cat, back, ['fixer_steps']).state === 'done' && model.elementState(cat, back, '2c').state === 'none', 'element states');
   console.log(`PASS codes (${code.length} characters for a typical save)`);
 }
 
@@ -331,7 +332,7 @@ async function dashboard(context, lang, made) {
   const row = page.locator('[data-test=grid] tbody tr');
   check((await row.count()) === 1, 'expected one student in the grid, got ' + (await row.count()));
   check((await row.locator('th').textContent()).includes(made.name + ' B.'), 'name with initial');
-  check((await row.locator('[data-el="4b"]').getAttribute('data-state')) === 'done', '4b should read "completed" (one hint was used)');
+  check((await row.locator('[data-el="4b"]').getAttribute('data-state')) === 'exploring', '4b should read "exploring" (Théo helped, the Great Archive is still ahead)');
   check((await row.locator('[data-el="2a"]').getAttribute('data-state')) === 'none', '2a should read "not yet"');
 
   // A later code from the same save: more done, a day later.

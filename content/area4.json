@@ -1,0 +1,2247 @@
+{
+  "schemaVersion": 1,
+  "about": "Dungeon 4, the Great Archive: sheet 4, Getting organized with digital technology (elements 4a and 4b). Every text needs both en and fr, and every sentence a Cycle 2 (E2) and a Cycle 3 (E3) version. The new \"files\" puzzle type is the Search Lens. See docs/content-schema.md, docs/content-mapping.md and docs/cycle-language.md.",
+  "area": 4,
+  "title": {"en": "Getting organized with digital technology", "fr": "S’organiser à l’aide du numérique"},
+  "dcfDimensions": ["D2", "D9"],
+  "elements": {
+    "4a": {"en": "Develop organizational skills", "fr": "Développer des habiletés liées à l’organisation"},
+    "4b": {"en": "Apply troubleshooting strategies", "fr": "Appliquer des stratégies de dépannage"}
+  },
+  "npcs": {
+    "oona": {
+      "name": {"en": "Oona", "fr": "Oona"},
+      "dialogue": [
+        {"if": "area4_done", "node": "oona_done"},
+        {"if": "got_piece_help", "node": "oona_final"},
+        {"if": "got_piece_stacks", "node": "oona_to_tower"},
+        {"if": "got_piece_names", "node": "oona_to_stacks"},
+        {"if": "met_oona", "node": "oona_to_names"},
+        {"node": "oona_intro"}
+      ]
+    },
+    "tariq": {
+      "name": {"en": "Tariq", "fr": "Tariq"},
+      "dialogue": [
+        {"if": "opened_chest_names", "node": "tariq_bye"},
+        {"if": "d4_peer_done", "node": "tariq_chest"},
+        {"if": "d4_save_done", "node": "tariq_board"},
+        {"if": "d4_names_done", "node": "tariq_sorting"},
+        {"node": "tariq_intro"}
+      ]
+    },
+    "lucie": {
+      "name": {"en": "Lucie", "fr": "Lucie"},
+      "dialogue": [
+        {"if": "opened_chest_stacks", "node": "lucie_bye"},
+        {"if": "d4_search_done", "node": "lucie_chest"},
+        {"if": "d4_cloud_done", "node": "lucie_desk"},
+        {"if": "d4_tree_done", "node": "lucie_window"},
+        {"node": "lucie_intro"}
+      ]
+    },
+    "mei": {
+      "name": {"en": "Mei", "fr": "Mei"},
+      "dialogue": [
+        {"if": "area4_done", "node": "mei_done"},
+        {"if": "opened_chest_help", "node": "mei_bye"},
+        {"if": "d4_ask_done", "node": "mei_chest"},
+        {"if": "d4_tutorial_done", "node": "mei_board"},
+        {"if": "d4_stuck_done", "node": "mei_screens"},
+        {"node": "mei_intro"}
+      ]
+    },
+    "dragon": {"name": {"en": "Clutter Dragon", "fr": "Dragon du Fouillis"}, "dialogue": [{"if": "met_dragon", "node": "dragon_again"}, {"node": "dragon_intro"}]}
+  },
+  "labels": {
+    "board": {"en": "Notice board", "fr": "Tableau d’affichage"},
+    "catalogue": {"en": "Card catalogue", "fr": "Fichier à cartes"},
+    "shelf": {"en": "Secret shelf", "fr": "Étagère secrète"},
+    "sortchest": {"en": "Sorting Chest", "fr": "Coffre de tri"},
+    "nameboard": {"en": "Name board", "fr": "Tableau des noms"},
+    "window": {"en": "Sky Window", "fr": "Fenêtre du ciel"},
+    "tag": {"en": "Glowing tag", "fr": "Étiquette brillante"},
+    "searchpc": {"en": "Search computer", "fr": "Ordinateur de recherche"},
+    "desk": {"en": "Help desk", "fr": "Comptoir d’aide"},
+    "screens": {"en": "Tutorial screens", "fr": "Écrans de tutoriels"},
+    "whoboard": {"en": "Who Knows What board", "fr": "Tableau Qui sait quoi"},
+    "hoard": {"en": "The hoard", "fr": "Le trésor"},
+    "bed": {"en": "The dragon's bed", "fr": "Le lit du dragon"}
+  },
+  "dialogue": {
+    "oona_intro": [
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "Shh! Oh, hello, {name}, and welcome to the Great Archive. I'm Oona, the librarian.", "fr": "Chut! Oh, bonjour, {name}, et bienvenue aux Grandes Archives. Je suis Oona, la bibliothécaire."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "Shh! Oh, it's you, {name}. Welcome to the Great Archive. I'm Oona, the librarian, and I'm responsible for every document in this collection.", "fr": "Chut! Oh, c’est toi, {name}. Bienvenue aux Grandes Archives. Je suis Oona, la bibliothécaire, et je suis responsable de chaque document de cette collection."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "We keep all the village's files here, like stories, songs, maps and photos!", "fr": "Ici, on garde les fichiers du village : histoires, chansons, cartes et photos!"}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "Every story, song, map and photo the village makes is saved here, in folders, so anyone can find it again.", "fr": "Chaque histoire, chanson, carte et photo du village est enregistrée ici, dans des dossiers, pour qu’on puisse la retrouver."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "But the Clutter Dragon came, and it mixed up all our files!", "fr": "Mais le Dragon du Fouillis est venu, et il a mélangé tous nos fichiers!"}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "Unfortunately, the Clutter Dragon moved in upstairs. It grabs every file it sees and renames it untitled, then untitled (2), then untitled (37).", "fr": "Malheureusement, le Dragon du Fouillis s’est installé en haut. Il prend chaque fichier qu’il voit et le renomme sans titre, puis sans titre (2), puis sans titre (37)."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "Now nobody can find anything, and I can't even find my grocery list!", "fr": "Maintenant, personne ne trouve rien, et je ne trouve même plus ma liste d’épicerie!"}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "Now nobody can locate anything. I've been searching for my grocery list since Tuesday, unsuccessfully.", "fr": "Maintenant, personne ne retrouve rien. Je cherche ma liste d’épicerie depuis mardi, sans succès."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "Take my Search Lens, because it finds things and shows hidden secrets.", "fr": "Prends ma loupe de recherche, parce qu’elle trouve des choses et montre des secrets cachés."},
+        "action": "give:search_lens"
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "Take my Search Lens. It can locate any document, as long as it has a meaningful name, and it even reveals a few secrets.", "fr": "Prends ma loupe de recherche. Elle repère n’importe quel document, s’il a un nom significatif, et elle révèle même quelques secrets."},
+        "action": "give:search_lens"
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "The dragon hid our three gold bookmarks, and they open its door upstairs.", "fr": "Le dragon a caché nos trois signets dorés, et ils ouvrent sa porte en haut."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "It also hid our three golden bookmarks around the archive. Together, they unlock the enormous vault where it hibernates.", "fr": "Il a aussi caché nos trois signets dorés dans les archives. Ensemble, ils déverrouillent l’énorme chambre forte où il hiberne."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "Start in the Hall of Names, on the left, because Tariq needs help there.", "fr": "Commence par la salle des noms, à gauche, parce que Tariq a besoin d’aide là-bas."},
+        "action": "set:met_oona"
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "Begin in the Hall of Names, on the left. Tariq creates labels there, and he would appreciate your assistance.", "fr": "Commence par la salle des Noms, à gauche. Tariq y fabrique des étiquettes, et il apprécierait ton aide."},
+        "action": "set:met_oona"
+      }
+    ],
+    "oona_to_names": [
+      {"speaker": "oona", "tiers": ["E2"], "text": {"en": "Tariq needs your help in the Hall of Names, on the left!", "fr": "Tariq a besoin de ton aide dans la salle des Noms, à gauche!"}},
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "Tariq is expecting you in the Hall of Names, on the left side of the reading room.", "fr": "Tariq t’attend dans la salle des Noms, du côté gauche de la salle de lecture."}
+      }
+    ],
+    "oona_to_stacks": [
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "You found the Name Bookmark! Now go up to the Search Stacks, where Lucie works.", "fr": "Tu as trouvé le signet des noms! Maintenant, monte aux rayons de recherche, où Lucie travaille."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "The Name Bookmark has returned, so the door to the Search Stacks is open. Lucie is up there, probably daydreaming.", "fr": "Le signet des Noms est revenu, alors la porte des rayons de Recherche est ouverte. Lucie est là-haut, probablement dans la lune."}
+      }
+    ],
+    "oona_to_tower": [
+      {"speaker": "oona", "tiers": ["E2"], "text": {"en": "You have two bookmarks, so the Help Desk Tower is open now.", "fr": "Tu as deux signets, alors la tour de l’aide est ouverte maintenant."}},
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "With two bookmarks back, the door to the Help Desk Tower, on the right, has opened. Mei answers questions there all day.", "fr": "Avec deux signets, la porte de la tour de l’aide, à droite, s’est ouverte. Mei y répond aux questions toute la journée."}
+      }
+    ],
+    "oona_final": [
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "You found all three bookmarks! Now the round door in the tower can open.", "fr": "Tu as trouvé les trois signets! Maintenant, la porte ronde de la tour peut s’ouvrir."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "All three golden bookmarks have returned, so the vault door at the back of the tower will finally open.", "fr": "Les trois signets dorés sont revenus, alors la porte de la chambre forte, au fond de la tour, va enfin s’ouvrir."}
+      },
+      {"speaker": "oona", "tiers": ["E2"], "text": {"en": "The dragon is behind it, so please help it clean up its mess!", "fr": "Le dragon est derrière, alors aide-le à ranger son fouillis!"}},
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "The Clutter Dragon hibernates behind it, on a mountain of untitled files. Show it a better way to organize.", "fr": "Le Dragon du Fouillis hiberne derrière, sur une montagne de fichiers sans titre. Montre-lui une meilleure façon de s’organiser."}
+      }
+    ],
+    "oona_done": [
+      {
+        "speaker": "oona",
+        "tiers": ["E2"],
+        "text": {"en": "The archive is tidy again, {name}! Step on a glowing circle to go home.", "fr": "Les archives sont bien rangées, {name}! Marche sur un cercle lumineux pour rentrer."}
+      },
+      {
+        "speaker": "oona",
+        "tiers": ["E3"],
+        "text": {"en": "Every document has a name and a location again, {name}. Step on a glowing circle whenever you'd like to return home.", "fr": "Chaque document a de nouveau un nom et un endroit, {name}. Marche sur un cercle lumineux quand tu veux rentrer à la maison."}
+      }
+    ],
+    "archive_board": [
+      {"tiers": ["E2"], "text": {"en": "The board says: Great Archive. Every file has a name and a home.", "fr": "Le tableau dit : Grandes Archives. Chaque fichier a un nom et une place."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The notice board reads: Great Archive. A good name today saves a long search tomorrow.", "fr": "Le tableau d’affichage indique : Grandes Archives. Un bon nom aujourd’hui évite une longue recherche demain."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Under it, a note says: Please be quiet, because the files are sleeping.", "fr": "En dessous, une note dit : Silence, s’il vous plaît, parce que les fichiers dorment."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Below it, someone added: Lost, one dragon-sized pile of patience. If found, please return it to Oona.", "fr": "En dessous, quelqu’un a ajouté : Perdu, une pile de patience grosse comme un dragon. Si vous la trouvez, rapportez-la à Oona."}
+      }
+    ],
+    "catalogue": [
+      {"tiers": ["E2"], "text": {"en": "The tiny drawers are full of cards that tell you where books live.", "fr": "Les petits tiroirs sont remplis de cartes qui disent où vivent les livres."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "These tiny drawers are the archive's oldest search engine: thousands of cards, sorted from A to Z.", "fr": "Ces petits tiroirs sont le plus vieux moteur de recherche des archives : des milliers de cartes, classées de A à Z."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "One drawer says Z, and inside there is just one card. It says: zebra!", "fr": "Un tiroir porte la lettre Z, et dedans, il y a une seule carte. Elle dit : zèbre!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "One drawer is labelled Z. Inside, there's a single index card that says: zebra, see Stripes.", "fr": "Un tiroir porte l’étiquette Z. Dedans, il y a une seule fiche qui dit : zèbre, voir Rayures."}
+      }
+    ],
+    "secret_shelf": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Your Search Lens shines on a hidden shelf. One book is called: How to Name a Dragon.", "fr": "Ta loupe de recherche éclaire une étagère cachée. Un livre s’appelle : Comment nommer un dragon."},
+        "action": "achieve:sharp_eye"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Search Lens reveals a hidden shelf. One book is titled: Naming Your Dragon, Volume 2. Unfortunately, Volume 1 was called untitled.", "fr": "La loupe de recherche révèle une tablette cachée. Un livre s’intitule : Nommer son dragon, tome 2. Malheureusement, le tome 1 s’appelait sans titre."},
+        "action": "achieve:sharp_eye"
+      }
+    ],
+    "door_stacks_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is locked, and it has a bookmark shape in the middle.", "fr": "Cette porte est verrouillée, et elle a une forme de signet au milieu."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door is locked, and the slot in the middle is exactly the shape of a golden bookmark.", "fr": "Cette porte est verrouillée, et la fente au milieu a exactement la forme d’un signet d’or."}
+      }
+    ],
+    "door_tower_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is locked, because it needs two gold bookmarks.", "fr": "Cette porte est verrouillée, parce qu’il lui faut deux signets d’or."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door has two bookmark slots, so you'll need the Name Bookmark and the Search Bookmark.", "fr": "Cette porte a deux fentes pour des signets, alors il te faut le signet des noms et le signet de la recherche."}
+      }
+    ],
+    "door_vault_closed": [
+      {"tiers": ["E2"], "text": {"en": "The big round door does not move, because it needs all three bookmarks.", "fr": "La grande porte ronde ne bouge pas, parce qu’il lui faut les trois signets."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The vault door is completely sealed. Three bookmark slots are waiting, and enormous snores rumble from behind it.", "fr": "La porte de la chambre forte est complètement scellée. Trois fentes à signets attendent, et d’énormes ronflements grondent derrière."}
+      },
+      {"tiers": ["E2"], "text": {"en": "Behind the door, you hear a big snore. ZZZZ!", "fr": "Derrière la porte, tu entends un gros ronflement. ZZZZ!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Between snores, a sleepy voice mumbles: untitled (38), untitled (39)...", "fr": "Entre deux ronflements, une voix endormie marmonne : sans titre (38), sans titre (39)..."}
+      }
+    ],
+    "chest_after": [
+      {"tiers": ["E2"], "text": {"en": "Something clicks open right next to you!", "fr": "Quelque chose s’ouvre juste à côté de toi!"}},
+      {"tiers": ["E3"], "text": {"en": "Beside you, a chest unlocks with a satisfying click.", "fr": "À côté de toi, un coffre se déverrouille avec un clic satisfaisant."}}
+    ],
+    "tariq_intro": [
+      {
+        "speaker": "tariq",
+        "tiers": ["E2"],
+        "text": {"en": "Hi! I'm Tariq, and I love labels. I even put a label on my sandwich!", "fr": "Salut! Je suis Tariq, et j’adore les étiquettes. J’en ai même mis une sur mon sandwich!"}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "Hi! I'm Tariq, the archive's official label maker. I label everything, including my sandwich, my socks and, once, my cat. She was not impressed.", "fr": "Salut! Je suis Tariq, le fabricant d’étiquettes officiel des archives. J’étiquette tout, même mon sandwich, mes bas et, une fois, ma chatte. Elle n’a pas apprécié."}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E2"],
+        "text": {"en": "The dragon changed our file names, so now they all say untitled!", "fr": "Le dragon a changé les noms de nos fichiers, alors maintenant, ils disent tous sans titre!"}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "The dragon renamed every file in this hall, so now nobody can tell a song from a grocery list.", "fr": "Le dragon a renommé chaque fichier de cette salle, alors personne ne distingue une chanson d’une liste d’épicerie."}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E2"],
+        "text": {"en": "I drew a cat for our class show. Can you help me name the picture file?", "fr": "J’ai dessiné un chat pour l’expo de la classe. Peux-tu m’aider à nommer le fichier de l’image?"},
+        "choices": [{"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d4_names", "next": "tariq_names_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "Before we rename anything, could you help me separate the meaningful file names from the confusing ones?", "fr": "Avant de renommer quoi que ce soit, pourrais-tu m’aider à séparer les noms de fichiers significatifs des noms qui prêtent à confusion?"},
+        "choices": [{"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d4_names", "next": "tariq_names_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "tariq_names_after": [
+      {
+        "speaker": "tariq",
+        "tiers": ["E2"],
+        "text": {"en": "Great job! Now try the Sorting Chest, which only opens for good names.", "fr": "Bravo! Essaie maintenant le coffre de tri, qui s’ouvre seulement pour les bons noms."}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "You have a sharp eye for names! Next, try the Sorting Chest by the wall, because it only opens for a meaningful name in the right folder.", "fr": "Tu as l’œil pour les noms! Ensuite, essaie le coffre de rangement près du mur, parce qu’il s’ouvre seulement pour un nom significatif dans le bon dossier."}
+      }
+    ],
+    "tariq_sorting": [
+      {
+        "speaker": "tariq",
+        "tiers": ["E2"],
+        "text": {"en": "The Sorting Chest is by the wall. Give it a good name and a good folder!", "fr": "Le coffre de rangement est près du mur. Donne-lui un bon nom et un bon dossier!"}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "Have you tried the Sorting Chest yet? It's particular: it demands a meaningful name and the appropriate folder.", "fr": "As-tu essayé le coffre de tri? Il est exigeant : il veut un nom significatif et le dossier approprié."}
+      }
+    ],
+    "tariq_board": [
+      {
+        "speaker": "tariq",
+        "tiers": ["E2"],
+        "text": {"en": "The back room is open. Let's play the Find-It Game at the name board!", "fr": "La salle du fond est ouverte. Jouons au jeu Trouve-le au tableau des noms!"}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "The back room is open now. Let's play the Find-It Game at the name board: you save a file, and I try to find it.", "fr": "La salle du fond est ouverte maintenant. Jouons au jeu Trouve-le au tableau des noms : tu enregistres un fichier, et j’essaie de le trouver."}
+      }
+    ],
+    "tariq_chest": [
+      {"speaker": "tariq", "tiers": ["E2"], "text": {"en": "We played well! I heard a chest open in the back room.", "fr": "On a bien joué! J’ai entendu un coffre s’ouvrir dans la salle du fond."}},
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "Game over, and we both learned something important. Did you notice that chest click open in the back room?", "fr": "Partie terminée, et on a appris quelque chose d’important. As-tu remarqué le coffre qui s’est ouvert dans la salle du fond?"}
+      }
+    ],
+    "tariq_bye": [
+      {
+        "speaker": "tariq",
+        "tiers": ["E2"],
+        "text": {"en": "Thank you! Every file here has a good name now, so go and tell Oona!", "fr": "Merci! Chaque fichier ici a un bon nom maintenant, alors va le dire à Oona!"}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, every file in this hall has a meaningful name again. Oona will be delighted to hear the news.", "fr": "Grâce à toi, chaque fichier de cette salle a de nouveau un nom significatif. Oona sera ravie d’apprendre la nouvelle."}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E2"],
+        "text": {"en": "I named my new sandwich too, and it's called lunch_Tuesday_Tariq!", "fr": "J’ai aussi nommé mon nouveau sandwich, et il s’appelle diner_mardi_Tariq!"}
+      },
+      {
+        "speaker": "tariq",
+        "tiers": ["E3"],
+        "text": {"en": "I've even renamed my sandwich: lunch_Tuesday_cheese_v2. Unfortunately, version 1 was eaten.", "fr": "J’ai même renommé mon sandwich : diner_mardi_fromage_v2. Malheureusement, la version 1 a été mangée."}
+      }
+    ],
+    "sorting_chest": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d4_names_done",
+        "text": {"en": "This big chest has a label slot, and maybe Tariq knows how it works.", "fr": "Ce gros coffre a une fente pour une étiquette, et Tariq sait peut-être comment il marche."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d4_names_done",
+        "text": {"en": "An enormous chest with an empty label slot sits here. Tariq probably understands how it operates.", "fr": "Un énorme coffre avec une fente à étiquette vide se trouve ici. Tariq sait sûrement comment il fonctionne."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d4_names_done",
+        "ifNot": "d4_save_done",
+        "text": {"en": "The chest says: Give me a well-named file in the right folder!", "fr": "Le coffre dit : Donne-moi un fichier bien nommé, dans le bon dossier!"},
+        "choices": [
+          {"text": {"en": "Save a file", "fr": "Enregistrer un fichier"}, "action": "puzzle:d4_save", "next": "save_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d4_names_done",
+        "ifNot": "d4_save_done",
+        "text": {"en": "A brass plate reads: I open only for a file with a meaningful name, saved in the right folder.", "fr": "Une plaque de laiton indique : Je m’ouvre seulement pour un fichier au nom significatif, enregistré dans le bon dossier."},
+        "choices": [
+          {"text": {"en": "Save a file", "fr": "Enregistrer un fichier"}, "action": "puzzle:d4_save", "next": "save_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d4_save_done",
+        "text": {"en": "The chest is open, and your file is inside, in the right folder.", "fr": "Le coffre est ouvert, et ton fichier est dedans, dans le bon dossier."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d4_save_done",
+        "text": {"en": "The Sorting Chest remains open now. Your file sits inside, neatly labelled and in the appropriate folder.", "fr": "Le coffre de tri reste ouvert maintenant. Ton fichier est dedans, bien étiqueté et dans le dossier approprié."}
+      }
+    ],
+    "save_after": [
+      {"tiers": ["E2"], "text": {"en": "The chest opens with a happy click, and the back room door opens too!", "fr": "Le coffre s’ouvre avec un joyeux clic, et la porte du fond aussi!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The chest swings open with a satisfied click, and the door to the back room unlocks.", "fr": "Le coffre s’ouvre avec un clic satisfait, et la porte de la salle du fond se déverrouille."}
+      }
+    ],
+    "door_back_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is locked, and a sign says: Good names only!", "fr": "Cette porte est verrouillée, et une affiche dit : Bons noms seulement!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A sign on the door announces: Name Board. Meaningful names only, please.", "fr": "Une affiche sur la porte annonce : Tableau des noms. Noms significatifs seulement, s’il vous plaît."}
+      }
+    ],
+    "name_board": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d4_peer_done",
+        "text": {"en": "This is the Find-It Game. You save a file, and then a friend must find it.", "fr": "Voici le jeu Trouve-le. Tu enregistres un fichier, puis un ami doit le trouver."},
+        "choices": [{"text": {"en": "Play", "fr": "Jouer"}, "action": "puzzle:d4_peer", "next": "peer_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d4_peer_done",
+        "text": {"en": "The Find-It Game: one player saves a file, and a partner has to locate it. Tariq is already practising.", "fr": "Le jeu Trouve-le : une personne enregistre un fichier, et une autre doit le repérer. Tariq s’exerce déjà."},
+        "choices": [{"text": {"en": "Play", "fr": "Jouer"}, "action": "puzzle:d4_peer", "next": "peer_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d4_peer_done",
+        "text": {"en": "The board shows today's best names, and yours is at the top!", "fr": "Le tableau montre les meilleurs noms du jour, et le tien est en haut!"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d4_peer_done",
+        "text": {"en": "The board lists the clearest names of the day, and yours is right at the top.", "fr": "Le tableau affiche les noms les plus clairs du jour, et le tien est tout en haut."}
+      }
+    ],
+    "peer_after": [
+      {"tiers": ["E2"], "text": {"en": "The name board lights up, and a chest opens next to you!", "fr": "Le tableau des noms s’allume, et un coffre s’ouvre à côté de toi!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Every label on the board lights up at once, and beside it, a chest unlocks with a click.", "fr": "Toutes les étiquettes du tableau s’allument en même temps, et à côté, un coffre se déverrouille avec un clic."}
+      }
+    ],
+    "chest_names": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Name Bookmark!", "fr": "Dans le coffre : le signet des noms, en or!"}, "action": "give:piece_names"},
+      {"tiers": ["E3"], "text": {"en": "Inside the chest, you find the golden Name Bookmark!", "fr": "Dans le coffre, tu trouves le signet des noms, tout doré!"}, "action": "give:piece_names"},
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear a door open with a click!", "fr": "Au loin, tu entends une porte s’ouvrir avec un clic!"}},
+      {"tiers": ["E3"], "text": {"en": "Back in the reading room, the door to the Search Stacks slides open.", "fr": "Dans la salle de lecture, la porte des rayons de recherche s’ouvre en glissant."}}
+    ],
+    "lucie_intro": [
+      {
+        "speaker": "lucie",
+        "tiers": ["E2"],
+        "text": {"en": "Oh, hi! I'm Lucie, and sorry, I was daydreaming about books again.", "fr": "Oh, salut! Je suis Lucie, et désolée, je rêvais encore à des livres."}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "Oh! Hello. I'm Lucie, keeper of the Search Stacks. Sorry, I was daydreaming about where disappeared files actually go.", "fr": "Oh! Bonjour. Je suis Lucie, la gardienne des rayons de Recherche. Désolée, je me demandais où vont vraiment les fichiers disparus."}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E2"],
+        "text": {"en": "The dragon mixed up our folders. I need the class song, but where is it?", "fr": "Le dragon a mélangé nos dossiers. J’ai besoin de la chanson de la classe, mais où est-elle?"}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "The dragon shuffled our folders, and my team needs the newest water cycle report for this afternoon.", "fr": "Le dragon a brassé nos dossiers, et mon équipe a besoin du plus récent rapport sur le cycle de l’eau pour cet après-midi."}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E2"],
+        "text": {"en": "Can you look in the folders with me?", "fr": "Peux-tu regarder dans les dossiers avec moi?"},
+        "choices": [{"text": {"en": "Sure!", "fr": "Bien sûr!"}, "action": "puzzle:d4_tree", "next": "lucie_tree_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "Could you use the folder tree to locate it? I'd probably get distracted by the clouds again.", "fr": "Pourrais-tu utiliser l’arborescence pour le repérer? Moi, je serais sûrement encore distraite par les nuages."},
+        "choices": [{"text": {"en": "Sure!", "fr": "Bien sûr!"}, "action": "puzzle:d4_tree", "next": "lucie_tree_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "lucie_tree_after": [
+      {
+        "speaker": "lucie",
+        "tiers": ["E2"],
+        "text": {"en": "You found it! Now come and see the Sky Window by the shelves.", "fr": "Tu l’as trouvé! Maintenant, viens voir la fenêtre du ciel près des étagères."}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "You found it in no time! Next, look through the Sky Window: it shows how files saved in the cloud follow you from one device to another.", "fr": "Tu l’as trouvé en un rien de temps! Ensuite, regarde par la fenêtre du ciel : elle montre comment les fichiers enregistrés dans le nuage te suivent d’un appareil à l’autre."}
+      }
+    ],
+    "lucie_window": [
+      {"speaker": "lucie", "tiers": ["E2"], "text": {"en": "The Sky Window is by the shelves, so go and take a look!", "fr": "La fenêtre du ciel est près des étagères, alors va voir!"}},
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "The Sky Window is beside the shelves, and it explains my favourite part of the archive.", "fr": "La fenêtre du ciel est à côté des étagères, et elle explique ma partie préférée des archives."}
+      }
+    ],
+    "lucie_desk": [
+      {
+        "speaker": "lucie",
+        "tiers": ["E2"],
+        "text": {"en": "The back stacks are open now, and the search computer is in there!", "fr": "Les rayons du fond sont ouverts, et l’ordinateur de recherche est là-bas!"}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "The back stacks are open now, and the search computer is in there. It's considerably faster than my memory.", "fr": "Les rayons du fond sont ouverts, et l’ordinateur de recherche est là-bas. Il est beaucoup plus rapide que ma mémoire."}
+      }
+    ],
+    "lucie_chest": [
+      {"speaker": "lucie", "tiers": ["E2"], "text": {"en": "You found my poem! Did you hear a chest open?", "fr": "Tu as trouvé mon poème! As-tu entendu un coffre s’ouvrir?"}},
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "Team 2's bee report is back where it belongs. Did you notice a chest click open in the back stacks?", "fr": "Le rapport sur les abeilles de l’équipe 2 est de retour à sa place. As-tu remarqué un coffre s’ouvrir dans les rayons du fond?"}
+      }
+    ],
+    "lucie_bye": [
+      {
+        "speaker": "lucie",
+        "tiers": ["E2"],
+        "text": {"en": "Thank you! Now I search with good words, so go and tell Oona!", "fr": "Merci! Maintenant, je cherche avec de bons mots, alors va le dire à Oona!"}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, I search with precise keywords now, instead of daydreaming. Mostly. Oona will be delighted.", "fr": "Grâce à toi, je cherche avec des mots-clés précis au lieu de rêvasser. La plupart du temps. Oona sera ravie."}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E2"],
+        "text": {"en": "I named my goldfish too, and her name is fish_orange_Lucie!", "fr": "J’ai aussi nommé mon poisson rouge, et il s’appelle poisson_orange_Lucie!"}
+      },
+      {
+        "speaker": "lucie",
+        "tiers": ["E3"],
+        "text": {"en": "I even gave my goldfish a meaningful name: goldfish_orange_v1. She seems satisfied with it.", "fr": "J’ai même donné un nom significatif à mon poisson rouge : poisson_orange_v1. Elle semble satisfaite."}
+      }
+    ],
+    "sky_window": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d4_tree_done",
+        "text": {"en": "Through the window, you see papers floating in the sky. How strange!", "fr": "Par la fenêtre, tu vois des papiers qui flottent dans le ciel. C’est bizarre!"}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d4_tree_done",
+        "text": {"en": "Through the tall window, documents drift across the sky like paper birds. Lucie can explain what's happening.", "fr": "Par la grande fenêtre, des documents flottent dans le ciel comme des oiseaux de papier. Lucie peut t’expliquer ce qui se passe."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d4_tree_done",
+        "ifNot": "d4_cloud_done",
+        "text": {"en": "The window shows two different tablets, and the same story is on both!", "fr": "La fenêtre montre deux tablettes différentes, et la même histoire est sur les deux!"},
+        "choices": [{"text": {"en": "Look", "fr": "Regarder"}, "action": "puzzle:d4_cloud", "next": "cloud_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d4_tree_done",
+        "ifNot": "d4_cloud_done",
+        "text": {"en": "The window shows a school computer and a laptop at home, both opening the very same file.", "fr": "La fenêtre montre un ordinateur de l’école et un portable à la maison, qui ouvrent exactement le même fichier."},
+        "choices": [{"text": {"en": "Look", "fr": "Regarder"}, "action": "puzzle:d4_cloud", "next": "cloud_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d4_cloud_done",
+        "text": {"en": "Your story is safe in your school space online, so any tablet opens it.", "fr": "Ton histoire est à l’abri dans ton espace de l’école en ligne, alors chaque tablette l’ouvre."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d4_cloud_done",
+        "text": {"en": "Files saved in your cloud folder wait there, ready to open on any device where you sign in.", "fr": "Les fichiers enregistrés dans ton dossier infonuagique t’attendent, prêts à s’ouvrir sur n’importe quel appareil où tu te connectes."}
+      }
+    ],
+    "cloud_after": [
+      {"tiers": ["E2"], "text": {"en": "Click! The door to the back stacks opens.", "fr": "Clic! La porte des rayons du fond s’ouvre."}},
+      {"tiers": ["E3"], "text": {"en": "With a click, the door to the back stacks swings open.", "fr": "Avec un clic, la porte des rayons du fond s’ouvre."}}
+    ],
+    "door_backstacks_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is closed, so help Lucie first.", "fr": "Cette porte est fermée, alors aide d’abord Lucie."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A sign announces: Back stacks. Please ask Lucie for permission before entering.", "fr": "Une affiche annonce : Rayons du fond. Demande la permission à Lucie avant d’entrer."}
+      }
+    ],
+    "search_pc": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d4_search_done",
+        "text": {"en": "This is the search computer. Type a word, and it finds files!", "fr": "Voici l’ordinateur de recherche. Tape un mot, et il trouve des fichiers!"},
+        "choices": [{"text": {"en": "Search", "fr": "Chercher"}, "action": "puzzle:d4_search", "next": "search_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d4_search_done",
+        "text": {"en": "The archive's search computer hums quietly. Type a keyword, and it displays every file with that word in its name.", "fr": "L’ordinateur de recherche des archives ronronne doucement. Tape un mot-clé, et il affiche chaque fichier qui a ce mot dans son nom."},
+        "choices": [{"text": {"en": "Search", "fr": "Chercher"}, "action": "puzzle:d4_search", "next": "search_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {"tiers": ["E2"], "if": "d4_search_done", "text": {"en": "The search computer is waiting for its next word.", "fr": "L’ordinateur de recherche attend son prochain mot."}},
+      {
+        "tiers": ["E3"],
+        "if": "d4_search_done",
+        "text": {"en": "The search computer blinks patiently, ready for its next keyword.", "fr": "L’ordinateur de recherche clignote patiemment, prêt pour son prochain mot-clé."}
+      }
+    ],
+    "search_after": [
+      {"tiers": ["E2"], "text": {"en": "The screen says: Found it! Then a chest opens next to you.", "fr": "L’écran dit : Trouvé! Puis un coffre s’ouvre à côté de toi."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The screen flashes Found!, and beside the desk, a chest unlocks with a click.", "fr": "L’écran affiche Trouvé!, et à côté du bureau, un coffre se déverrouille avec un clic."}
+      }
+    ],
+    "chest_stacks": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Search Bookmark!", "fr": "Dans le coffre : le signet de la recherche, en or!"}, "action": "give:piece_stacks"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you find the golden Search Bookmark!", "fr": "Dans le coffre, tu trouves le signet de la recherche, tout doré!"},
+        "action": "give:piece_stacks"
+      },
+      {"tiers": ["E2"], "text": {"en": "Far away, you hear another door open with a click!", "fr": "Au loin, tu entends une autre porte s’ouvrir avec un clic!"}},
+      {"tiers": ["E3"], "text": {"en": "Back in the reading room, the door to the Help Desk Tower slides open.", "fr": "Dans la salle de lecture, la porte de la tour de l’aide s’ouvre en glissant."}}
+    ],
+    "stacks_glint": [
+      {"tiers": ["E2"], "text": {"en": "The Search Lens makes a tag shine. It says: moon_poem_Lucie.", "fr": "La loupe de recherche fait briller une étiquette. Elle dit : lune_poeme_Lucie."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Under the Search Lens, a tag on the shelf glows: bees_report_team2. Lucie probably dropped it accidentally.", "fr": "Sous la loupe de recherche, une étiquette brille sur la tablette : abeilles_rapport_equipe2. Lucie l’a sûrement échappée par accident."}
+      }
+    ],
+    "mei_intro": [
+      {"speaker": "mei", "tiers": ["E2"], "text": {"en": "Hi! I'm Mei, and I help people fix tech problems here.", "fr": "Salut! Je suis Mei, et j’aide les gens à régler leurs problèmes techniques."}},
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Help Desk! I'm Mei. I'm not a genius; I've simply made every possible mistake at least once.", "fr": "Bienvenue au comptoir d’aide! Je suis Mei. Je ne suis pas un génie; j’ai simplement fait toutes les erreurs possibles au moins une fois."}
+      },
+      {
+        "speaker": "mei",
+        "tiers": ["E2"],
+        "text": {"en": "Since the dragon came, everybody is stuck. Look at my long line!", "fr": "Depuis que le dragon est arrivé, tout le monde est bloqué. Regarde ma longue file!"}
+      },
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "Since the dragon arrived, the line at my desk goes all the way down the stairs.", "fr": "Depuis l’arrivée du dragon, la file devant mon comptoir descend jusqu’en bas de l’escalier."}
+      },
+      {
+        "speaker": "mei",
+        "tiers": ["E2"],
+        "text": {"en": "Let's look at a problem together. Can you guess what will happen?", "fr": "Regardons un problème ensemble. Peux-tu deviner ce qui va arriver?"},
+        "choices": [{"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d4_stuck", "next": "mei_stuck_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "Some problems you can try to solve independently, and some need an adult immediately. Can you help me sort today's?", "fr": "Certains problèmes peuvent se régler de façon autonome, et d’autres demandent un adulte immédiatement. Peux-tu m’aider à trier ceux d’aujourd’hui?"},
+        "choices": [{"text": {"en": "Let's do it", "fr": "Allons-y"}, "action": "puzzle:d4_stuck", "next": "mei_stuck_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "mei_stuck_after": [
+      {
+        "speaker": "mei",
+        "tiers": ["E2"],
+        "text": {"en": "Good thinking! Now go and see the video screens, because they teach new things.", "fr": "Bien pensé! Va maintenant voir les écrans vidéo, parce qu’ils enseignent de nouvelles choses."}
+      },
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "That's exactly my rule! Next, visit the tutorial screens, because a reliable tutorial can teach you almost anything.", "fr": "C’est exactement ma règle! Ensuite, va voir les écrans de tutoriels, parce qu’un tutoriel fiable peut t’apprendre presque tout."}
+      }
+    ],
+    "mei_screens": [
+      {"speaker": "mei", "tiers": ["E2"], "text": {"en": "The video screens are by the wall, so have a look!", "fr": "Les écrans vidéo sont près du mur, alors va voir!"}},
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "The tutorial screens are against the wall. Someone over there needs the appropriate help page.", "fr": "Les écrans de tutoriels sont contre le mur. Quelqu’un là-bas a besoin de la bonne page d’aide."}
+      }
+    ],
+    "mei_board": [
+      {
+        "speaker": "mei",
+        "tiers": ["E2"],
+        "text": {"en": "The door to the top room is open. Look at the Who Knows What board!", "fr": "La porte de la salle du haut est ouverte. Va voir le tableau Qui sait quoi!"}
+      },
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "The door to the top room is open now. Up there, the Who Knows What board lists who has mastered which skill.", "fr": "La porte de la salle du haut est ouverte maintenant. Là-haut, le tableau Qui sait quoi indique qui maîtrise quelle habileté."}
+      }
+    ],
+    "mei_chest": [
+      {"speaker": "mei", "tiers": ["E2"], "text": {"en": "Now you know who to ask! Did you hear a chest open?", "fr": "Maintenant, tu sais à qui demander! As-tu entendu un coffre s’ouvrir?"}},
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "Now you know who to ask, and when. Did you notice a chest click open in the top room?", "fr": "Maintenant, tu sais à qui demander, et quand. As-tu remarqué un coffre s’ouvrir dans la salle du haut?"}
+      }
+    ],
+    "mei_bye": [
+      {"speaker": "mei", "tiers": ["E2"], "text": {"en": "Thank you! My line is short again, so go and tell Oona!", "fr": "Merci! Ma file est courte de nouveau, alors va le dire à Oona!"}},
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks to you, my line is short again, and people are helping each other too. Oona will be delighted.", "fr": "Grâce à toi, ma file est courte de nouveau, et les gens s’entraident aussi. Oona sera ravie."}
+      },
+      {"speaker": "mei", "tiers": ["E2"], "text": {"en": "This is my Wall of Oops, and each mistake taught me something!", "fr": "Voici mon mur des oups, et chaque erreur m’a appris quelque chose!"}},
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "See my Wall of Oops? Each sticky note is a mistake that taught me something valuable. That one is from the day I accidentally printed 400 copies.", "fr": "Tu vois mon mur des oups? Chaque papillon adhésif est une erreur qui m’a appris quelque chose de précieux. Celui-là date du jour où j’ai imprimé 400 copies par accident."}
+      }
+    ],
+    "mei_done": [
+      {
+        "speaker": "mei",
+        "tiers": ["E2"],
+        "text": {"en": "The dragon asked me for help today. I said: try it first, then ask!", "fr": "Le dragon m’a demandé de l’aide aujourd’hui. J’ai dit : essaie d’abord, puis demande!"}
+      },
+      {
+        "speaker": "mei",
+        "tiers": ["E3"],
+        "text": {"en": "The dragon requested help with its tablet today. I explained my rule: try it yourself, consult the help page, then ask.", "fr": "Le dragon m’a demandé de l’aide pour sa tablette aujourd’hui. Je lui ai expliqué ma règle : essaie toi-même, consulte la page d’aide, puis demande."}
+      }
+    ],
+    "help_desk": [
+      {"tiers": ["E2"], "text": {"en": "A bell sits on the desk. A sign says: Try it first, then ring!", "fr": "Une sonnette est posée sur le comptoir. Une affiche dit : Essaie d’abord, puis sonne!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A sign on the counter reads: Tried it yourself? Consulted the help page? Asked a classmate? Then ring!", "fr": "Une affiche sur le comptoir dit : As-tu essayé toi-même? Consulté la page d’aide? Demandé à un camarade? Alors, sonne!"}
+      }
+    ],
+    "tutorial_screens": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d4_stuck_done",
+        "text": {"en": "Little screens show videos, and each one teaches something. Talk to Mei first.", "fr": "De petits écrans montrent des vidéos, et chacune enseigne quelque chose. Parle d’abord à Mei."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d4_stuck_done",
+        "text": {"en": "A wall of little screens plays tutorials continuously. Mei can explain what they're for.", "fr": "Un mur de petits écrans présente des tutoriels sans arrêt. Mei peut t’expliquer à quoi ils servent."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d4_stuck_done",
+        "ifNot": "d4_tutorial_done",
+        "text": {"en": "Amira wants to learn something new. Which video will help her?", "fr": "Amira veut apprendre quelque chose de nouveau. Quelle vidéo va l’aider?"},
+        "choices": [{"text": {"en": "Help Amira", "fr": "Aider Amira"}, "action": "puzzle:d4_tutorial", "next": "tutorial_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d4_stuck_done",
+        "ifNot": "d4_tutorial_done",
+        "text": {"en": "Amira is stuck on her slideshow. These screens contain the Help Centre, with hundreds of pages. Can you locate the appropriate one?", "fr": "Amira est coincée dans son diaporama. Ces écrans contiennent le centre d’aide, avec des centaines de pages. Peux-tu repérer la bonne?"},
+        "choices": [{"text": {"en": "Help Amira", "fr": "Aider Amira"}, "action": "puzzle:d4_tutorial", "next": "tutorial_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d4_tutorial_done",
+        "text": {"en": "The screens show: Add a picture to a slide, in three easy steps.", "fr": "Les écrans montrent : Ajouter une image à une diapositive, en trois étapes faciles."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d4_tutorial_done",
+        "text": {"en": "The screens now show the Help Centre's most popular page: Add a video to a slide.", "fr": "Les écrans montrent maintenant la page la plus populaire du centre d’aide : Ajouter une vidéo à une diapositive."}
+      }
+    ],
+    "tutorial_after": [
+      {"tiers": ["E2"], "text": {"en": "Click! The door to the top room opens.", "fr": "Clic! La porte de la salle du haut s’ouvre."}},
+      {"tiers": ["E3"], "text": {"en": "With a click, the door to the tower's top room swings open.", "fr": "Avec un clic, la porte de la salle du haut de la tour s’ouvre."}}
+    ],
+    "door_top_closed": [
+      {"tiers": ["E2"], "text": {"en": "This door is closed, so help Mei first.", "fr": "Cette porte est fermée, alors aide d’abord Mei."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A sign on the door announces: Problem solvers only. Mei will tell you when it's time.", "fr": "Une affiche sur la porte annonce : Réservé aux pros du dépannage. Mei te dira quand ce sera le moment."}
+      }
+    ],
+    "who_board": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d4_ask_done",
+        "text": {"en": "This board shows who knows what. Who can help each friend?", "fr": "Ce tableau montre qui sait quoi. Qui peut aider chaque ami?"},
+        "choices": [{"text": {"en": "Look", "fr": "Regarder"}, "action": "puzzle:d4_ask", "next": "ask_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d4_ask_done",
+        "text": {"en": "The Who Knows What board: each classmate wrote down a skill they've mastered. Who should each person consult?", "fr": "Le tableau Qui sait quoi : chaque élève a écrit une habileté qu’il maîtrise. Qui chaque personne devrait-elle consulter?"},
+        "choices": [{"text": {"en": "Look", "fr": "Regarder"}, "action": "puzzle:d4_ask", "next": "ask_after"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {"tiers": ["E2"], "if": "d4_ask_done", "text": {"en": "Now everyone knows who to ask.", "fr": "Maintenant, tout le monde sait à qui demander."}},
+      {"tiers": ["E3"], "if": "d4_ask_done", "text": {"en": "The board is covered in little thank-you notes now.", "fr": "Le tableau est maintenant couvert de petits mots de remerciement."}}
+    ],
+    "ask_after": [
+      {"tiers": ["E2"], "text": {"en": "The board lights up, and a chest opens next to you!", "fr": "Le tableau s’allume, et un coffre s’ouvre à côté de toi!"}},
+      {"tiers": ["E3"], "text": {"en": "The board glows, and a chest beside it unlocks with a click.", "fr": "Le tableau brille, et un coffre à côté se déverrouille avec un clic."}}
+    ],
+    "chest_help": [
+      {"tiers": ["E2"], "text": {"en": "Inside the chest: the gold Help Bookmark!", "fr": "Dans le coffre : le signet de l’aide, en or!"}, "action": "give:piece_help"},
+      {"tiers": ["E3"], "text": {"en": "Inside the chest, you find the golden Help Bookmark!", "fr": "Dans le coffre, tu trouves le signet de l’aide, tout doré!"}, "action": "give:piece_help"},
+      {"tiers": ["E2"], "text": {"en": "Downstairs, you hear a big round door rumble.", "fr": "En bas, tu entends une grande porte ronde gronder."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Downstairs, the vault door rumbles, and the snoring behind it suddenly stops.", "fr": "En bas, la porte de la chambre forte gronde, et le ronflement derrière s’arrête d’un coup."}
+      }
+    ],
+    "dragon_intro": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "ROAR! Oh, a visitor! I'm the Clutter Dragon. These files are MINE!", "fr": "ROAR! Oh, de la visite! Je suis le Dragon du Fouillis. Ces fichiers sont À MOI!"},
+        "action": "set:met_dragon"
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "ROAR! Ahem. Welcome to my hoard. I'm the Clutter Dragon, collector of fine files: untitled, untitled (2) and my favourite, untitled (37).", "fr": "ROAR! Hum. Bienvenue dans mon trésor. Je suis le Dragon du Fouillis, collectionneur de beaux fichiers : sans titre, sans titre (2) et mon préféré, sans titre (37)."},
+        "action": "set:met_dragon"
+      },
+      {"speaker": "dragon", "tiers": ["E2"], "text": {"en": "Names are boring, so I call all my files untitled!", "fr": "Les noms, c’est ennuyant, alors j’appelle tous mes fichiers sans titre!"}},
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Names are a complete waste of time. Why name a file when you can keep ALL of them in one magnificent pile?", "fr": "Les noms, c’est une perte de temps complète. Pourquoi nommer un fichier quand on peut TOUS les garder dans une magnifique pile?"}
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "Achoo! The dust makes me sneeze. Let's play a game!", "fr": "Atchoum! La poussière me fait éternuer. Jouons à un jeu!"},
+        "choices": [{"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d4_boss1", "next": "dragon_round2"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Achoo! Pardon me, the dust. Let's play a game: if you can organize my hoard, I'll seriously consider your ideas.", "fr": "Atchoum! Pardon, la poussière. Jouons à un jeu : si tu réussis à organiser mon trésor, je vais sérieusement considérer tes idées."},
+        "choices": [{"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d4_boss1", "next": "dragon_round2"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "dragon_again": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "You came back! My pile is even bigger now.", "fr": "Te revoilà! Ma pile est encore plus grosse maintenant."},
+        "choices": [{"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d4_boss1", "next": "dragon_round2"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "You're back! My hoard grew by forty-two untitled files while you were gone.", "fr": "Te revoilà! Mon trésor a grossi de quarante-deux fichiers sans titre pendant ton absence."},
+        "choices": [{"text": {"en": "Let's go!", "fr": "Allons-y!"}, "action": "puzzle:d4_boss1", "next": "dragon_round2"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "dragon_round2": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "Hmph! Fine, that name is better. But look at my big, messy pile!", "fr": "Hum! D’accord, ce nom est meilleur. Mais regarde ma grosse pile en désordre!"},
+        "choices": [{"text": {"en": "I'm ready", "fr": "Je suis prêt"}, "action": "puzzle:d4_boss2", "next": "dragon_round3"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Hmph. That name is annoyingly clear. But you'll never organize this pile. I don't even remember what's in it.", "fr": "Hmph. Ce nom est agaçant tellement il est clair. Mais tu n’organiseras jamais cette pile. Je ne me souviens même pas de ce qu’elle contient."},
+        "choices": [{"text": {"en": "I'm ready", "fr": "Je suis prêt"}, "action": "puzzle:d4_boss2", "next": "dragon_round3"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "dragon_round3": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "Oh no! My tablet is stuck, and my party invitation is in there!", "fr": "Oh non! Ma tablette est bloquée, et mon invitation de fête est dedans!"},
+        "choices": [{"text": {"en": "I can help", "fr": "Je peux aider"}, "action": "puzzle:d4_boss3", "next": "dragon_end"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Wait... my tablet froze, and the invitation to my own birthday party is stuck inside. What do I do?", "fr": "Attends... ma tablette a gelé, et l’invitation à ma propre fête d’anniversaire est coincée dedans. Qu’est-ce que je fais?"},
+        "choices": [{"text": {"en": "I can help", "fr": "Je peux aider"}, "action": "puzzle:d4_boss3", "next": "dragon_end"}, {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}]
+      }
+    ],
+    "dragon_end": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "Wow! A tidy hoard is much better, because now I can find everything!", "fr": "Wow! Un trésor rangé, c’est bien mieux, parce que maintenant je trouve tout!"}
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Well, this is embarrassing. Apparently, a hoard is far more enjoyable when you can actually locate your treasure.", "fr": "Bon, c’est gênant. Apparemment, un trésor est beaucoup plus amusant quand on peut vraiment le retrouver."}
+      },
+      {"tiers": ["E2"], "text": {"en": "The dragon gives you a shining badge.", "fr": "Le dragon te donne un insigne brillant."}, "action": "give:badge_4"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "With a proud little puff of smoke, the dragon places a shining badge in your hands.", "fr": "Avec un petit nuage de fumée tout fier, le dragon dépose un insigne brillant dans tes mains."},
+        "action": "give:badge_4"
+      },
+      {"speaker": "dragon", "tiers": ["E2"], "text": {"en": "From now on, every file gets a real name!", "fr": "À partir de maintenant, chaque fichier aura un vrai nom!"}},
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "From now on, every file gets a meaningful name and a home. I've already named your badge: organizer_badge_{name}.", "fr": "À partir de maintenant, chaque fichier aura un nom significatif et une place. J’ai déjà nommé ton insigne : insigne_organisation_{name}."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Then Oona and Mei come in, and everyone cheers very quietly!", "fr": "Puis Oona et Mei arrivent, et tout le monde applaudit, très doucement!"},
+        "action": "set:area4_done"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A moment later, Oona and Mei hurry in and celebrate as quietly as possible. It is a library, after all.", "fr": "Un instant plus tard, Oona et Mei arrivent en vitesse et célèbrent le plus silencieusement possible. C’est une bibliothèque, après tout."},
+        "action": "set:area4_done"
+      }
+    ],
+    "hoard": [
+      {"tiers": ["E2"], "ifNot": "area4_done", "text": {"en": "This is a huge pile of files, and they all say untitled!", "fr": "C’est une énorme pile de fichiers, et ils disent tous sans titre!"}},
+      {
+        "tiers": ["E3"],
+        "ifNot": "area4_done",
+        "text": {"en": "A mountain of files glitters here, and every single one is called untitled something.", "fr": "Une montagne de fichiers brille ici, et chacun s’appelle sans titre quelque chose."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "area4_done",
+        "text": {"en": "Now the files are in folders, and each one has a real name.", "fr": "Maintenant, les fichiers sont dans des dossiers, et chacun a un vrai nom."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "area4_done",
+        "text": {"en": "The hoard is sorted into neat folders now, each one clearly labelled.", "fr": "Le trésor est maintenant rangé dans des dossiers, chacun bien identifié."}
+      }
+    ],
+    "dragon_bed": [
+      {"tiers": ["E2"], "text": {"en": "The dragon's bed is made of old disks, and it looks bumpy!", "fr": "Le lit du dragon est fait de vieilles disquettes, et il a l’air bosselé!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The dragon's bed is a heap of old floppy disks, all labelled untitled. It can't possibly be comfortable.", "fr": "Le lit du dragon est un tas de vieilles disquettes, toutes étiquetées sans titre. Ça ne doit vraiment pas être confortable."}
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "d4_names_c2",
+      "family": "d4_names",
+      "tiers": ["E2"],
+      "element": "4a",
+      "type": "choice",
+      "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
+      "prompt": {"en": "Tariq drew a cat for the class show. A friend must find the file later. Which name is best?", "fr": "Tariq a dessiné un chat pour le spectacle de la classe. Un ami doit trouver le fichier plus tard. Quel nom est le meilleur?"},
+      "options": [
+        {"id": "good", "icon": "file", "text": {"en": "cat_drawing_Tariq", "fr": "chat_dessin_Tariq"}, "correct": true},
+        {
+          "id": "untitled",
+          "icon": "file",
+          "text": {"en": "untitled", "fr": "sans_titre"},
+          "hint": {"en": "Lots of files are called untitled. How will a friend know this one is the cat?", "fr": "Beaucoup de fichiers s’appellent sans titre. Comment un ami saura-t-il que c’est le chat?"}
+        },
+        {
+          "id": "keys",
+          "icon": "file",
+          "text": {"en": "asdfjkl", "fr": "qsdfjkl"},
+          "hint": {"en": "Those letters do not mean anything. Does the name tell you what is inside?", "fr": "Ces lettres ne veulent rien dire. Est-ce que le nom dit ce qu’il y a dedans?"}
+        },
+        {
+          "id": "mine",
+          "icon": "file",
+          "text": {"en": "my picture", "fr": "mon_image"},
+          "hint": {"en": "Whose picture? A picture of what? The name should tell you.", "fr": "L’image de qui? Une image de quoi? Le nom devrait le dire."}
+        }
+      ],
+      "success": {"en": "Yes! cat_drawing_Tariq says what it is and who made it. Now a friend can find it fast.", "fr": "Oui! chat_dessin_Tariq dit ce que c’est et qui l’a fait. Maintenant, un ami peut le trouver vite."},
+      "flag": "d4_names_done",
+      "teacherNote": {"en": "Ask: what words would you put in the name of your last file?", "fr": "Demandez : quels mots mettriez-vous dans le nom de votre dernier fichier?"}
+    },
+    {
+      "id": "d4_names_c3",
+      "family": "d4_names",
+      "tiers": ["E3"],
+      "element": "4a",
+      "type": "sort",
+      "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
+      "prompt": {"en": "Tariq is fixing the hall's file names. Sort them: which would a classmate understand right away, and which would leave them guessing?", "fr": "Tariq corrige les noms des fichiers de la salle. Classe-les : lesquels un ou une camarade comprendrait tout de suite, et lesquels le feraient deviner?"},
+      "bins": [
+        {"id": "easy", "icon": "search", "text": {"en": "Easy to find", "fr": "Facile à trouver"}},
+        {"id": "hard", "icon": "question", "text": {"en": "Hard to find", "fr": "Difficile à trouver"}}
+      ],
+      "items": [
+        {
+          "id": "report",
+          "icon": "file",
+          "text": {"en": "science_plants_report_Tariq", "fr": "sciences_plantes_rapport_Tariq"},
+          "bin": "easy",
+          "hint": {"en": "It identifies the subject, the topic, the kind of file and the author. What else could a classmate possibly need?", "fr": "Il indique la matière, le sujet, le type de fichier et l’auteur. De quoi d’autre un camarade pourrait-il avoir besoin?"}
+        },
+        {
+          "id": "doc1",
+          "icon": "file",
+          "text": {"en": "Document1", "fr": "Document1"},
+          "bin": "hard",
+          "hint": {"en": "Every new document automatically starts out as Document1. Would a classmate recognize what's inside this one?", "fr": "Chaque nouveau document commence automatiquement par Document1. Un camarade reconnaîtrait-il ce qu’il contient?"}
+        },
+        {
+          "id": "final",
+          "icon": "file",
+          "text": {"en": "final_FINAL_v2(1)", "fr": "final_FINAL_v2(1)"},
+          "bin": "hard",
+          "hint": {"en": "Final, FINAL, v2 and (1)? Which version is it, really? And what is the document about?", "fr": "Final, FINAL, v2 et (1)? Quelle version est-ce, vraiment? Et de quoi parle le document?"}
+        },
+        {
+          "id": "quiz",
+          "icon": "file",
+          "text": {"en": "fractions_quiz_v2", "fr": "fractions_questionnaire_v2"},
+          "bin": "easy",
+          "hint": {"en": "It identifies the topic, the kind of file and the version. Is anything important missing?", "fr": "Il indique le sujet, le type de fichier et la version. Manque-t-il quelque chose d’important?"}
+        },
+        {
+          "id": "img",
+          "icon": "photo",
+          "text": {"en": "IMG_4821", "fr": "IMG_4821"},
+          "bin": "hard",
+          "hint": {"en": "The camera chose that number automatically. Does it describe what the photograph shows?", "fr": "L’appareil photo a choisi ce numéro automatiquement. Décrit-il ce que montre la photographie?"}
+        },
+        {
+          "id": "poster",
+          "icon": "file",
+          "text": {"en": "volcano_poster_draft", "fr": "volcan_affiche_brouillon"},
+          "bin": "easy",
+          "hint": {"en": "Topic, kind of file and stage of work: a classmate could search for any of those words.", "fr": "Le sujet, le genre de fichier et l’étape du travail : on pourrait chercher n’importe lequel de ces mots."}
+        }
+      ],
+      "success": {"en": "Exactly! A meaningful name identifies the topic and the kind of file. When it's useful, it also includes the author or the version.", "fr": "Exactement! Un nom significatif indique le sujet et le type de fichier. Quand c’est utile, il précise aussi l’auteur ou la version."},
+      "flag": "d4_names_done",
+      "teacherNote": {"en": "Ask: what naming rule could our whole class agree on?", "fr": "Demandez : quelle règle pour nommer les fichiers toute la classe pourrait-elle adopter?"}
+    },
+    {
+      "id": "d4_save_c2",
+      "family": "d4_save",
+      "tiers": ["E2"],
+      "element": "4a",
+      "type": "files",
+      "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
+      "prompt": {"en": "Save your frog poster in the teacher's Science folder. Choose a good name and the right folder.", "fr": "Enregistre ton affiche sur les grenouilles dans le dossier Sciences de l’enseignante. Choisis un bon nom et le bon dossier."},
+      "mode": "save",
+      "drive": {"en": "Class drive", "fr": "Disque de la classe"},
+      "save": {"icon": "photo"},
+      "names": [
+        {"id": "good", "text": {"en": "frog_poster", "fr": "grenouilles_affiche"}, "correct": true},
+        {"id": "poster", "text": {"en": "poster", "fr": "affiche"}, "hint": {"en": "Everybody made a poster. What is yours about?", "fr": "Tout le monde a fait une affiche. De quoi parle la tienne?"}},
+        {
+          "id": "untitled",
+          "text": {"en": "untitled (2)", "fr": "sans titre (2)"},
+          "hint": {"en": "Untitled does not say anything. What is your poster about?", "fr": "Sans titre ne dit rien. De quoi parle ton affiche?"}
+        }
+      ],
+      "folders": [
+        {
+          "id": "teacher",
+          "name": {"en": "Teacher's folder", "fr": "Dossier de l’enseignante"},
+          "hint": {"en": "Close! Open it. Which folder inside is for science?", "fr": "Presque! Ouvre-le. Quel dossier à l’intérieur est pour les sciences?"}
+        },
+        {"id": "science", "name": {"en": "Science", "fr": "Sciences"}, "parent": "teacher"},
+        {
+          "id": "math",
+          "name": {"en": "Math", "fr": "Mathématiques"},
+          "parent": "teacher",
+          "hint": {"en": "Frogs are not math! Which folder is for science?", "fr": "Les grenouilles, ce n’est pas des maths! Quel dossier est pour les sciences?"}
+        },
+        {
+          "id": "art",
+          "name": {"en": "Art", "fr": "Arts plastiques"},
+          "parent": "teacher",
+          "hint": {"en": "Your poster has art, but it is for science class. Look again!", "fr": "Ton affiche a des dessins, mais elle est pour le cours de sciences. Regarde encore!"}
+        },
+        {
+          "id": "games",
+          "name": {"en": "Games", "fr": "Jeux"},
+          "hint": {"en": "This folder is for games, but is your poster a game?", "fr": "Ce dossier est pour les jeux, mais ton affiche est-elle un jeu?"}
+        }
+      ],
+      "files": [
+        {"id": "plants", "icon": "photo", "name": {"en": "plants_poster", "fr": "plantes_affiche"}, "in": "science"},
+        {"id": "moon", "name": {"en": "moon_facts", "fr": "lune_faits"}, "in": "science"},
+        {"id": "times", "name": {"en": "times_tables", "fr": "tables_multiplication"}, "in": "math"},
+        {"id": "rainbow", "icon": "palette", "name": {"en": "rainbow_painting", "fr": "arc-en-ciel_peinture"}, "in": "art"},
+        {"id": "maze", "icon": "game", "name": {"en": "maze_game", "fr": "labyrinthe_jeu"}, "in": "games"}
+      ],
+      "target": "science",
+      "success": {"en": "Saved! frog_poster is in the Science folder, so everyone can find it.", "fr": "Enregistré! grenouilles_affiche est dans le dossier Sciences, alors tout le monde peut le trouver."},
+      "flag": "d4_save_done",
+      "teacherNote": {"en": "Ask: where does our class save finished work?", "fr": "Demandez : où notre classe enregistre-t-elle les travaux terminés?"}
+    },
+    {
+      "id": "d4_save_c3",
+      "family": "d4_save",
+      "tiers": ["E3"],
+      "element": "4a",
+      "type": "files",
+      "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
+      "prompt": {"en": "Save the team's volcano slideshow (version 2) in your own folders. Choose a name a teammate could search for, and this project's folder.", "fr": "Enregistre le diaporama sur les volcans (version 2) dans tes dossiers. Choisis un nom facile à chercher pour l’équipe, et le dossier du projet."},
+      "mode": "save",
+      "cloud": true,
+      "drive": {"en": "My cloud folder", "fr": "Mon dossier infonuagique"},
+      "save": {"icon": "screen"},
+      "names": [
+        {"id": "good", "text": {"en": "volcano_slides_v2", "fr": "volcans_diaporama_v2"}, "correct": true},
+        {
+          "id": "volcano",
+          "text": {"en": "volcano", "fr": "volcan"},
+          "hint": {"en": "There are already volcano notes and photographs. Which name identifies the slideshow and its version?", "fr": "Des notes et des photos de volcans existent déjà. Quel nom précise le diaporama et sa version?"}
+        },
+        {
+          "id": "app",
+          "text": {"en": "New presentation (4)", "fr": "Nouvelle présentation (4)"},
+          "hint": {"en": "The application picked that name automatically. Would a teammate ever think of searching for it?", "fr": "L’application a choisi ce nom automatiquement. L’équipe penserait-elle à le chercher?"}
+        },
+        {
+          "id": "shout",
+          "text": {"en": "VOLCANO!!!_final", "fr": "VOLCAN!!!_final"},
+          "hint": {"en": "Capitals and !!! don't help a search, and final doesn't identify the version.", "fr": "Les majuscules et les !!! n’aident pas la recherche, et final ne précise pas la version."}
+        }
+      ],
+      "folders": [
+        {
+          "id": "school",
+          "name": {"en": "School", "fr": "École"},
+          "hint": {"en": "You're getting closer, so open it. Which subject is this project for?", "fr": "Tu t’approches, alors ouvre-le. Ce projet est pour quelle matière?"}
+        },
+        {
+          "id": "science",
+          "name": {"en": "Science", "fr": "Sciences"},
+          "parent": "school",
+          "hint": {"en": "Closer! Inside Science, is there a folder just for this project?", "fr": "Encore plus près! Dans Sciences, y a-t-il un dossier juste pour ce projet?"}
+        },
+        {"id": "volcanoes", "name": {"en": "Volcanoes", "fr": "Volcans"}, "parent": "science"},
+        {
+          "id": "plants",
+          "name": {"en": "Plants", "fr": "Plantes"},
+          "parent": "science",
+          "hint": {"en": "This folder belongs to a different project. Which one corresponds to volcanoes?", "fr": "Ce dossier appartient à un autre projet. Lequel correspond aux volcans?"}
+        },
+        {
+          "id": "downloads",
+          "name": {"en": "Downloads", "fr": "Téléchargements"},
+          "hint": {"en": "Downloads automatically collects internet files. Should your own project be stored there?", "fr": "Téléchargements recueille les fichiers d’Internet. Ton projet devrait-il être rangé là?"}
+        }
+      ],
+      "files": [
+        {"id": "notes", "name": {"en": "volcano_notes", "fr": "volcans_notes"}, "in": "volcanoes"},
+        {"id": "lava", "icon": "photo", "name": {"en": "lava_photo", "fr": "lave_photo"}, "in": "volcanoes"},
+        {"id": "plants_v1", "name": {"en": "plants_report_v1", "fr": "plantes_rapport_v1"}, "in": "plants"},
+        {"id": "map", "icon": "globe", "name": {"en": "Iceland_map", "fr": "Islande_carte"}, "in": "downloads"}
+      ],
+      "target": "volcanoes",
+      "success": {"en": "Saved! volcano_slides_v2 is in School › Science › Volcanoes, so you and your team can always find the newest version.", "fr": "C’est enregistré! volcans_diaporama_v2 est dans École › Sciences › Volcans, alors toute l’équipe peut toujours trouver la version la plus récente."},
+      "flag": "d4_save_done",
+      "teacherNote": {"en": "Ask: what folders would you create for your projects this year?", "fr": "Demandez : quels dossiers créeriez-vous pour vos projets cette année?"}
+    },
+    {
+      "id": "d4_peer_c2",
+      "family": "d4_peer",
+      "tiers": ["E2"],
+      "element": "4a",
+      "type": "predict",
+      "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
+      "prompt": {"en": "Play the Find-It Game! You save a file, then Tariq looks for it. Watch what happens.", "fr": "Joue au jeu Trouve-le! Tu enregistres un fichier, puis Tariq le cherche. Regarde ce qui se passe."},
+      "scene": [
+        {"icon": "file", "text": {"en": "You save your story about a dog, and you call it: story.", "fr": "Tu enregistres ton histoire de chien, et tu l’appelles : histoire."}},
+        {"icon": "folder", "text": {"en": "Oh no! The class folder has 20 files called story.", "fr": "Oh non! Le dossier de la classe a 20 fichiers qui s’appellent histoire."}},
+        {"icon": "search", "text": {"en": "Tariq starts to look for your dog story.", "fr": "Tariq commence à chercher ton histoire de chien."}}
+      ],
+      "question": {"en": "What happens next?", "fr": "Que se passe-t-il ensuite?"},
+      "options": [
+        {"id": "open20", "text": {"en": "Tariq has to open 20 files to find yours.", "fr": "Tariq doit ouvrir 20 fichiers pour trouver le tien."}, "correct": true},
+        {
+          "id": "fast",
+          "text": {"en": "Tariq finds it right away.", "fr": "Tariq le trouve tout de suite."},
+          "hint": {"en": "All 20 files have the same name. Can he tell which one is yours?", "fr": "Les 20 fichiers ont le même nom. Peut-il savoir lequel est le tien?"}
+        },
+        {
+          "id": "runs",
+          "text": {"en": "The file runs away and hides.", "fr": "Le fichier se sauve et se cache."},
+          "hint": {"en": "Ha! Files can't run. But can Tariq tell which story is yours?", "fr": "Ha! Les fichiers ne courent pas. Mais Tariq peut-il savoir quelle histoire est la tienne?"}
+        }
+      ],
+      "success": {"en": "Right! story is too short. A name like dog_story tells Tariq which file is yours.", "fr": "Exact! histoire, c’est trop court. Un nom comme chien_histoire dit à Tariq quel fichier est le tien."},
+      "flag": "d4_peer_done",
+      "teacherNote": {"en": "Ask: try it! Save a file, then ask a partner to find it. What helped?", "fr": "Demandez : essayez! Enregistrez un fichier, puis demandez à un partenaire de le trouver. Qu’est-ce qui a aidé?"}
+    },
+    {
+      "id": "d4_peer_c3",
+      "family": "d4_peer",
+      "tiers": ["E3"],
+      "element": "4a",
+      "type": "match",
+      "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
+      "prompt": {"en": "In the Find-It Game, Tariq tried to find each of your files. Match each name you used with the question it left him asking.", "fr": "Au jeu Trouve-le, Tariq a cherché chacun de tes fichiers. Associe chaque nom utilisé à la question qu’il s’est posée."},
+      "leftTitle": {"en": "Your file name", "fr": "Ton nom de fichier"},
+      "rightTitle": {"en": "Tariq wonders...", "fr": "Tariq se demande..."},
+      "pairs": [
+        {
+          "id": "doc",
+          "left": {"text": {"en": "Document7", "fr": "Document7"}},
+          "right": {"text": {"en": "What is this file even about?", "fr": "De quoi parle ce fichier, au juste?"}},
+          "hint": {"en": "Document7 gives no information about the topic. Which question is about what's inside?", "fr": "Document7 ne donne aucune information sur le sujet. Quelle question porte sur ce qu’il contient?"}
+        },
+        {
+          "id": "topic",
+          "left": {"text": {"en": "volcano", "fr": "volcan"}},
+          "right": {"text": {"en": "Is it the notes, the photo or the slideshow?", "fr": "Est-ce les notes, la photo ou le diaporama?"}},
+          "hint": {"en": "volcano gives the topic, but not the kind of file. Which question asks about that?", "fr": "volcan donne le sujet, mais pas le genre de fichier. Quelle question porte là-dessus?"}
+        },
+        {
+          "id": "final",
+          "left": {"text": {"en": "volcano_slides_final_FINAL", "fr": "volcan_diapo_final_FINAL"}},
+          "right": {"text": {"en": "Which one is the newest version?", "fr": "Laquelle est la version la plus récente?"}},
+          "hint": {"en": "final, then FINAL... which one is newer? Which question is about versions?", "fr": "final, puis FINAL... lequel est le plus récent? Quelle question porte sur les versions?"}
+        },
+        {
+          "id": "typo",
+          "left": {"text": {"en": "vlcno_sldz", "fr": "vlcn_dprm"}},
+          "right": {"text": {"en": "How do I even type that in the search bar?", "fr": "Comment est-ce que j’écris ça dans la barre de recherche?"}},
+          "hint": {"en": "Tariq searched for volcano, but those letters didn't match. Which question is about spelling?", "fr": "Tariq a cherché volcan, mais ces lettres ne correspondaient pas. Quelle question porte sur l’orthographe?"}
+        },
+        {
+          "id": "good",
+          "left": {"text": {"en": "volcano_slides_v2", "fr": "volcans_diaporama_v2"}},
+          "right": {"text": {"en": "Nothing! He found it on the first try.", "fr": "Aucune! Il l’a trouvé du premier coup."}},
+          "hint": {"en": "This name gives the topic, the kind of file and the version. Did it leave Tariq with any question?", "fr": "Ce nom donne le sujet, le genre de fichier et la version. A-t-il laissé Tariq avec une question?"}
+        }
+      ],
+      "success": {"en": "Exactly! A meaningful name answers a peer's questions before they even ask: what it's about, what kind of file it is and which version.", "fr": "Exactement! Un nom significatif répond aux questions d’un pair avant même qu’il les pose : le sujet, le genre de fichier et la version."},
+      "flag": "d4_peer_done",
+      "teacherNote": {"en": "Ask: swap files with a partner. Which of your names left them asking a question?", "fr": "Demandez : échangez vos fichiers avec un partenaire. Lequel de vos noms lui a fait poser une question?"}
+    },
+    {
+      "id": "d4_tree_c2",
+      "family": "d4_tree",
+      "tiers": ["E2"],
+      "element": "4a",
+      "type": "files",
+      "application": {"en": "Search for documents in a digital environment, for example, using the search bar or the file tree.", "fr": "Rechercher des documents dans un environnement numérique, par exemple à l’aide de la barre de recherche ou de l’arborescence."},
+      "prompt": {"en": "Lucie needs the class song for music time. Open the folders and find it.", "fr": "Lucie a besoin de la chanson de la classe pour le cours de musique. Ouvre les dossiers et trouve-la."},
+      "mode": "find",
+      "drive": {"en": "Class drive", "fr": "Disque de la classe"},
+      "folders": [
+        {"id": "music", "name": {"en": "Music", "fr": "Musique"}},
+        {"id": "art", "name": {"en": "Art", "fr": "Arts plastiques"}},
+        {"id": "reading", "name": {"en": "Reading", "fr": "Lecture"}}
+      ],
+      "files": [
+        {"id": "song", "icon": "music", "name": {"en": "class_song", "fr": "chanson_classe"}, "in": "music"},
+        {
+          "id": "drum",
+          "icon": "music",
+          "name": {"en": "drum_beat", "fr": "rythme_tambour"},
+          "in": "music",
+          "hint": {"en": "This is a drum beat, but which file is the class song?", "fr": "C’est un rythme de tambour, mais quel fichier est la chanson de la classe?"}
+        },
+        {
+          "id": "rainbow",
+          "icon": "palette",
+          "name": {"en": "rainbow_painting", "fr": "arc-en-ciel_peinture"},
+          "in": "art",
+          "hint": {"en": "This is a painting, so which folder has songs in it?", "fr": "C’est une peinture, alors quel dossier contient des chansons?"}
+        },
+        {
+          "id": "dragon",
+          "icon": "book",
+          "name": {"en": "dragon_story", "fr": "dragon_histoire"},
+          "in": "reading",
+          "hint": {"en": "This is a story, and songs are in a different folder.", "fr": "C’est une histoire, et les chansons sont dans un autre dossier."}
+        },
+        {
+          "id": "menu",
+          "name": {"en": "lunch_menu", "fr": "menu_diner"},
+          "hint": {"en": "This is the lunch menu! Which folder would have a song?", "fr": "C’est le menu du dîner! Quel dossier aurait une chanson?"}
+        }
+      ],
+      "target": "song",
+      "success": {"en": "You found class_song in the Music folder. Folders keep files sorted, like binders.", "fr": "Tu as trouvé chanson_classe dans le dossier Musique. Les dossiers rangent les fichiers, comme des cartables."},
+      "flag": "d4_tree_done",
+      "teacherNote": {"en": "Ask: which folder would you open first to find our class photos?", "fr": "Demandez : quel dossier ouvririez-vous en premier pour trouver les photos de la classe?"}
+    },
+    {
+      "id": "d4_tree_c3",
+      "family": "d4_tree",
+      "tiers": ["E3"],
+      "element": "4a",
+      "type": "files",
+      "application": {"en": "Search for documents in a digital environment, for example, using the search bar or the file tree.", "fr": "Rechercher des documents dans un environnement numérique, par exemple à l’aide de la barre de recherche ou de l’arborescence."},
+      "prompt": {"en": "The team needs the newest water cycle report for this afternoon. Use the folder tree to find it.", "fr": "L’équipe a besoin du plus récent rapport sur le cycle de l’eau pour cet après-midi. Utilise l’arborescence pour le trouver."},
+      "mode": "find",
+      "cloud": true,
+      "drive": {"en": "Team cloud folder", "fr": "Dossier infonuagique de l’équipe"},
+      "folders": [
+        {"id": "school", "name": {"en": "School", "fr": "École"}},
+        {"id": "science", "name": {"en": "Science", "fr": "Sciences"}, "parent": "school"},
+        {"id": "water", "name": {"en": "Water cycle", "fr": "Cycle de l’eau"}, "parent": "science"},
+        {"id": "plants", "name": {"en": "Plants", "fr": "Plantes"}, "parent": "science"},
+        {"id": "math", "name": {"en": "Math", "fr": "Mathématiques"}, "parent": "school"},
+        {"id": "old", "name": {"en": "Last year", "fr": "Année dernière"}}
+      ],
+      "files": [
+        {
+          "id": "v1",
+          "name": {"en": "water_cycle_report_v1", "fr": "cycle_eau_rapport_v1"},
+          "in": "water",
+          "hint": {"en": "v1 is the original version. Is there a more recent one in the same folder?", "fr": "v1 est la version originale. Y en a-t-il une plus récente dans le même dossier?"}
+        },
+        {"id": "v3", "name": {"en": "water_cycle_report_v3", "fr": "cycle_eau_rapport_v3"}, "in": "water"},
+        {
+          "id": "notes",
+          "name": {"en": "water_cycle_notes", "fr": "cycle_eau_notes"},
+          "in": "water",
+          "hint": {"en": "These are notes, not the finished report. Which file in this folder is the report?", "fr": "Ce sont des notes, pas le rapport terminé. Quel fichier de ce dossier est le rapport?"}
+        },
+        {
+          "id": "plants_v2",
+          "name": {"en": "plants_report_v2", "fr": "plantes_rapport_v2"},
+          "in": "plants",
+          "hint": {"en": "Good thinking about versions, but this is another project. Which folder is about water?", "fr": "Bonne idée pour les versions, mais c’est un autre projet. Quel dossier parle de l’eau?"}
+        },
+        {
+          "id": "graph",
+          "icon": "chart",
+          "name": {"en": "rainfall_graph", "fr": "pluie_graphique"},
+          "in": "math",
+          "hint": {"en": "A rainfall graph is useful information, but it isn't the report. Keep exploring!", "fr": "Un graphique des précipitations est une information utile, mais ce n’est pas le rapport. Continue d’explorer!"}
+        },
+        {
+          "id": "old_report",
+          "name": {"en": "water_cycle_report_2025", "fr": "cycle_eau_rapport_2025"},
+          "in": "old",
+          "hint": {"en": "This report is from last year's class. Where would this year's newest version be?", "fr": "Ce rapport vient de la classe de l’an dernier. Où serait la version la plus récente de cette année?"}
+        }
+      ],
+      "target": "v3",
+      "success": {"en": "Found it: School › Science › Water cycle › water_cycle_report_v3. The folder tree led you there, and v3 indicated the most recent version.", "fr": "Trouvé : École › Sciences › Cycle de l’eau › cycle_eau_rapport_v3. L’arborescence t’a mené au bon endroit, et v3 indiquait la version la plus récente."},
+      "flag": "d4_tree_done",
+      "teacherNote": {"en": "Ask: how many folders deep is too deep? When does a folder tree become hard to use?", "fr": "Demandez : à partir de combien de niveaux une arborescence devient-elle difficile à utiliser?"}
+    },
+    {
+      "id": "d4_cloud_c2",
+      "family": "d4_cloud",
+      "tiers": ["E2"],
+      "element": "4a",
+      "type": "choice",
+      "application": {"en": "Search for documents in a digital environment, for example, using the search bar or the file tree.", "fr": "Rechercher des documents dans un environnement numérique, par exemple à l’aide de la barre de recherche ou de l’arborescence."},
+      "prompt": {"en": "You start a story on a class tablet. Tomorrow, you will use a different tablet. Where should you save your story?", "fr": "Tu commences une histoire sur une tablette de la classe. Demain, tu vas utiliser une autre tablette. Où devrais-tu enregistrer ton histoire?"},
+      "options": [
+        {"id": "online", "icon": "school", "text": {"en": "In my school account, online.", "fr": "Dans mon compte de l’école, en ligne."}, "correct": true},
+        {
+          "id": "tablet",
+          "icon": "tablet",
+          "text": {"en": "Only on this tablet.", "fr": "Seulement sur cette tablette."},
+          "hint": {"en": "Tomorrow you will have a different tablet. Will your story be on it?", "fr": "Demain, tu vas avoir une autre tablette. Est-ce que ton histoire sera dessus?"}
+        },
+        {
+          "id": "memory",
+          "icon": "face",
+          "text": {"en": "Nowhere. I'll just remember it.", "fr": "Nulle part. Je vais m’en souvenir."},
+          "hint": {"en": "That is a lot to remember! Saving keeps your work safe.", "fr": "C’est beaucoup à retenir! Enregistrer garde ton travail en sécurité."}
+        }
+      ],
+      "success": {"en": "Yes! Work saved in your school account opens on any tablet where you sign in.", "fr": "Oui! Ton travail enregistré dans ton compte de l’école s’ouvre sur chaque tablette où tu te connectes."},
+      "flag": "d4_cloud_done",
+      "teacherNote": {"en": "Ask: where does your work go when you save it on our class tablets?", "fr": "Demandez : où va votre travail quand vous l’enregistrez sur les tablettes de la classe?"}
+    },
+    {
+      "id": "d4_cloud_c3",
+      "family": "d4_cloud",
+      "tiers": ["E3"],
+      "element": "4a",
+      "type": "sequence",
+      "application": {"en": "Search for documents in a digital environment, for example, using the search bar or the file tree.", "fr": "Rechercher des documents dans un environnement numérique, par exemple à l’aide de la barre de recherche ou de l’arborescence."},
+      "prompt": {"en": "You start a project on a school computer and want to finish it on your laptop at home. Put the steps in order.", "fr": "Tu commences un projet sur un ordinateur de l’école et tu veux le terminer sur ton portable à la maison. Place les étapes dans l’ordre."},
+      "steps": [
+        {
+          "id": "signin",
+          "text": {"en": "Sign in to your school account at school.", "fr": "Te connecter à ton compte de l’école, à l’école."},
+          "hint": {"en": "First, the school computer needs to identify you. What do you do?", "fr": "D’abord, l’ordinateur de l’école doit t’identifier. Que fais-tu?"}
+        },
+        {
+          "id": "save",
+          "text": {"en": "Save the project in your cloud folder.", "fr": "Enregistrer le projet dans ton dossier infonuagique."},
+          "hint": {"en": "Before you leave, where must the file go so that you can reach it from home?", "fr": "Avant de partir, où doit aller le fichier pour que tu puisses l’ouvrir de la maison?"}
+        },
+        {
+          "id": "signout",
+          "text": {"en": "Sign out of the school computer.", "fr": "Te déconnecter de l’ordinateur de l’école."},
+          "hint": {"en": "You're leaving a shared computer. What protects your account and your personal work?", "fr": "Tu quittes un ordinateur partagé. Qu’est-ce qui protège ton compte et ton travail personnel?"}
+        },
+        {
+          "id": "home",
+          "text": {"en": "At home, sign in to the same school account.", "fr": "À la maison, te connecter au même compte de l’école."},
+          "hint": {"en": "Your laptop at home can't identify you yet. What must you do first?", "fr": "Ton portable à la maison ne peut pas encore t’identifier. Que dois-tu faire d’abord?"}
+        },
+        {
+          "id": "open",
+          "text": {"en": "Open your cloud folder and find the project.", "fr": "Ouvrir ton dossier infonuagique et trouver le projet."},
+          "hint": {"en": "You've signed in at home. Where is your project waiting for you?", "fr": "Ta connexion est faite à la maison. Où ton projet t’attend-il?"}
+        }
+      ],
+      "success": {"en": "Exactly! Cloud storage follows your account, not the device, as long as you save there and sign out of shared computers.", "fr": "Exactement! L’espace infonuagique suit ton compte, pas l’appareil, si tu y enregistres ton travail et que tu te déconnectes des ordinateurs partagés."},
+      "flag": "d4_cloud_done",
+      "teacherNote": {"en": "Ask: what could happen if you forget to sign out of a school computer?", "fr": "Demandez : que pourrait-il arriver si vous oubliez de vous déconnecter d’un ordinateur de l’école?"}
+    },
+    {
+      "id": "d4_search_c2",
+      "family": "d4_search",
+      "tiers": ["E2"],
+      "element": "4a",
+      "type": "files",
+      "application": {"en": "Search for documents in a digital environment, for example, using the search bar or the file tree.", "fr": "Rechercher des documents dans un environnement numérique, par exemple à l’aide de la barre de recherche ou de l’arborescence."},
+      "prompt": {"en": "Lucie lost her poem about the moon. Use the search bar to find it.", "fr": "Lucie a perdu son poème sur la lune. Utilise la barre de recherche pour le trouver."},
+      "mode": "search",
+      "drive": {"en": "Class drive", "fr": "Disque de la classe"},
+      "folders": [{"id": "reading", "name": {"en": "Reading", "fr": "Lecture"}}, {"id": "art", "name": {"en": "Art", "fr": "Arts plastiques"}}],
+      "files": [
+        {"id": "poem", "icon": "text", "name": {"en": "moon_poem_Lucie", "fr": "lune_poeme_Lucie"}, "in": "reading"},
+        {
+          "id": "drawing",
+          "icon": "palette",
+          "name": {"en": "moon_drawing", "fr": "lune_dessin"},
+          "in": "art",
+          "hint": {"en": "This is a drawing of the moon, but which file is a poem?", "fr": "C’est un dessin de la lune, mais quel fichier est un poème?"}
+        }
+      ],
+      "search": [
+        {"id": "moon", "text": {"en": "moon", "fr": "lune"}, "results": ["poem", "drawing"]},
+        {
+          "id": "night",
+          "text": {"en": "night", "fr": "nuit"},
+          "results": [],
+          "hint": {"en": "No file has night in its name. What is the poem about?", "fr": "Aucun fichier n’a nuit dans son nom. De quoi parle le poème?"}
+        },
+        {
+          "id": "stuff",
+          "text": {"en": "stuff", "fr": "trucs"},
+          "results": [],
+          "hint": {"en": "Stuff could be anything! Search for what the poem is about.", "fr": "Trucs, ça peut être n’importe quoi! Cherche le sujet du poème."}
+        }
+      ],
+      "target": "poem",
+      "success": {"en": "You searched for moon and found moon_poem_Lucie. Good names make searching easy!", "fr": "Tu as cherché lune et tu as trouvé lune_poeme_Lucie. Les bons noms rendent la recherche facile!"},
+      "flag": "d4_search_done",
+      "teacherNote": {"en": "Ask: what word would you type to find your last drawing?", "fr": "Demandez : quel mot taperiez-vous pour trouver votre dernier dessin?"}
+    },
+    {
+      "id": "d4_search_c3",
+      "family": "d4_search",
+      "tiers": ["E3"],
+      "element": "4a",
+      "type": "files",
+      "application": {"en": "Search for documents in a digital environment, for example, using the search bar or the file tree.", "fr": "Rechercher des documents dans un environnement numérique, par exemple à l’aide de la barre de recherche ou de l’arborescence."},
+      "prompt": {"en": "Lucie's team (team 2) needs its bee report, hidden among hundreds of files. Choose a precise keyword, then open the right file.", "fr": "L’équipe de Lucie (l’équipe 2) a besoin de son rapport sur les abeilles, perdu parmi des centaines de fichiers. Choisis un mot-clé précis, puis ouvre le bon fichier."},
+      "mode": "search",
+      "cloud": true,
+      "drive": {"en": "Archive cloud", "fr": "Nuage des archives"},
+      "hint": {"en": "This isn't team 2's bee report. Read every word in the file's name carefully.", "fr": "Ce n’est pas le rapport sur les abeilles de l’équipe 2. Lis attentivement chaque mot du nom du fichier."},
+      "folders": [{"id": "science", "name": {"en": "Science", "fr": "Sciences"}}, {"id": "photos", "name": {"en": "Photos", "fr": "Photos"}}],
+      "files": [
+        {"id": "t2", "name": {"en": "bees_report_team2", "fr": "abeilles_rapport_equipe2"}, "in": "science"},
+        {
+          "id": "t5",
+          "name": {"en": "bees_report_team5", "fr": "abeilles_rapport_equipe5"},
+          "in": "science",
+          "hint": {"en": "This is team 5's report. Which team does Lucie belong to?", "fr": "C’est le rapport de l’équipe 5. À quelle équipe Lucie appartient-elle?"}
+        },
+        {
+          "id": "bee_photos",
+          "icon": "photo",
+          "name": {"en": "bees_photos", "fr": "abeilles_photos"},
+          "in": "photos",
+          "hint": {"en": "These are photographs, not a written report. Which file is the report?", "fr": "Ce sont des photographies, pas un rapport écrit. Quel fichier est le rapport?"}
+        },
+        {"id": "plants", "name": {"en": "plants_report", "fr": "plantes_rapport"}, "in": "science"},
+        {"id": "rocks", "name": {"en": "rocks_report", "fr": "roches_rapport"}, "in": "science"}
+      ],
+      "search": [
+        {"id": "bees", "text": {"en": "bees", "fr": "abeilles"}, "results": ["t5", "bee_photos", "t2"]},
+        {
+          "id": "report",
+          "text": {"en": "report", "fr": "rapport"},
+          "results": ["plants", "rocks", "t5", "t2"],
+          "hint": {"en": "Lots of results! Many files include report in their name. Which word is more precise?", "fr": "Beaucoup de résultats! Plusieurs fichiers contiennent rapport dans leur nom. Quel mot est plus précis?"}
+        },
+        {
+          "id": "lucie",
+          "text": {"en": "Lucie", "fr": "Lucie"},
+          "results": [],
+          "hint": {"en": "Lucie didn't put her name in this file's name. Which word describes what it's about?", "fr": "Lucie n’a pas mis son nom dans le nom de ce fichier. Quel mot décrit son sujet?"}
+        },
+        {
+          "id": "homework",
+          "text": {"en": "homework", "fr": "devoirs"},
+          "results": [],
+          "hint": {"en": "Nobody named a file homework. Search for a word that's actually in the file's name.", "fr": "Personne n’a nommé un fichier devoirs. Cherche un mot qui est vraiment dans le nom du fichier."}
+        }
+      ],
+      "target": "t2",
+      "success": {"en": "Found it! bees narrowed hundreds of files down to three, and team2 in the name told you which one was Lucie's.", "fr": "Trouvé! abeilles a réduit des centaines de fichiers à trois, et equipe2 dans le nom t’a dit lequel était celui de Lucie."},
+      "flag": "d4_search_done",
+      "teacherNote": {"en": "Ask: when does a search give too many results, and how can you narrow it down?", "fr": "Demandez : quand une recherche donne-t-elle trop de résultats, et comment la préciser?"}
+    },
+    {
+      "id": "d4_stuck_c2",
+      "family": "d4_stuck",
+      "tiers": ["E2"],
+      "element": "4b",
+      "type": "predict",
+      "application": {"en": "Identify the steps to take to solve a technical problem in a given scenario, such as when an application stops responding.", "fr": "Identifier l’action à entreprendre dans une mise en situation pour résoudre un problème technique, par exemple si l’application ne répond plus."},
+      "prompt": {"en": "Léo opens a big video on the tablet, and a circle starts to spin. Watch what he does.", "fr": "Léo ouvre une grosse vidéo sur la tablette, et un cercle se met à tourner. Regarde ce qu’il fait."},
+      "scene": [
+        {"icon": "video", "text": {"en": "Léo taps a big video to open it.", "fr": "Léo touche une grosse vidéo pour l’ouvrir."}},
+        {"icon": "repeat", "text": {"en": "A little circle spins, because the video is loading.", "fr": "Un petit cercle tourne, parce que la vidéo se charge."}},
+        {"icon": "tablet", "text": {"en": "Léo taps the screen ten times, very fast!", "fr": "Léo touche l’écran dix fois, très vite!"}}
+      ],
+      "question": {"en": "What happens next?", "fr": "Que se passe-t-il ensuite?"},
+      "options": [
+        {"id": "slower", "text": {"en": "The tablet gets even slower.", "fr": "La tablette devient encore plus lente."}, "correct": true},
+        {
+          "id": "faster",
+          "text": {"en": "The video opens faster.", "fr": "La vidéo s’ouvre plus vite."},
+          "hint": {"en": "More taps give the tablet more work to do. Does that help?", "fr": "Plus de touches donnent plus de travail à la tablette. Est-ce que ça aide?"}
+        },
+        {
+          "id": "thanks",
+          "text": {"en": "The tablet says thank you.", "fr": "La tablette dit merci."},
+          "hint": {"en": "Ha! Tablets don't say thanks. What do ten taps do to a busy tablet?", "fr": "Ha! Les tablettes ne disent pas merci. Que font dix touches à une tablette occupée?"}
+        }
+      ],
+      "success": {"en": "Right! A spinning circle means the tablet is working. Wait a little and watch before you tap again.", "fr": "Exact! Un cercle qui tourne veut dire que la tablette travaille. Attends un peu et observe avant de toucher encore."},
+      "flag": "d4_stuck_done",
+      "teacherNote": {"en": "Ask: what can you do while you wait for something to load?", "fr": "Demandez : que pouvez-vous faire pendant que quelque chose se charge?"}
+    },
+    {
+      "id": "d4_stuck_c3",
+      "family": "d4_stuck",
+      "tiers": ["E3"],
+      "element": "4b",
+      "type": "sort",
+      "application": {"en": "Identify the steps to take to solve a technical problem in a given scenario, such as when an application stops responding.", "fr": "Identifier l’action à entreprendre dans une mise en situation pour résoudre un problème technique, par exemple si l’application ne répond plus."},
+      "prompt": {"en": "The line at Mei's desk is long. Sort the problems: which can you try to fix on your own first, and which need an adult right away?", "fr": "La file au comptoir de Mei est longue. Classe les problèmes : lesquels peux-tu d’abord essayer de régler par toi-même, et lesquels demandent un adulte tout de suite?"},
+      "bins": [
+        {"id": "self", "icon": "wrench", "text": {"en": "Try on my own first", "fr": "J’essaie d’abord par moi-même"}},
+        {"id": "adult", "icon": "adult", "text": {"en": "Get an adult right away", "fr": "J’appelle un adulte tout de suite"}}
+      ],
+      "items": [
+        {
+          "id": "slow",
+          "icon": "screen",
+          "text": {"en": "A page is loading very slowly.", "fr": "Une page charge très lentement."},
+          "bin": "self",
+          "hint": {"en": "A slow page usually needs patience or a reload. Could you attempt that yourself?", "fr": "Une page lente demande souvent de la patience ou un rechargement. Pourrais-tu essayer toi-même?"}
+        },
+        {
+          "id": "frozen",
+          "icon": "tablet",
+          "text": {"en": "An app froze and won't respond.", "fr": "Une application a gelé et ne répond plus."},
+          "bin": "self",
+          "hint": {"en": "Closing and reopening an application is a safe first attempt. Could you do that yourself?", "fr": "Fermer et rouvrir une application est un premier essai sécuritaire. Pourrais-tu le faire toi-même?"}
+        },
+        {
+          "id": "wifi",
+          "icon": "nowifi",
+          "text": {"en": "The Wi-Fi icon has a line through it.", "fr": "L’icône du Wi-Fi est barrée."},
+          "bin": "self",
+          "hint": {"en": "You could verify the connection first. Is this dangerous, or simply annoying?", "fr": "Tu pourrais d’abord vérifier la connexion. Est-ce dangereux, ou simplement agaçant?"}
+        },
+        {
+          "id": "prize",
+          "icon": "gift",
+          "text": {"en": "A pop-up asks for your password to win a prize.", "fr": "Une fenêtre demande ton mot de passe pour gagner un prix."},
+          "bin": "adult",
+          "hint": {"en": "A message that asks for a password could be a trick. Who should know about it right away?", "fr": "Un message qui demande un mot de passe pourrait être un piège. Qui devrait le savoir tout de suite?"}
+        },
+        {
+          "id": "scary",
+          "icon": "sad",
+          "text": {"en": "Something scary or mean appears on the screen.", "fr": "Quelque chose d’effrayant ou de méchant apparaît à l’écran."},
+          "bin": "adult",
+          "hint": {"en": "Your feelings and your safety are the priority. Who should you inform immediately?", "fr": "Tes émotions et ta sécurité passent en premier. Qui devrais-tu avertir immédiatement?"}
+        },
+        {
+          "id": "cracked",
+          "icon": "block",
+          "text": {"en": "The screen is cracked and has sharp edges.", "fr": "L’écran est fissuré et a des bords coupants."},
+          "bin": "adult",
+          "hint": {"en": "A broken screen can cut you. Is this a responsibility for you, or for an adult?", "fr": "Un écran brisé peut te couper. Est-ce ta responsabilité, ou celle d’un adulte?"}
+        }
+      ],
+      "success": {"en": "Well sorted! Try simple fixes on your own first, but when safety, passwords or broken parts are involved, get an adult right away.", "fr": "Bien classé! Essaie d’abord les solutions simples par toi-même, mais quand il est question de sécurité, de mots de passe ou de bris, appelle un adulte tout de suite."},
+      "flag": "d4_stuck_done",
+      "teacherNote": {"en": "Ask: which tech problems have you solved on your own this month?", "fr": "Demandez : quels problèmes techniques avez-vous réglés par vous-mêmes ce mois-ci?"}
+    },
+    {
+      "id": "d4_tutorial_c2",
+      "family": "d4_tutorial",
+      "tiers": ["E2"],
+      "element": "4b",
+      "type": "choice",
+      "application": {"en": "Consult tutorials to find a solution to a problem.", "fr": "Consulter des tutoriels afin de trouver une solution lorsqu’un obstacle est rencontré."},
+      "prompt": {"en": "Amira wants to add a picture to her slides. Which video should she watch?", "fr": "Amira veut ajouter une image à ses diapositives. Quelle vidéo devrait-elle regarder?"},
+      "options": [
+        {"id": "slides", "icon": "video", "text": {"en": "How to add a picture to a slide", "fr": "Comment ajouter une image à une diapositive"}, "correct": true},
+        {
+          "id": "draw",
+          "icon": "video",
+          "text": {"en": "How to draw a cat", "fr": "Comment dessiner un chat"},
+          "hint": {"en": "That video teaches drawing. Does it show how to add a picture to slides?", "fr": "Cette vidéo enseigne le dessin. Montre-t-elle comment ajouter une image aux diapositives?"}
+        },
+        {
+          "id": "funny",
+          "icon": "video",
+          "text": {"en": "The 10 funniest cat videos", "fr": "Les 10 vidéos de chats les plus drôles"},
+          "hint": {"en": "Funny, but it won't teach her about slides! Which video teaches?", "fr": "C’est drôle, mais ça ne lui apprendra rien sur les diapositives! Quelle vidéo enseigne?"}
+        }
+      ],
+      "success": {"en": "Yes! A tutorial is a lesson that shows you how, step by step. Pick one that matches your problem.", "fr": "Oui! Un tutoriel est une leçon qui montre comment faire, étape par étape. Choisis-en un qui correspond à ton problème."},
+      "flag": "d4_tutorial_done",
+      "teacherNote": {"en": "Ask: what would you like to learn from a tutorial?", "fr": "Demandez : qu’aimeriez-vous apprendre grâce à un tutoriel?"}
+    },
+    {
+      "id": "d4_tutorial_c3",
+      "family": "d4_tutorial",
+      "tiers": ["E3"],
+      "element": "4b",
+      "type": "files",
+      "application": {"en": "Consult tutorials to find a solution to a problem.", "fr": "Consulter des tutoriels afin de trouver une solution lorsqu’un obstacle est rencontré."},
+      "prompt": {"en": "Amira can't add a video to her slideshow. Search the Help Centre, then open the page that matches her problem.", "fr": "Amira n’arrive pas à ajouter une vidéo à son diaporama. Fais une recherche dans le centre d’aide, puis ouvre la page qui correspond à son problème."},
+      "mode": "search",
+      "drive": {"en": "Help Centre", "fr": "Centre d’aide"},
+      "hint": {"en": "This page describes a different task. Which page explains videos in slides?", "fr": "Cette page décrit une autre tâche. Quelle page explique les vidéos dans les diapositives?"},
+      "folders": [
+        {"id": "slides", "name": {"en": "Slides", "fr": "Diapositives"}},
+        {"id": "stories", "name": {"en": "Story app", "fr": "Appli d’histoires"}},
+        {"id": "account", "name": {"en": "Account", "fr": "Compte"}}
+      ],
+      "files": [
+        {"id": "slide", "icon": "book", "name": {"en": "Add a video to a slide", "fr": "Ajouter une vidéo à une diapositive"}, "in": "slides"},
+        {
+          "id": "story",
+          "icon": "book",
+          "name": {"en": "Add a video to a story app", "fr": "Une vidéo dans l’appli d’histoires"},
+          "in": "stories",
+          "hint": {"en": "Right idea, wrong application! Which page is about a slideshow?", "fr": "Bonne idée, mauvaise application! Quelle page parle d’un diaporama?"}
+        },
+        {
+          "id": "newslide",
+          "icon": "book",
+          "name": {"en": "Make a new slide", "fr": "Créer une diapositive"},
+          "in": "slides",
+          "hint": {"en": "Amira already has her slides. Which page explains adding a video?", "fr": "Amira a déjà ses diapositives. Quelle page explique comment ajouter une vidéo?"}
+        },
+        {
+          "id": "record",
+          "icon": "book",
+          "name": {"en": "Record a video with the camera", "fr": "Filmer avec la caméra"},
+          "in": "slides",
+          "hint": {"en": "Amira already has her video. Which page explains how to put it on a slide?", "fr": "Amira a déjà sa vidéo. Quelle page explique comment la mettre sur une diapositive?"}
+        },
+        {"id": "password", "icon": "book", "name": {"en": "Change your password", "fr": "Changer ton mot de passe"}, "in": "account"}
+      ],
+      "search": [
+        {"id": "precise", "text": {"en": "add video slide", "fr": "ajouter vidéo diapositive"}, "results": ["slide", "story", "newslide"]},
+        {
+          "id": "help",
+          "text": {"en": "help", "fr": "aide"},
+          "results": ["password", "record", "story", "newslide", "slide"],
+          "hint": {"en": "Five results! Everything here is help, so it's too general. Which words describe the exact problem?", "fr": "Cinq résultats! Tout ici, c’est de l’aide, alors c’est trop général. Quels mots décrivent le problème exact?"}
+        },
+        {
+          "id": "broken",
+          "text": {"en": "it's broken!!!", "fr": "ça marche pas!!!"},
+          "results": [],
+          "hint": {"en": "Nothing matches that. Search for what you want to do, not for how you feel.", "fr": "Rien ne correspond. Cherche ce que tu veux faire, pas ce que tu ressens."}
+        }
+      ],
+      "target": "slide",
+      "success": {"en": "Found it! Describing the task in a few precise words led you to the right help page. Now Amira can follow its steps.", "fr": "Trouvé! Décrire la tâche en quelques mots précis t’a mené à la bonne page d’aide. Maintenant, Amira peut suivre ses étapes."},
+      "flag": "d4_tutorial_done",
+      "teacherNote": {"en": "Ask: where can you find help pages or tutorials for the apps we use in class?", "fr": "Demandez : où pouvez-vous trouver des pages d’aide ou des tutoriels pour les applications de la classe?"}
+    },
+    {
+      "id": "d4_ask_c2",
+      "family": "d4_ask",
+      "tiers": ["E2"],
+      "element": "4b",
+      "type": "match",
+      "application": {"en": "Establish a troubleshooting procedure for the group, for example: ask a peer for advice.", "fr": "Établir une procédure de dépannage en groupe, par exemple : demander conseil à un pair."},
+      "prompt": {"en": "Each friend is stuck on something. Match each problem with the classmate who knows how to help.", "fr": "Chaque ami est bloqué. Associe chaque problème à l’élève qui sait comment aider."},
+      "leftTitle": {"en": "Problem", "fr": "Problème"},
+      "rightTitle": {"en": "Ask...", "fr": "Demande à..."},
+      "pairs": [
+        {
+          "id": "save",
+          "left": {"text": {"en": "I can't find where to save.", "fr": "Je ne trouve pas où enregistrer."}},
+          "right": {"text": {"en": "Sasha, who saves her work every day", "fr": "Sasha, qui enregistre son travail chaque jour"}},
+          "hint": {"en": "Who is good at saving work?", "fr": "Qui est bon pour enregistrer son travail?"}
+        },
+        {
+          "id": "comic",
+          "left": {"text": {"en": "I want to make a comic.", "fr": "Je veux faire une bande dessinée."}},
+          "right": {"text": {"en": "Léo, who made three comics with the app", "fr": "Léo, qui a fait trois bandes dessinées avec l’appli"}},
+          "hint": {"en": "Who has made comics before?", "fr": "Qui a déjà fait des bandes dessinées?"}
+        },
+        {
+          "id": "eraser",
+          "left": {"text": {"en": "I can't find the eraser in the drawing app.", "fr": "Je ne trouve pas la gomme dans l’appli de dessin."}},
+          "right": {"text": {"en": "Amira, who draws on the tablet a lot", "fr": "Amira, qui dessine souvent sur la tablette"}},
+          "hint": {"en": "Who uses the drawing app all the time?", "fr": "Qui utilise l’appli de dessin tout le temps?"}
+        }
+      ],
+      "success": {"en": "Yes! Ask a friend who already knows how, and then try it yourself!", "fr": "Oui! Demande à un ami qui sait déjà comment faire, puis essaie toi-même!"},
+      "flag": "d4_ask_done",
+      "teacherNote": {"en": "Ask: what are you good at that you could teach a classmate?", "fr": "Demandez : dans quoi êtes-vous bons, que vous pourriez enseigner à un ou une camarade?"}
+    },
+    {
+      "id": "d4_ask_c3",
+      "family": "d4_ask",
+      "tiers": ["E3"],
+      "element": "4b",
+      "type": "match",
+      "application": {"en": "Establish a troubleshooting procedure for the group, for example: ask a peer for advice.", "fr": "Établir une procédure de dépannage en groupe, par exemple : demander conseil à un pair."},
+      "prompt": {"en": "Use the Who Knows What board. Match each classmate's problem with the peer who has mastered that skill.", "fr": "Utilise le tableau Qui sait quoi. Associe le problème de chaque camarade au pair qui maîtrise cette habileté."},
+      "leftTitle": {"en": "Problem", "fr": "Problème"},
+      "rightTitle": {"en": "Ask...", "fr": "Demande à..."},
+      "pairs": [
+        {
+          "id": "sound",
+          "left": {"text": {"en": "My video has no sound after I export it.", "fr": "Ma vidéo n’a plus de son quand je l’exporte."}},
+          "right": {"text": {"en": "Léo, who edits the class video news every week", "fr": "Léo, qui monte les nouvelles vidéo de la classe chaque semaine"}},
+          "hint": {"en": "Exporting is part of video editing. Who edits videos regularly?", "fr": "L’exportation fait partie du montage vidéo. Qui fait du montage régulièrement?"}
+        },
+        {
+          "id": "share",
+          "left": {"text": {"en": "I shared my file, but my team can't edit it.", "fr": "J’ai partagé mon fichier, mais mon équipe ne peut pas le modifier."}},
+          "right": {"text": {"en": "Sasha, who manages sharing on the class drive", "fr": "Sasha, qui gère le partage sur le disque de la classe"}},
+          "hint": {"en": "This is about sharing permissions. Who manages sharing for the class?", "fr": "C’est une question d’autorisations de partage. Qui gère le partage pour la classe?"}
+        },
+        {
+          "id": "totals",
+          "left": {"text": {"en": "My spreadsheet adds up the wrong totals.", "fr": "Mon tableur calcule les mauvais totaux."}},
+          "right": {"text": {"en": "Amira, who built the book club's spreadsheet", "fr": "Amira, qui a créé le tableur du club de lecture"}},
+          "hint": {"en": "Totals are calculated automatically in spreadsheets. Who created one?", "fr": "Les totaux sont calculés automatiquement dans les tableurs. Qui en a créé un?"}
+        },
+        {
+          "id": "design",
+          "left": {"text": {"en": "My slides look crowded and messy.", "fr": "Mes diapositives ont l’air chargées et brouillonnes."}},
+          "right": {"text": {"en": "Yusuf, who designs the school's posters", "fr": "Yusuf, qui conçoit les affiches de l’école"}},
+          "hint": {"en": "Crowded slides are a design problem. Who has design experience?", "fr": "Des diapositives chargées, c’est un problème de mise en page. Qui a de l’expérience en design?"}
+        },
+        {
+          "id": "robot",
+          "left": {"text": {"en": "The class robot won't follow my program.", "fr": "Le robot de la classe ne suit pas mon programme."}},
+          "right": {"text": {"en": "Nadia, who leads the coding club", "fr": "Nadia, qui anime le club de programmation"}},
+          "hint": {"en": "This is a programming problem. Who has the most coding experience?", "fr": "C’est un problème de programmation. Qui a le plus d’expérience en codage?"}
+        }
+      ],
+      "success": {"en": "Exactly! A peer who has mastered the skill is often the fastest help, and asking them spreads that expertise through the whole class.", "fr": "Exactement! Un pair qui maîtrise l’habileté est souvent l’aide la plus rapide, et lui demander fait circuler ce savoir dans toute la classe."},
+      "flag": "d4_ask_done",
+      "teacherNote": {"en": "Ask: let's make our own Who Knows What board. What skill would you add?", "fr": "Demandez : faisons notre propre tableau Qui sait quoi. Quelle habileté ajouteriez-vous?"}
+    },
+    {
+      "id": "d4_boss1_c2",
+      "family": "d4_boss1",
+      "tiers": ["E2"],
+      "element": "4a",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
+      "prompt": {"en": "The dragon's file is called untitled (37). It is a map of its cave. Which name is best?", "fr": "Le fichier du dragon s’appelle sans titre (37). C’est une carte de sa caverne. Quel nom est le meilleur?"},
+      "options": [
+        {"id": "good", "icon": "file", "text": {"en": "dragon_cave_map", "fr": "dragon_caverne_carte"}, "correct": true},
+        {
+          "id": "next",
+          "icon": "file",
+          "text": {"en": "untitled (38)", "fr": "sans titre (38)"},
+          "hint": {"en": "That's just the next untitled! Does it say it's a map?", "fr": "C’est juste le prochain sans titre! Est-ce qu’il dit que c’est une carte?"}
+        },
+        {
+          "id": "mine",
+          "icon": "file",
+          "text": {"en": "MINE MINE MINE", "fr": "À MOI À MOI À MOI"},
+          "hint": {"en": "That says the dragon wants it, not what it is. What is the file?", "fr": "Ça dit que le dragon le veut, pas ce que c’est. Qu’est-ce que ce fichier?"}
+        }
+      ],
+      "success": {"en": "Yes! dragon_cave_map says what the file is and whose it is.", "fr": "Oui! dragon_caverne_carte dit ce qu’est le fichier et à qui il appartient."},
+      "flag": "d4_boss1_done",
+      "teacherNote": {"en": "Ask: what name would you give the last thing you drew?", "fr": "Demandez : quel nom donneriez-vous à votre dernier dessin?"}
+    },
+    {
+      "id": "d4_boss1_c3",
+      "family": "d4_boss1",
+      "tiers": ["E3"],
+      "element": "4a",
+      "type": "compose",
+      "finale": true,
+      "application": {"en": "Save a file with a meaningful name and ask a peer to find it.", "fr": "Enregistrer un fichier avec un nom significatif et demander à un pair de le retrouver."},
+      "prompt": {"en": "Help the dragon rename untitled (37): it's the second version of a map of its cave. Build the name one part at a time.", "fr": "Aide le dragon à renommer sans titre (37) : c’est la deuxième version d’une carte de sa caverne. Construis le nom une partie à la fois."},
+      "sendLabel": {"en": "Rename", "fr": "Renommer"},
+      "help": {"en": "Choose one part in each line, then press Rename.", "fr": "Choisis une partie par ligne, puis appuie sur Renommer."},
+      "parts": [
+        {
+          "id": "topic",
+          "label": {"en": "What it's about", "fr": "Le sujet"},
+          "options": [
+            {"id": "cave", "text": {"en": "cave", "fr": "caverne"}, "correct": true},
+            {
+              "id": "stuff",
+              "text": {"en": "stuff", "fr": "trucs"},
+              "hint": {"en": "Stuff could mean anything. What is this file actually about?", "fr": "Trucs, ça peut vouloir dire n’importe quoi. De quoi parle vraiment ce fichier?"}
+            },
+            {
+              "id": "mine",
+              "text": {"en": "MINE", "fr": "À_MOI"},
+              "hint": {"en": "MINE tells everyone who wants the file, not what it's about.", "fr": "À_MOI dit qui veut le fichier, pas de quoi il parle."}
+            }
+          ]
+        },
+        {
+          "id": "kind",
+          "label": {"en": "Kind of file", "fr": "Genre de fichier"},
+          "options": [
+            {"id": "map", "text": {"en": "map", "fr": "carte"}, "correct": true},
+            {
+              "id": "file",
+              "text": {"en": "file", "fr": "fichier"},
+              "hint": {"en": "Every file is a file! What category of file is this one?", "fr": "Tout fichier est un fichier! De quelle catégorie de fichier s’agit-il?"}
+            },
+            {
+              "id": "thing",
+              "text": {"en": "thing", "fr": "chose"},
+              "hint": {"en": "Thing doesn't say much. Is it a map, a story or a photo?", "fr": "Chose ne dit pas grand-chose. Est-ce une carte, une histoire ou une photo?"}
+            }
+          ]
+        },
+        {
+          "id": "version",
+          "label": {"en": "Version", "fr": "Version"},
+          "shuffle": false,
+          "options": [
+            {"id": "v2", "text": {"en": "v2", "fr": "v2"}, "correct": true},
+            {
+              "id": "final",
+              "text": {"en": "final", "fr": "final"},
+              "hint": {"en": "Final today might not be final tomorrow. Which version number is accurate?", "fr": "Final aujourd’hui ne le sera peut-être plus demain. Quel numéro de version est exact?"}
+            },
+            {
+              "id": "new",
+              "text": {"en": "new", "fr": "nouveau"},
+              "hint": {"en": "New is only new temporarily. Which version number is this one?", "fr": "Nouveau, c’est nouveau seulement temporairement. Quel est le numéro de cette version?"}
+            }
+          ]
+        }
+      ],
+      "success": {"en": "cave_map_v2: the topic, the kind of file and the version. Anyone could search for it, even a dragon.", "fr": "caverne_carte_v2 : le sujet, le genre de fichier et la version. N’importe qui pourrait le chercher, même un dragon."},
+      "flag": "d4_boss1_done",
+      "teacherNote": {"en": "Ask: in what order should the parts of a file name go? Does it matter?", "fr": "Demandez : dans quel ordre les parties d’un nom de fichier devraient-elles aller? Est-ce important?"}
+    },
+    {
+      "id": "d4_boss2_c2",
+      "family": "d4_boss2",
+      "tiers": ["E2"],
+      "element": "4a",
+      "type": "sort",
+      "application": {"en": "Organize files according to a suggested structure, just as a student would put a paper assignment in the appropriate binder, for example.", "fr": "Organiser des fichiers selon la structure proposée, comme on range un exercice papier dans le cartable approprié, par exemple."},
+      "prompt": {"en": "The dragon's pile is a big mess! Put each file in the right folder, like papers in binders.", "fr": "La pile du dragon est un vrai fouillis! Range chaque fichier dans le bon dossier, comme des feuilles dans des cartables."},
+      "bins": [
+        {"id": "stories", "icon": "folder", "text": {"en": "Stories", "fr": "Histoires"}},
+        {"id": "maps", "icon": "folder", "text": {"en": "Maps", "fr": "Cartes"}},
+        {"id": "photos", "icon": "folder", "text": {"en": "Photos", "fr": "Photos"}}
+      ],
+      "items": [
+        {
+          "id": "bedtime",
+          "icon": "book",
+          "text": {"en": "dragon_bedtime_story", "fr": "dragon_histoire_dodo"},
+          "bin": "stories",
+          "hint": {"en": "It's a bedtime story, so which folder holds stories?", "fr": "C’est une histoire pour dormir, alors quel dossier contient les histoires?"}
+        },
+        {
+          "id": "village",
+          "icon": "globe",
+          "text": {"en": "village_map", "fr": "village_carte"},
+          "bin": "maps",
+          "hint": {"en": "It's a map of the village. Which folder is for maps?", "fr": "C’est une carte du village. Quel dossier est pour les cartes?"}
+        },
+        {
+          "id": "gold",
+          "icon": "photo",
+          "text": {"en": "my_gold_photo", "fr": "mon_or_photo"},
+          "bin": "photos",
+          "hint": {"en": "It's a photo of the gold. Which folder is for photos?", "fr": "C’est une photo de l’or. Quel dossier est pour les photos?"}
+        },
+        {
+          "id": "cave",
+          "icon": "globe",
+          "text": {"en": "cave_map", "fr": "caverne_carte"},
+          "bin": "maps",
+          "hint": {"en": "The name says map. Which folder should it go in?", "fr": "Le nom dit carte. Dans quel dossier devrait-il aller?"}
+        }
+      ],
+      "success": {"en": "Now the pile is in folders, so the dragon can find every file!", "fr": "Maintenant, la pile est rangée dans des dossiers, alors le dragon peut trouver chaque fichier!"},
+      "flag": "d4_boss2_done",
+      "teacherNote": {"en": "Ask: what folders does our class use, and what goes in each one?", "fr": "Demandez : quels dossiers notre classe utilise-t-elle, et qu’est-ce qui va dans chacun?"}
+    },
+    {
+      "id": "d4_boss2_c3",
+      "family": "d4_boss2",
+      "tiers": ["E3"],
+      "element": "4a",
+      "type": "sort",
+      "application": {"en": "Organize files according to a suggested structure, just as a student would put a paper assignment in the appropriate binder, for example.", "fr": "Organiser des fichiers selon la structure proposée, comme on range un exercice papier dans le cartable approprié, par exemple."},
+      "prompt": {"en": "Oona suggests one folder for each school subject, just like binders. Sort the dragon's files into the right folders.", "fr": "Oona propose un dossier par matière, comme des cartables. Range les fichiers du dragon dans les bons dossiers."},
+      "bins": [
+        {"id": "science", "icon": "folder", "text": {"en": "Science", "fr": "Sciences"}},
+        {"id": "french", "icon": "folder", "text": {"en": "French", "fr": "Français"}},
+        {"id": "art", "icon": "folder", "text": {"en": "Art", "fr": "Arts plastiques"}}
+      ],
+      "items": [
+        {
+          "id": "lava",
+          "icon": "chart",
+          "text": {"en": "lava_experiment_results", "fr": "lave_experience_resultats"},
+          "bin": "science",
+          "hint": {"en": "An experiment with results belongs to which subject area?", "fr": "Une expérience avec des résultats appartient à quelle matière scolaire?"}
+        },
+        {
+          "id": "poem",
+          "icon": "text",
+          "text": {"en": "winter_poem_draft", "fr": "hiver_poeme_brouillon"},
+          "bin": "french",
+          "hint": {"en": "Poems are usually written in language class. Which folder is appropriate?", "fr": "Les poèmes s’écrivent généralement en classe de langue. Quel dossier est approprié?"}
+        },
+        {
+          "id": "verbs",
+          "icon": "file",
+          "text": {"en": "verb_quiz_notes", "fr": "verbes_quiz_notes"},
+          "bin": "french",
+          "hint": {"en": "Verbs are part of language class. Which folder would be appropriate?", "fr": "Les verbes font partie de la classe de langue. Quel dossier serait approprié?"}
+        },
+        {
+          "id": "selfie",
+          "icon": "palette",
+          "text": {"en": "dragon_selfie_painting", "fr": "dragon_autoportrait_peinture"},
+          "bin": "art",
+          "hint": {"en": "A painting belongs in which subject's folder?", "fr": "Une peinture va dans le dossier de quelle matière?"}
+        },
+        {
+          "id": "rocks",
+          "icon": "photo",
+          "text": {"en": "rock_collection_photos", "fr": "roches_collection_photos"},
+          "bin": "science",
+          "hint": {"en": "Rocks and minerals are studied in science. Which folder is appropriate?", "fr": "Les roches et les minéraux s’étudient en sciences. Quel dossier est approprié?"}
+        },
+        {
+          "id": "clay",
+          "icon": "photo",
+          "text": {"en": "clay_sculpture_photos", "fr": "argile_sculpture_photos"},
+          "bin": "art",
+          "hint": {"en": "A clay sculpture is an art project, even in a photo. Which folder fits?", "fr": "Une sculpture d’argile est un projet d’arts, même en photo. Quel dossier convient?"}
+        }
+      ],
+      "success": {"en": "Sorted! When every file has a subject folder, finding schoolwork is as easy as opening the right binder.", "fr": "C’est rangé! Quand chaque fichier a son dossier de matière, trouver un travail est aussi facile qu’ouvrir le bon cartable."},
+      "flag": "d4_boss2_done",
+      "teacherNote": {"en": "Ask: which folder structure would work best for your own schoolwork?", "fr": "Demandez : quelle structure de dossiers fonctionnerait le mieux pour vos propres travaux?"}
+    },
+    {
+      "id": "d4_boss3_c2",
+      "family": "d4_boss3",
+      "tiers": ["E2"],
+      "element": "4b",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Establish a troubleshooting procedure for the group, for example: try to identify the source of the problem on your own; refer to the “Help,” “Support” or “Tutorial” section of the digital tool you’re using; ask a peer for advice; ask your teacher for help.", "fr": "Établir une procédure de dépannage en groupe, par exemple : essayer de trouver par soi-même la source du problème; se référer à la section « Aide », « Soutien » ou « Tutoriel » de l’outil numérique utilisé; demander conseil à un pair; solliciter l’aide de son enseignante ou enseignant."},
+      "prompt": {"en": "The dragon's drawing app is stuck. It closed the app and opened it again, and it watched a how-to video. It's still stuck! What should it do next?", "fr": "L’appli de dessin du dragon est bloquée. Il l’a fermée et rouverte, puis il a regardé une vidéo explicative. C’est encore bloqué! Que devrait-il faire ensuite?"},
+      "options": [
+        {"id": "friend", "icon": "group", "text": {"en": "Ask a friend who knows the app.", "fr": "Demander à un ami qui connaît l’appli."}, "correct": true},
+        {
+          "id": "roar",
+          "icon": "angry",
+          "text": {"en": "Roar at the tablet.", "fr": "Rugir contre la tablette."},
+          "hint": {"en": "Roaring won't fix an app! Who could help?", "fr": "Rugir ne répare pas une appli! Qui pourrait aider?"}
+        },
+        {
+          "id": "hide",
+          "icon": "tablet",
+          "text": {"en": "Hide the tablet under the gold.", "fr": "Cacher la tablette sous l’or."},
+          "hint": {"en": "Hiding it won't fix it, so who knows this app well?", "fr": "La cacher ne va pas la réparer, alors qui connaît bien cette appli?"}
+        }
+      ],
+      "success": {"en": "Yes! First, try it yourself. Then, ask a friend who knows. If you're still stuck, ask the teacher.", "fr": "Oui! D’abord, essaie toi-même. Ensuite, demande à un ami qui sait. Si c’est encore bloqué, demande à l’enseignante."},
+      "flag": "d4_boss3_done",
+      "teacherNote": {"en": "Ask: what are the steps of our class plan when something doesn't work?", "fr": "Demandez : quelles sont les étapes du plan de la classe quand quelque chose ne fonctionne pas?"}
+    },
+    {
+      "id": "d4_boss3_c3",
+      "family": "d4_boss3",
+      "tiers": ["E3"],
+      "element": "4b",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Establish a troubleshooting procedure for the group, for example: try to identify the source of the problem on your own; refer to the “Help,” “Support” or “Tutorial” section of the digital tool you’re using; ask a peer for advice; ask your teacher for help.", "fr": "Établir une procédure de dépannage en groupe, par exemple : essayer de trouver par soi-même la source du problème; se référer à la section « Aide », « Soutien » ou « Tutoriel » de l’outil numérique utilisé; demander conseil à un pair; solliciter l’aide de son enseignante ou enseignant."},
+      "prompt": {"en": "The dragon's invitation won't open. It restarted the app, read the help page and asked Mei, who was stumped too. What should it do now?", "fr": "L’invitation du dragon ne s’ouvre pas. Il a redémarré l’application, lu la page d’aide et demandé à Mei, qui ne savait pas non plus. Que doit-il faire?"},
+      "options": [
+        {
+          "id": "teacher",
+          "icon": "adult",
+          "text": {"en": "Ask the teacher, and describe what happened and what it tried.", "fr": "Demander à l’enseignante, en décrivant ce qui s’est passé et ce qu’il a essayé."},
+          "correct": true
+        },
+        {
+          "id": "new",
+          "icon": "file",
+          "text": {"en": "Make a new file called untitled (38).", "fr": "Créer un nouveau fichier appelé sans titre (38)."},
+          "hint": {"en": "That only adds clutter, and the problem is still there. Who hasn't been consulted yet?", "fr": "Ça ajoute seulement du fouillis, et le problème est toujours là. Qui n’a pas encore été consulté?"}
+        },
+        {
+          "id": "random",
+          "icon": "question",
+          "text": {"en": "Tap random buttons until something happens.", "fr": "Toucher des boutons au hasard jusqu’à ce que ça marche."},
+          "hint": {"en": "Random taps could make the situation worse. What's the next step in the routine?", "fr": "Toucher au hasard pourrait empirer la situation. Quelle est la prochaine étape de la démarche?"}
+        },
+        {
+          "id": "chat",
+          "icon": "chat",
+          "text": {"en": "Post the file in a public game chat.", "fr": "Publier le fichier dans un clavardage de jeu public."},
+          "hint": {"en": "Strangers could see the dragon's private invitation. What is the responsible next step?", "fr": "Des inconnus pourraient voir l’invitation privée du dragon. Quelle est la prochaine étape responsable?"}
+        }
+      ],
+      "success": {"en": "Exactly! After a fix, the help page and a peer, ask the teacher, and describe the problem clearly so they can help quickly.", "fr": "Exactement! Après un essai, la page d’aide et un pair, on demande à l’enseignante en décrivant clairement le problème pour qu’elle aide vite."},
+      "flag": "d4_boss3_done",
+      "teacherNote": {"en": "Ask: how would you describe a tech problem clearly to an adult?", "fr": "Demandez : comment décririez-vous clairement un problème technique à un adulte?"}
+    }
+  ],
+  "items": {
+    "search_lens": {
+      "kind": "item",
+      "fx": 37,
+      "achievement": "lens_ready",
+      "name": {"en": "Search Lens", "fr": "Loupe de recherche"},
+      "desc": {"en": "It helps you find files, and it shows hidden things nearby.", "fr": "Elle t’aide à trouver des fichiers, et elle montre les choses cachées tout près."}
+    },
+    "piece_names": {
+      "kind": "piece",
+      "fx": 38,
+      "achievement": "wing_names",
+      "wing": ["d4_names", "d4_save", "d4_peer"],
+      "name": {"en": "Name Bookmark", "fr": "Signet des noms"},
+      "desc": {"en": "A golden bookmark of the Organizer Badge.", "fr": "Un signet d’or de l’insigne de l’organisation."}
+    },
+    "piece_stacks": {
+      "kind": "piece",
+      "fx": 39,
+      "achievement": "wing_stacks",
+      "wing": ["d4_tree", "d4_cloud", "d4_search"],
+      "name": {"en": "Search Bookmark", "fr": "Signet de la recherche"},
+      "desc": {"en": "A golden bookmark of the Organizer Badge.", "fr": "Un signet d’or de l’insigne de l’organisation."}
+    },
+    "piece_help": {
+      "kind": "piece",
+      "fx": 40,
+      "achievement": "wing_help",
+      "wing": ["d4_stuck", "d4_tutorial", "d4_ask"],
+      "name": {"en": "Help Bookmark", "fr": "Signet de l’aide"},
+      "desc": {"en": "A golden bookmark of the Organizer Badge.", "fr": "Un signet d’or de l’insigne de l’organisation."}
+    },
+    "badge_4": {
+      "kind": "badge",
+      "fx": 41,
+      "achievement": "area4_badge",
+      "name": {"en": "Organizer Badge", "fr": "Insigne de l’organisation"},
+      "desc": {"en": "You named, sorted and found files, and you know how to get help when you're stuck.", "fr": "Tu as nommé, rangé et trouvé des fichiers, et tu sais trouver de l’aide quand tu es bloqué."}
+    }
+  },
+  "teacher": {
+    "before": [
+      {"en": "Where do we save our work in class, and how do we find it again?", "fr": "Où enregistrons-nous nos travaux en classe, et comment les retrouvons-nous?"},
+      {"en": "What do you do when a tablet or an app doesn't work?", "fr": "Que faites-vous quand une tablette ou une application ne fonctionne pas?"}
+    ],
+    "after": [
+      {"en": "What makes a file name meaningful?", "fr": "Qu’est-ce qui rend un nom de fichier significatif?"},
+      {"en": "When is it better to search, and when is it better to use the folder tree?", "fr": "Quand vaut-il mieux faire une recherche, et quand vaut-il mieux utiliser l’arborescence?"},
+      {"en": "Who in our class can help with which skill?", "fr": "Dans notre classe, qui peut aider pour quelle habileté?"}
+    ],
+    "lookFors": {
+      "4a": [
+        {"en": "Gives files meaningful names that a peer could understand.", "fr": "Donne aux fichiers des noms significatifs qu’un pair pourrait comprendre."},
+        {"en": "Saves files in the folder structure suggested by the teacher.", "fr": "Enregistre ses fichiers dans la structure de dossiers proposée par l’enseignante ou l’enseignant."},
+        {"en": "Finds their files using the search bar or the folder tree.", "fr": "Retrouve ses fichiers à l’aide de la barre de recherche ou de l’arborescence."},
+        {"en": "Organizes their own folders (Cycle 3).", "fr": "Organise ses propres dossiers (3e cycle)."},
+        {"en": "Saves, opens and finds files in cloud storage.", "fr": "Enregistre, ouvre et retrouve des fichiers dans un espace infonuagique."}
+      ],
+      "4b": [
+        {"en": "Waits and observes before acting when a tool is slow to respond.", "fr": "Attend et observe avant d’agir quand un outil tarde à réagir."},
+        {"en": "Tries a simple fix on their own first, and gets an adult right away when safety is involved.", "fr": "Essaie d’abord une solution simple par lui-même, et appelle un adulte tout de suite s’il est question de sécurité."},
+        {"en": "Finds and follows a tutorial to learn a new skill.", "fr": "Trouve et suit un tutoriel pour apprendre une nouvelle habileté."},
+        {"en": "Asks a peer who has mastered the skill before asking the teacher.", "fr": "Demande l’aide d’un pair qui maîtrise l’habileté avant de solliciter l’enseignante ou l’enseignant."},
+        {"en": "Uses help pages to solve a new problem, and describes a problem clearly when asking for help (Cycle 3).", "fr": "Consulte des pages d’aide pour résoudre un nouveau problème, et décrit clairement un problème en demandant de l’aide (3e cycle)."}
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "id": "r_4_names_c2",
+      "family": "r_4_names",
+      "tiers": ["E2"],
+      "element": "4a",
+      "after": "got_piece_names",
+      "prompt": {"en": "How will you name your next file?", "fr": "Comment vas-tu nommer ton prochain fichier?"},
+      "options": [
+        {"id": "a", "text": {"en": "With what it is about.", "fr": "Avec son sujet."}},
+        {"id": "b", "text": {"en": "With my name in it.", "fr": "Avec mon nom dedans."}},
+        {"id": "c", "text": {"en": "With words a friend would look for.", "fr": "Avec des mots qu’un ami chercherait."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_4_names_c3",
+      "family": "r_4_names",
+      "tiers": ["E3"],
+      "element": "4a",
+      "after": "got_piece_names",
+      "prompt": {"en": "When you save your work, what will help you locate it later?", "fr": "Quand tu enregistres ton travail, qu’est-ce qui t’aidera à le retrouver plus tard?"},
+      "options": [
+        {"id": "a", "text": {"en": "A name that says what's inside.", "fr": "Un nom qui dit ce qu’il contient."}},
+        {"id": "b", "text": {"en": "A folder for each subject or project.", "fr": "Un dossier par matière ou par projet."}},
+        {"id": "c", "text": {"en": "A version number, like v2.", "fr": "Un numéro de version, comme v2."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_4_stacks_c2",
+      "family": "r_4_stacks",
+      "tiers": ["E2"],
+      "element": "4a",
+      "after": "got_piece_stacks",
+      "prompt": {"en": "How do you like to find your work?", "fr": "Comment aimes-tu retrouver ton travail?"},
+      "options": [
+        {"id": "a", "text": {"en": "I open the folders, one by one.", "fr": "J’ouvre les dossiers, un à un."}},
+        {"id": "b", "text": {"en": "I type a word to search.", "fr": "Je tape un mot pour chercher."}},
+        {"id": "c", "text": {"en": "I ask a friend to show me.", "fr": "Je demande à un ami de me montrer."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_4_stacks_c3",
+      "family": "r_4_stacks",
+      "tiers": ["E3"],
+      "element": "4a",
+      "after": "got_piece_stacks",
+      "prompt": {"en": "Which way of finding files works best for you?", "fr": "Quelle façon de retrouver tes fichiers fonctionne le mieux pour toi?"},
+      "options": [
+        {"id": "a", "text": {"en": "Searching with a precise keyword.", "fr": "Chercher avec un mot-clé précis."}},
+        {"id": "b", "text": {"en": "Following the folder tree.", "fr": "Suivre l’arborescence."}},
+        {"id": "c", "text": {"en": "Opening my cloud folder from any device.", "fr": "Ouvrir mon dossier infonuagique de n’importe quel appareil."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_4_help_c2",
+      "family": "r_4_help",
+      "tiers": ["E2"],
+      "element": "4b",
+      "after": "got_piece_help",
+      "prompt": {"en": "When something doesn't work, what do you try first?", "fr": "Quand quelque chose ne fonctionne pas, qu’essaies-tu d’abord?"},
+      "options": [
+        {"id": "a", "text": {"en": "I wait a little and look.", "fr": "J’attends un peu et je regarde."}},
+        {"id": "b", "text": {"en": "I watch a short how-to video.", "fr": "Je regarde une courte vidéo explicative."}},
+        {"id": "c", "text": {"en": "I ask a friend who knows.", "fr": "Je demande à un ami qui sait."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_4_help_c3",
+      "family": "r_4_help",
+      "tiers": ["E3"],
+      "element": "4b",
+      "after": "got_piece_help",
+      "prompt": {"en": "When you're stuck, which step is the most difficult for you?", "fr": "Quand un problème te bloque, quelle étape est la plus difficile pour toi?"},
+      "options": [
+        {"id": "a", "text": {"en": "Trying on my own first.", "fr": "Essayer d’abord par moi-même."}},
+        {"id": "b", "text": {"en": "Finding the right help page or tutorial.", "fr": "Trouver la bonne page d’aide ou le bon tutoriel."}},
+        {"id": "c", "text": {"en": "Describing the problem clearly.", "fr": "Décrire clairement le problème."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area4_c2",
+      "family": "r_area4",
+      "tiers": ["E2"],
+      "after": "area4_done",
+      "prompt": {"en": "You earned the Organizer Badge! What will you remember most?", "fr": "Tu as gagné l’insigne de l’organisation! De quoi vas-tu te souvenir le plus?"},
+      "options": [
+        {"id": "a", "text": {"en": "Give each file a good name.", "fr": "Donner un bon nom à chaque fichier."}},
+        {"id": "b", "text": {"en": "Put files in the right folder.", "fr": "Mettre les fichiers dans le bon dossier."}},
+        {"id": "c", "text": {"en": "Ask someone who knows.", "fr": "Demander à quelqu’un qui sait."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area4_c3",
+      "family": "r_area4",
+      "tiers": ["E3"],
+      "after": "area4_done",
+      "prompt": {"en": "You earned the Organizer Badge! What will you do differently from now on?", "fr": "Tu as gagné l’insigne de l’organisation! Que feras-tu autrement à partir de maintenant?"},
+      "options": [
+        {"id": "a", "text": {"en": "Name and file my work right away.", "fr": "Nommer et ranger mon travail tout de suite."}},
+        {"id": "b", "text": {"en": "Search with precise keywords.", "fr": "Chercher avec des mots-clés précis."}},
+        {"id": "c", "text": {"en": "Use help pages before I ask for help.", "fr": "Consulter les pages d’aide avant de demander de l’aide."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    }
+  ]
+}

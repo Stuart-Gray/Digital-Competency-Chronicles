@@ -4,7 +4,7 @@
 //
 // Errors must be fixed. Warnings are advice (for example two puzzles of the same type in a row).
 
-export const PUZZLE_TYPES = ['choice', 'sort', 'spot', 'sequence', 'match', 'predict', 'program', 'compose', 'cocreate'];
+export const PUZZLE_TYPES = ['choice', 'sort', 'spot', 'sequence', 'match', 'predict', 'program', 'compose', 'cocreate', 'files'];
 export const KNOWN_TIERS = ['E2', 'E3', 'S1', 'S2', 'S3'];
 import { parseLine } from './music.js';
 import * as robot from './robot.js';
@@ -93,6 +93,7 @@ function checkPuzzle(p, where, errors, npcIds) {
   if (p.type === 'program') checkProgram(p, where, errors);
   if (p.type === 'compose') checkCompose(p, where, errors);
   if (p.type === 'cocreate') checkCocreate(p, where, errors, npcIds);
+  if (p.type === 'files') checkFiles(p, where, errors);
   if (p.type === 'spot') {
     if (!p.picture) errors.push(`${where}: a spot puzzle needs a "picture"`);
     if (!isText(p.pictureAlt)) errors.push(`${where}: a spot puzzle needs "pictureAlt" (what the picture shows, for screen readers)`);
@@ -230,6 +231,77 @@ function checkCocreate(p, where, errors, npcIds) {
     if (pc.kind && !['text', 'comment', 'suggest'].includes(pc.kind)) errors.push(`${w}: "kind" must be text, comment or suggest`);
     for (const k of ['show', 'erase', 'restore', 'hide']) if (pc[k] !== undefined && !moments.has(pc[k])) errors.push(`${w}: "${k}" must be start, or moveN / doneN for a turn N that exists (got "${pc[k]}")`);
   });
+}
+
+/**
+ * A file window (src/systems/filesPuzzle.js): folders and files, and in each mode one right answer
+ * the player can reach (a file to find, a word that finds it, or a name and a folder to save in).
+ */
+function checkFiles(p, where, errors) {
+  const mode = p.mode || 'find';
+  if (!['find', 'search', 'save'].includes(mode)) { errors.push(`${where}: "mode" must be find, search or save`); return; }
+  const folders = p.folders || [];
+  const files = p.files || [];
+  if (!Array.isArray(folders) || !Array.isArray(files)) { errors.push(`${where}: "folders" and "files" must be lists`); return; }
+  const fids = new Set();
+  folders.forEach((f, i) => {
+    const w = `${where}.folders[${i}]`;
+    if (!f.id || !isText(f.name)) errors.push(`${w}: needs "id" and "name"`);
+    if (fids.has(f.id)) errors.push(`${w}: folder "${f.id}" is listed twice`);
+    fids.add(f.id);
+  });
+  folders.forEach((f, i) => {
+    if (f.parent !== undefined && !fids.has(f.parent)) errors.push(`${where}.folders[${i}]: "parent" must be another folder's id (got "${f.parent}")`);
+    // no folder may be inside itself
+    const seen = new Set();
+    for (let at = f; at && at.parent; at = folders.find((x) => x.id === at.parent)) {
+      if (seen.has(at.id)) { errors.push(`${where}.folders[${i}]: folders go round in a circle`); break; }
+      seen.add(at.id);
+    }
+  });
+  const ids = new Set();
+  files.forEach((f, i) => {
+    const w = `${where}.files[${i}]`;
+    if (!f.id || !isText(f.name)) errors.push(`${w}: needs "id" and "name"`);
+    if (ids.has(f.id) || fids.has(f.id)) errors.push(`${w}: id "${f.id}" is used twice`);
+    ids.add(f.id);
+    if (f.in !== undefined && !fids.has(f.in)) errors.push(`${w}: "in" must be a folder's id (got "${f.in}")`);
+  });
+  const wrongFileHint = (f, w) => { if (f.id !== p.target && !isText(f.hint) && !isText(p.hint)) errors.push(`${w}: a file that is not the answer needs a "hint" (or give the puzzle a "hint")`); };
+  if (mode === 'find') {
+    if (!ids.has(p.target)) errors.push(`${where}: "target" must be the id of one of the "files"`);
+    if (files.length < 2) errors.push(`${where}: a find puzzle needs at least 2 "files"`);
+    files.forEach((f, i) => wrongFileHint(f, `${where}.files[${i}]`));
+  }
+  if (mode === 'search') {
+    if (!ids.has(p.target)) errors.push(`${where}: "target" must be the id of one of the "files"`);
+    const words = p.search;
+    if (!Array.isArray(words) || words.length < 2 || words.length > 4) { errors.push(`${where}: a search puzzle needs 2 to 4 "search" words`); return; }
+    let finds = 0;
+    const shown = new Set();
+    words.forEach((wd, i) => {
+      const w = `${where}.search[${i}]`;
+      if (!wd.id || !isText(wd.text)) errors.push(`${w}: needs "id" and "text"`);
+      if (!Array.isArray(wd.results)) { errors.push(`${w}: needs "results" (a list of file ids, can be empty)`); return; }
+      for (const r of wd.results) { if (!ids.has(r)) errors.push(`${w}: "results" has "${r}", which is not one of the "files"`); shown.add(r); }
+      if (!isText(wd.hint)) { if (wd.results.includes(p.target)) finds++; else errors.push(`${w}: a word that does not find the file needs a "hint"`); }
+    });
+    if (!finds) errors.push(`${where}: at least one search word (with no "hint") must find the "target"`);
+    files.forEach((f, i) => { if (shown.has(f.id)) wrongFileHint(f, `${where}.files[${i}]`); });
+  }
+  if (mode === 'save') {
+    if (!fids.has(p.target)) errors.push(`${where}: "target" must be the id of the folder to save in`);
+    const names = p.names;
+    if (!Array.isArray(names) || names.length < 2 || names.length > 4) { errors.push(`${where}: a save puzzle needs 2 to 4 "names"`); return; }
+    const right = names.filter((n) => n.correct).length;
+    if (right !== 1) errors.push(`${where}: a save puzzle needs exactly one name with "correct": true (found ${right})`);
+    names.forEach((n, i) => {
+      const w = `${where}.names[${i}]`;
+      if (!n.id || !isText(n.text)) errors.push(`${w}: needs "id" and "text"`);
+      if (!n.correct && !isText(n.hint)) errors.push(`${w}: a wrong name needs a "hint"`);
+    });
+    folders.forEach((f, i) => { if (f.id !== p.target && !isText(f.hint) && !isText(p.folderHint)) errors.push(`${where}.folders[${i}]: a folder that is not the answer needs a "hint" (or give the puzzle a "folderHint")`); });
+  }
 }
 
 const MUSIC_CHANNELS = ['pulse1', 'pulse2', 'triangle', 'noise'];
@@ -388,6 +460,7 @@ export const FIT_LIMITS = {
   clueWhy: 120, clueCount: 3,
   partLabel: 24, partOption: 70, partCount: 6, partOptions: 3,
   piece: 80, pieceCount: 7, move: 110, turnOption: 80, turnOptions: 3, turnCount: 3,
+  fileName: 40, folderCount: 6, filesPerFolder: 5, searchWord: 28, searchWords: 4, saveName: 34, saveText: 90,
 };
 
 function checkLengths(files, warnings) {
@@ -430,6 +503,21 @@ function checkLengths(files, warnings) {
         long(where, 'reply', turn.reply, L.hint);
         many(where, 'answers in a turn', turn.options, L.turnOptions);
         for (const o of turn.options || []) { long(where, 'answer', o.text, L.turnOption); long(where, 'hint', o.hint, L.hint); }
+      }
+      if (p.type === 'files') {
+        many(where, 'folders', p.folders, L.folderCount);
+        for (const f of p.folders || []) { long(where, 'folder name', f.name, L.fileName); long(where, 'hint', f.hint, L.hint); }
+        for (const f of p.files || []) { long(where, 'file name', f.name, L.fileName); long(where, 'hint', f.hint, L.hint); }
+        const per = {};
+        for (const f of p.files || []) per[f.in || ''] = (per[f.in || ''] || 0) + 1;
+        for (const f of p.folders || []) per[f.parent || ''] = (per[f.parent || ''] || 0) + 1;
+        for (const [k, n] of Object.entries(per)) if (n > L.filesPerFolder) tell(where, `${n} things in folder "${k || 'top'}", more than ${L.filesPerFolder}`);
+        many(where, 'search words', p.search, L.searchWords);
+        for (const w of p.search || []) { long(where, 'search word', w.text, L.searchWord); long(where, 'hint', w.hint, L.hint); many(where, `results for ${w.id}`, w.results, L.filesPerFolder); }
+        many(where, 'names', p.names, L.optionCount);
+        for (const n of p.names || []) { long(where, 'name', n.text, L.saveName); long(where, 'hint', n.hint, L.hint); }
+        long(where, 'what is saved', p.save && p.save.text, L.saveText);
+        long(where, 'hint', p.folderHint, L.hint);
       }
       many(where, 'pairs', p.pairs, L.pairCount);
       for (const pr of p.pairs || []) {

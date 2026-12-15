@@ -183,6 +183,10 @@ fit. As a guide, in either language:
 | A piece of the shared space (`cocreate`), at most 7 pieces | 80 characters |
 | A teammate's move (`cocreate`), at most 3 turns | 110 characters |
 | A choice in a turn (`cocreate`), at most 3 per turn | 80 characters |
+| A file or folder name (`files`), at most 6 folders and 5 things per folder | 40 characters |
+| A search word (`files`, search), at most 4 words | 28 characters |
+| A name to save under (`files`, save) | 34 characters |
+| What is being saved (`files`, `save.text`) | 90 characters |
 
 French runs about a fifth longer than English, so write the French first when a card is full.
 `node tools/validate.mjs` warns when a text is over these limits. The real check is
@@ -349,6 +353,42 @@ moments that change it: `show` (it appears), `erase` (crossed out), `restore` (b
     ], "reply": { … } },
   { "who": "dash", "move": { … }, "options": [ … ] }
 ]
+```
+
+**`files`**: the file window (sheet 4, the Search Lens). A small window shows a drive: on the
+left a folder tree, on the right what the open folder holds (or, when searching, the results).
+`folders` lists the folders (`id`, `name`, `parent`, optional `hint` and `icon`); `files` lists the
+files (`id`, `name`, `in` = a folder id, or none for the top of the drive, optional `hint` and
+`icon`). `drive` names the top (default *My files*), and `"cloud": true` shows a cloud instead of a
+folder. Three modes:
+
+- `find`: open folders (in the tree or the open folder) and open the right file (`target`, a file
+  id). Every other file needs a `hint`, or the puzzle's `hint`.
+- `search`: no tree. The player taps one of 2 to 4 `search` words (`id`, `text`, `results` = the
+  file ids found); the results show with their folder ("in Science"), and the player opens the
+  right file. A word with a `hint` is a weak search (too general, or not in any name): its hint
+  shows with its results. At least one word without a hint must find the target.
+- `save`: the player picks one of 2 to 4 `names` (exactly one `correct`; each wrong one needs a
+  `hint`), opens the right folder (`target`, a folder id) and presses **Save**. A wrong name gives
+  its hint; a wrong folder gives its own `hint` or the puzzle's `folderHint`. `save` says what is
+  being saved (`text`, `icon`). Saving at the top of the drive is refused unless `"saveAtTop": true`.
+
+Every folder shows its full path ("Class drive › Teacher's folder › Science"), and the window stays
+the same size whichever folder is open, so the card never jumps.
+
+```json
+"type": "files", "mode": "save", "drive": { … },
+"save": { "text": { … }, "icon": "photo" },
+"folders": [
+  { "id": "teacher", "name": { … }, "hint": { … } },
+  { "id": "science", "name": { … }, "parent": "teacher" }
+],
+"files": [ { "id": "plants", "name": { … }, "in": "science" } ],
+"names": [
+  { "id": "good", "text": { … }, "correct": true },
+  { "id": "untitled", "text": { … }, "hint": { … } }
+],
+"target": "science", "folderHint": { … }
 ```
 
 ### Variety rule
@@ -582,6 +622,7 @@ and never copy a melody from an existing game or song.
 | `arcade` | Dungeon 1, the Echo Arcade ("Neon Echoes") | Bright, bouncy, a little cheeky |
 | `lighthouse` | Dungeon 6, the Lighthouse Post ("Signals at Sea", a waltz) | A gentle sea waltz, a lamp blinking across the bay |
 | `treehouse` | Dungeon 5, the Treehouse Studio ("Branches Together") | A bouncy campfire tune where two voices take turns, like teammates passing the pen |
+| `archive` | Dungeon 4, the Great Archive ("Quiet Pages") | A calm, curious library tune that tiptoes in A minor, then brightens like a file found at last |
 
 A scene picks its song with the `music` option in its `src/scenes/*.js` file. Changing places
 fades one song out and the next one in.
@@ -664,13 +705,15 @@ Maps are Tiled files (`.tmj`) in `/maps`. Objects on the `objects` layer:
 | `door` | `flag` (opens when set; `a,b` means all of them), `w`, `h`, `dialogue` (said when closed), `closed`, `closedTop` (tiles), `ring` | A door that opens with the story. With `ring: true` it is a ringing bell (Dungeon 1): while closed and on screen it rings every couple of seconds (a floating note), says *A bell is ringing nearby* to a screen reader once, and pulls the walking player gently toward it (not with *Reduce motion*). Its `dialogue` sets the flag that silences it |
 | `chest` | `flag` (set when opened), `dialogue` (usually with a `give:` action), `closedTile`, `openTile` (optional tile numbers) | A treasure chest |
 | `keystone` | `group`, `order` (1, 2, 3…), `flag` (set when the group is pressed in order), `resetDialogue`, `doneDialogue` | A floor stone to step on |
-| `trace` | `fx` (frame of `fx.png`) | A glowing trace on the floor. With `lantern: true` it also works outdoors: it only shows near a player who carries the lantern |
+| `trace` | `fx` (frame of `fx.png`) | A glowing trace on the floor. With `lantern: true` it also works outdoors: it only shows near a player who carries the lantern (`lantern: "search_lens"`: near a player who carries the Search Lens) |
 | `critter` | `kind` (row in `critters.png`), `move` (`roam`, `swim`, `flutter` or `still`), `range` (tiles from home), `dialogue` / `dialogues`, `label` | An animal. It wanders a little (not when *Reduce motion* is on) and can be looked at |
 | `exit` | `to` (scene), `spawn` (spawn name there) | Walking onto it goes to another place |
 | `deco` | `tile`, `layer` (`ground` or `structures`) | Changes a tile, usually with `ifFlag` (the village grows) |
 
 Any object can also have `ifFlag` / `ifNotFlag` (only there when a flag is or is not set) and
-`lantern: true` (only seen and used inside the lantern's light). A `spawn` can have `facing`.
+`lantern: true` (only seen and used inside the lantern's light). `lantern` can also name another
+item, like `"search_lens"` in Dungeon 4: the object is only seen and used near a player who carries
+it. A `sign` with `fx` shows that picture on top (the Search Lens's glint). A `spawn` can have `facing`.
 
 An `npc` with `route` (moves in tiles, like `"R5,U3"`: right 5, then up 3) and `walkFlag` walks
 that route once, the moment the flag is set (Bolt walking to a button after a program is solved),
@@ -699,6 +742,13 @@ wall, Ravi's map table, a camera, the guest book, beanbags, paint pots, the tree
 open, and the great screen dark and lit), and its map is made by `tools/art/make_area5_map.py`.
 A team board works like a signal lamp (a `sign` plus a glowing `deco` with `ifFlag`). The lift is
 a `door` whose `closed`, `closedTop` and `openTile` are the lift tiles.
+Dungeon 4 uses `assets/tiles/archive.png` (the dungeon tiles in library wood and brick red, plus
+bookcases, a red carpet runner, the card catalogue, the Sorting Chest closed and open, the name
+board blank and lit, the Sky Window, the search computer, the tutorial screens, the help desk, the
+Who Knows What board, the paper hoard and its sorted folders, the dragon's bed, reading tables and
+the round vault door closed and open), and its map is made by `tools/art/make_area4_map.py`. The
+Sorting Chest, the name board and the hoard work like a signal lamp (a `sign` plus a `deco` with
+`ifFlag`); the round vault is a 4-tile `door`.
 
 ### Adding a dungeon
 

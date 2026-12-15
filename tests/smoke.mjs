@@ -42,6 +42,7 @@ const area7 = JSON.parse(await readFile(join(root, 'content/area7.json'), 'utf8'
 const area1 = JSON.parse(await readFile(join(root, 'content/area1.json'), 'utf8'));
 const area6 = JSON.parse(await readFile(join(root, 'content/area6.json'), 'utf8'));
 const area5 = JSON.parse(await readFile(join(root, 'content/area5.json'), 'utf8'));
+const area4 = JSON.parse(await readFile(join(root, 'content/area4.json'), 'utf8'));
 const robot = await import('../src/systems/robot.js');
 const browser = await chromium.launch();
 let failures = 0;
@@ -549,7 +550,7 @@ async function avatarCheck() {
 async function solvePuzzle(page, tier, problems) {
   const card = page.locator('#panel [data-puzzle]');
   const id = await card.getAttribute('data-puzzle');
-  const p = [area2, area7, area1, area6, area5, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
+  const p = [area2, area7, area1, area6, area5, area4, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
   if (!p) throw new Error('unknown puzzle on screen: ' + id);
   if (p.tiers && !p.tiers.includes(tier)) throw new Error(`${id} is not written for ${tier}`);
   const hint = () => page.locator('#panel .feedback:not(.good):not(.note)').waitFor({ timeout: 2000 });
@@ -644,6 +645,35 @@ async function solvePuzzle(page, tier, problems) {
       }
       await turn.locator('[data-correct=true]').click();
       if (n < p.turns.length - 1) await page.click('[data-test=cocreate-next]');
+    }
+  } else if (p.type === 'files') {
+    // One wrong try first (its hint shows), then the right way.
+    const mode = p.mode || 'find';
+    const folderOf = (f) => (f && f.in) || '';
+    const target = (p.files || []).find((f) => f.id === p.target);
+    if (mode === 'find') {
+      const decoy = p.files.find((f) => f.id !== p.target);
+      await page.click(`#panel [data-folder="${folderOf(decoy)}"]`);
+      await page.click(`#panel .fpane.now [data-file="${decoy.id}"]`);
+      await hint();
+      await page.click(`#panel [data-folder="${folderOf(target)}"]`);
+      await page.click(`#panel .fpane.now [data-file="${p.target}"]`);
+    } else if (mode === 'search') {
+      const wrong = p.search.find((w) => w.hint);
+      await page.click(`#panel [data-word="${wrong.id}"]`);
+      await hint();
+      const good = p.search.find((w) => !w.hint && (w.results || []).includes(p.target));
+      await page.click(`#panel [data-word="${good.id}"]`);
+      await page.click(`#panel .fpane.now [data-file="${p.target}"]`);
+    } else {
+      const right = p.names.find((n) => n.correct);
+      const wrongFolder = p.folders.find((f) => f.id !== p.target);
+      await page.click(`#panel [data-name="${right.id}"]`);
+      await page.click(`#panel [data-folder="${wrongFolder.id}"]`);
+      await page.click('[data-test=files-save]');
+      await hint();
+      await page.click(`#panel [data-folder="${p.target}"]`);
+      await page.click('[data-test=files-save]');
     }
   } else {
     throw new Error('test does not know puzzle type ' + p.type);
@@ -1326,11 +1356,127 @@ async function treehouse(lang, tier) {
   }
 }
 
+async function archive(lang, tier) {
+  const { context, page, problems } = await newPage(lang, { settings: { allGates: true } });
+  const step = (s) => console.log(`  [archive ${lang}/${tier}] ${s}`);
+  const solved = [];
+  const flags = () => page.evaluate(() => window.DCC.debug.flags());
+  const go = async (name) => {
+    const ok = await page.evaluate((n) => window.DCC.debug.goTo(n), name);
+    if (!ok) throw new Error('could not stand by ' + name);
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Space');
+    await converse(page, tier, solved, problems);
+  };
+  const need = async (flag) => { if (!(await flags())[flag]) throw new Error('flag not set: ' + flag); };
+  const achieved = async (a) => { if (!(await page.evaluate(() => window.DCC.debug.slot())).achievements[a]) throw new Error('missing achievement ' + a); };
+  try {
+    await page.goto(base);
+    await page.locator('[data-test=play]').waitFor({ timeout: 15000 });
+    await page.click('[data-test=play]');
+    await page.click('[data-test=slot-0]');
+    await page.click('[data-test=avatar-1]');
+    await page.click('[data-test=look-done]');
+    await page.click('[data-test=skip-name]');
+    await page.click(`[data-test=cycle-${tier}]`);
+    await page.waitForFunction(() => window.DCC && window.DCC.debug.scene === 'Hub', null, { timeout: 10000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await go('gate4');
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Dungeon4', null, { timeout: 5000 });
+    await page.waitForFunction(() => window.DCC.music().playing === 'archive', null, { timeout: 5000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await need('got_search_lens');
+    await need('met_oona');
+    await go('secret_shelf');
+    await achieved('sharp_eye');
+    await shot(page, `a-${lang}-${tier}-1-reading`);
+    step('entered the Great Archive, got the Search Lens, found the secret shelf');
+
+    // Hall of Names
+    await go('tariq');
+    await need('d4_names_done');
+    await go('sorting_chest');
+    await need('d4_save_done');
+    await go('name_board');
+    await need('d4_peer_done');
+    await shot(page, `a-${lang}-${tier}-2-names`);
+    await go('chest_names');
+    await need('got_piece_names');
+    step('Hall of Names done');
+
+    // Search Stacks
+    await go('lucie');
+    await need('d4_tree_done');
+    await go('sky_window');
+    await need('d4_cloud_done');
+    await go('search_pc');
+    await need('d4_search_done');
+    await go('stacks_glint');
+    await shot(page, `a-${lang}-${tier}-3-stacks`);
+    await go('chest_stacks');
+    await need('got_piece_stacks');
+    step('Search Stacks done');
+
+    // Help Desk Tower
+    await go('mei');
+    await need('d4_stuck_done');
+    await go('tutorial_screens');
+    await need('d4_tutorial_done');
+    await go('who_board');
+    await need('d4_ask_done');
+    await shot(page, `a-${lang}-${tier}-4-tower`);
+    await go('chest_help');
+    await need('got_piece_help');
+    step('Help Desk Tower done');
+
+    // The Dragon's Hoard
+    await go('dragon');
+    await need('area4_done');
+    const slot = await page.evaluate(() => window.DCC.debug.slot());
+    if (!slot.items.includes('badge_4')) throw new Error('no badge');
+    const missing = area4.puzzles.filter((p) => p.tiers.includes(tier)).map((p) => p.id).filter((id) => !slot.puzzles[id]);
+    if (missing.length) throw new Error('puzzles not solved: ' + missing.join(', '));
+    if (!slot.hints['4a'] || !slot.hints['4b']) throw new Error('hints not counted for 4a/4b');
+    for (const a of ['lens_ready', 'wing_names', 'wing_stacks', 'wing_help', 'area4_badge']) await achieved(a);
+    await go('oona_end');
+    await go('mei_end');
+    await go('hoard_34');
+    await shot(page, `a-${lang}-${tier}-5-hoard`);
+    step(`hoard done, ${solved.length} puzzles solved`);
+
+    // Home: the Clutter Dragon visits the village and names its party invitation
+    await page.evaluate(() => window.DCC.debug.walkTo('exit_c'));
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Hub', null, { timeout: 5000 });
+    await page.waitForTimeout(800);
+    for (let i = 0; i < 3 && !(await flags()).saw_dragon_visit; i++) { await converse(page, tier, solved, problems); await page.waitForTimeout(1200); }
+    await need('saw_dragon_visit');
+    await go('dragon');
+    await go('dragon');
+    await achieved('dragon_pal');
+    await go('dragon');
+    if ((await flags()).dragon_kind_1) throw new Error("the dragon's news should start again after the third talk");
+    await shot(page, `a-${lang}-${tier}-6-village`);
+    step('the dragon visits the village');
+
+    if (problems.length) throw new Error(problems.join('\n'));
+    console.log(`PASS archive ${lang}/${tier}`);
+  } catch (e) {
+    failures++;
+    console.error(`FAIL archive ${lang}/${tier}: ${e.message}`);
+    if (problems.length) console.error(problems.join('\n'));
+    await shot(page, `a-${lang}-${tier}-fail`);
+  } finally {
+    await context.close();
+  }
+}
+
 // SMOKE_ONLY=dungeon runs just the dungeon play-throughs, and SMOKE_ONE=1 only the first of those
 // (faster while fixing a bug there); SMOKE_ONLY=touch runs just the tablet check, SMOKE_ONLY=a11y
 // just the accessibility options, SMOKE_ONLY=avatar just the avatar maker, SMOKE_ONLY=village just
 // the village start (Théo, Gus, Noor, the well), SMOKE_ONLY=foundry just Dungeon 7, SMOKE_ONLY=arcade just Dungeon 1,
-// SMOKE_ONLY=lighthouse just Dungeon 6, SMOKE_ONLY=treehouse just Dungeon 5
+// SMOKE_ONLY=lighthouse just Dungeon 6, SMOKE_ONLY=treehouse just Dungeon 5, SMOKE_ONLY=archive just Dungeon 4
 const only = process.env.SMOKE_ONLY;
 if (only === 'touch') {
   await touchCheck();
@@ -1346,6 +1492,8 @@ if (only === 'touch') {
   for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await lighthouse(lang, tier);
 } else if (only === 'treehouse') {
   for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await treehouse(lang, tier);
+} else if (only === 'archive') {
+  for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await archive(lang, tier);
 } else if (only === 'village') {
   await run('en', 'E3');
   await run('fr', 'E2');
@@ -1362,6 +1510,7 @@ if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']])
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E3'], ['fr', 'E2']]) await arcade(lang, tier);
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await lighthouse(lang, tier);
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E3'], ['fr', 'E2']]) await treehouse(lang, tier);
+if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await archive(lang, tier);
 }
 await browser.close();
 server.close();

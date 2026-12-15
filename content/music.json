@@ -189,6 +189,32 @@
           "noise": "k - h - s - h - | k - h - s - h - | k - h - s - h - | k - h - s - h - | k - h - s - h - | k - h - s - h - | k - h - s - h - | k - h - s - s s"
         }
       }
+    },
+    "archive": {
+      "name": "Quiet Pages",
+      "mood": "a calm, curious library tune that tiptoes in A minor, then brightens to C major like a file found at last",
+      "bpm": 92, "stepsPerBeat": 2, "beatsPerBar": 4,
+      "channels": {
+        "pulse1": {"duty": 0.25, "volume": 0.22, "gate": 0.7},
+        "pulse2": {"duty": 0.125, "volume": 0.08, "gate": 0.45},
+        "triangle": {"wave": "triangle", "volume": 0.42, "gate": 0.8},
+        "noise": {"wave": "noise", "volume": 0.05}
+      },
+      "order": ["A", "B"],
+      "parts": {
+        "A": {
+          "pulse1": "E5:2 A5 C6 B5:2 A5:2 | G5 A5 B5 G5 E5:4 | -:2 F5 A5 C6:2 B5:2 | A5:4 -:4 | E5:2 A5 C6 E6:2 D6:2 | C6 B5 A5 B5 C6:4 | B5 G5 E5 G5 B5:2 A5 G#5 | A5:6 -:2",
+          "pulse2": "- C5 - E5 - C5 - E5 | - D5 - G5 - B4 - D5 | - C5 - F5 - A4 - C5 | - C5 - E5 - A4 - E5 | - C5 - E5 - A5 - E5 | - E5 - A5 - F5 - A5 | - D5 - G5 - E5 - G#4 | - C5 - E5 A4:4",
+          "triangle": "A2:2 E3:2 A2:2 E3:2 | G2:2 D3:2 G2:2 D3:2 | F2:2 C3:2 F2:2 C3:2 | A2:2 E3:2 A2:2 C3:2 | A2:2 E3:2 A2:2 E3:2 | F2:2 C3:2 F2:2 C3:2 | E2:2 B2:2 E2:2 G#2:2 | A2:2 E3:2 A2:4",
+          "noise": "k - - - h - - - | k - - - h - - - | k - - - h - - - | k - - - h - h - | k - - - h - - - | k - - - h - - - | k - - - h - - - | k - - - s - - -"
+        },
+        "B": {
+          "pulse1": "C6:2 E6 D6 C6:2 G5:2 | A5 C6 B5 A5 G5:4 | -:2 F5 G5 A5:2 C6:2 | B5:4 -:4 | C6:2 G5 C6 E6:2 D6:2 | C6 A5 F5 A5 C6:4 | B5 A5 G5 F5 E5:2 D5:2 | E5:6 -:2",
+          "pulse2": "- E5 - G5 - E5 - G5 | - F5 - A5 - E5 - G5 | - F5 - A5 - C5 - F5 | - D5 - G5 - B4 - D5 | - E5 - G5 - C5 - G5 | - F5 - A5 - C5 - A5 | - D5 - F5 - B4 - D5 | - B4 - D5 E5:4",
+          "triangle": "C3:2 G2:2 C3:2 G2:2 | F2:2 C3:2 E2:2 C3:2 | F2:2 C3:2 F2:2 C3:2 | G2:2 D3:2 G2:2 D3:2 | C3:2 G2:2 C3:2 G2:2 | F2:2 C3:2 F2:2 C3:2 | G2:2 D3:2 G2:2 B2:2 | E2:2 B2:2 E2:4",
+          "noise": "k - - - h - - - | k - - - h - - - | k - - - h - - - | k - - - h - h - | k - - - h - - - | k - - - h - - - | k - - - h - - - | k - - - s - h -"
+        }
+      }
     }
   }
 }

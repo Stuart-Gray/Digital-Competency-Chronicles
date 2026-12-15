@@ -108,6 +108,8 @@ contrast on and off, and fails if a card needs scrolling at the normal text size
   row named for a screen reader ("To", "Subject"); a chosen button is announced as pressed. After
   Send, right parts show a **✓** and lock, and the crossed-out wrong choice shows an **✗** as well
   as a line through it.
+- **The file window** (Dungeon 4) is real buttons: the folder tree is a list of folder buttons (the open one is announced as pressed), and opening a folder says its name and how many things are inside. Each folder shows its whole path as text, so the place is never shown by indentation alone. Search words are buttons; the results are announced with their number, and each result says which folder it is in. A tried file or name is crossed out and disabled, with a hint, like the other cards. The window keeps the same size whichever folder is open.
+- **The Search Lens** (Dungeon 4) shows hidden things the way the lantern does, with a soft glint (steady with *Reduce motion*). They are extras: nothing needed to finish is hidden.
 - **The Team Quill** (Dungeon 5) shows who wrote each piece with a name tag as well as a colour,
   and comments are marked with a note icon and italics, suggestions with a wavy underline. Only
   the current turn can be reached with the keyboard or a screen reader (the others are hidden

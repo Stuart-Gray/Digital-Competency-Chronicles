@@ -21,6 +21,7 @@ export const DUNGEONS = [
   { area: 1, key: 'Dungeon1', file: 'area1', map: 'area1', tileset: 'arcade', music: 'arcade', intro: { node: 'wren_intro', unless: 'met_wren' }, opensAfter: 'area7_done' },
   { area: 6, key: 'Dungeon6', file: 'area6', map: 'area6', tileset: 'lighthouse', music: 'lighthouse', intro: { node: 'marisol_intro', unless: 'met_marisol' }, opensAfter: 'area1_done' },
   { area: 5, key: 'Dungeon5', file: 'area5', map: 'area5', tileset: 'treehouse', music: 'treehouse', intro: { node: 'hazel_intro', unless: 'met_hazel' }, opensAfter: 'area6_done' },
+  { area: 4, key: 'Dungeon4', file: 'area4', map: 'area4', tileset: 'archive', music: 'archive', intro: { node: 'oona_intro', unless: 'met_oona' }, opensAfter: 'area5_done' },
 ];
 
 /** The texture key a tileset picture is loaded under. */

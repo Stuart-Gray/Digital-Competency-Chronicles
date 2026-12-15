@@ -221,6 +221,10 @@ player or their progress to the link. It is meant for teachers and consultants, 
 | Treehouse Studio, Map Room (one session) | 5a Use a digital tool to interact and co-create | Choose what to do with the teacher's comment (Cycle 3: put the steps for answering a comment in order, up to resolving it); post evidence of learning on the class wall (Cycle 3: sort helpful and unhelpful comments on a classmate's post); build an idea map with the team | What makes a comment helpful? How do you show your teacher what you learned? |
 | Treehouse Studio, Film Deck (one session) | 5a Use a digital tool to interact and co-create | Match each teammate with a job (Cycle 3: fill in the shared task list); respond to a comment on the team video (Cycle 3: use suggesting mode instead of rewriting); plan a video with the team | How did your team decide who does what? What is the difference between a comment, a suggestion and an edit? |
 | Treehouse Studio, the Treetop | 5a review | Help the Sabotage Sprite change: decide what to do about erased work (Cycle 3: version history), sort kind and unkind comments (Cycle 3: build a constructive comment), and welcome the Sprite onto the team | How can a team bring back work that was erased? How do we welcome a new teammate? |
+| Great Archive, Hall of Names (one session) | 4a Develop organizational skills | Choose the best name for a drawing (Cycle 3: sort clear and confusing file names); save a poster with a good name in the teacher's Science folder (Cycle 3: a slideshow, version 2, in your own project folder); watch a friend look for a file called "story" (Cycle 3: match each name with the question it leaves a friend asking) | Try it: save a file with a meaningful name in our class folder, then ask a classmate to find it. |
+| Great Archive, Search Stacks (one session) | 4a Develop organizational skills | Find the class song with the folder tree (Cycle 3: the newest version of a report); choose where to save a story to open it on another tablet (Cycle 3: put the steps in order, from school to home, with cloud storage); search for a poem with the right word (Cycle 3: narrow hundreds of files with a precise keyword) | When do you use the folders, and when do you use search? Where does your work go when you save it on our class devices? |
+| Great Archive, Help Desk Tower (one session) | 4b Apply troubleshooting strategies | Predict what ten fast taps do to a loading video (Cycle 3: sort problems to try alone first or bring to an adult right away); choose the tutorial that fits Amira's problem (Cycle 3: search the Help Centre with precise words); match each friend's problem with a classmate who knows how | What do you try first when something doesn't work? Who in our class is an expert in what? |
+| Great Archive, the Dragon's Hoard | 4a, 4b review | Help the Clutter Dragon: rename "untitled (37)" (Cycle 3: build the name part by part), sort its hoard into folders like binders, and choose the next step when its app is still stuck | How would you organize our class's folders? What do you tell the teacher when you ask for help? |
 
 ### Helping the villagers (side quests)
 
@@ -288,6 +292,18 @@ takes turns: students choose what to do after each teammate's move (comment inst
 suggest instead of rewriting, share their work in the team's copy). It pairs well with a real
 shared document in class: try the same moves with your class's tool afterwards. The Treehouse
 Studio gate opens after the Lighthouse Post.
+
+The Great Archive follows the WQSB Progression for sheet 4. The troubleshooting routine (try it
+yourself, use the Help section or a tutorial, ask a classmate who knows, then the teacher) and
+asking a peer who has mastered a skill are full in Cycle 2. Meaningful file names, the teacher's
+folder structure, finding files with the folder tree or the search bar, cloud storage, organizing
+your own folders and following a tutorial are guided in Cycle 2 and full in Cycle 3. Consulting
+help pages starts in Grade 4, so it is a Cycle 3 idea. The new **file window** card shows a small
+drive with a folder tree: students open folders to find a file, tap a search word and read the
+results, or choose a name and a folder before pressing Save. It pairs well with your class drive:
+afterwards, have students save a file with a meaningful name in the right folder and ask a
+classmate to find it. The Search Lens also reveals a hidden shelf for curious explorers. The Great
+Archive gate opens after the Treehouse Studio.
 
 The same discussion questions, the before and after prompts for each sheet, and the look-fors by
 element are in the dashboard's **Prompts and look-fors** view, in English and French, for Cycle 2

@@ -119,6 +119,14 @@
         {"if": "sprite_kind_1", "node": "sprite_village_2"},
         {"node": "sprite_village_1"}
       ]
+    },
+    "dragon": {
+      "name": {"en": "Clutter Dragon", "fr": "Dragon du Fouillis"},
+      "dialogue": [
+        {"if": "dragon_kind_2", "node": "dragon_village_3"},
+        {"if": "dragon_kind_1", "node": "dragon_village_2"},
+        {"node": "dragon_village_1"}
+      ]
     }
   },
   "dialogue": {
@@ -831,6 +839,192 @@
         "tiers": ["E3"],
         "text": {"en": "The Parrot attempts to zip its beak, which is surprisingly difficult for a professional talker.", "fr": "Le perroquet essaie de fermer son bec, ce qui est étonnamment difficile pour un bavard professionnel."},
         "action": "set:parrot_kind_2"
+      }
+    ],
+    "gate4_open": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear pages turning and someone saying shh!", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des pages qui tournent et quelqu’un qui dit chut!"},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon4:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear pages rustling, drawers sliding and a librarian whispering shh. Would you like to step through?", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des pages qui bruissent, des tiroirs qui glissent et une bibliothécaire qui chuchote chut. Veux-tu la traverser?"},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon4:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      }
+    ],
+    "gate4_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's locked for now. Finish the Treehouse Studio first.", "fr": "La porte vers : {area}. Elle est verrouillée pour l’instant. Termine d’abord l’atelier de la cabane."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's sealed for now, but it will open once you finish the Treehouse Studio.", "fr": "La porte vers : {area}. Elle est scellée pour l’instant, mais elle s’ouvrira quand tu auras terminé l’atelier de la cabane."}
+      }
+    ],
+    "gate4_news": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Achoo! Far away, a big sneeze shakes the dust off the village wall.", "fr": "Atchoum! Au loin, un gros éternuement fait tomber la poussière du mur du village."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "An enormous sneeze echoes from behind the wall, and a cloud of dust drifts over the village. Something is buried under a lot of paper.", "fr": "Un énorme éternuement résonne derrière le mur, et un nuage de poussière flotte sur le village. Quelque chose est enfoui sous beaucoup de papier."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate in the middle of the wall is open now. It goes to the Great Archive!", "fr": "La porte au milieu du mur est ouverte maintenant. Elle mène aux Grandes Archives!"},
+        "action": "set:saw_gate4"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate in the middle of the wall has opened, and it leads to the Great Archive.", "fr": "La porte au milieu du mur s’est ouverte, et elle mène aux Grandes Archives."},
+        "action": "set:saw_gate4"
+      }
+    ],
+    "dragon_visit": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "A purple dragon squeezes out of the middle gate with a stack of folders.", "fr": "Un dragon mauve sort de la porte du milieu avec une pile de dossiers rangés."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A purple dragon squeezes through the middle gate, carefully balancing a stack of labelled folders on its snout.", "fr": "Un dragon mauve se faufile par la porte du milieu, en tenant en équilibre sur son museau une pile de dossiers étiquetés."}
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "Hello! Oona says I can visit, so I brought my folders. Each one has a real name now!", "fr": "Bonjour! Oona dit que je peux venir, alors j’ai apporté mes dossiers. Chacun a un vrai nom maintenant!"},
+        "action": "set:saw_dragon_visit"
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Hello again! Oona gave me a day off from the archive. I brought my folders, because I can finally find things in them.", "fr": "Re-bonjour! Oona m’a donné congé des archives. J’ai apporté mes dossiers, parce que j’arrive enfin à y retrouver des choses."},
+        "action": "set:saw_dragon_visit"
+      }
+    ],
+    "dragon_village_1": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "Today I helped Zoé label her boxes, so each box says what is inside!", "fr": "Aujourd’hui, j’ai aidé Zoé à étiqueter ses boîtes, alors chaque boîte dit ce qu’elle contient!"},
+        "action": "set:dragon_kind_1"
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Today I helped Zoé label every box on her cart. She says customers find things twice as fast, and I only sneezed on two of them.", "fr": "Aujourd’hui, j’ai aidé Zoé à étiqueter chaque boîte de sa charrette. Elle dit que les clients trouvent tout deux fois plus vite, et j’ai éternué sur deux boîtes seulement."},
+        "action": "set:dragon_kind_1"
+      }
+    ],
+    "dragon_village_2": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "I'm having a party, and I made an invitation for all my new friends.", "fr": "Je fais une fête, et j’ai fait une invitation pour tous mes nouveaux amis."}
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "I'm organizing a party, and I've designed an invitation on my tablet that my friends need to find in the shared folder.", "fr": "J’organise une fête, et j’ai créé une invitation sur ma tablette que mes amis doivent trouver dans le dossier partagé."}
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "What name should I give the invitation file?", "fr": "Quel nom devrais-je donner au fichier de l’invitation?"},
+        "choices": [
+          {"text": {"en": "party_invitation_dragon", "fr": "fete_invitation_dragon"}, "next": "dragon_yes"},
+          {"text": {"en": "untitled (38)", "fr": "sans titre (38)"}, "next": "dragon_no"}
+        ]
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "The old me would call it untitled (38). What should the new me name it?", "fr": "L’ancien moi l’appellerait sans titre (38). Quel nom le nouveau moi devrait-il lui donner?"},
+        "choices": [
+          {"text": {"en": "party_invitation_dragon", "fr": "fete_invitation_dragon"}, "next": "dragon_yes"},
+          {"text": {"en": "untitled (38)", "fr": "sans titre (38)"}, "next": "dragon_no"}
+        ]
+      }
+    ],
+    "dragon_yes": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "Yes! party_invitation_dragon says what it is and whose it is. Thank you, {name}!", "fr": "Oui! fete_invitation_dragon dit ce que c’est et à qui c’est. Merci, {name}!"},
+        "action": "achieve:dragon_pal"
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Perfect! party_invitation_dragon identifies the topic, the kind of file and the owner, so everyone can search for it. Thank you, {name}!", "fr": "Parfait! fete_invitation_dragon indique le sujet, le type de fichier et le propriétaire, alors tout le monde peut le chercher. Merci, {name}!"},
+        "action": "achieve:dragon_pal"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The dragon saves the file and does a happy little dance.", "fr": "Le dragon enregistre le fichier et fait une petite danse joyeuse."},
+        "action": "set:dragon_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The dragon saves the file in the shared folder and performs a surprisingly graceful victory dance.", "fr": "Le dragon enregistre le fichier dans le dossier partagé et fait une danse de victoire étonnamment gracieuse."},
+        "action": "set:dragon_kind_2"
+      }
+    ],
+    "dragon_no": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "Hmm, nobody would find that one! I'll call it party_invitation_dragon, so my friends can find it.", "fr": "Hum, personne ne trouverait celui-là! Je vais l’appeler fete_invitation_dragon, pour que mes amis le trouvent."},
+        "action": "achieve:dragon_pal"
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Hmm, that sounds like the old me. Nobody would ever search for untitled (38), so I'll call it party_invitation_dragon instead.", "fr": "Hum, ça ressemble à l’ancien moi. Personne ne chercherait jamais sans titre (38), alors je vais plutôt l’appeler fete_invitation_dragon."},
+        "action": "achieve:dragon_pal"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The dragon renames the file and smiles a big, toothy smile.", "fr": "Le dragon renomme le fichier et fait un grand sourire plein de dents."},
+        "action": "set:dragon_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The dragon renames the file with great care, then smiles proudly with a lot of teeth.", "fr": "Le dragon renomme le fichier avec beaucoup de soin, puis sourit fièrement de toutes ses dents."},
+        "action": "set:dragon_kind_2"
+      }
+    ],
+    "dragon_village_3": [
+      {
+        "speaker": "dragon",
+        "tiers": ["E2"],
+        "text": {"en": "My friends found the invitation, and the party was great! Even the ducks came.", "fr": "Mes amis ont trouvé l’invitation, et la fête était super! Même les canards sont venus."},
+        "action": "unset:dragon_kind_1"
+      },
+      {
+        "speaker": "dragon",
+        "tiers": ["E3"],
+        "text": {"en": "Every guest found the invitation on the first try, and the party was a huge success. Even the ducks attended, although they didn't bring presents.", "fr": "Chaque invité a trouvé l’invitation du premier coup, et la fête a été un grand succès. Même les canards sont venus, mais sans cadeaux."},
+        "action": "unset:dragon_kind_1"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The dragon is sorting its party photos into a folder called party_photos.", "fr": "Le dragon range ses photos de fête dans un dossier appelé fete_photos."},
+        "action": "unset:dragon_kind_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The dragon is organizing its party photos into a folder called party_photos_2026, humming quietly.", "fr": "Le dragon organise ses photos de fête dans un dossier appelé fete_photos_2026, en fredonnant doucement."},
+        "action": "unset:dragon_kind_2"
       }
     ],
     "gate5_open": [
@@ -3812,7 +4006,9 @@
     {"if": "area1_done", "seen": "saw_gate6", "node": "gate6_news"},
     {"if": "area6_done", "seen": "saw_parrot_visit", "node": "parrot_visit"},
     {"if": "area6_done", "seen": "saw_gate5", "node": "gate5_news"},
-    {"if": "area5_done", "seen": "saw_sprite_visit", "node": "sprite_visit"}
+    {"if": "area5_done", "seen": "saw_sprite_visit", "node": "sprite_visit"},
+    {"if": "area5_done", "seen": "saw_gate4", "node": "gate4_news"},
+    {"if": "area4_done", "seen": "saw_dragon_visit", "node": "dragon_visit"}
   ],
   "quests": {
     "q_fixit": {

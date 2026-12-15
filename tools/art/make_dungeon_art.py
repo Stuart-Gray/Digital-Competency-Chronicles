@@ -11,6 +11,7 @@ Needs Pillow. Writes:
     assets/tiles/arcade.png       the Echo Arcade (Dungeon 1): the same tiles recoloured, then ARCADE_EXTRA
     assets/tiles/lighthouse.png   the Lighthouse Post (Dungeon 6): the same tiles recoloured, then LIGHTHOUSE_EXTRA
     assets/tiles/treehouse.png    the Treehouse Studio (Dungeon 5): the same tiles recoloured, then TREEHOUSE_EXTRA
+    assets/tiles/archive.png      the Great Archive (Dungeon 4): the same tiles recoloured, then ARCHIVE_EXTRA
     assets/sprites/fx.png         16x16 world sprites: traces, key stones, lantern, pieces
     assets/sprites/icons.png      16x16 icons used in puzzle cards (names in ICONS)
     assets/pictures/*.png         pictures for "spot" and "predict" puzzles (no words in
@@ -540,6 +541,43 @@ def fx_badge5():
     return outline(im)
 
 
+def fx_search_lens():
+    """The Search Lens: a big brass magnifying glass."""
+    im = tile()
+    circle(im, 6, 6, 5, P["gd"]); circle(im, 6, 6, 3.6, hexc("bfe8ff")); put(im, 4, 4, P["wh"]); put(im, 5, 4, P["wh"])
+    for i in range(5):
+        rect(im, 9 + i, 9 + i, 10 + i, 10 + i, P["wd"])
+    return outline(im)
+
+
+def fx_bookmark(i):
+    """A golden bookmark with a coloured jewel (one per wing)."""
+    im = tile()
+    rect(im, 5, 1, 10, 14, D["rg"]); rect(im, 6, 2, 9, 13, P["ye"])
+    put(im, 7, 14, (0, 0, 0, 0)); put(im, 8, 14, (0, 0, 0, 0)); put(im, 7, 13, D["rg"]); put(im, 8, 13, D["rg"])
+    circle(im, 7.5, 5.5, 1.6, hexc(["c0453b", "3a64b8", "4c9a3f"][i]))
+    return outline(im)
+
+
+def fx_badge4():
+    """The Organizer Badge: a folder with a golden check, in a gold ring."""
+    im = tile()
+    circle(im, 7.5, 7.5, 6.5, D["rg"]); circle(im, 7.5, 7.5, 5, hexc("5a2a2a"))
+    rect(im, 4, 5, 7, 6, P["gd"]); rect(im, 4, 6, 11, 10, P["ye"])
+    put(im, 6, 8, P["g1"]); put(im, 7, 9, P["g1"]); put(im, 8, 8, P["g1"]); put(im, 9, 7, P["g1"])
+    return outline(im)
+
+
+def fx_glint():
+    """A shining tag, seen only through the Search Lens."""
+    im = tile()
+    rect(im, 4, 6, 11, 10, P["wh"]); put(im, 4, 6, (0, 0, 0, 0)); put(im, 5, 8, P["k"])
+    rect(im, 7, 8, 10, 8, P["r1"])
+    for (x, y) in [(2, 3), (13, 3), (2, 13), (13, 13), (7, 2)]:
+        put(im, x, y, D["glow2"])
+    return outline(im)
+
+
 FX = [
     ("traces1", lambda: fx_footprints(1)),   # 0
     ("traces2", lambda: fx_footprints(2)),   # 1
@@ -582,6 +620,13 @@ FX = [
     ("leaf1", lambda: fx_leaf(1)),           # 34
     ("leaf2", lambda: fx_leaf(2)),           # 35
     ("badge5", fx_badge5),                   # 36
+    # Dungeon 4, the Great Archive
+    ("search_lens", fx_search_lens),         # 37
+    ("bookmark0", lambda: fx_bookmark(0)),   # 38
+    ("bookmark1", lambda: fx_bookmark(1)),   # 39
+    ("bookmark2", lambda: fx_bookmark(2)),   # 40
+    ("badge4", fx_badge4),                   # 41
+    ("glint", fx_glint),                     # 42
 ]
 
 
@@ -980,6 +1025,13 @@ def i_film():
     return outline(im)
 
 
+def i_cloud():
+    im = ic()
+    circle(im, 5, 9, 3.2, P["wh"]); circle(im, 9, 7, 4, P["wh"]); circle(im, 12, 10, 2.5, P["wh"])
+    rect(im, 3, 10, 13, 12, P["wh"]); rect(im, 4, 12, 12, 12, P["w4"])
+    return outline(im)
+
+
 def i_search():
     im = ic()
     circle(im, 6, 6, 4.8, P["k"]); circle(im, 6, 6, 3.3, P["w4"])
@@ -1208,6 +1260,8 @@ ICONS = [
     ("group", i_group), ("video", i_video), ("bottle", i_bottle), ("angry", i_angry),
     ("sad", i_sad), ("clip", i_clip), ("send", i_send), ("turtle", i_turtle),
     ("bus", i_bus),
+    # Dungeon 4, the Great Archive
+    ("cloud", i_cloud),
 ]
 
 
@@ -2105,8 +2159,245 @@ def build_treehouse():
     return path
 
 
+# ---------------------------------------------------------------- Dungeon 4: the Great Archive
+ARCHIVE_COLOURS = {
+    "f1": hexc("8a5a3a"), "f2": hexc("7a4e32"), "f3": hexc("9a6a46"),
+    "wt": hexc("2e2220"), "wT": hexc("3e2e2a"),
+    "b1": hexc("7a3a34"), "b2": hexc("66302c"), "b3": hexc("8e4a40"),
+    "ru": hexc("2e5a44"), "rU": hexc("3e7058"), "rg": hexc("e0b440"),
+    "pl": hexc("a48a5e"), "pL": hexc("bca06e"), "pD": hexc("806a46"),
+    "vt": hexc("9a8a74"), "vT": hexc("a89a84"), "vD": hexc("847660"),
+}
+PAPER, PAPER2 = hexc("f2ead6"), hexc("d8ccb0")
+BOOKS = [hexc("c0453b"), hexc("3a64b8"), hexc("4c9a3f"), hexc("e0b440"), hexc("8a4ab0"), hexc("d87a3a")]
+
+
+def ar_bookcase():
+    """A tall bookcase full of coloured books (a wall piece)."""
+    r = random.Random(41)
+    im = tile(lambda x, y: P["wD"])
+    for y0 in (1, 6, 11):
+        rect(im, 0, y0 + 4, 15, y0 + 4, P["wd"])
+        x = 1
+        while x < 15:
+            w = r.choice([1, 2])
+            h = r.choice([3, 4])
+            rect(im, x, y0 + 4 - h, min(14, x + w - 1), y0 + 3, r.choice(BOOKS))
+            x += w + (1 if r.random() < 0.2 else 0)
+    rect(im, 0, 0, 15, 0, P["wd"])
+    return im
+
+
+def ar_runner():
+    """A long red carpet runner (walkable)."""
+    im = tile(lambda x, y: hexc("8f2e28") if 2 <= x <= 13 else hexc("7a4e32"))
+    rect(im, 2, 0, 2, 15, D["rg"]); rect(im, 13, 0, 13, 15, D["rg"])
+    for y in (3, 11):
+        put(im, 7, y, D["rg"]); put(im, 8, y, D["rg"])
+    return im
+
+
+def ar_catalogue():
+    """The card catalogue: a cabinet of tiny drawers with brass handles."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 1, 14, 14, P["wd"])
+    for y in (2, 6, 10):
+        for x in (2, 6, 10):
+            rect(top, x, y, x + 3, y + 2, hexc("9a6a46")); put(top, x + 1, y + 1, P["gd"]); put(top, x + 2, y + 1, P["gd"])
+    rect(top, 2, 14, 3, 15, P["wD"]); rect(top, 12, 14, 13, 15, P["wD"])
+    outline(top)
+    return over(im, top)
+
+
+def ar_sort_chest(open_=False):
+    """The Sorting Chest: a big chest with a label slot (open: a labelled folder inside)."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 5, 14, 14, P["wd"]); rect(top, 1, 5, 14, 6, D["rg"]); rect(top, 1, 13, 14, 14, D["rg"])
+    if open_:
+        rect(top, 1, 1, 14, 4, P["wD"]); rect(top, 3, 6, 12, 11, P["ye"]); rect(top, 5, 8, 10, 9, P["wh"])
+    else:
+        rect(top, 5, 8, 10, 10, PAPER); rect(top, 6, 9, 9, 9, P["k"])
+    outline(top)
+    return over(im, top)
+
+
+def ar_board(lit=False):
+    """The name board on a stand: blank cards, or glowing name cards once the game is won."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 2, 12, 3, 15, P["wD"]); rect(top, 12, 12, 13, 15, P["wD"])
+    rect(top, 1, 1, 14, 11, P["wd"]); rect(top, 2, 2, 13, 10, hexc("c89a6a"))
+    for i, (x, y) in enumerate([(3, 3), (8, 3), (3, 7), (8, 7)]):
+        rect(top, x, y, x + 3, y + 2, (P["ye"] if i == 0 else PAPER) if lit else PAPER2)
+        if lit:
+            rect(top, x + 1, y + 1, x + 2, y + 1, P["k"])
+    outline(top)
+    return over(im, top)
+
+
+def ar_sky_window():
+    """A tall window where paper files drift across the sky like birds."""
+    im = bricks()
+    rect(im, 2, 1, 13, 13, P["k"]); rect(im, 3, 2, 12, 12, hexc("a8d4ff"))
+    for (x, y) in [(4, 4), (9, 3), (6, 8), (10, 9)]:
+        rect(im, x, y, x + 1, y, PAPER); put(im, x, y + 1, PAPER2)
+    rect(im, 7, 2, 8, 12, P["k"])
+    return im
+
+
+def ar_search_pc():
+    """The archive's search computer: a chunky screen with a search bar, on a desk."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 0, 9, 15, 11, P["wd"]); rect(top, 1, 12, 2, 15, P["wD"]); rect(top, 13, 12, 14, 15, P["wD"])
+    rect(top, 3, 1, 12, 8, P["r3"]); rect(top, 4, 2, 11, 7, hexc("1e3a2e"))
+    rect(top, 5, 3, 10, 4, P["wh"]); put(top, 9, 3, P["k"])
+    for y in (6,):
+        rect(top, 5, y, 8, y, hexc("7fd88a"))
+    outline(top)
+    return over(im, top)
+
+
+def ar_tutorial_screens():
+    """A wall of small screens, each one playing a tutorial."""
+    im = bricks()
+    for (x, y) in [(1, 1), (6, 1), (11, 1), (1, 7), (6, 7), (11, 7)]:
+        rect(im, x, y, x + 3, y + 4, P["k"]); rect(im, x + 1, y + 1, x + 2, y + 3, hexc("8fd0ff"))
+        put(im, x + 1, y + 2, P["wh"])
+    rect(im, 1, 13, 14, 13, P["wd"])
+    return im
+
+
+def ar_help_desk():
+    """The help desk: a counter with a little bell."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 0, 6, 15, 15, P["wd"]); rect(top, 0, 6, 15, 7, hexc("9a6a46"))
+    rect(top, 3, 10, 12, 12, PAPER)
+    circle(top, 8, 3.5, 2.5, P["gd"]); rect(top, 5, 5, 11, 5, D["rg"]); put(top, 8, 0, P["gd"])
+    outline(top)
+    return over(im, top)
+
+
+def ar_who_board():
+    """The Who Knows What board: little faces with stars beside them."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 1, 14, 12, hexc("8a6a46")); rect(top, 2, 2, 13, 11, hexc("c89a6a"))
+    for (y, c) in [(3, "f2a65a"), (6, "7fc8f0"), (9, "a8d86a")]:
+        rect(top, 3, y, 4, y + 1, hexc(c)); rect(top, 6, y, 9, y, PAPER); put(top, 11, y, P["ye"])
+    rect(top, 3, 13, 4, 15, P["wD"]); rect(top, 11, 13, 12, 15, P["wD"])
+    outline(top)
+    return over(im, top)
+
+
+def ar_paper_pile():
+    """The dragon's hoard: a heap of untitled papers with gold coins."""
+    r = random.Random(77)
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    circle(top, 7.5, 10, 7, PAPER2)
+    for _ in range(14):
+        x, y = r.randint(2, 12), r.randint(4, 13)
+        rect(top, x, y, x + 2, y + 1, r.choice([PAPER, PAPER2, hexc("ffffff")]))
+    for _ in range(4):
+        put(top, r.randint(3, 12), r.randint(6, 14), P["ye"])
+    outline(top)
+    return over(im, top)
+
+
+def ar_folders():
+    """The hoard, sorted: three neat folder stacks."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    for i, (x, c) in enumerate([(1, "c0453b"), (6, "3a64b8"), (11, "4c9a3f")]):
+        for k in range(3):
+            rect(top, x, 13 - k * 3, x + 3, 14 - k * 3, P["ye"]); rect(top, x, 13 - k * 3, x + 1, 13 - k * 3, hexc(c))
+    outline(top)
+    return over(im, top)
+
+
+def ar_dragon_bed():
+    """The dragon's bed: a heap of old floppy disks."""
+    r = random.Random(5)
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    for _ in range(9):
+        x, y = r.randint(1, 10), r.randint(5, 11)
+        c = r.choice([hexc("3a3a48"), hexc("27458a"), hexc("8f2e28")])
+        rect(top, x, y, x + 4, y + 4, c); rect(top, x + 1, y, x + 3, y + 1, P["r2"]); rect(top, x + 1, y + 3, x + 3, y + 4, PAPER)
+    outline(top)
+    return over(im, top)
+
+
+def ar_reading_table():
+    """A reading table with an open book and a green lamp."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 0, 7, 15, 10, P["wd"]); rect(top, 1, 11, 2, 15, P["wD"]); rect(top, 13, 11, 14, 15, P["wD"])
+    rect(top, 2, 4, 5, 6, PAPER); rect(top, 6, 4, 9, 6, PAPER); rect(top, 5, 4, 6, 6, P["r2"])
+    rect(top, 11, 1, 14, 3, hexc("3d7f34")); rect(top, 12, 4, 12, 6, P["gd"])
+    outline(top)
+    return over(im, top)
+
+
+def ar_round_vault(open_=False):
+    """The round vault door with three bookmark slots (open: the vault's floor)."""
+    if open_:
+        im = tile(lambda x, y: D["vt"])
+        rect(im, 0, 0, 15, 0, D["rg"]); rect(im, 0, 15, 15, 15, D["rg"])
+        return im
+    im = bricks()
+    circle(im, 7.5, 8, 7.2, P["k"]); circle(im, 7.5, 8, 6.2, D["rg"]); circle(im, 7.5, 8, 4.5, P["gd"])
+    for x in (4, 7, 10):
+        rect(im, x, 6, x + 1, 10, P["k"])
+    return im
+
+
+ARCHIVE_EXTRA = [
+    ("bookcase", ar_bookcase, True),           # 25
+    ("runner", ar_runner, False),              # 26
+    ("catalogue", ar_catalogue, True),         # 27
+    ("sort_chest", ar_sort_chest, True),       # 28
+    ("sort_chest_open", lambda: ar_sort_chest(True), True),  # 29
+    ("name_board", ar_board, True),            # 30
+    ("name_board_lit", lambda: ar_board(True), True),  # 31
+    ("sky_window", ar_sky_window, True),       # 32
+    ("search_pc", ar_search_pc, True),         # 33
+    ("tutorial_screens", ar_tutorial_screens, True),  # 34
+    ("help_desk", ar_help_desk, True),         # 35
+    ("who_board", ar_who_board, True),         # 36
+    ("paper_pile", ar_paper_pile, True),       # 37
+    ("folders", ar_folders, True),             # 38
+    ("dragon_bed", ar_dragon_bed, True),       # 39
+    ("reading_table", ar_reading_table, True),  # 40
+    ("round_vault", ar_round_vault, True),     # 41
+    ("round_vault_open", lambda: ar_round_vault(True), False),  # 42
+]
+
+
+def build_archive():
+    """assets/tiles/archive.png: the dungeon tiles recoloured, then the Great Archive's own pieces."""
+    saved = dict(D)
+    D.update(ARCHIVE_COLOURS)
+    try:
+        allt = TILES + ARCHIVE_EXTRA
+        cols = 8
+        rows = (len(allt) + cols - 1) // cols
+        sheet = Image.new("RGBA", (cols * T, rows * T), (0, 0, 0, 0))
+        for i, (_, fn, _) in enumerate(allt):
+            sheet.paste(fn(), ((i % cols) * T, (i // cols) * T))
+    finally:
+        D.clear(); D.update(saved)
+    path = os.path.join(ROOT, "assets", "tiles", "archive.png")
+    sheet.save(path)
+    return path
+
+
 if __name__ == "__main__":
-    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade(), build_lighthouse(), build_treehouse()]:
+    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade(), build_lighthouse(), build_treehouse(), build_archive()]:
         print("wrote", os.path.relpath(p, ROOT))
     print("dungeon tiles:", ", ".join(f"{i}={n}" for i, (n, _, _) in enumerate(TILES)))
     print("colliding:", [i for i, (_, _, c) in enumerate(TILES) if c])
@@ -2115,3 +2406,4 @@ if __name__ == "__main__":
     print("arcade tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(ARCADE_EXTRA)))
     print("lighthouse tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(LIGHTHOUSE_EXTRA)))
     print("treehouse tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(TREEHOUSE_EXTRA)))
+    print("archive tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(ARCHIVE_EXTRA)))
