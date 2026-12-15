@@ -100,6 +100,10 @@ contrast on and off, and fails if a card needs scrolling at the normal text size
   and after a run the screen reader hears each move and where the robot stopped. Commands have an
   icon and a word. With *Reduce motion* the robot steps without sliding, and Bolt's walk to a button
   in the dungeon happens at once.
+- **Ringing bells** (Dungeon 1) ring with a small floating note, not only a sound, and a screen
+  reader hears *A bell is ringing nearby* once. A ringing bell pulls a walking player gently toward
+  it; with *Reduce motion* there is no pull and the note appears without floating. Bells never
+  move the player while they stand still or read.
 - **Colour is never the only signal.** Hints show a **?**, solved puzzles a **✓**, notes an **i**;
   the selected option in Settings has a **✓**; found clues get a **✓**; steps in the right place are
   numbered with a **✓**; a tap that can't be reached shows a red **X** (not just a red ring); paired

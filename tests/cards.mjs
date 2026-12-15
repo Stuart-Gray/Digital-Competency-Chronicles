@@ -45,7 +45,7 @@ const SIZES = QUICK ? ['normal'] : ['normal', 'large', 'larger'];
 const FONTS = ['default', 'dyslexia'];
 const CONTRAST = [false, true];
 const LANGS = ['en', 'fr'];
-const FILES = ['hub', 'area2', 'area7'];
+const FILES = ['hub', 'area2', 'area7', 'area1'];
 
 const allow = JSON.parse(await readFile(join(root, 'tests/cards-allow.json'), 'utf8')).allow || {};
 

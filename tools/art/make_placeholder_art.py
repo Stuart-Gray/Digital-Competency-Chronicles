@@ -455,7 +455,34 @@ NPCS = [  # rows of npcs.png: the "sprite" property on the map picks a row
     dict(H="1d1b26", S="c68c5e", E="1d1b26", C="e0b440", D="b8902a", P="5a2a6a", B="2a2a34", A="9c5a4a", G="c0453b", beret=True),  # 12 Mira (Studio)
     dict(cat=True),    # 13 the Copycat
     dict(robot=True),  # 14 Bolt the robot
+    # Dungeon 1, the Echo Arcade
+    dict(H="5ff0ff", S="c68c5e", E="1d1b26", C="7a3a8a", D="5a2a6a", P="2a2448", B="2a2a34", A="9c5a4a", G="ff6ec7", phones=True),  # 15 Wren (arcade keeper)
+    dict(H="1d1b26", S="8d5a3a", E="1d1b26", C="ffd84a", D="e0b440", P="3a64b8", B="2a2a34", A="6a3a2a"),  # 16 Kofi (Hall of Echoes)
+    dict(H="8f2e28", S="f2c8a0", E="1d1b26", C="3f8a37", D="2f6b2c", P="5a3a20", B="2a2a34", A="d77a6a", G="e8a33a", goggles=True),  # 17 Ines (Recycling Forge)
+    dict(H="e0b440", S="f6d6b8", E="1d1b26", C="f27aa8", D="c0507e", P="4a4a5a", B="2a2a34", A="d77a6a", G="3a64b8", phones=True),  # 18 Jade (Endless Feed)
+    dict(baron=True),  # 19 the Autoplay Baron
 ]
+
+# The Autoplay Baron: an old TV for a head (always playing), a top hat and a red cape
+BARON = [
+    "....HHHHHHH.....",
+    "....RRRRRRR.....",
+    "..HHHHHHHHHHH...",
+    "..GGGGGGGGGGG...",
+    "..GSSSSSSSSSG...",
+    "..GSSWSSSSSSGA..",
+    "..GSSWWSSSSSG.A.",
+    "..GSSWWWSSSSG...",
+    "..GSSSSSSSSSG...",
+    "..GGGGGGGGGGG...",
+    "..RRCCYYYCCRR...",
+    ".RRRCCYYYCCRRR..",
+    ".RRRCCCCCCCRRR..",
+    ".RR.PPP.PPP.RR..",
+    "....PPP.PPP.....",
+    "....KK...KK.....",
+]
+BARON_COLOURS = dict(H="4a3a6a", K="1d1b26", G="7a5230", S="5b86d6", W="ffffff", A="9a9aa6", R="c0453b", C="3a2b5c", Y="ffd84a", P="2a2448")
 
 # The Copycat: a grey cat in a striped shirt and a beret (it thinks it is an artist)
 CAT = [
@@ -567,6 +594,8 @@ def build_npcs():
             c, base = palette(CAT_COLOURS), CAT
         elif n.get("robot"):
             c, base = palette(ROBOT_COLOURS), ROBOT
+        elif n.get("baron"):
+            c, base = palette(BARON_COLOURS), BARON
         else:
             base = accessorised(DOWN, n)
         a = draw(base, c)

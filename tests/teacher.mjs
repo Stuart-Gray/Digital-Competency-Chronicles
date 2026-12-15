@@ -29,7 +29,7 @@ let failures = 0;
 const check = (ok, what) => { if (!ok) throw new Error(what); };
 
 const files = {};
-for (const n of ['ui', 'hub', 'area2', 'area7', 'teacher', 'progress', 'framework']) files[n] = JSON.parse(await readFile(join(root, `content/${n}.json`), 'utf8'));
+for (const n of ['ui', 'hub', 'area2', 'area7', 'area1', 'teacher', 'progress', 'framework']) files[n] = JSON.parse(await readFile(join(root, `content/${n}.json`), 'utf8'));
 const registry = files.progress.order;
 
 // ---------- 1. codes, without a browser ----------

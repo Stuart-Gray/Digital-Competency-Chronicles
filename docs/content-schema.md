@@ -14,7 +14,8 @@ After any change, check your work: open `tools/validate.html` on the live site (
 | `hub.json` | The digital village: people, signs, gates, and the villagers' side quests (Framework dimensions 1 and 2) |
 | `area2.json` | Dungeon 2, the Temple of Traces (sheet 2: digital identity) |
 | `area7.json` | Dungeon 7, the Robot Foundry (sheet 7: computational thinking and multimodal productions) |
-| `area1.json`, `area3.json` … `area6.json` | One per content area, added dungeon by dungeon (see [Adding a dungeon](#adding-a-dungeon)) |
+| `area1.json` | Dungeon 1, the Echo Arcade (sheet 1: social and environmental impacts, digital habits) |
+| `area3.json` … `area6.json` | One per content area, added dungeon by dungeon (see [Adding a dungeon](#adding-a-dungeon)) |
 | `music.json` | Background music: the notes of each song (see [Music](#music-musicjson)) |
 | `teacher.json` | Words for the teacher layer: thinking-time cards, progress codes, the teacher corner and the teacher dashboard (see [Teacher layer](#teacher-layer)) |
 | `progress.json` | The order that progress codes use. **Add at the end only** (see [Progress codes](#progress-codes-progressjson)) |
@@ -600,7 +601,7 @@ Maps are Tiled files (`.tmj`) in `/maps`. Objects on the `objects` layer:
 | `sign` | `dialogue` (node id), or `dialogues` (several node ids, comma-separated: one each time, in turn), `label` (id in `labels`) | Something to read or look at |
 | `gate` | `area` (1 to 7), `openTile`, `closedTile`, `dialogue` (said when open; default `gate_open`), `closedDialogue` (default `gate_closed`) | A gate to a content area. It is open when `src/scenes/dungeons.js` says so: the dungeon is built and its `opensAfter` flag is set, or the teacher turned on *Every gate open* |
 | `talk` | `target` (another object's name) | Talking here talks to the target (e.g. across a counter) |
-| `door` | `flag` (opens when set; `a,b` means all of them), `w`, `h`, `dialogue` (said when closed), `closed`, `closedTop` (tiles) | A door that opens with the story |
+| `door` | `flag` (opens when set; `a,b` means all of them), `w`, `h`, `dialogue` (said when closed), `closed`, `closedTop` (tiles), `ring` | A door that opens with the story. With `ring: true` it is a ringing bell (Dungeon 1): while closed and on screen it rings every couple of seconds (a floating note), says *A bell is ringing nearby* to a screen reader once, and pulls the walking player gently toward it (not with *Reduce motion*). Its `dialogue` sets the flag that silences it |
 | `chest` | `flag` (set when opened), `dialogue` (usually with a `give:` action), `closedTile`, `openTile` (optional tile numbers) | A treasure chest |
 | `keystone` | `group`, `order` (1, 2, 3…), `flag` (set when the group is pressed in order), `resetDialogue`, `doneDialogue` | A floor stone to step on |
 | `trace` | `fx` (frame of `fx.png`) | A glowing trace on the floor. With `lantern: true` it also works outdoors: it only shows near a player who carries the lantern |
@@ -623,6 +624,10 @@ Tiles with the `collides` property block walking. The maps are made by `tools/ar
 `tools/art/make_area2_map.py` and `tools/art/make_area7_map.py`; once someone edits a map in Tiled,
 stop running its script. Dungeon 7 uses its own tileset, `assets/tiles/foundry.png` (the 25 dungeon
 tiles in foundry colours, plus conveyors, gear walls, buttons, workbenches, crates and consoles).
+Dungeon 1 uses `assets/tiles/arcade.png` (the dungeon tiles in neon colours, plus bells, arcade
+cabinets, a wall of video screens, a recycling bin, a forge, a repair bench, neon carpet, theatre
+seats, popcorn, the big screen and a pile of old electronics), and its map is made by
+`tools/art/make_area1_map.py`.
 
 ### Adding a dungeon
 

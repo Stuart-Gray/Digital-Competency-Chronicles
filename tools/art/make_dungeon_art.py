@@ -8,6 +8,7 @@ after changing something:
 Needs Pillow. Writes:
     assets/tiles/dungeon.png      16x16 dungeon tiles, 8 per row (index list in TILES)
     assets/tiles/foundry.png      the Robot Foundry (Dungeon 7): the same tiles recoloured, then FOUNDRY_EXTRA
+    assets/tiles/arcade.png       the Echo Arcade (Dungeon 1): the same tiles recoloured, then ARCADE_EXTRA
     assets/sprites/fx.png         16x16 world sprites: traces, key stones, lantern, pieces
     assets/sprites/icons.png      16x16 icons used in puzzle cards (names in ICONS)
     assets/pictures/*.png         pictures for "spot" and "predict" puzzles (no words in
@@ -429,6 +430,47 @@ def fx_badge7():
     return outline(im)
 
 
+def fx_charm():
+    """The Quiet Charm: a small bell with a line through it, on a string."""
+    im = tile()
+    rect(im, 7, 0, 8, 3, P["r3"])
+    rect(im, 5, 5, 10, 10, hexc("8ff0ff")); rect(im, 6, 4, 9, 4, hexc("8ff0ff")); rect(im, 3, 11, 12, 12, hexc("8ff0ff"))
+    rect(im, 4, 10, 11, 10, hexc("8ff0ff")); rect(im, 7, 13, 8, 14, hexc("3a6a8a"))
+    for i in range(12):
+        put(im, 2 + i, 13 - i, P["ro"])
+    return outline(im)
+
+
+def fx_token(i):
+    """One third of the Balance Badge: an arcade token."""
+    im = tile()
+    colours = [hexc("f27aa8"), hexc("6ad04a"), hexc("3ab0e8")]
+    circle(im, 7.5, 7.5, 6, colours[i % 3]); circle(im, 7.5, 7.5, 4, P["wh"]); circle(im, 7.5, 7.5, 3, colours[i % 3])
+    put(im, 5, 4, P["wh"]); put(im, 4, 5, P["wh"])
+    return outline(im)
+
+
+def fx_badge1():
+    """The Balance Badge: a scale with one side a screen, the other a tree."""
+    im = tile()
+    circle(im, 7.5, 7.5, 6.5, D["rg"]); circle(im, 7.5, 7.5, 5, hexc("3a2b5c"))
+    rect(im, 7, 4, 8, 11, P["wh"]); rect(im, 3, 5, 12, 5, P["wh"])
+    rect(im, 3, 7, 5, 8, hexc("8ff0ff")); rect(im, 10, 7, 12, 8, P["g2"]); rect(im, 5, 11, 10, 11, P["wh"])
+    return outline(im)
+
+
+
+def fx_ding():
+    """What a ringing bell gives off: a note and two sound waves."""
+    im = tile()
+    yel, pink = hexc("ffe14a"), hexc("ff6ec7")
+    rect(im, 6, 3, 7, 10, yel); rect(im, 8, 3, 10, 4, yel); rect(im, 10, 5, 10, 5, yel)
+    circle(im, 5, 11, 2.2, yel)
+    for (x, y) in [(12, 6), (13, 7), (13, 8), (12, 9), (1, 6), (0, 7), (0, 8), (1, 9)]:
+        put(im, x, y, pink)
+    return outline(im)
+
+
 FX = [
     ("traces1", lambda: fx_footprints(1)),   # 0
     ("traces2", lambda: fx_footprints(2)),   # 1
@@ -452,6 +494,13 @@ FX = [
     ("gear1", lambda: fx_gear_piece(1)),     # 18
     ("gear2", lambda: fx_gear_piece(2)),     # 19
     ("badge7", fx_badge7),                   # 20
+    # Dungeon 1, the Echo Arcade
+    ("charm", fx_charm),                     # 21
+    ("token0", lambda: fx_token(0)),         # 22
+    ("token1", lambda: fx_token(1)),         # 23
+    ("token2", lambda: fx_token(2)),         # 24
+    ("badge1", fx_badge1),                   # 25
+    ("ding", fx_ding),                       # 26
 ]
 
 
@@ -883,6 +932,104 @@ def i_chart():
     return outline(im)
 
 
+# Dungeon 1, the Echo Arcade
+def i_recycle():
+    im = ic(); g = hexc("3f8a37")
+    ImageDraw.Draw(im).polygon([(8, 1), (13, 9), (3, 9)], outline=g)
+    ImageDraw.Draw(im).polygon([(8, 3), (11, 8), (5, 8)], outline=hexc("6ad04a"))
+    rect(im, 2, 11, 13, 12, g); put(im, 3, 10, g); put(im, 12, 10, g); rect(im, 6, 13, 9, 14, g)
+    return outline(im)
+
+
+def i_wrench():
+    im = ic()
+    for i in range(9):
+        rect(im, 3 + i, 11 - i, 4 + i, 12 - i, P["r2"])
+    circle(im, 12, 3, 2.6, P["r2"]); rect(im, 12, 1, 13, 3, (0, 0, 0, 0)); circle(im, 3.5, 12.5, 2.2, P["r2"])
+    return outline(im)
+
+
+def i_flame():
+    im = ic()
+    ImageDraw.Draw(im).polygon([(8, 1), (13, 8), (12, 13), (8, 15), (4, 13), (3, 8), (6, 5), (7, 8)], fill=P["ro"])
+    ImageDraw.Draw(im).polygon([(8, 7), (11, 11), (8, 14), (5, 11)], fill=P["ye"])
+    return outline(im)
+
+
+def i_factory():
+    im = ic()
+    rect(im, 1, 8, 14, 14, P["r2"]); rect(im, 2, 3, 4, 8, P["r3"])
+    ImageDraw.Draw(im).polygon([(5, 8), (8, 5), (8, 8), (11, 5), (11, 8), (14, 5), (14, 8)], fill=P["r2"])
+    rect(im, 4, 10, 5, 12, P["w4"]); rect(im, 8, 10, 9, 12, P["w4"]); rect(im, 12, 10, 13, 12, P["w4"])
+    rect(im, 2, 1, 3, 2, P["sL"])
+    return outline(im)
+
+
+def i_truck():
+    im = ic()
+    rect(im, 1, 4, 9, 11, P["bl"]); rect(im, 10, 6, 14, 11, P["ro"]); rect(im, 11, 7, 13, 8, P["w4"])
+    circle(im, 4, 12.5, 1.8, P["k"]); circle(im, 12, 12.5, 1.8, P["k"])
+    return outline(im)
+
+
+def i_pickaxe():
+    im = ic()
+    for i in range(10):
+        rect(im, 3 + i, 13 - i, 3 + i, 13 - i, P["wd"]); put(im, 4 + i, 13 - i, P["wd"])
+    ImageDraw.Draw(im).arc([3, 1, 15, 11], 200, 340, fill=P["r2"], width=2)
+    return outline(im)
+
+
+def i_block():
+    im = ic()
+    circle(im, 7.5, 7.5, 6.5, P["ro"]); circle(im, 7.5, 7.5, 4.5, P["wh"])
+    for i in range(8):
+        rect(im, 4 + i, 3 + i, 5 + i, 4 + i, P["ro"])
+    return outline(im)
+
+
+def i_heart():
+    im = ic()
+    circle(im, 5, 6, 3, P["pk"]); circle(im, 10, 6, 3, P["pk"])
+    ImageDraw.Draw(im).polygon([(2, 7), (13, 7), (7.5, 13)], fill=P["pk"]); put(im, 4, 5, P["wh"])
+    return outline(im)
+
+
+def i_adult():
+    """A grown-up: a taller person with a lanyard (a teacher, a parent, a coach)."""
+    im = ic()
+    circle(im, 7.5, 3.5, 2.6, hexc("f2c8a0")); rect(im, 5, 1, 10, 2, P["wd"])
+    rect(im, 4, 7, 11, 13, hexc("2a9d8f")); rect(im, 5, 14, 6, 15, P["bd"]); rect(im, 9, 14, 10, 15, P["bd"])
+    put(im, 6, 8, P["ye"]); put(im, 7, 9, P["ye"]); put(im, 8, 9, P["ye"]); put(im, 9, 8, P["ye"]); rect(im, 7, 10, 8, 11, P["wh"])
+    return outline(im)
+
+
+def i_scrollfeed():
+    """An endless feed: a phone with posts and an arrow down."""
+    im = ic()
+    rect(im, 3, 0, 12, 15, P["k"]); rect(im, 4, 1, 11, 13, P["w4"])
+    for y in (2, 6, 10):
+        rect(im, 5, y, 10, y + 2, P["wh"]); rect(im, 5, y, 6, y + 1, P["pk"])
+    rect(im, 7, 14, 8, 14, P["r2"])
+    return outline(im)
+
+
+def i_ad():
+    im = ic()
+    rect(im, 1, 3, 14, 12, P["ye"]); rect(im, 2, 4, 13, 11, P["gd"])
+    rect(im, 3, 6, 4, 10, P["k"]); rect(im, 5, 6, 5, 10, P["k"]); put(im, 4, 6, P["gd"]); put(im, 4, 7, P["gd"]); put(im, 4, 9, P["gd"]); put(im, 4, 10, P["gd"])
+    rect(im, 3, 6, 5, 6, P["k"]); rect(im, 3, 8, 5, 8, P["k"])
+    rect(im, 8, 6, 9, 10, P["k"]); rect(im, 10, 7, 11, 9, P["k"]); put(im, 9, 7, P["gd"]); put(im, 9, 8, P["gd"]); put(im, 9, 9, P["gd"])
+    return outline(im)
+
+
+def i_moon():
+    im = ic()
+    circle(im, 7.5, 7.5, 6, P["gl"]); circle(im, 10, 5.5, 5, (0, 0, 0, 0))
+    put(im, 12, 11, P["wh"]); put(im, 13, 2, P["wh"])
+    return outline(im)
+
+
 ICONS = [
     ("post", i_post), ("like", i_like), ("comment", i_comment), ("photo", i_photo),
     ("game", i_game), ("house", i_house), ("cake", i_cake), ("star", i_star),
@@ -905,6 +1052,10 @@ ICONS = [
     ("repeat", i_repeat), ("crate", i_crate), ("gear", i_gear), ("goal", i_goal),
     ("brush", i_brush), ("music", i_music), ("film", i_film), ("search", i_search),
     ("cc", i_cc), ("ai", i_ai), ("chart", i_chart),
+    # Dungeon 1, the Echo Arcade: kindness, devices' life cycle and habits
+    ("recycle", i_recycle), ("wrench", i_wrench), ("flame", i_flame), ("factory", i_factory),
+    ("truck", i_truck), ("pickaxe", i_pickaxe), ("block", i_block), ("heart", i_heart),
+    ("adult", i_adult), ("scroll", i_scrollfeed), ("ad", i_ad), ("moon", i_moon),
 ]
 
 
@@ -1242,10 +1393,170 @@ def build_foundry():
     return path
 
 
+# ---------------------------------------------------------------- the Echo Arcade (Dungeon 1)
+# Same tile numbers as dungeon.png (0-24, recoloured to night-time arcade colours), then arcade pieces.
+ARCADE_COLOURS = {
+    "f1": hexc("3a3560"), "f2": hexc("312c52"), "f3": hexc("463f70"),
+    "wt": hexc("1a1630"), "wT": hexc("2a2448"),
+    "b1": hexc("5a3a78"), "b2": hexc("482e64"), "b3": hexc("70508e"),
+    "ru": hexc("1f6a8a"), "rU": hexc("2a90b8"), "rg": hexc("f27aa8"),
+    "pl": hexc("6a5a8a"), "pL": hexc("806ea0"), "pD": hexc("54466e"),
+    "vt": hexc("6a3a3a"), "vT": hexc("8a4a42"), "vD": hexc("4e2c2c"),
+}
+NEON_PINK, NEON_CYAN, NEON_YELLOW = hexc("ff6ec7"), hexc("5ff0ff"), hexc("ffe14a")
+
+
+def a_bell():
+    """A ringing notification bell on the floor. It blocks the way until it is silenced."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 5, 4, 10, 10, NEON_YELLOW); rect(top, 6, 3, 9, 3, NEON_YELLOW); rect(top, 3, 11, 12, 12, NEON_YELLOW)
+    rect(top, 4, 10, 11, 10, NEON_YELLOW); rect(top, 7, 1, 8, 2, D["rg"]); rect(top, 7, 13, 8, 14, P["gd"])
+    rect(top, 6, 5, 6, 8, P["wh"])
+    outline(top)
+    for (x, y) in [(1, 3), (0, 5), (1, 7), (14, 3), (15, 5), (14, 7)]:
+        put(top, x, y, NEON_PINK)
+    return over(im, top)
+
+
+def a_cabinet():
+    """An arcade machine: a screen, a joystick and two buttons."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 2, 0, 13, 15, hexc("2a2448")); rect(top, 3, 1, 12, 2, NEON_PINK)
+    rect(top, 4, 3, 11, 8, hexc("101020")); rect(top, 5, 4, 6, 5, NEON_CYAN); rect(top, 9, 6, 10, 7, NEON_YELLOW)
+    rect(top, 3, 9, 12, 11, hexc("463f70")); rect(top, 5, 9, 5, 10, P["ro"]); put(top, 9, 10, NEON_CYAN); put(top, 11, 10, NEON_YELLOW)
+    rect(top, 4, 12, 11, 15, hexc("3a3560"))
+    outline(top)
+    return over(im, top)
+
+
+def a_screen_wall():
+    """A wall with a big screen full of posts (the Endless Feed)."""
+    im = bricks()
+    rect(im, 1, 1, 14, 13, P["k"]); rect(im, 2, 2, 13, 12, hexc("1d2a4a"))
+    for y in (3, 7):
+        rect(im, 3, y, 12, y + 2, hexc("a8d4ff")); rect(im, 3, y, 4, y + 1, NEON_PINK)
+    rect(im, 3, 11, 12, 11, hexc("a8d4ff"))
+    return im
+
+
+def a_recycle_bin():
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 3, 3, 12, 15, hexc("2f6b2c")); rect(top, 2, 2, 13, 4, hexc("3f8a37"))
+    rect(top, 6, 7, 9, 7, P["wh"]); rect(top, 5, 8, 5, 10, P["wh"]); rect(top, 10, 8, 10, 10, P["wh"]); rect(top, 6, 11, 9, 11, P["wh"])
+    outline(top)
+    return over(im, top)
+
+
+def a_forge():
+    """The recycling forge: a furnace where old metal is melted to be used again."""
+    im = bricks()
+    rect(im, 2, 5, 13, 15, P["k"]); rect(im, 3, 6, 12, 15, hexc("3a1a14"))
+    rect(im, 4, 10, 11, 15, P["ro"]); rect(im, 5, 11, 10, 14, hexc("ff9a3a")); rect(im, 6, 12, 9, 13, P["ye"])
+    rect(im, 1, 3, 14, 4, P["r3"])
+    return im
+
+
+def a_repair_bench():
+    """Ines's repair bench: a tablet open for repair, a screwdriver and tiny parts."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 5, 14, 8, P["wd"]); rect(top, 2, 9, 3, 15, P["wD"]); rect(top, 12, 9, 13, 15, P["wD"])
+    rect(top, 3, 2, 8, 5, P["k"]); rect(top, 4, 3, 7, 4, hexc("3ab0e8"))
+    rect(top, 10, 3, 13, 3, P["ro"]); put(top, 9, 3, P["r2"]); put(top, 11, 6, P["ye"]); put(top, 13, 6, P["g2"])
+    outline(top)
+    return over(im, top)
+
+
+def a_neon_floor():
+    im = tile(lambda x, y: D["f2"] if (x // 8 + y // 8) % 2 else D["f1"])
+    rect(im, 0, 0, 15, 0, NEON_CYAN); rect(im, 0, 15, 15, 15, NEON_PINK)
+    return im
+
+
+def a_seats():
+    """Theatre seats facing the Baron's giant screen."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    for x0 in (1, 8):
+        rect(top, x0, 4, x0 + 6, 9, hexc("8f2e28")); rect(top, x0, 10, x0 + 6, 12, hexc("c0453b")); rect(top, x0 + 1, 13, x0 + 1, 15, P["k"]); rect(top, x0 + 5, 13, x0 + 5, 15, P["k"])
+    outline(top)
+    return over(im, top)
+
+
+def a_popcorn():
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    ImageDraw.Draw(top).polygon([(4, 6), (11, 6), (10, 15), (5, 15)], fill=P["wh"])
+    for x in (5, 8):
+        rect(top, x, 7, x, 14, P["ro"])
+    for (x, y) in [(4, 4), (6, 3), (8, 4), (10, 3), (11, 5), (5, 5), (9, 2), (7, 5)]:
+        rect(top, x, y, x + 1, y + 1, P["gl"])
+    outline(top)
+    return over(im, top)
+
+
+def a_big_screen():
+    """The Baron's giant screen, always playing the next video."""
+    im = bricks()
+    rect(im, 0, 1, 15, 14, P["k"]); rect(im, 1, 2, 14, 13, hexc("1d2a4a"))
+    ImageDraw.Draw(im).polygon([(6, 4), (11, 7), (11, 8), (6, 11)], fill=P["wh"])
+    rect(im, 2, 12, 9, 12, P["ro"]); rect(im, 10, 12, 13, 12, P["r3"])
+    return im
+
+
+def a_ewaste():
+    """A pile of old devices waiting to be repaired, reused or recycled."""
+    im = floor()
+    top = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    rect(top, 1, 9, 8, 14, P["k"]); rect(top, 2, 10, 7, 13, hexc("3a6a8a"))
+    rect(top, 8, 6, 13, 14, P["r3"]); rect(top, 9, 7, 12, 10, P["k"])
+    rect(top, 3, 4, 7, 8, P["r2"]); rect(top, 4, 5, 6, 7, P["w4"]); put(top, 5, 6, P["k"])
+    rect(top, 12, 12, 14, 14, P["gd"])
+    outline(top)
+    return over(im, top)
+
+
+ARCADE_EXTRA = [
+    ("bell", a_bell, True),                # 25
+    ("cabinet", a_cabinet, True),          # 26
+    ("screen_wall", a_screen_wall, True),  # 27
+    ("recycle_bin", a_recycle_bin, True),  # 28
+    ("forge", a_forge, True),              # 29
+    ("repair_bench", a_repair_bench, True),  # 30
+    ("neon_floor", a_neon_floor, False),   # 31
+    ("seats", a_seats, True),              # 32
+    ("popcorn", a_popcorn, True),          # 33
+    ("big_screen", a_big_screen, True),    # 34
+    ("ewaste", a_ewaste, True),            # 35
+]
+
+
+def build_arcade():
+    """assets/tiles/arcade.png: the dungeon tiles recoloured, then the arcade's own pieces."""
+    saved = dict(D)
+    D.update(ARCADE_COLOURS)
+    try:
+        allt = TILES + ARCADE_EXTRA
+        cols = 8
+        rows = (len(allt) + cols - 1) // cols
+        sheet = Image.new("RGBA", (cols * T, rows * T), (0, 0, 0, 0))
+        for i, (_, fn, _) in enumerate(allt):
+            sheet.paste(fn(), ((i % cols) * T, (i // cols) * T))
+    finally:
+        D.clear(); D.update(saved)
+    path = os.path.join(ROOT, "assets", "tiles", "arcade.png")
+    sheet.save(path)
+    return path
+
+
 if __name__ == "__main__":
-    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry()]:
+    for p in [build_tiles(), build_fx(), build_icons(), *build_pictures(), build_foundry(), build_arcade()]:
         print("wrote", os.path.relpath(p, ROOT))
     print("dungeon tiles:", ", ".join(f"{i}={n}" for i, (n, _, _) in enumerate(TILES)))
     print("colliding:", [i for i, (_, _, c) in enumerate(TILES) if c])
     print("fx:", ", ".join(f"{i}={n}" for i, (n, _) in enumerate(FX)))
     print("foundry tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(FOUNDRY_EXTRA)))
+    print("arcade tiles 25+:", ", ".join(f"{i + 25}={n}" for i, (n, _, _) in enumerate(ARCADE_EXTRA)))

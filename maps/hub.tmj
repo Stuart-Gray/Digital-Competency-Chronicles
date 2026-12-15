@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 143,
+ "nextobjectid": 145,
  "properties": [
   {
    "name": "note",
@@ -2968,6 +2968,16 @@
        "name": "closedTile",
        "type": "int",
        "value": 14
+      },
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "gate1_open"
+      },
+      {
+       "name": "closedDialogue",
+       "type": "string",
+       "value": "gate1_closed"
       }
      ]
     },
@@ -6910,6 +6920,25 @@
     },
     {
      "id": 138,
+     "name": "from_dungeon1",
+     "type": "spawn",
+     "x": 88.0,
+     "y": 88.0,
+     "point": true,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 139,
      "name": "from_dungeon7",
      "type": "spawn",
      "x": 568.0,
@@ -6928,7 +6957,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 140,
      "name": "guide",
      "type": "npc",
      "x": 344.0,
@@ -6957,7 +6986,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 141,
      "name": "kid",
      "type": "npc",
      "x": 216.0,
@@ -6986,7 +7015,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 142,
      "name": "elder",
      "type": "npc",
      "x": 232.0,
@@ -7015,7 +7044,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 143,
      "name": "bolt",
      "type": "npc",
      "x": 392.0,
@@ -7040,6 +7069,35 @@
        "name": "ifFlag",
        "type": "string",
        "value": "saw_bolt_visit"
+      }
+     ]
+    },
+    {
+     "id": 144,
+     "name": "jade",
+     "type": "npc",
+     "x": 88.0,
+     "y": 280.0,
+     "point": true,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "jade"
+      },
+      {
+       "name": "sprite",
+       "type": "int",
+       "value": 18
+      },
+      {
+       "name": "ifFlag",
+       "type": "string",
+       "value": "saw_jade_visit"
       }
      ]
     }

@@ -9,7 +9,9 @@
 //   gate     a gate to a content area: area, dialogue (node when open), closedDialogue, openTile, closedTile.
 //            It is open when src/scenes/dungeons.js says so (gateOpen).
 //   talk     talking here talks to the target (across a counter)
-//   door     a door on the map: flag (opens when set; "a,b" = all of them), w, h, dialogue (when closed)
+//   door     a door on the map: flag (opens when set; "a,b" = all of them), w, h, dialogue (when closed).
+//            With ring: true it is a notification bell (Dungeon 1): while closed it rings, and a
+//            player walking nearby is gently pulled toward it (not with Reduce motion).
 //   chest    flag (set when opened), dialogue (node with a "give:" action)
 //   keystone a floor stone: group, order (1, 2, 3...), flag (set when the group is done)
 //   trace    a glowing trace only the lantern shows: fx (frame in fx.png)
@@ -44,6 +46,8 @@ import { journalExtras } from '../ui/teacherLayer.js';
 import { gateOpen } from './dungeons.js';
 
 const SPEED = 72;
+const BELL_REACH = 56;   // a ringing bell pulls a walking player within this many pixels (3.5 tiles)
+const BELL_PULL = 24;    // how hard, in pixels per second (walking is 72, so the player can always walk away)
 const FACING = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] };
 const T = 16;
 const LIGHT_SMALL = 30;   // light around the player without the lantern
@@ -76,6 +80,8 @@ export default class World extends Phaser.Scene {
     this.path = null;
     this.dragging = false;
     this.critters = [];
+    this.bells = null; // ringing bells (Dungeon 1), found again on each visit
+    this.bellHeard = null;
   }
 
   get FILE() { return this.opts.file; }
@@ -347,6 +353,44 @@ export default class World extends Phaser.Scene {
     o.x = end.tx * T + T / 2; o.y = end.ty * T + T / 2; // talk to them where they are going
   }
 
+  // ---------- ringing bells (Dungeon 1) ----------
+  // A door with "ring" is a notification bell: it blocks the way while it rings, a note pops out
+  // of it now and then, and a player who walks nearby is pulled a little toward it, the way a
+  // notification pulls attention. It is silenced (opened) by its flag, like any door.
+  /** Rings the bells on screen; returns the pull on a walking player (none with Reduce motion). */
+  updateBells(time, walking) {
+    if (!this.bells) this.bells = this.objects.filter((o) => o.type === 'door' && o.props.ring);
+    const pull = { x: 0, y: 0 };
+    if (!this.bells.length) return pull;
+    const view = this.cameras.main.worldView;
+    let near = null, nearD = BELL_REACH;
+    for (const o of this.bells) {
+      if (!o.active) continue; // silenced, or not here
+      const c = center(o);
+      if (!o.nextRing || time >= o.nextRing) {
+        o.nextRing = time + 1600 + Math.floor(Math.random() * 600);
+        if (Phaser.Geom.Rectangle.Contains(view, c.x, c.y)) this.ringBell(c);
+      }
+      const dist = Phaser.Math.Distance.Between(c.x, c.y, this.player.x, this.player.y);
+      if (dist < nearD) { near = { o, c, dist }; nearD = dist; }
+    }
+    // Screen readers hear it once each time the player comes close to a ringing bell.
+    if (near && this.bellHeard !== near.o) layer.announce(ui('world.bellRings'));
+    this.bellHeard = near ? near.o : null;
+    if (near && walking && near.dist > 12 && !a11y.reducedMotion()) {
+      pull.x = ((near.c.x - this.player.x) / near.dist) * BELL_PULL;
+      pull.y = ((near.c.y - this.player.y) / near.dist) * BELL_PULL;
+    }
+    return pull;
+  }
+
+  /** A note pops out of a ringing bell (it just appears and fades with Reduce motion). */
+  ringBell(c) {
+    const s = this.add.image(c.x + (Math.random() < 0.5 ? -6 : 6), c.y - 12, 'fx', 26).setDepth(c.y + 20);
+    if (a11y.reducedMotion()) { this.time.delayedCall(700, () => s.destroy()); return; }
+    this.tweens.add({ targets: s, y: c.y - 24, alpha: 0, duration: 900, ease: 'Sine.easeOut', onComplete: () => s.destroy() });
+  }
+
   // ---------- animals and other small life ----------
   makeCritter(o) {
     const k = o.props.kind || 0;
@@ -503,7 +547,8 @@ export default class World extends Phaser.Scene {
     } else if (this.path) {
       d = this.followPath(time, delta || 16);
     }
-    p.setVelocity(d.x * SPEED, d.y * SPEED);
+    const pull = this.updateBells(time, !!(d.x || d.y));
+    p.setVelocity(d.x * SPEED + pull.x, d.y * SPEED + pull.y);
     if (d.x || d.y) {
       this.facing = Math.abs(d.x) > Math.abs(d.y) + 0.01 ? (d.x < 0 ? 'left' : 'right') : (d.y < 0 ? 'up' : 'down');
       p.anims.play(`hero${this.avatar}-walk-${this.facing}`, true);

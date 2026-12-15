@@ -95,6 +95,14 @@
         {"if": "bolt_joke_1", "node": "bolt_village_2"},
         {"node": "bolt_village_1"}
       ]
+    },
+    "jade": {
+      "name": {"en": "Jade", "fr": "Jade"},
+      "dialogue": [
+        {"if": "jade_ws_2", "node": "jade_village_3"},
+        {"if": "jade_ws_1", "node": "jade_village_2"},
+        {"node": "jade_village_1"}
+      ]
     }
   },
   "dialogue": {
@@ -597,6 +605,140 @@
         "tiers": ["E3"],
         "text": {"en": "The gate at the far right end of the wall has opened, and it leads to the Robot Foundry.", "fr": "La porte tout au bout du mur, à droite, s’est ouverte, et elle mène à la fonderie des robots."},
         "action": "set:saw_gate7"
+      }
+    ],
+    "gate1_open": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear bells and happy music inside.", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des cloches et une musique joyeuse à l’intérieur."},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon1:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's open, and you can hear bells ringing and arcade music playing inside. Would you like to step through?", "fr": "La porte vers : {area}. Elle est ouverte, et on entend des cloches sonner et une musique d’arcade jouer à l’intérieur. Veux-tu la traverser?"},
+        "choices": [
+          {"text": {"en": "Go in", "fr": "Entrer"}, "action": "travel:Dungeon1:from_village", "next": null},
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      }
+    ],
+    "gate1_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate to: {area}. It's locked for now. Finish the Robot Foundry first.", "fr": "La porte vers : {area}. Elle est verrouillée pour l’instant. Termine d’abord la fonderie des robots."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's sealed for now, but it will open once you finish the Robot Foundry.", "fr": "La porte vers : {area}. Elle est scellée pour l’instant, mais elle s’ouvrira quand tu auras terminé la fonderie des robots."}
+      }
+    ],
+    "gate1_news": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Ding, ding! Far away, you hear lots of little bells ringing.", "fr": "Ding, ding! Au loin, tu entends plein de petites cloches qui sonnent."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A jingle of bells and arcade music drifts across the village, as if a game just started somewhere.", "fr": "Un tintement de cloches et une musique d’arcade traversent le village, comme si une partie venait de commencer quelque part."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The gate at the far left of the wall is open now. It goes to the Echo Arcade!", "fr": "La porte tout à gauche du mur est ouverte maintenant. Elle mène à l’arcade des échos!"},
+        "action": "set:saw_gate1"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate at the far left end of the wall has opened, and it leads to the Echo Arcade.", "fr": "La porte tout au bout du mur, à gauche, s’est ouverte, et elle mène à l’arcade des échos."},
+        "action": "set:saw_gate1"
+      }
+    ],
+    "jade_visit": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Jade from the Echo Arcade walks into the village with a puzzle book.", "fr": "Jade, de l’arcade des échos, arrive au village avec un cahier de jeux."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Someone has walked all the way from the Echo Arcade, carrying a puzzle book instead of a tablet.", "fr": "Quelqu’un est venu à pied depuis l’arcade des échos, avec un cahier de jeux au lieu d’une tablette."}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Hi again! I left my tablet at home today, because I want to see the ducks.", "fr": "Encore moi! J’ai laissé ma tablette à la maison aujourd’hui, parce que je veux voir les canards."},
+        "action": "set:saw_jade_visit"
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "Hello again! My tablet is charging at home, so today I'm exploring the village and solving puzzles on paper.", "fr": "Re-bonjour! Ma tablette se recharge à la maison, alors aujourd’hui, j’explore le village et je fais des jeux sur papier."},
+        "action": "set:saw_jade_visit"
+      }
+    ],
+    "jade_village_1": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "I'm doing a word search on paper. Can you find the word DUCK? I found it three times!", "fr": "Je fais un mot caché sur papier. Peux-tu trouver le mot CANARD? Je l’ai trouvé trois fois!"},
+        "action": "set:jade_ws_1"
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "I'm solving a word search about the village. So far I've found DUCK, BAKERY and, strangely, DUCK again.", "fr": "Je fais un mot caché sur le village. Jusqu’à maintenant, j’ai trouvé CANARD, BOULANGERIE et, bizarrement, encore CANARD."},
+        "action": "set:jade_ws_1"
+      }
+    ],
+    "jade_village_2": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Can you help me find the last word? It's FRIEND. There it is, right next to you!", "fr": "Peux-tu m’aider à trouver le dernier mot? C’est AMI. Le voilà, juste à côté de toi!"},
+        "action": "set:jade_ws_2"
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "Could you help me find the last word? It's FRIEND, and it was hiding diagonally the whole time.", "fr": "Pourrais-tu m’aider à trouver le dernier mot? C’est AMITIÉ, et il était caché en diagonale depuis le début."},
+        "action": "set:jade_ws_2"
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "We did it together! That was more fun than one more video.", "fr": "On a réussi ensemble! C’était plus amusant qu’une vidéo de plus."},
+        "action": "achieve:screen_free"
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "We finished it together! Honestly, that was more satisfying than another video.", "fr": "On l’a terminé ensemble! Honnêtement, c’était plus satisfaisant qu’une autre vidéo."},
+        "action": "achieve:screen_free"
+      }
+    ],
+    "jade_village_3": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Now I made my own word search. Every word in it is DUCK!", "fr": "Maintenant, j’ai fait mon propre mot caché. Tous les mots sont CANARD!"},
+        "action": "unset:jade_ws_1"
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "I designed my own word search for the ducks. Every single word is QUACK, which makes it either very easy or very hard.", "fr": "J’ai créé mon propre mot caché pour les canards. Chaque mot est COIN-COIN, alors c’est soit très facile, soit très difficile."},
+        "action": "unset:jade_ws_1"
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The ducks look happy. Jade puts the book away.", "fr": "Les canards ont l’air contents. Jade range son cahier."},
+        "action": "unset:jade_ws_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The ducks seem impressed. Jade tucks the puzzle book under her arm.", "fr": "Les canards semblent impressionnés. Jade glisse son cahier de jeux sous son bras."},
+        "action": "unset:jade_ws_2"
       }
     ],
     "bolt_visit": [
@@ -3276,7 +3418,9 @@
     {"if": "area2_done", "seen": "saw_grow_6", "node": "grow_6", "quest": "q_voice"}
 ,
     {"if": "saw_village_grow", "seen": "saw_gate7", "node": "gate7_news"},
-    {"if": "area7_done", "seen": "saw_bolt_visit", "node": "bolt_visit"}
+    {"if": "area7_done", "seen": "saw_bolt_visit", "node": "bolt_visit"},
+    {"if": "area7_done", "seen": "saw_gate1", "node": "gate1_news"},
+    {"if": "area1_done", "seen": "saw_jade_visit", "node": "jade_visit"}
   ],
   "quests": {
     "q_fixit": {

@@ -206,8 +206,12 @@
     "area7": {
       "place": {"en": "Robot Foundry", "fr": "Fonderie des robots"}
     },
+    "area1": {
+      "place": {"en": "Echo Arcade", "fr": "Arcade des échos"}
+    },
     "world": {
-      "chestEmpty": {"en": "The chest is empty.", "fr": "Le coffre est vide."}
+      "chestEmpty": {"en": "The chest is empty.", "fr": "Le coffre est vide."},
+      "bellRings": {"en": "A bell is ringing nearby.", "fr": "Une cloche sonne tout près."}
     },
     "quests": {
       "done": {"en": "You helped a neighbour!", "fr": "Tu as aidé quelqu’un!"},
@@ -373,6 +377,34 @@
     "bolt_friend": {
       "name": {"en": "Robot pal", "fr": "Ami ou amie des robots"},
       "desc": {"en": "Bolt moved into the village, and you became friends.", "fr": "Bolt s’est installé au village, et vous êtes devenus amis."}
+    },
+    "charm_ready": {
+      "name": {"en": "Quiet, please", "fr": "Silence, s’il vous plaît"},
+      "desc": {"en": "Wren gave you the Quiet Charm.", "fr": "Wren t’a confié l’amulette du silence."}
+    },
+    "wing_echoes": {
+      "name": {"en": "Good echoes", "fr": "De bons échos"},
+      "desc": {"en": "You helped Kofi in the Hall of Echoes.", "fr": "Tu as aidé Kofi dans la salle des échos."}
+    },
+    "wing_forge": {
+      "name": {"en": "Planet helper", "fr": "Aide de la planète"},
+      "desc": {"en": "You followed a device's life with Ines in the Recycling Forge.", "fr": "Tu as suivi la vie d’un appareil avec Ines dans la forge du recyclage."}
+    },
+    "wing_feed": {
+      "name": {"en": "Free time", "fr": "Temps libre"},
+      "desc": {"en": "You helped Jade escape the Endless Feed.", "fr": "Tu as aidé Jade à sortir du fil sans fin."}
+    },
+    "area1_badge": {
+      "name": {"en": "Balance Badge", "fr": "Insigne de l’équilibre"},
+      "desc": {"en": "You showed the Autoplay Baron that you choose when to stop.", "fr": "Tu as montré au baron Encore que c’est toi qui choisis quand arrêter."}
+    },
+    "quiet_please": {
+      "name": {"en": "Do not disturb", "fr": "Ne pas déranger"},
+      "desc": {"en": "You silenced a bell that wasn't even in your way.", "fr": "Tu as fait taire une cloche qui ne bloquait même pas ton chemin."}
+    },
+    "screen_free": {
+      "name": {"en": "Screen-free fun", "fr": "Plaisir sans écran"},
+      "desc": {"en": "You did a word search with Jade in the village.", "fr": "Tu as fait des mots cachés avec Jade au village."}
     }
   }
 }

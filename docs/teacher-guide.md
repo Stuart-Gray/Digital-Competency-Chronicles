@@ -209,6 +209,10 @@ player or their progress to the link. It is meant for teachers and consultants, 
 | Robot Foundry, Debug Den (one session) | 7b Get started with computational thinking | Predict where a program stops; sort helpful and unhelpful ways to react when a program fails; find and fix the one wrong instruction | Tell about a mistake that helped you learn something. How did you find the wrong step? |
 | Robot Foundry, Studio (one session) | 7a Integrate various multimodal elements into a production | Choose search words for a picture; match each part of a story (Cycle 3: a water-cycle presentation) with a picture, a sound, an animation or a title; decide how to use someone else's work (Cycle 3: Creative Commons, public domain, AI pictures) | Where can we find pictures and sounds we are allowed to use? How do we say who made them? |
 | Robot Foundry, Copycat Gallery | 7a, 7b review | Answer the Copycat's three tricks: credit, learning from an error, copying versus being inspired | What is the difference between being inspired by someone and copying them? |
+| Echo Arcade, Hall of Echoes (one session) | 1a Recognize the social impacts of digital technology | Match each place (school, home, an online game) with a good choice (Cycle 3: sort what players type in an online game); choose who can help when a video scares a friend (Cycle 3: put the five steps for cyberbullying in order: don't reply or forward, keep the evidence, report, block, tell a trusted adult); decide which uses of the class tablet help us learn | Who are the trusted adults you could go to? What makes a good class agreement for our tablets? |
+| Echo Arcade, Recycling Forge (one session) | 1b Recognize the environmental impacts of digital technology | Put a tablet's life in order, from the mine to recycling (Cycle 3: predict what happens to a cracked phone thrown in the garbage); sort what a tablet is made of (Cycle 3: match lithium, glass, copper, oil and electricity with their job); choose a habit that saves energy (Cycle 3: sort habits by the energy data centres use) | Where does an old device go in our town? What could our class do to make our devices last longer? |
+| Echo Arcade, Endless Feed (one session) | 1c Understand the factors that influence digital habits | Sort what Jade chose and what pulled her back (Cycle 3: match autoplay, streaks, likes, endless scroll and notifications with how they work); predict what her video feed shows next; choose a screen-free activity (Cycle 3: the best goal for balancing screens) | What pulls you back to a game or a video? What could you do instead of one more video? |
+| Echo Arcade, the Baron's Theatre | 1a, 1b, 1c review | Answer the Autoplay Baron's three tricks: stopping autoplay (Cycle 3: a 99-day streak), asking before posting a friend's photo (Cycle 3: "Is this real?" about an AI picture), what to do with an old tablet | Is this real? How could this picture influence other people? |
 
 ### Helping the villagers (side quests)
 
@@ -233,8 +237,8 @@ anyone who needs help, and the village board lists who is asking. The journal ke
 | Rosa (pond, after the badge) | D2, 3b Understand the basic features of digital tools | Match what Rosa wants to do with the right helper: text-to-speech, voice dictation, bigger text | Which helpers on our class devices have you tried? When could they help you? |
 
 Each wing fits a 10 to 15 minute session and ends with a badge piece (a gear, in the Robot
-Foundry); the game saves and resumes inside a dungeon. The Robot Foundry gate opens after the
-Temple of Traces. To start a class in the Robot Foundry right away, open the **Teacher corner**
+Foundry; a token, in the Echo Arcade); the game saves and resumes inside a dungeon. The Robot
+Foundry gate opens after the Temple of Traces, and the Echo Arcade gate after the Robot Foundry. To start a class in the Robot Foundry right away, open the **Teacher corner**
 on the title screen and turn on **Every gate open**: on that device, every dungeon that is
 ready can be entered without finishing the ones before it.
 
@@ -244,6 +248,15 @@ right), uses a loop with a repeat count, and debugs an error inside a loop. Unpl
 work well before or after: students give each other step-by-step instructions to carry an object
 to a spot in the class, then look for the step that went wrong. After each wing, and after each villager is helped, the student gets one
 thinking-time question about that element.
+
+The Echo Arcade follows the WQSB Progression for sheet 1. Behaviour in different places, a
+trusted adult and class agreements are full in Cycle 2. Cyberbullying, a device's life cycle,
+eco-friendly habits and "Is this real?" are guided in Cycle 2 and full in Cycle 3. Design tricks
+(autoplay, streaks, likes, notifications), recommendation algorithms and the energy of everyday
+digital use start in Grade 4, so they are Cycle 3 ideas; Cycle 2 only takes a first look (what
+Jade chose and what the app did, what comes after a few cat videos). Ringing bells in the arcade
+pull the player toward them until the Quiet Charm silences them, like turning off notifications:
+a good moment to show where notifications are turned off on your class devices.
 
 The same discussion questions, the before and after prompts for each sheet, and the look-fors by
 element are in the dashboard's **Prompts and look-fors** view, in English and French, for Cycle 2

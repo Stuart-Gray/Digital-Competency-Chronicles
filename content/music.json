@@ -111,6 +111,32 @@
           "noise": "k - h - s - h - | k - h k s - h - | k - h - s - h - | k - h k s - s s | k - h - s - h - | k - h k s - h - | k - h - s - h - | k - h k s:4"
         }
       }
+    },
+    "arcade": {
+      "name": "Neon Echoes",
+      "mood": "bright, bouncy, a little cheeky: an old arcade full of bells, with a soft echo on every note",
+      "bpm": 120, "stepsPerBeat": 2, "beatsPerBar": 4,
+      "channels": {
+        "pulse1": {"duty": 0.25, "volume": 0.24, "gate": 0.6},
+        "pulse2": {"duty": 0.125, "volume": 0.09, "gate": 0.4},
+        "triangle": {"wave": "triangle", "volume": 0.42, "gate": 0.6},
+        "noise": {"wave": "noise", "volume": 0.1}
+      },
+      "order": ["A", "B"],
+      "parts": {
+        "A": {
+          "pulse1": "A4 C5 E5 A5 G5 E5 C5 E5 | F4 A4 C5 F5 E5 C5 A4 C5 | G4 B4 D5 G5 F5 D5 B4 D5 | E5 D5 C5 B4 C5:2 B4:2 | A4 C5 E5 A5 G5 E5 C5 E5 | F4 A4 C5 F5 A5 F5 C5 A4 | G4 B4 D5 G5 B5 G5 D5 B4 | A5:2 E5:2 A4:4",
+          "pulse2": "- A4 C5 E5 A5 G5 E5 C5 | E5 F4 A4 C5 F5 E5 C5 A4 | C5 G4 B4 D5 G5 F5 D5 B4 | D5 E5 D5 C5 B4 C5:2 B4 | - A4 C5 E5 A5 G5 E5 C5 | E5 F4 A4 C5 F5 A5 F5 C5 | A4 G4 B4 D5 G5 B5 G5 D5 | B4 A5:2 E5:2 A4:3",
+          "triangle": "A2 A2 E3 E3 A2 A2 E3 E3 | F2 F2 C3 C3 F2 F2 C3 C3 | G2 G2 D3 D3 G2 G2 D3 D3 | E2 E2 B2 B2 E2 E2 B2 B2 | A2 A2 E3 E3 A2 A2 E3 E3 | F2 F2 C3 C3 F2 F2 C3 C3 | G2 G2 D3 D3 G2 G2 D3 D3 | A2 A2 E3 E3 A2:4",
+          "noise": "k - h - s - h - | k - h - s - h h | k - h - s - h - | k - h k s - s s | k - h - s - h - | k - h - s - h h | k - h - s - h - | k - h k s:4"
+        },
+        "B": {
+          "pulse1": "C5 - E5 G5 C6 - G5 E5 | D5 - F5 A5 D6 - A5 F5 | E5 - G5 B5 E6 - B5 G5 | A5:2 G5:2 E5:2 D5:2 | F5 - A5 C6 A5 - F5 C5 | G5 - B5 D6 B5 - G5 D5 | E5 D5 C5 B4 A4 B4 C5 D5 | E5:4 -:4",
+          "pulse2": "- C5 - E5 G5 C6 - G5 | E5 D5 - F5 A5 D6 - A5 | F5 E5 - G5 B5 E6 - B5 | G5 A5:2 G5:2 E5:2 D5 | - F5 - A5 C6 A5 - F5 | C5 G5 - B5 D6 B5 - G5 | D5 E5 D5 C5 B4 A4 B4 C5 | D5 E5:4 -:3",
+          "triangle": "C3 C3 G2 G2 C3 C3 G2 G2 | D3 D3 A2 A2 D3 D3 A2 A2 | E2 E2 B2 B2 E2 E2 B2 B2 | A2 A2 E3 E3 A2 A2 E3 E3 | F2 F2 C3 C3 F2 F2 C3 C3 | G2 G2 D3 D3 G2 G2 D3 D3 | A2 A2 E3 E3 A2 A2 E3 E3 | E2 E2 B2 B2 E2:4",
+          "noise": "k - h - s - h - | k - h - s - h h | k - h - s - h - | k - h k s - s s | k - h - s - h - | k - h - s - h h | k - h - s - h - | k - h k s:4"
+        }
+      }
     }
   }
 }

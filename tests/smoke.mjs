@@ -39,6 +39,7 @@ if (SHOTS) await mkdir(SHOTS, { recursive: true });
 const hub = JSON.parse(await readFile(join(root, 'content/hub.json'), 'utf8'));
 const area2 = JSON.parse(await readFile(join(root, 'content/area2.json'), 'utf8'));
 const area7 = JSON.parse(await readFile(join(root, 'content/area7.json'), 'utf8'));
+const area1 = JSON.parse(await readFile(join(root, 'content/area1.json'), 'utf8'));
 const robot = await import('../src/systems/robot.js');
 const browser = await chromium.launch();
 let failures = 0;
@@ -546,7 +547,7 @@ async function avatarCheck() {
 async function solvePuzzle(page, tier, problems) {
   const card = page.locator('#panel [data-puzzle]');
   const id = await card.getAttribute('data-puzzle');
-  const p = [area2, area7, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
+  const p = [area2, area7, area1, hub].map((f) => f.puzzles.find((x) => x.id === id)).find(Boolean);
   if (!p) throw new Error('unknown puzzle on screen: ' + id);
   if (p.tiers && !p.tiers.includes(tier)) throw new Error(`${id} is not written for ${tier}`);
   const hint = () => page.locator('#panel .feedback:not(.good):not(.note)').waitFor({ timeout: 2000 });
@@ -946,10 +947,130 @@ async function foundry(lang, tier) {
   }
 }
 
+/** Dungeon 1, the Echo Arcade, played from the village with every gate open (teacher corner). */
+async function arcade(lang, tier) {
+  const { context, page, problems } = await newPage(lang, { settings: { allGates: true } });
+  const step = (s) => console.log(`  [arcade ${lang}/${tier}] ${s}`);
+  const solved = [];
+  const flags = () => page.evaluate(() => window.DCC.debug.flags());
+  const go = async (name) => {
+    const ok = await page.evaluate((n) => window.DCC.debug.goTo(n), name);
+    if (!ok) throw new Error('could not stand by ' + name);
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Space');
+    await converse(page, tier, solved, problems);
+  };
+  const need = async (flag) => { if (!(await flags())[flag]) throw new Error('flag not set: ' + flag); };
+  try {
+    await page.goto(base);
+    await page.locator('[data-test=play]').waitFor({ timeout: 15000 });
+    await page.click('[data-test=play]');
+    await page.click('[data-test=slot-0]');
+    await page.click('[data-test=avatar-3]');
+    await page.click('[data-test=look-done]');
+    await page.click('[data-test=skip-name]');
+    await page.click(`[data-test=cycle-${tier}]`);
+    await page.waitForFunction(() => window.DCC && window.DCC.debug.scene === 'Hub', null, { timeout: 10000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await go('gate1');
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Dungeon1', null, { timeout: 5000 });
+    await page.waitForFunction(() => window.DCC.music().playing === 'arcade', null, { timeout: 5000 });
+    await page.waitForTimeout(700);
+    await converse(page, tier, solved, problems);
+    await need('got_charm');
+    await need('met_wren');
+    await shot(page, `a-${lang}-${tier}-1-hall`);
+    step('entered the arcade, got the Quiet Charm');
+
+    // Hall of Echoes (1a)
+    await go('bell_1');
+    await need('bell_1_quiet');
+    await go('kofi');
+    await need('d1_echo_done');
+    await go('bell_2');
+    await need('bell_2_quiet');
+    await go('echo_wall');
+    await need('d1_help_done');
+    await go('class_tablet');
+    await need('d1_learn_done');
+    await shot(page, `a-${lang}-${tier}-2-echoes`);
+    await go('chest_echoes');
+    await need('got_piece_echoes');
+    step('Hall of Echoes done');
+
+    // Recycling Forge (1b)
+    await go('ines');
+    await need('d1_cycle_done');
+    await go('forge');
+    await need('d1_inside_done');
+    await go('energy_board');
+    await need('d1_habits_done');
+    await go('bell_3');
+    await need('bell_3_quiet');
+    await shot(page, `a-${lang}-${tier}-3-forge`);
+    await go('chest_forge');
+    await need('got_piece_forge');
+    step('Recycling Forge done');
+
+    // Endless Feed (1c)
+    await go('jade');
+    await need('d1_pull_done');
+    await go('feed_screen');
+    await need('d1_feed_done');
+    await go('game_shelf');
+    await need('d1_balance_done');
+    await go('bell_4');
+    await need('bell_4_quiet');
+    await shot(page, `a-${lang}-${tier}-4-feed`);
+    await go('chest_feed');
+    await need('got_piece_feed');
+    step('Endless Feed done');
+
+    // The Autoplay Baron's theatre
+    await go('baron');
+    await need('area1_done');
+    const slot = await page.evaluate(() => window.DCC.debug.slot());
+    if (!slot.items.includes('badge_1')) throw new Error('no badge');
+    const missing = area1.puzzles.filter((p) => p.tiers.includes(tier)).map((p) => p.id).filter((id) => !slot.puzzles[id]);
+    if (missing.length) throw new Error('puzzles not solved: ' + missing.join(', '));
+    for (const el of ['1a', '1b', '1c']) if (!slot.hints[el]) throw new Error('hints not counted for ' + el);
+    for (const a of ['charm_ready', 'wing_echoes', 'wing_forge', 'wing_feed', 'area1_badge', 'quiet_please']) if (!slot.achievements[a]) throw new Error('missing achievement ' + a);
+    await go('wren_end');
+    await go('jade_end');
+    await shot(page, `a-${lang}-${tier}-5-theatre`);
+    step(`theatre done, ${solved.length} puzzles solved`);
+
+    // Home: Jade comes to the village with a puzzle book
+    await page.evaluate(() => window.DCC.debug.walkTo('exit_c'));
+    await page.waitForFunction(() => window.DCC.debug.scene === 'Hub', null, { timeout: 5000 });
+    await page.waitForTimeout(800);
+    for (let i = 0; i < 3 && !(await flags()).saw_jade_visit; i++) { await converse(page, tier, solved, problems); await page.waitForTimeout(1200); }
+    await need('saw_jade_visit');
+    await go('jade');
+    await go('jade');
+    if (!(await page.evaluate(() => window.DCC.debug.slot())).achievements.screen_free) throw new Error('missing achievement screen_free');
+    await go('jade');
+    if ((await flags()).jade_ws_1) throw new Error("Jade's word search should start again after the third talk");
+    await shot(page, `a-${lang}-${tier}-6-village`);
+    step('Jade visits the village');
+
+    if (problems.length) throw new Error(problems.join('\n'));
+    console.log(`PASS arcade ${lang}/${tier}`);
+  } catch (e) {
+    failures++;
+    console.error(`FAIL arcade ${lang}/${tier}: ${e.message}`);
+    if (problems.length) console.error(problems.join('\n'));
+    await shot(page, `a-${lang}-${tier}-fail`);
+  } finally {
+    await context.close();
+  }
+}
+
 // SMOKE_ONLY=dungeon runs just the dungeon play-throughs, and SMOKE_ONE=1 only the first of those
 // (faster while fixing a bug there); SMOKE_ONLY=touch runs just the tablet check, SMOKE_ONLY=a11y
 // just the accessibility options, SMOKE_ONLY=avatar just the avatar maker, SMOKE_ONLY=village just
-// the village start (Théo, Gus, Noor, the well), SMOKE_ONLY=foundry just Dungeon 7
+// the village start (Théo, Gus, Noor, the well), SMOKE_ONLY=foundry just Dungeon 7, SMOKE_ONLY=arcade just Dungeon 1
 const only = process.env.SMOKE_ONLY;
 if (only === 'touch') {
   await touchCheck();
@@ -959,6 +1080,8 @@ if (only === 'touch') {
   await avatarCheck();
 } else if (only === 'foundry') {
   for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await foundry(lang, tier);
+} else if (only === 'arcade') {
+  for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await arcade(lang, tier);
 } else if (only === 'village') {
   await run('en', 'E3');
   await run('fr', 'E2');
@@ -972,6 +1095,7 @@ if (only !== 'dungeon') {
 }
 for (const [lang, tier] of (process.env.SMOKE_ONE ? [['en','E2']] : [['en', 'E2'], ['en', 'E3'], ['fr', 'E2'], ['fr', 'E3']])) await dungeon(lang, tier);
 if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E2'], ['fr', 'E3']]) await foundry(lang, tier);
+if (only !== 'dungeon') for (const [lang, tier] of [['en', 'E3'], ['fr', 'E2']]) await arcade(lang, tier);
 }
 await browser.close();
 server.close();

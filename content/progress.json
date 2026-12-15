@@ -13,26 +13,33 @@
       "d7_steps", "d7_path", "d7_loop",
       "d7_predict", "d7_errors", "d7_fix",
       "d7_keywords", "d7_media", "d7_credit",
-      "d7_boss1", "d7_boss2", "d7_boss3"
+      "d7_boss1", "d7_boss2", "d7_boss3",
+      "d1_echo", "d1_help", "d1_learn",
+      "d1_cycle", "d1_inside", "d1_habits",
+      "d1_pull", "d1_feed", "d1_balance",
+      "d1_boss1", "d1_boss2", "d1_boss3"
     ],
     "reflections": [
       "r_hub_fixit",
       "r_2a", "r_2b", "r_2c", "r_area2",
       "r_hub_sound", "r_hub_kind", "r_hub_files", "r_hub_green",
       "r_hub_real", "r_hub_wifi", "r_hub_ding", "r_hub_voice",
-      "r_7_program", "r_7_debug", "r_7_studio", "r_area7"
+      "r_7_program", "r_7_debug", "r_7_studio", "r_area7",
+      "r_1_echoes", "r_1_forge", "r_1_feed", "r_area1"
     ],
     "items": [
       "lantern", "piece_traces", "piece_keys", "piece_gallery", "badge_2",
       "golden_feather",
-      "scroll", "piece_program", "piece_debug", "piece_studio", "badge_7"
+      "scroll", "piece_program", "piece_debug", "piece_studio", "badge_7",
+      "charm", "piece_echoes", "piece_forge", "piece_feed", "badge_1"
     ],
     "achievements": [
       "first_steps", "first_fix", "meet_everyone", "lantern_lit", "secret_door",
       "wing_traces", "wing_keys", "wing_gallery", "clear_thinker", "area2_badge",
       "deep_thinker",
       "good_helper", "village_friend", "duck_friend", "lantern_secret", "cat_nap",
-      "scroll_ready", "wing_program", "wing_debug", "wing_studio", "area7_badge", "bolt_friend"
+      "scroll_ready", "wing_program", "wing_debug", "wing_studio", "area7_badge", "bolt_friend",
+      "charm_ready", "wing_echoes", "wing_forge", "wing_feed", "area1_badge", "quiet_please", "screen_free"
     ]
   }
 }

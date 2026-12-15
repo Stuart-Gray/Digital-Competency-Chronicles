@@ -1,0 +1,2475 @@
+{
+  "schemaVersion": 1,
+  "about": "Dungeon 1, the Echo Arcade: sheet 1, Understanding the effects of using technology (elements 1a, 1b, 1c). Every text needs both en and fr, and every sentence a Cycle 2 (E2) and a Cycle 3 (E3) version. See docs/content-schema.md, docs/content-mapping.md and docs/cycle-language.md.",
+  "area": 1,
+  "title": {"en": "Understanding the effects of using technology", "fr": "Comprendre des effets de l’usage du numérique"},
+  "dcfDimensions": ["D1", "D11"],
+  "elements": {
+    "1a": {"en": "Recognize the social impacts of digital technology", "fr": "Reconnaître des répercussions sociales du numérique"},
+    "1b": {"en": "Recognize the environmental impacts of digital technology", "fr": "Reconnaître des répercussions environnementales du numérique"},
+    "1c": {"en": "Understand the factors that influence digital habits", "fr": "Comprendre des facteurs influençant les habitudes numériques"}
+  },
+  "npcs": {
+    "wren": {
+      "name": {"en": "Wren", "fr": "Wren"},
+      "dialogue": [
+        {"if": "area1_done", "node": "wren_done"},
+        {"if": "got_piece_feed", "node": "wren_final"},
+        {"if": "got_piece_forge", "node": "wren_to_feed"},
+        {"if": "got_piece_echoes", "node": "wren_to_forge"},
+        {"if": "met_wren", "node": "wren_to_echoes"},
+        {"node": "wren_intro"}
+      ]
+    },
+    "kofi": {
+      "name": {"en": "Kofi", "fr": "Kofi"},
+      "dialogue": [
+        {"if": "opened_chest_echoes", "node": "kofi_bye"},
+        {"if": "d1_learn_done", "node": "kofi_chest"},
+        {"if": "d1_help_done", "node": "kofi_tablet"},
+        {"if": "d1_echo_done", "node": "kofi_wall"},
+        {"node": "kofi_intro"}
+      ]
+    },
+    "ines": {
+      "name": {"en": "Ines", "fr": "Ines"},
+      "dialogue": [
+        {"if": "opened_chest_forge", "node": "ines_bye"},
+        {"if": "d1_habits_done", "node": "ines_chest"},
+        {"if": "d1_inside_done", "node": "ines_energy"},
+        {"if": "d1_cycle_done", "node": "ines_forge"},
+        {"node": "ines_intro"}
+      ]
+    },
+    "jade": {
+      "name": {"en": "Jade", "fr": "Jade"},
+      "dialogue": [
+        {"if": "area1_done", "node": "jade_done"},
+        {"if": "opened_chest_feed", "node": "jade_bye"},
+        {"if": "d1_balance_done", "node": "jade_chest"},
+        {"if": "d1_feed_done", "node": "jade_shelf"},
+        {"if": "d1_pull_done", "node": "jade_screen"},
+        {"node": "jade_intro"}
+      ]
+    },
+    "baron": {
+      "name": {"en": "The Autoplay Baron", "fr": "Le baron Encore"},
+      "dialogue": [
+        {"if": "d1_boss2_done", "node": "baron_round3"},
+        {"if": "d1_boss1_done", "node": "baron_round2"},
+        {"if": "met_baron", "node": "baron_again"},
+        {"node": "baron_intro"}
+      ]
+    }
+  },
+  "labels": {
+    "plaque": {"en": "Plaque", "fr": "Plaque"},
+    "cabinet": {"en": "Arcade game", "fr": "Jeu d’arcade"},
+    "board": {"en": "Board", "fr": "Tableau"},
+    "echowall": {"en": "Echo Wall", "fr": "Mur des échos"},
+    "tablet": {"en": "Class tablet", "fr": "Tablette de la classe"},
+    "bench": {"en": "Repair bench", "fr": "Établi de réparation"},
+    "forge": {"en": "Forge", "fr": "Forge"},
+    "screen": {"en": "Screens", "fr": "Écrans"},
+    "shelf": {"en": "Shelf", "fr": "Étagère"},
+    "bigscreen": {"en": "Giant screen", "fr": "Écran géant"},
+    "popcorn": {"en": "Popcorn", "fr": "Maïs soufflé"}
+  },
+  "dialogue": {
+    "wren_intro": [
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, {name}! Welcome to the Echo Arcade. I'm Wren, and I take care of all the games here.", "fr": "Salut, {name}! Bienvenue à l’arcade des échos. Je m’appelle Wren, et je prends soin de tous les jeux ici."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Echo Arcade, {name}. I'm Wren, and I've looked after these games for many years.", "fr": "Bienvenue à l’arcade des échos, {name}. Je suis Wren, et je m’occupe de ces jeux depuis bien des années."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "Do you hear that ringing? The Autoplay Baron put bells all over the arcade!", "fr": "Entends-tu ces sonneries? Le baron Encore a mis des cloches partout dans l’arcade!"}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "Can you hear all that ringing? The Autoplay Baron took over last night, and he hung notification bells everywhere.", "fr": "Entends-tu toutes ces sonneries? Le baron Encore a pris le contrôle cette nuit, et il a accroché des cloches de notification partout."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "The bells ring and ring. They pull you closer, so you never stop playing.", "fr": "Les cloches sonnent sans arrêt. Elles t’attirent, alors tu n’arrêtes jamais de jouer."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "Each bell rings until you look at it, so nobody can leave. That's exactly what the Baron wants.", "fr": "Chaque cloche sonne jusqu’à ce qu’on la regarde, alors personne ne peut partir. C’est exactement ce que veut le baron."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "He also hid the three tokens of the Balance Badge. We need them back!", "fr": "Il a aussi caché les trois jetons de l’insigne de l’équilibre. Il faut les retrouver!"}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "He also hid the three tokens of the Balance Badge, and without them, the arcade has lost its balance.", "fr": "Il a aussi caché les trois jetons de l’insigne de l’équilibre, et sans eux, l’arcade a perdu son équilibre."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "Take my Quiet Charm. It can turn off the sound of a bell.", "fr": "Prends mon amulette du silence. Elle peut éteindre le son d’une cloche."},
+        "action": "give:charm"
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "Here, take my Quiet Charm. It turns off a bell's sound, just like turning off the notifications on a tablet.", "fr": "Tiens, prends mon amulette du silence. Elle éteint le son d’une cloche, comme quand on désactive les notifications d’une tablette."},
+        "action": "give:charm"
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "Start in the Hall of Echoes. It is on the left, behind a bell.", "fr": "Commence par la salle des échos. Elle est à gauche, derrière une cloche."},
+        "action": "set:met_wren"
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "Begin in the Hall of Echoes. It's on the left, and the first bell is ringing right in front of it.", "fr": "Commence par la salle des échos. Elle est à gauche, et la première cloche sonne juste devant."},
+        "action": "set:met_wren"
+      }
+    ],
+    "wren_to_echoes": [
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "The Hall of Echoes is on the left. Use your charm on the bell!", "fr": "La salle des échos est à gauche. Utilise ton amulette sur la cloche!"}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "The Hall of Echoes is to the left. If a bell is blocking your way, use the Quiet Charm to silence it.", "fr": "La salle des échos est à gauche. Si une cloche te bloque le chemin, utilise l’amulette du silence pour la faire taire."}
+      }
+    ],
+    "wren_to_forge": [
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "You found the pink Kindness Token! Now the door to the Recycling Forge is open.", "fr": "Tu as trouvé le jeton rose de la bienveillance! Maintenant, la porte de la forge du recyclage est ouverte."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "You found the Kindness Token, so the door to the Recycling Forge has opened. My friend Ines works up there.", "fr": "Tu as trouvé le jeton de la bienveillance, alors la porte de la forge du recyclage s’est ouverte. Mon amie Ines y travaille."}
+      }
+    ],
+    "wren_to_feed": [
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "You have two tokens, so the Endless Feed is open now. It is on the right.", "fr": "Tu as deux jetons, alors le fil sans fin est ouvert maintenant. Il est à droite."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "Two tokens already! The Endless Feed, on the right, is open now. Be careful in there, because it's very hard to look away.", "fr": "Déjà deux jetons! Le fil sans fin, à droite, est ouvert maintenant. Sois prudent ou prudente, car il est très difficile d’en détourner les yeux."}
+      }
+    ],
+    "wren_final": [
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "You have all three tokens! The Baron is in his theatre, at the back of the Feed.", "fr": "Tu as les trois jetons! Le baron est dans son cinéma, au fond du fil sans fin."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "You have all three tokens, so the theatre door has opened. The Baron is waiting inside.", "fr": "Tu as les trois jetons, alors la porte du cinéma s’est ouverte. Le baron t’attend à l’intérieur."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "He will always say \"just one more,\" so use what you learned today.", "fr": "Il va toujours dire « encore une », alors utilise ce que tu as appris aujourd’hui."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "He'll try to keep you watching forever, so trust everything you've learned today.", "fr": "Il va essayer de te garder devant l’écran pour toujours, alors fie-toi à tout ce que tu as appris aujourd’hui."}
+      }
+    ],
+    "wren_done": [
+      {
+        "speaker": "wren",
+        "tiers": ["E2"],
+        "text": {"en": "You did it, {name}, and the arcade is calm again! Step on a glowing circle to go home.", "fr": "Tu as réussi, {name}, et l’arcade est calme de nouveau! Marche sur un cercle lumineux pour rentrer."}
+      },
+      {
+        "speaker": "wren",
+        "tiers": ["E3"],
+        "text": {"en": "You did it, {name}. The arcade is peaceful again, and people play because they want to. Step on a glowing circle whenever you're ready to go home.", "fr": "Tu as réussi, {name}. L’arcade est paisible de nouveau, et les gens jouent parce qu’ils le veulent. Marche sur un cercle lumineux quand tu voudras rentrer."}
+      }
+    ],
+    "bell_1": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "got_charm",
+        "text": {"en": "Ding, ding! This bell won't stop ringing, so maybe Wren can help.", "fr": "Ding, ding! Cette cloche ne s’arrête pas, alors Wren peut peut-être t’aider."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "got_charm",
+        "text": {"en": "Ding, ding! The bell keeps ringing constantly. Wren probably knows a way to silence it.", "fr": "Ding, ding! La cloche sonne continuellement. Wren connaît sûrement une manière de la faire taire."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "got_charm",
+        "text": {"en": "Ding, ding! The bell says: Your pet hamster misses you, so come back now!", "fr": "Ding, ding! La cloche dit : Ton hamster virtuel s’ennuie de toi, alors reviens vite!"},
+        "choices": [
+          {"text": {"en": "Use the Quiet Charm", "fr": "Utiliser l’amulette du silence"}, "action": "set:bell_1_quiet", "next": "bell_quiet"},
+          {"text": {"en": "Look at it immediately", "fr": "La regarder tout de suite"}, "next": "bell_look"}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "got_charm",
+        "text": {"en": "Ding, ding! The bell flashes a message: Your virtual hamster misses you terribly! Come back immediately!", "fr": "Ding, ding! La cloche affiche un message : Ton hamster virtuel s’ennuie terriblement de toi! Reviens immédiatement!"},
+        "choices": [
+          {"text": {"en": "Use the Quiet Charm", "fr": "Utiliser l’amulette du silence"}, "action": "set:bell_1_quiet", "next": "bell_quiet"},
+          {"text": {"en": "Look at it immediately", "fr": "La regarder tout de suite"}, "next": "bell_look"}
+        ]
+      }
+    ],
+    "bell_2": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "got_charm",
+        "text": {"en": "Ding, ding! This bell won't stop ringing, so maybe Wren can help.", "fr": "Ding, ding! Cette cloche ne s’arrête pas, alors Wren peut peut-être t’aider."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "got_charm",
+        "text": {"en": "Ding, ding! The bell keeps ringing constantly. Wren probably knows a way to silence it.", "fr": "Ding, ding! La cloche sonne continuellement. Wren connaît sûrement une manière de la faire taire."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "got_charm",
+        "text": {"en": "Ding, ding! The bell says: Someone liked your photo, and someone else, and someone else!", "fr": "Ding, ding! La cloche dit : Quelqu’un aime ta photo, et quelqu’un d’autre, et encore quelqu’un!"},
+        "choices": [
+          {"text": {"en": "Use the Quiet Charm", "fr": "Utiliser l’amulette du silence"}, "action": "set:bell_2_quiet", "next": "bell_quiet"},
+          {"text": {"en": "Look at it immediately", "fr": "La regarder tout de suite"}, "next": "bell_look"}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "got_charm",
+        "text": {"en": "Ding, ding! The bell flashes a message: Fourteen people reacted to your photo! Come and discover who they are!", "fr": "Ding, ding! La cloche affiche un message : Quatorze personnes ont réagi à ta photo! Viens découvrir qui c’est!"},
+        "choices": [
+          {"text": {"en": "Use the Quiet Charm", "fr": "Utiliser l’amulette du silence"}, "action": "set:bell_2_quiet", "next": "bell_quiet"},
+          {"text": {"en": "Look at it immediately", "fr": "La regarder tout de suite"}, "next": "bell_look"}
+        ]
+      }
+    ],
+    "bell_3": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "got_charm",
+        "text": {"en": "Ding, ding! This bell won't stop ringing, so maybe Wren can help.", "fr": "Ding, ding! Cette cloche ne s’arrête pas, alors Wren peut peut-être t’aider."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "got_charm",
+        "text": {"en": "Ding, ding! The bell keeps ringing constantly. Wren probably knows a way to silence it.", "fr": "Ding, ding! La cloche sonne continuellement. Wren connaît sûrement une manière de la faire taire."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "got_charm",
+        "text": {"en": "Ding, ding! The bell says: A new hat is for sale, so buy it right now!", "fr": "Ding, ding! La cloche dit : Un nouveau chapeau est en vente, alors achète-le vite!"},
+        "choices": [
+          {"text": {"en": "Use the Quiet Charm", "fr": "Utiliser l’amulette du silence"}, "action": "set:bell_3_quiet", "next": "bell_quiet"},
+          {"text": {"en": "Look at it immediately", "fr": "La regarder tout de suite"}, "next": "bell_look"}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "got_charm",
+        "text": {"en": "Ding, ding! The bell flashes a message: Limited offer! A hat for your character's hat! Only five minutes remaining!", "fr": "Ding, ding! La cloche affiche un message : Offre limitée! Un chapeau pour le chapeau de ton personnage! Plus que cinq minutes!"},
+        "choices": [
+          {"text": {"en": "Use the Quiet Charm", "fr": "Utiliser l’amulette du silence"}, "action": "set:bell_3_quiet", "next": "bell_quiet"},
+          {"text": {"en": "Look at it immediately", "fr": "La regarder tout de suite"}, "next": "bell_look"}
+        ]
+      }
+    ],
+    "bell_4": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "got_charm",
+        "text": {"en": "Ding, ding! This bell won't stop ringing, so maybe Wren can help.", "fr": "Ding, ding! Cette cloche ne s’arrête pas, alors Wren peut peut-être t’aider."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "got_charm",
+        "text": {"en": "Ding, ding! The bell keeps ringing constantly. Wren probably knows a way to silence it.", "fr": "Ding, ding! La cloche sonne continuellement. Wren connaît sûrement une manière de la faire taire."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "got_charm",
+        "text": {"en": "Ding, ding! The bell says: Your streak ends soon, so come and play now!", "fr": "Ding, ding! La cloche dit : Ta série va finir bientôt, alors viens jouer tout de suite!"},
+        "choices": [
+          {"text": {"en": "Use the Quiet Charm", "fr": "Utiliser l’amulette du silence"}, "action": "set:bell_4_quiet", "next": "bell_quiet_4"},
+          {"text": {"en": "Look at it immediately", "fr": "La regarder tout de suite"}, "next": "bell_look"}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "got_charm",
+        "text": {"en": "Ding, ding! The bell flashes an urgent message: Your 99-day streak disappears at midnight! Don't you dare break it!", "fr": "Ding, ding! La cloche affiche un message urgent : Ta série de 99 jours disparaît à minuit! Ne la brise surtout pas!"},
+        "choices": [
+          {"text": {"en": "Use the Quiet Charm", "fr": "Utiliser l’amulette du silence"}, "action": "set:bell_4_quiet", "next": "bell_quiet_4"},
+          {"text": {"en": "Look at it immediately", "fr": "La regarder tout de suite"}, "next": "bell_look"}
+        ]
+      }
+    ],
+    "bell_quiet": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The charm glows, and the bell goes quiet. That feels much better!", "fr": "L’amulette brille, et la cloche se tait. C’est beaucoup mieux!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Quiet Charm glows, and the bell falls silent. At last, you can hear yourself think.", "fr": "L’amulette du silence brille, et la cloche se tait. Enfin, tu t’entends réfléchir."}
+      }
+    ],
+    "bell_quiet_4": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The charm glows, and the bell goes quiet. It was not even in your way, but you stopped it anyway!", "fr": "L’amulette brille, et la cloche se tait. Elle ne bloquait même pas ton chemin, mais tu l’as arrêtée quand même!"},
+        "action": "achieve:quiet_please"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The bell falls silent. It wasn't blocking anything, but it was still pulling at you, and now it can't.", "fr": "La cloche se tait. Elle ne bloquait rien, mais elle t’attirait quand même, et maintenant, c’est fini."},
+        "action": "achieve:quiet_please"
+      }
+    ],
+    "bell_look": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "You look at it, but it's nothing new, and the bell rings again!", "fr": "Tu la regardes, mais il n’y a rien de nouveau, et la cloche sonne encore!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "You check it. There's nothing important, and a moment later, the bell starts ringing again.", "fr": "Tu vérifies. Il n’y a rien d’important, et un instant plus tard, la cloche se remet à sonner."}
+      }
+    ],
+    "arcade_plaque": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The plaque says: Echo Arcade. Remember to play, and then take a break.", "fr": "La plaque dit : Arcade des échos. N’oublie pas de jouer, puis de prendre une pause."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The plaque reads: Echo Arcade. Games are best when you choose when to start and when to stop.", "fr": "La plaque indique : Arcade des échos. Les jeux sont meilleurs quand tu choisis quand commencer et quand arrêter."}
+      }
+    ],
+    "cabinet_1": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This old game is called Frog Jump. The frog has a tiny crown!", "fr": "Ce vieux jeu s’appelle Saute-grenouille. La grenouille porte une petite couronne!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "An old game called Frog Jump. The high score belongs to someone named WREN, and it hasn't been beaten in twenty years.", "fr": "Un vieux jeu appelé Saute-grenouille. Le meilleur score appartient à une certaine WREN, et personne ne l’a battu depuis vingt ans."}
+      }
+    ],
+    "cabinet_2": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The game says to put in a coin. You have no coins, but that's okay!", "fr": "Le jeu demande une pièce. Tu n’as pas de pièce, mais ce n’est pas grave!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The screen says INSERT COIN. You check your pockets carefully, but all you find is lint.", "fr": "L’écran affiche INSÈRE UNE PIÈCE. Tu fouilles bien tes poches, mais tu ne trouves que des mousses."}
+      }
+    ],
+    "door_forge_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This door is locked, and it has a round pink hole in the middle.", "fr": "Cette porte est verrouillée, et elle a un trou rond et rose au milieu."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door is locked. In the middle, there's a round slot that's just the size of a pink token.", "fr": "Cette porte est verrouillée. Au milieu, il y a une fente ronde, juste de la taille d’un jeton rose."}
+      }
+    ],
+    "door_feed_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This door is locked, and it has a round green hole in the middle.", "fr": "Cette porte est verrouillée, et elle a un trou rond et vert au milieu."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This door is locked, and its round slot glows green. Somewhere, a green token must fit it.", "fr": "Cette porte est verrouillée, et sa fente ronde brille en vert. Quelque part, un jeton vert doit s’y insérer."}
+      }
+    ],
+    "door_final_closed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This big door has three round holes: pink, green and blue.", "fr": "Cette grande porte a trois trous ronds : un rose, un vert et un bleu."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "This heavy door has three round slots: one pink, one green and one blue. You hear popcorn popping behind it.", "fr": "Cette lourde porte a trois fentes rondes : une rose, une verte et une bleue. Derrière, tu entends du maïs éclater."}
+      }
+    ],
+    "kofi_intro": [
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "Hello, hello, hello? Oh, that's just the echo. Hi, my name is Kofi!", "fr": "Allô, allô, allô? Oh, c’est juste l’écho. Salut, je m’appelle Kofi!"}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "Hello? Hello? Hello? Sorry, that's the echo. I'm Kofi, and I look after the Hall of Echoes.", "fr": "Allô? Allô? Allô? Désolé, c’est l’écho. Je suis Kofi, et je m’occupe de la salle des échos."}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "In here, the things you say come back to you. Being online is a little bit like that!", "fr": "Ici, ce que tu dis te revient. Quand on est en ligne, c’est un peu pareil!"}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "In this hall, everything you say comes back to you. Online, our actions also come back, and they affect other people.", "fr": "Dans cette salle, tout ce que tu dis te revient. En ligne, nos actions reviennent aussi, et elles touchent les autres."}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "Every place has its own rules. Can you help me match them?", "fr": "Chaque endroit a ses règles. Peux-tu m’aider à les associer?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_echo", "next": "kofi_echo_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "Online games have rules too, even if nobody writes them on a wall. Can you help me sort what these players do?", "fr": "Les jeux en ligne ont aussi des règles, même si personne ne les écrit sur un mur. Peux-tu m’aider à classer ce que font ces joueurs?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_echo", "next": "kofi_echo_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "kofi_echo_after": [
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "Great job, because good choices make good echoes.", "fr": "Bravo, parce que de bons choix font de bons échos."}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "Excellent. Respectful choices come back to everyone as good echoes.", "fr": "Excellent. Les choix respectueux reviennent à tout le monde comme de bons échos."}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "Now go and see the Echo Wall in the back room. Oh no, there is a bell in the way!", "fr": "Maintenant, va voir le mur des échos dans l’autre salle. Oh non, il y a une cloche sur le chemin!"}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "Next, visit the Echo Wall in the back room. Unfortunately, another bell is ringing in front of the door.", "fr": "Ensuite, va voir le mur des échos dans la salle du fond. Malheureusement, une autre cloche sonne devant la porte."}
+      }
+    ],
+    "kofi_wall": [
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "The Echo Wall is in the back room. Use your charm on the bell first.", "fr": "Le mur des échos est dans l’autre salle. Utilise d’abord ton amulette sur la cloche."}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "Go and see the Echo Wall in the back room. You'll need the Quiet Charm to get past the bell.", "fr": "Va voir le mur des échos dans la salle du fond. Tu auras besoin de l’amulette du silence pour passer la cloche."}
+      }
+    ],
+    "kofi_tablet": [
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "Did you notice the class tablet in the back room? It needs your help.", "fr": "As-tu vu la tablette de la classe dans l’autre salle? Elle a besoin de toi."}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "Next, have a look at the class tablet on the shelf in the back room. A group has been arguing about it.", "fr": "Ensuite, jette un œil à la tablette de la classe, sur l’étagère de la salle du fond. Une équipe se dispute à son sujet."}
+      }
+    ],
+    "kofi_chest": [
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "You did everything! Listen, a chest just opened in the back room.", "fr": "Tu as tout réussi! Écoute, un coffre vient de s’ouvrir dans l’autre salle."}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "You've finished everything in this hall. I just heard a chest open in the back room.", "fr": "Tu as tout terminé dans cette salle. Je viens d’entendre un coffre s’ouvrir dans la salle du fond."}
+      }
+    ],
+    "kofi_bye": [
+      {
+        "speaker": "kofi",
+        "tiers": ["E2"],
+        "text": {"en": "Goodbye, {name}, goodbye, goodbye! Oops, that's the echo again.", "fr": "Au revoir, {name}, au revoir, au revoir! Oups, c’est encore l’écho."}
+      },
+      {
+        "speaker": "kofi",
+        "tiers": ["E3"],
+        "text": {"en": "See you later, {name}! Later! Later! Sorry, the echo always gets the last word.", "fr": "À plus tard, {name}! Tard! Tard! Désolé, l’écho a toujours le dernier mot."}
+      }
+    ],
+    "rules_board": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The board says: Be kind, because your words come back like an echo.", "fr": "Le tableau dit : Sois aimable, parce que tes mots reviennent comme un écho."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The board says: Everything you post echoes, so make it something you'd be proud to hear again.", "fr": "Le tableau dit : Tout ce que tu publies fait écho, alors publie ce que tu serais fier ou fière d’entendre de nouveau."}
+      }
+    ],
+    "echo_wall": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d1_echo_done",
+        "text": {"en": "The wall echoes: Talk to Kofi first... first... first.", "fr": "Le mur répète : Parle d’abord à Kofi... d’abord... d’abord."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d1_echo_done",
+        "text": {"en": "The wall echoes softly: Introduce yourself to Kofi first... first... first.", "fr": "Le mur répète doucement : Présente-toi d’abord à Kofi... d’abord... d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_echo_done",
+        "ifNot": "d1_help_done",
+        "text": {"en": "The wall echoes a voice: I saw something scary in a game. What do I do?", "fr": "Le mur répète une voix : J’ai vu quelque chose de terrifiant dans un jeu. Qu’est-ce que je fais?"},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d1_help", "next": "help_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_echo_done",
+        "ifNot": "d1_help_done",
+        "text": {"en": "The wall echoes the class group chat. Someone keeps posting mean messages about Max, and they won't stop.", "fr": "Le mur répète la conversation de groupe de la classe. Quelqu’un publie sans arrêt des messages méchants sur Max."},
+        "choices": [
+          {"text": {"en": "Help", "fr": "Aider"}, "action": "puzzle:d1_help", "next": "help_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_help_done",
+        "text": {"en": "The wall echoes: Tell a grown-up you trust... trust... trust.", "fr": "Le mur répète : Parle à un adulte de confiance... confiance... confiance."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_help_done",
+        "text": {"en": "The wall echoes: You never have to handle it alone... alone... alone.", "fr": "Le mur répète : Tu n’as jamais à t’en occuper seul ou seule... seule... seule."}
+      }
+    ],
+    "help_after": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The echo gets softer, and now everyone knows where to get help.", "fr": "L’écho devient plus doux, et maintenant, tout le monde sait où trouver de l’aide."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The mean echoes fade, and a calmer one takes their place: Help is always there.", "fr": "Les échos méchants s’effacent, et un écho plus calme les remplace : L’aide est toujours là."}
+      }
+    ],
+    "class_tablet": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d1_help_done",
+        "text": {"en": "The tablet is asleep, so maybe look at the Echo Wall first.", "fr": "La tablette dort, alors regarde peut-être le mur des échos d’abord."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d1_help_done",
+        "text": {"en": "The tablet is in sleep mode. Apparently, the Echo Wall needs your attention first.", "fr": "La tablette est en veille. Apparemment, le mur des échos a besoin de ton attention d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_help_done",
+        "ifNot": "d1_learn_done",
+        "text": {"en": "A note on the tablet says: How can this tablet help us learn?", "fr": "Une note sur la tablette dit : Comment cette tablette peut-elle nous aider à apprendre?"},
+        "choices": [
+          {"text": {"en": "Help the class", "fr": "Aider la classe"}, "action": "puzzle:d1_learn", "next": "learn_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_help_done",
+        "ifNot": "d1_learn_done",
+        "text": {"en": "A sticky note on the tablet says: Group 3 can't agree. Which plan for using the tablet actually helps us learn?", "fr": "Une note autocollante sur la tablette dit : L’équipe 3 n’arrive pas à s’entendre. Quel plan pour utiliser la tablette nous aide vraiment à apprendre?"},
+        "choices": [
+          {"text": {"en": "Help the class", "fr": "Aider la classe"}, "action": "puzzle:d1_learn", "next": "learn_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_learn_done",
+        "text": {"en": "The tablet shows a happy face, because it's ready for learning!", "fr": "La tablette montre un visage content, parce qu’elle est prête pour apprendre!"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_learn_done",
+        "text": {"en": "The tablet now shows the group's plan for using it, signed by everyone in Group 3.", "fr": "La tablette montre maintenant le plan de l’équipe pour l’utiliser, signé par tous les membres de l’équipe 3."}
+      }
+    ],
+    "learn_after": [
+      {"tiers": ["E2"], "text": {"en": "Click! Somewhere close by, a chest opens.", "fr": "Clic! Quelque part tout près, un coffre s’ouvre."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Somewhere in the back room, a treasure chest opens with a click.", "fr": "Quelque part dans la salle du fond, un coffre au trésor s’ouvre avec un déclic."}
+      }
+    ],
+    "chest_echoes": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Inside the chest: the pink Kindness Token!", "fr": "Dans le coffre : le jeton rose de la bienveillance!"},
+        "action": "give:piece_echoes"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you discover the pink Kindness Token!", "fr": "Dans le coffre, tu découvres le jeton rose de la bienveillance!"},
+        "action": "give:piece_echoes"
+      },
+      {"tiers": ["E2"], "text": {"en": "Far away in the arcade, you hear a door go click!", "fr": "Au loin dans l’arcade, tu entends une porte faire clic!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Somewhere in the arcade, a heavy door slides open.", "fr": "Quelque part dans l’arcade, une lourde porte glisse et s’ouvre."}
+      }
+    ],
+    "ines_intro": [
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, my name is Ines! I fix old devices, so they can work again.", "fr": "Salut, je m’appelle Ines! Je répare les vieux appareils pour qu’ils fonctionnent encore."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Recycling Forge! I'm Ines. I repair old devices, and the ones I can't repair, I recycle.", "fr": "Bienvenue à la forge du recyclage! Je suis Ines. Je répare les vieux appareils, et ceux que je ne peux pas réparer, je les recycle."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Last week, I fixed a toaster that thought it was a tablet!", "fr": "La semaine passée, j’ai réparé un grille-pain qui se prenait pour une tablette!"}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Last week, I repaired a tablet that thought it was a toaster. It kept trying to make toast out of photos.", "fr": "La semaine passée, j’ai réparé une tablette qui se prenait pour un grille-pain. Elle essayait de faire griller les photos."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Every tablet has a life, from start to end. Can you put it in order?", "fr": "Chaque tablette a une vie, du début à la fin. Peux-tu la mettre en ordre?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_cycle", "next": "ines_cycle_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Every device has a life cycle, and each stage has a cost for the environment. Here's what happened to Leo's phone. Can you predict the rest?", "fr": "Chaque appareil a un cycle de vie, et chaque étape a un coût pour l’environnement. Voici ce qui est arrivé au téléphone de Léo. Peux-tu prédire la suite?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_cycle", "next": "ines_cycle_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "ines_cycle_after": [
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Yes, a tablet that gets fixed can live much longer. The earth likes that!", "fr": "Oui, une tablette qu’on répare peut vivre plus longtemps. La Terre aime ça!"}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Exactly. Every new device starts with mining and a factory, so making a device last longer is good for the planet.", "fr": "Exactement. Chaque nouvel appareil commence par une mine et une usine, alors faire durer un appareil est bon pour la planète."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Now go and look at my forge, but be careful, because it's very hot!", "fr": "Maintenant, va voir ma forge, mais attention, elle est très chaude!"}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Now take a look at my forge. It melts old parts, so their materials can be used again.", "fr": "Maintenant, jette un œil à ma forge. Elle fait fondre les vieilles pièces, pour qu’on puisse réutiliser leurs matériaux."}
+      }
+    ],
+    "ines_forge": [
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Look at my forge. Do you know what is inside a tablet?", "fr": "Regarde ma forge. Sais-tu ce qu’il y a dans une tablette?"}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Have a look at the forge. Do you know which materials it takes to build a device?", "fr": "Jette un œil à la forge. Sais-tu quels matériaux il faut pour fabriquer un appareil?"}
+      }
+    ],
+    "forge_fire": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d1_cycle_done",
+        "text": {"en": "The forge is very hot, so talk to Ines first.", "fr": "La forge est très chaude, alors parle d’abord à Ines."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d1_cycle_done",
+        "text": {"en": "The forge is glowing and far too hot to touch. Ines can explain how it works.", "fr": "La forge rougeoie et elle est beaucoup trop chaude pour la toucher. Ines peut t’expliquer son fonctionnement."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_cycle_done",
+        "ifNot": "d1_inside_done",
+        "text": {"en": "Old tablets melt in the forge. What do we need to make a new tablet?", "fr": "Les vieilles tablettes fondent dans la forge. De quoi a-t-on besoin pour fabriquer une tablette?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_inside", "next": "inside_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_cycle_done",
+        "ifNot": "d1_inside_done",
+        "text": {"en": "Old phones go into the forge, and metal, glass and plastic come out, ready to be used again.", "fr": "Les vieux téléphones entrent dans la forge, et il en sort du métal, du verre et du plastique, prêts à être réutilisés."},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_inside", "next": "inside_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_inside_done",
+        "text": {"en": "The forge hums while the old metal becomes new again.", "fr": "La forge ronronne pendant que le vieux métal redevient neuf."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_inside_done",
+        "text": {"en": "The forge hums quietly while old materials get a second life.", "fr": "La forge ronronne doucement pendant que les vieux matériaux ont une deuxième vie."}
+      }
+    ],
+    "inside_after": [
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "That's right! A tablet takes lots of things from the earth, and it needs energy too.", "fr": "C’est ça! Une tablette prend beaucoup de choses à la Terre, et elle a aussi besoin d’énergie."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "That's right. Every device needs materials from the earth, and energy to build it, ship it and charge it.", "fr": "C’est ça. Chaque appareil a besoin de matériaux de la Terre, et d’énergie pour le fabriquer, le transporter et le recharger."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Now look at the energy board on the wall.", "fr": "Maintenant, regarde le tableau de l’énergie sur le mur."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Next, check the energy board on the wall. It shows how our everyday habits use energy.", "fr": "Ensuite, va voir le tableau de l’énergie sur le mur. Il montre comment nos habitudes quotidiennes utilisent de l’énergie."}
+      }
+    ],
+    "ines_energy": [
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Look at the energy board on the wall. It has a question for you.", "fr": "Regarde le tableau de l’énergie sur le mur. Il a une question pour toi."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Have a look at the energy board. It compares habits that use a lot of energy and habits that use less.", "fr": "Jette un œil au tableau de l’énergie. Il compare des habitudes qui utilisent beaucoup d’énergie et d’autres qui en utilisent moins."}
+      }
+    ],
+    "energy_board": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d1_inside_done",
+        "text": {"en": "The board is blank, but Ines can explain it.", "fr": "Le tableau est vide, mais Ines peut l’expliquer."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d1_inside_done",
+        "text": {"en": "The board is completely blank for now. Ines probably knows how to activate it.", "fr": "Le tableau est complètement vide pour l’instant. Ines sait sûrement comment l’activer."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_inside_done",
+        "ifNot": "d1_habits_done",
+        "text": {"en": "The board shows tablets and plugs, and it has a question for you.", "fr": "Le tableau montre des tablettes et des prises, et il a une question pour toi."},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_habits", "next": "habits_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_inside_done",
+        "ifNot": "d1_habits_done",
+        "text": {"en": "The board compares habits: videos, photos, downloads and new devices. Some use a lot more energy than others.", "fr": "Le tableau compare des habitudes : vidéos, photos, téléchargements et nouveaux appareils. Certaines utilisent beaucoup plus d’énergie que d’autres."},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_habits", "next": "habits_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {"tiers": ["E2"], "if": "d1_habits_done", "text": {"en": "The board shows a happy green leaf.", "fr": "Le tableau montre une grande feuille verte."}},
+      {
+        "tiers": ["E3"],
+        "if": "d1_habits_done",
+        "text": {"en": "The board glows green: responsible habits use less energy.", "fr": "Le tableau brille en vert : les habitudes responsables utilisent moins d’énergie."}
+      }
+    ],
+    "habits_after": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Click! Behind the bell at the top of the room, a chest opens.", "fr": "Clic! Derrière la cloche, en haut de la salle, un coffre s’ouvre."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Behind the ringing bell at the top of the forge, something clicks open.", "fr": "Derrière la cloche qui sonne, en haut de la forge, quelque chose s’ouvre avec un déclic."}
+      }
+    ],
+    "ines_chest": [
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "You did it all, and the chest is behind the bell up there.", "fr": "Tu as tout réussi, et le coffre est derrière la cloche, là-haut."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "You've finished everything here. The chest is in the storeroom, behind that noisy bell.", "fr": "Tu as tout terminé ici. Le coffre est dans la réserve, derrière cette cloche bruyante."}
+      }
+    ],
+    "ines_bye": [
+      {
+        "speaker": "ines",
+        "tiers": ["E2"],
+        "text": {"en": "Goodbye, and remember: fix it, use it, and then recycle it.", "fr": "Au revoir, et n’oublie pas : répare-le, utilise-le, puis recycle-le."}
+      },
+      {
+        "speaker": "ines",
+        "tiers": ["E3"],
+        "text": {"en": "Take care! Remember: repair it, reuse it, and recycle it when it's truly finished.", "fr": "Prends soin de toi! N’oublie pas : répare-le, réutilise-le, et recycle-le quand il est vraiment fini."}
+      }
+    ],
+    "repair_bench": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This tablet has a cracked screen, and Ines is going to fix it.", "fr": "Cette tablette a un écran fissuré, et Ines va la réparer."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A tablet lies open on the bench, waiting for a new screen and a second life.", "fr": "Une tablette est ouverte sur l’établi. Elle attend un nouvel écran et une deuxième vie."}
+      }
+    ],
+    "chest_forge": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Inside the chest: the green Planet Token!", "fr": "Dans le coffre : le jeton vert de la planète!"},
+        "action": "give:piece_forge"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you discover the green Planet Token!", "fr": "Dans le coffre, tu découvres le jeton vert de la planète!"},
+        "action": "give:piece_forge"
+      },
+      {"tiers": ["E2"], "text": {"en": "Far away in the arcade, you hear a door go click!", "fr": "Au loin dans l’arcade, tu entends une porte faire clic!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Down in the Arcade Hall, a door with a green slot unlocks with a click.", "fr": "En bas, dans le hall de l’arcade, une porte avec une fente verte se déverrouille avec un déclic."}
+      }
+    ],
+    "jade_intro": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Shh, I'm watching videos! Just one more... Oh no, I said that 47 times.", "fr": "Chut, je regarde des vidéos! Encore une... Oh non, je l’ai dit 47 fois."}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "Hang on, I'm almost done. Just one more video. Actually, I've said that forty-seven times now.", "fr": "Attends, j’ai presque fini. Encore une vidéo. En fait, je l’ai déjà dit quarante-sept fois."}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Hi, I'm Jade, and I can't stop! Why do I keep playing?", "fr": "Salut, je m’appelle Jade, et je n’arrive pas à arrêter! Pourquoi je continue?"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "I'm Jade. I came in to play one quick game, but that was three hours ago. Why is stopping so difficult?", "fr": "Je suis Jade. Je suis venue jouer une petite partie, mais c’était il y a trois heures. Pourquoi est-ce si difficile d’arrêter?"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Can you help me sort out the reasons?", "fr": "Peux-tu m’aider à classer les raisons?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_pull", "next": "jade_pull_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "Can you help me investigate what keeps pulling me back?", "fr": "Peux-tu m’aider à découvrir ce qui me ramène continuellement ici?"},
+        "choices": [
+          {"text": {"en": "Let's try!", "fr": "Essayons!"}, "action": "puzzle:d1_pull", "next": "jade_pull_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      }
+    ],
+    "jade_pull_after": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Oh, I see! Some things pull me, but I can still choose.", "fr": "Oh, je vois! Certaines choses m’attirent, mais je peux quand même choisir."}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "So the app is designed to keep me here. Now that I know, I can decide for myself.", "fr": "Alors l’application est conçue pour me garder ici. Maintenant que je le sais, je peux décider moi-même."}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Look at the giant screens. How do they know my favourite videos?", "fr": "Regarde les grands écrans. Comment savent-ils ce que j’aime?"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "Look at the feed on the wall. It seems to know exactly what I enjoy, and I can't figure out how it does that.", "fr": "Regarde le fil sur le mur. Il semble savoir exactement ce que j’aime, et je ne comprends pas comment il fait."}
+      }
+    ],
+    "jade_screen": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Look at the giant screens. How do they know my favourite videos?", "fr": "Regarde les grands écrans. Comment savent-ils ce que j’aime?"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "Look at the feed on the wall. Somehow, it always seems to predict what I'll click next.", "fr": "Regarde le fil sur le mur. On dirait qu’il devine toujours sur quoi je vais cliquer ensuite."}
+      }
+    ],
+    "feed_screen": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d1_pull_done",
+        "text": {"en": "The screens show video after video, so talk to Jade first.", "fr": "Les écrans montrent vidéo après vidéo, alors parle d’abord à Jade."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d1_pull_done",
+        "text": {"en": "Video after video scrolls across the screens. Jade is staring at them, so maybe talk to her first.", "fr": "Les vidéos défilent sans fin sur les écrans. Jade les fixe des yeux, alors parle-lui peut-être d’abord."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_pull_done",
+        "ifNot": "d1_feed_done",
+        "text": {"en": "The screens show the videos Jade watched today.", "fr": "Les écrans montrent les vidéos que Jade a regardées aujourd’hui."},
+        "choices": [
+          {"text": {"en": "Look closely", "fr": "Regarder de près"}, "action": "puzzle:d1_feed", "next": "feed_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_pull_done",
+        "ifNot": "d1_feed_done",
+        "text": {"en": "The feed shows everything Jade watched today, and what it plans to show her next.", "fr": "Le fil montre tout ce que Jade a regardé aujourd’hui, et ce qu’il prévoit lui montrer ensuite."},
+        "choices": [
+          {"text": {"en": "Look closely", "fr": "Regarder de près"}, "action": "puzzle:d1_feed", "next": "feed_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_feed_done",
+        "text": {"en": "The screens ask: Is it time for a little break?", "fr": "Les écrans disent : Est-ce l’heure d’une pause?"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_feed_done",
+        "text": {"en": "A new message appears on the feed: Time for a break? This time, it was Jade's idea.", "fr": "Un nouveau message apparaît sur le fil : C’est l’heure d’une pause? Cette fois, c’est l’idée de Jade."}
+      }
+    ],
+    "feed_after": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "So the app shows me more of what I watch. That's sneaky!", "fr": "Alors l’application me montre plus de ce que je regarde. C’est rusé!"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "So the algorithm learns from everything I watch, like and skip. It can definitely guess wrong, too!", "fr": "Alors l’algorithme apprend de tout ce que je regarde, aime et passe. Il peut aussi se tromper, évidemment!"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "There's a shelf over there. I wonder what is on it.", "fr": "Il y a une étagère là-bas. Je me demande ce qu’il y a dessus."}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "There's a shelf full of board games over there. I haven't explored it in ages.", "fr": "Il y a une étagère pleine de jeux de société là-bas. Je ne l’ai pas explorée depuis une éternité."}
+      }
+    ],
+    "jade_shelf": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "There's a shelf over there. Can you look at it with me?", "fr": "Il y a une étagère là-bas. Peux-tu la regarder avec moi?"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "Could you check the shelf by the wall? I need an activity that doesn't involve a screen.", "fr": "Pourrais-tu regarder l’étagère près du mur? J’ai besoin d’une activité qui n’utilise pas d’écran."}
+      }
+    ],
+    "game_shelf": [
+      {
+        "tiers": ["E2"],
+        "ifNot": "d1_feed_done",
+        "text": {"en": "This shelf has games and books, and Jade might like it later.", "fr": "Cette étagère a des jeux et des livres, et Jade va peut-être l’aimer plus tard."}
+      },
+      {
+        "tiers": ["E3"],
+        "ifNot": "d1_feed_done",
+        "text": {"en": "A shelf is full of board games and books, but nobody has touched them in a long time.", "fr": "Une étagère est remplie de jeux de société et de livres, mais personne n’y a touché depuis longtemps."}
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_feed_done",
+        "ifNot": "d1_balance_done",
+        "text": {"en": "There are board games, books and a word search booklet!", "fr": "Il y a des jeux de société, des livres et un cahier de mots cachés!"},
+        "choices": [
+          {"text": {"en": "Help Jade", "fr": "Aider Jade"}, "action": "puzzle:d1_balance", "next": "balance_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_feed_done",
+        "ifNot": "d1_balance_done",
+        "text": {"en": "The shelf holds board games, comics, a deck of cards and a jar of colourful clay.", "fr": "L’étagère contient des jeux de société, des bandes dessinées, un jeu de cartes et un pot de pâte à modeler."},
+        "choices": [
+          {"text": {"en": "Help Jade", "fr": "Aider Jade"}, "action": "puzzle:d1_balance", "next": "balance_after"},
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E2"],
+        "if": "d1_balance_done",
+        "text": {"en": "The shelf has lots of fun activities.", "fr": "L’étagère a plein de choses amusantes à faire."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d1_balance_done",
+        "text": {"en": "Jade's plan is taped to the shelf: screens until 7:30, then a book before bed.", "fr": "Le plan de Jade est collé sur l’étagère : écrans jusqu’à 19 h 30, puis un livre avant de dormir."}
+      }
+    ],
+    "balance_after": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "I love that idea, and today I will play on paper!", "fr": "J’adore cette idée, et aujourd’hui, je vais jouer sur papier!"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "That's a realistic goal I can actually keep. Thanks!", "fr": "C’est un objectif réaliste que je peux vraiment tenir. Merci!"}
+      },
+      {"tiers": ["E2"], "text": {"en": "Click! Over in the corner, a chest opens.", "fr": "Clic! Là-bas, dans le coin, un coffre s’ouvre."}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Over in the corner, a treasure chest opens with a click.", "fr": "Là-bas, dans le coin, un coffre au trésor s’ouvre avec un déclic."}
+      }
+    ],
+    "jade_chest": [
+      {"speaker": "jade", "tiers": ["E2"], "text": {"en": "Look, a chest opened in the corner!", "fr": "Regarde, un coffre s’est ouvert dans le coin!"}},
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "Did you hear that? A treasure chest just opened over in the corner.", "fr": "As-tu entendu? Un coffre au trésor vient de s’ouvrir là-bas, dans le coin."}
+      }
+    ],
+    "jade_bye": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "Goodbye! I'm doing a word search now, and I found the word CAT!", "fr": "Au revoir! Je fais des mots cachés, et j’ai trouvé le mot CHAT!"}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "See you! I'm going to finish this puzzle book, and nobody has to remind me to stop.", "fr": "À plus! Je vais finir ce cahier de jeux, et personne n’aura besoin de me dire d’arrêter."}
+      }
+    ],
+    "jade_done": [
+      {
+        "speaker": "jade",
+        "tiers": ["E2"],
+        "text": {"en": "You did it! Now I'm going to the village to play outside.", "fr": "Tu as réussi! Maintenant, je vais au village pour jouer dehors."}
+      },
+      {
+        "speaker": "jade",
+        "tiers": ["E3"],
+        "text": {"en": "You did it! I'm going to visit the village. I hear it has ducks, and ducks don't send notifications.", "fr": "Tu as réussi! Je vais visiter le village. Il paraît qu’il y a des canards, et les canards n’envoient pas de notifications."}
+      }
+    ],
+    "chest_feed": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "Inside the chest: the blue Free Time Token!", "fr": "Dans le coffre : le jeton bleu du temps libre!"},
+        "action": "give:piece_feed"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you discover the blue Free Time Token!", "fr": "Dans le coffre, tu découvres le jeton bleu du temps libre!"},
+        "action": "give:piece_feed"
+      },
+      {"tiers": ["E2"], "text": {"en": "At the top of the room, a big door goes click!", "fr": "En haut de la salle, une grande porte fait clic!"}},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "At the top of the room, the enormous theatre door rumbles open.", "fr": "En haut de la salle, l’énorme porte du cinéma s’ouvre dans un grondement."}
+      }
+    ],
+    "baron_intro": [
+      {
+        "speaker": "baron",
+        "tiers": ["E2"],
+        "text": {"en": "Welcome to my theatre, I'm the Autoplay Baron! Watch just one more video!", "fr": "Bienvenue dans mon cinéma, je suis le baron Encore! Regarde encore une vidéo!"},
+        "action": "set:met_baron"
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "Ah, a new viewer! I'm the Autoplay Baron, and in my theatre, the next video always starts before you can decide.", "fr": "Ah, un nouveau public! Je suis le baron Encore, et dans mon cinéma, la prochaine vidéo commence toujours avant que tu décides."},
+        "action": "set:met_baron"
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E2"],
+        "text": {"en": "My bells ring all day long, so nobody ever stops playing, ha ha!", "fr": "Mes cloches sonnent toute la journée, alors personne n’arrête jamais de jouer, ha ha!"}
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "My bells keep everyone clicking, and my feed never, ever ends. Isn't it marvellous?", "fr": "Mes cloches font cliquer tout le monde, et mon fil ne finit jamais, jamais. N’est-ce pas merveilleux?"}
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E2"],
+        "text": {"en": "Let's play a game, and we'll see if you can beat my tricks.", "fr": "Jouons à un jeu, et on verra si tu peux déjouer mes ruses."},
+        "choices": [
+          {"text": {"en": "Bring it on!", "fr": "Allons-y!"}, "action": "puzzle:d1_boss1", "next": "baron_round2"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "Let's see whether you can resist my tricks. I warn you, nobody ever has.", "fr": "Voyons si tu peux résister à mes ruses. Je te préviens, personne n’y est jamais arrivé."},
+        "choices": [
+          {"text": {"en": "Bring it on!", "fr": "Allons-y!"}, "action": "puzzle:d1_boss1", "next": "baron_round2"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      }
+    ],
+    "baron_again": [
+      {
+        "speaker": "baron",
+        "tiers": ["E2"],
+        "text": {"en": "You came back, so how about just one more trick?", "fr": "Te revoilà, alors que dirais-tu d’encore une ruse?"},
+        "choices": [
+          {"text": {"en": "Bring it on!", "fr": "Allons-y!"}, "action": "puzzle:d1_boss1", "next": "baron_round2"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "Back for more? I knew you couldn't resist returning. Are you prepared for my irresistible tricks?", "fr": "Tu en redemandes? Je savais que tu ne pourrais pas résister. As-tu hâte de découvrir mes ruses irrésistibles?"},
+        "choices": [
+          {"text": {"en": "Bring it on!", "fr": "Allons-y!"}, "action": "puzzle:d1_boss1", "next": "baron_round2"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      }
+    ],
+    "baron_round2": [
+      {
+        "speaker": "baron",
+        "tiers": ["E2"],
+        "text": {"en": "Hmph, fine, here is another trick for you.", "fr": "Hum, bon, voici ma prochaine ruse pour toi."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d1_boss2", "next": "baron_round3"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "Hmph, that was beginner's luck. My next trick is much more convincing.", "fr": "Hum, c’était la chance du débutant. Ma prochaine ruse est beaucoup plus convaincante."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d1_boss2", "next": "baron_round3"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      }
+    ],
+    "baron_round3": [
+      {
+        "speaker": "baron",
+        "tiers": ["E2"],
+        "text": {"en": "Grr, I have one last trick, and it's my very best!", "fr": "Grr, j’ai une dernière ruse, et c’est ma meilleure!"},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d1_boss3", "next": "baron_end"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "Grr! My final trick is my favourite, and it has never failed. Well, almost never.", "fr": "Grr! Ma dernière ruse est ma préférée, et elle n’a jamais échoué. Enfin, presque jamais."},
+        "choices": [
+          {"text": {"en": "I'm ready", "fr": "Je suis prêt ou prête"}, "action": "puzzle:d1_boss3", "next": "baron_end"},
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      }
+    ],
+    "baron_end": [
+      {"speaker": "baron", "tiers": ["E2"], "text": {"en": "Oh no, you beat every one of my tricks!", "fr": "Oh non, tu as déjoué chacune de mes ruses!"}},
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "Impossible! You saw through every single one of my tricks!", "fr": "Impossible! Tu as vu clair dans chacune de mes ruses!"}
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E2"],
+        "text": {"en": "Maybe I can watch one video, and then go outside.", "fr": "Je pourrais peut-être regarder une vidéo, puis aller dehors."}
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "Perhaps I'll try something new: one episode, and then a walk outside. Just one, I promise.", "fr": "Je vais peut-être essayer quelque chose de nouveau : un épisode, puis une promenade dehors. Un seul, promis."}
+      },
+      {"tiers": ["E2"], "text": {"en": "The Baron gives you a shining badge.", "fr": "Le baron te donne un insigne brillant."}, "action": "give:badge_1"},
+      {
+        "tiers": ["E3"],
+        "text": {"en": "With a dramatic bow, the Baron hands you a shining badge.", "fr": "Avec une grande révérence, le baron te remet un insigne brillant."},
+        "action": "give:badge_1"
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E2"],
+        "text": {"en": "Remember to be kind, take care of the earth, and choose when to stop.", "fr": "N’oublie pas d’être aimable, de prendre soin de la Terre et de choisir quand arrêter."}
+      },
+      {
+        "speaker": "baron",
+        "tiers": ["E3"],
+        "text": {"en": "Remember: be kind online, take care of the planet, and you decide when to stop.", "fr": "N’oublie pas : fais preuve de bienveillance en ligne, prends soin de la planète, et c’est toi qui décides quand arrêter."}
+      },
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The Baron puts on his hat and goes for a walk. Then Wren and Jade arrive.", "fr": "Le baron met son chapeau et part se promener. Puis Wren et Jade arrivent."},
+        "action": "set:area1_done"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Baron tips his hat and strolls off on his very first walk, and a moment later, Wren and Jade arrive.", "fr": "Le baron soulève son chapeau et part faire sa toute première promenade, et un instant plus tard, Wren et Jade arrivent."},
+        "action": "set:area1_done"
+      }
+    ],
+    "big_screen_1": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The giant screen announces: Another video is starting in 3, 2, 1...", "fr": "L’écran géant dit : Prochaine vidéo dans 3, 2, 1..."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The giant screen counts down: another video in 3, 2, 1... Mysteriously, it never actually reaches zero.", "fr": "L’écran géant fait le décompte : prochaine vidéo dans 3, 2, 1... Mystérieusement, il n’arrive jamais à zéro."}
+      }
+    ],
+    "big_screen_2": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "The screen shows a funny cat that is watching a screen.", "fr": "L’écran montre un drôle de chat qui regarde un écran."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The screen shows a video of someone watching a video of someone watching a video.", "fr": "L’écran montre une vidéo de quelqu’un qui regarde une vidéo de quelqu’un qui regarde une vidéo."}
+      }
+    ],
+    "popcorn": [
+      {
+        "tiers": ["E2"],
+        "text": {"en": "This giant bowl of popcorn is mostly crumbs now!", "fr": "Dans ce bol géant de maïs soufflé, il reste surtout des miettes!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A bucket of popcorn the size of a bathtub. Somebody has already eaten all the good pieces.", "fr": "Un seau de maïs soufflé grand comme une baignoire. Quelqu’un a déjà mangé tous les meilleurs morceaux."}
+      }
+    ]
+  },
+  "puzzles": [
+    {
+      "id": "d1_echo_c2",
+      "family": "d1_echo",
+      "tiers": ["E2"],
+      "element": "1a",
+      "type": "match",
+      "application": {"en": "Identify appropriate behaviours to adopt in different contexts, such as at school, at home or while playing online games.", "fr": "Identifier des comportements à adopter dans différents contextes, soit à l’école, à la maison ou dans les jeux en ligne."},
+      "prompt": {"en": "Each place has its own rules. Match each place with a good choice.", "fr": "Chaque endroit a ses règles. Associe chaque endroit à un bon choix."},
+      "leftTitle": {"en": "Where", "fr": "Où"},
+      "rightTitle": {"en": "A good choice", "fr": "Un bon choix"},
+      "pairs": [
+        {
+          "id": "school",
+          "left": {"icon": "school", "text": {"en": "At school, on the class tablet", "fr": "À l’école, sur la tablette de la classe"}},
+          "right": {"text": {"en": "I do the work we were asked to do.", "fr": "Je fais le travail qu’on nous a demandé."}},
+          "hint": {"en": "At school, the tablet is for learning. Which choice is about our work?", "fr": "À l’école, la tablette sert à apprendre. Quel choix parle de notre travail?"}
+        },
+        {
+          "id": "home",
+          "left": {"icon": "house", "text": {"en": "At home, at supper time", "fr": "À la maison, à l’heure du souper"}},
+          "right": {"text": {"en": "I put the tablet away and talk with my family.", "fr": "Je range la tablette et je parle avec ma famille."}},
+          "hint": {"en": "Supper is a time to talk together. Which choice fits that?", "fr": "Le souper, c’est un moment pour se parler. Quel choix va avec ça?"}
+        },
+        {
+          "id": "game",
+          "left": {"icon": "game", "text": {"en": "In an online game, after I win", "fr": "Dans un jeu en ligne, après ma victoire"}},
+          "right": {"text": {"en": "I write: Good game, everyone!", "fr": "J’écris : Bonne partie, tout le monde!"}},
+          "hint": {"en": "Other players are real people. Which choice is kind to them?", "fr": "Les autres joueurs sont de vraies personnes. Quel choix est gentil pour eux?"}
+        }
+      ],
+      "success": {"en": "Yes, every place has its own rules! Being kind and respectful works everywhere.", "fr": "Oui, chaque endroit a ses règles! Être aimable et respectueux, ça marche partout."},
+      "flag": "d1_echo_done",
+      "teacherNote": {"en": "Ask: what is one rule for tablets at school? At home? In a game?", "fr": "Demandez : quelle est une règle pour les tablettes à l’école? À la maison? Dans un jeu?"}
+    },
+    {
+      "id": "d1_echo_c3",
+      "family": "d1_echo",
+      "tiers": ["E3"],
+      "element": "1a",
+      "type": "sort",
+      "application": {"en": "Identify appropriate behaviours to adopt in different contexts, such as at school, at home or while playing online games.", "fr": "Identifier des comportements à adopter dans différents contextes, soit à l’école, à la maison ou dans les jeux en ligne."},
+      "prompt": {"en": "In an online game's chat, what players do affects everyone. Sort each action: respectful and responsible, or disrespectful or risky?", "fr": "Dans le clavardage d’un jeu en ligne, ce que font les joueurs touche tout le monde. Classe chaque action : respectueuse et responsable, ou irrespectueuse ou risquée?"},
+      "bins": [
+        {"id": "ok", "icon": "heart", "text": {"en": "Respectful and responsible", "fr": "Respectueux et responsable"}},
+        {"id": "risky", "icon": "block", "text": {"en": "Disrespectful or risky", "fr": "Irrespectueux ou risqué"}}
+      ],
+      "items": [
+        {
+          "id": "gg",
+          "icon": "game",
+          "text": {"en": "Typing \"Good game, nice try!\" to the other team after you win a match.", "fr": "Écrire « Bonne partie, bien essayé! » à l’autre équipe après avoir gagné un match."},
+          "bin": "ok",
+          "hint": {"en": "Think about the other team's feelings. Would they feel respected by this message?", "fr": "Pense aux sentiments de l’autre équipe. Se sentirait-elle respectée par ce message?"}
+        },
+        {
+          "id": "mute",
+          "icon": "mute",
+          "text": {"en": "Muting a player who insults others, then telling an adult.", "fr": "Mettre en sourdine un joueur qui insulte les autres, puis le dire à un adulte."},
+          "bin": "ok",
+          "hint": {"en": "Who is protected when you mute an insulting player and get help?", "fr": "Qui est protégé quand on met en sourdine un joueur insultant et qu’on demande de l’aide?"}
+        },
+        {
+          "id": "ask",
+          "icon": "screenshot",
+          "text": {"en": "Asking a teammate before posting a screenshot that shows their username.", "fr": "Demander à un coéquipier avant de publier une capture d’écran avec son pseudo."},
+          "bin": "ok",
+          "hint": {"en": "Whose information is in the screenshot? Why would asking first matter?", "fr": "À qui sont les informations dans la capture? Pourquoi est-ce important de demander?"}
+        },
+        {
+          "id": "kick",
+          "icon": "person",
+          "text": {"en": "Kicking a new player off the team because they're slow.", "fr": "Exclure un nouveau joueur de l’équipe parce qu’il est lent."},
+          "bin": "risky",
+          "hint": {"en": "How would you feel if you were new and got kicked out?", "fr": "Comment te sentirais-tu si tu étais nouveau ou nouvelle et qu’on t’excluait?"}
+        },
+        {
+          "id": "spam",
+          "icon": "chat",
+          "text": {"en": "Flooding the chat with the same message over and over.", "fr": "Inonder le clavardage avec le même message, encore et encore."},
+          "bin": "risky",
+          "hint": {"en": "Flooding the chat hides everyone else's messages. Can the other players still communicate?", "fr": "Inonder le clavardage cache les messages des autres. Les autres joueurs peuvent-ils encore communiquer?"}
+        },
+        {
+          "id": "password",
+          "icon": "key",
+          "text": {"en": "Giving your password to a teammate so they can level you up.", "fr": "Donner ton mot de passe à un coéquipier pour qu’il te fasse monter de niveau."},
+          "bin": "risky",
+          "hint": {"en": "Someone with your password controls your account. What else could they do with it?", "fr": "Une personne qui a ton mot de passe contrôle ton compte. Que pourrait-elle faire d’autre?"}
+        }
+      ],
+      "success": {"en": "Exactly. Online games are real places with real people, so respect and responsibility still apply, even when nobody seems to be watching.", "fr": "Exactement. Les jeux en ligne sont de vrais lieux avec de vraies personnes, alors le respect et la responsabilité s’appliquent, même quand personne ne semble regarder."},
+      "flag": "d1_echo_done",
+      "teacherNote": {"en": "Ask: does a rule from the classroom still apply in an online game? Which one, and why?", "fr": "Demandez : une règle de la classe s’applique-t-elle encore dans un jeu en ligne? Laquelle, et pourquoi?"}
+    },
+    {
+      "id": "d1_help_c2",
+      "family": "d1_help",
+      "tiers": ["E2"],
+      "element": "1a",
+      "type": "choice",
+      "application": {"en": "Identify a resource to consult if they encounter difficulties in a digital context.", "fr": "Identifier une ressource d’aide à consulter en cas de difficulté vécue dans un contexte numérique."},
+      "prompt": {"en": "Tia saw a scary video in a game, and now she feels upset. What should she do?", "fr": "Tia a vu une vidéo effrayante dans un jeu, et maintenant, elle est bouleversée. Que devrait-elle faire?"},
+      "options": [
+        {
+          "icon": "adult",
+          "text": {"en": "Tell a grown-up she trusts, like a parent or a teacher.", "fr": "En parler à un adulte de confiance, comme un parent ou une enseignante."},
+          "correct": true
+        },
+        {
+          "icon": "play",
+          "text": {"en": "Keep it a secret and watch more videos.", "fr": "Garder le secret et regarder d’autres vidéos."},
+          "hint": {"en": "A secret can make a bad feeling grow bigger. Who could help Tia?", "fr": "Un secret peut faire grandir un mauvais sentiment. Qui pourrait aider Tia?"}
+        },
+        {
+          "icon": "email",
+          "text": {"en": "Send the video to a friend.", "fr": "Envoyer la vidéo à un ami."},
+          "hint": {"en": "Then her friend could get scared too. Which person could really help Tia?", "fr": "Son ami pourrait avoir peur aussi. Qui pourrait aider Tia?"}
+        }
+      ],
+      "success": {"en": "Yes, a grown-up you trust can help you. It's always okay to tell them.", "fr": "Oui, un adulte de confiance peut t’aider. C’est toujours correct de lui en parler."},
+      "flag": "d1_help_done",
+      "teacherNote": {"en": "Ask: who are the grown-ups you trust, at school and at home?", "fr": "Demandez : qui sont les adultes de confiance, à l’école et à la maison?"}
+    },
+    {
+      "id": "d1_help_c3",
+      "family": "d1_help",
+      "tiers": ["E3"],
+      "element": "1a",
+      "type": "sequence",
+      "application": {"en": "Identify a resource to consult if they encounter difficulties in a digital context.", "fr": "Identifier une ressource d’aide à consulter en cas de difficulté vécue dans un contexte numérique."},
+      "prompt": {"en": "Mean messages about Max keep appearing in the class group chat. You want to help him. Put the steps in order.", "fr": "Des messages méchants sur Max apparaissent sans arrêt dans la conversation de groupe de la classe. Tu veux l’aider. Place les étapes en ordre."},
+      "steps": [
+        {
+          "id": "noreply",
+          "text": {"en": "Don't reply to the mean messages or forward them.", "fr": "Ne pas répondre aux messages méchants ni les transférer."},
+          "hint": {"en": "Replying or forwarding spreads the conflict. What should you avoid first?", "fr": "Répondre ou transférer étend le conflit. Qu’est-ce qu’il faut éviter d’abord?"}
+        },
+        {
+          "id": "save",
+          "text": {"en": "Take screenshots to keep the evidence safe.", "fr": "Faire des captures d’écran pour conserver les preuves."},
+          "hint": {"en": "Messages can be deleted. Why save them before anything else changes?", "fr": "Les messages peuvent être effacés. Pourquoi les garder avant que quelque chose change?"}
+        },
+        {
+          "id": "report",
+          "text": {"en": "Report the messages using the app's reporting tool.", "fr": "Signaler les messages avec l’outil de signalement de l’application."},
+          "hint": {"en": "If you block first, can the app still check the messages you want to report?", "fr": "Si tu bloques d’abord, l’application peut-elle encore vérifier les messages à signaler?"}
+        },
+        {
+          "id": "block",
+          "text": {"en": "Block the sender, so the messages stop arriving.", "fr": "Bloquer l’expéditeur pour que les messages cessent d’arriver."},
+          "hint": {"en": "Blocking comes after reporting, so the app can still look at the messages.", "fr": "On bloque après avoir signalé, pour que l’application puisse encore voir les messages."}
+        },
+        {
+          "id": "tell",
+          "text": {"en": "Tell a trusted adult, and check that Max is okay.", "fr": "En parler à un adulte de confiance et vérifier que Max va bien."},
+          "hint": {"en": "An adult can help with the evidence, and Max needs support. Is this the right final step?", "fr": "Un adulte peut aider avec les preuves, et Max a besoin de soutien. Est-ce la bonne dernière étape?"}
+        }
+      ],
+      "success": {"en": "That's how a helpful bystander acts: don't feed it, save the evidence, report, block and bring in an adult. Max doesn't have to face it alone.", "fr": "C’est ainsi qu’agit un témoin qui aide : ne pas répondre, garder les preuves, signaler, bloquer et aller chercher un adulte. Max n’a pas à vivre ça seul."},
+      "flag": "d1_help_done",
+      "teacherNote": {"en": "Ask: some people would tell an adult first. Is there only one good order? What matters most?", "fr": "Demandez : certains en parleraient d’abord à un adulte. Y a-t-il un seul bon ordre? Qu’est-ce qui compte le plus?"}
+    },
+    {
+      "id": "d1_learn_c2",
+      "family": "d1_learn",
+      "tiers": ["E2"],
+      "element": "1a",
+      "type": "sort",
+      "application": {"en": "Determine whether or not various digital practices benefit their learning and their interactions with others in a school setting.", "fr": "Déterminer si des usages numériques ont un bénéfice ou non pour ses apprentissages et ses interactions avec les autres en contexte scolaire."},
+      "prompt": {"en": "How can the class tablet help us learn? Sort each card into a box.", "fr": "Comment la tablette de la classe peut-elle nous aider à apprendre? Place chaque carte dans une boîte."},
+      "bins": [
+        {"id": "helps", "icon": "book", "text": {"en": "Helps us learn", "fr": "Nous aide à apprendre"}},
+        {"id": "nohelp", "icon": "question", "text": {"en": "Does not help", "fr": "N’aide pas"}}
+      ],
+      "items": [
+        {
+          "id": "story",
+          "icon": "speaker",
+          "text": {"en": "Listening to a story with read-aloud.", "fr": "Écouter une histoire avec la lecture à voix haute."},
+          "bin": "helps",
+          "hint": {"en": "A story read aloud helps us learn new words. Does that help us?", "fr": "Une histoire lue à voix haute nous apprend des mots. Est-ce que ça aide?"}
+        },
+        {
+          "id": "plant",
+          "icon": "camera",
+          "text": {"en": "Taking a photo of our class plant every week.", "fr": "Prendre une photo de la plante de la classe chaque semaine."},
+          "bin": "helps",
+          "hint": {"en": "The photos show how the plant grows. Are we learning something?", "fr": "Les photos montrent comment la plante pousse. Est-ce qu’on apprend quelque chose?"}
+        },
+        {
+          "id": "funny",
+          "icon": "play",
+          "text": {"en": "Watching funny videos during math.", "fr": "Regarder des vidéos drôles pendant les maths."},
+          "bin": "nohelp",
+          "hint": {"en": "Funny videos are fun, but do they help with math?", "fr": "Les vidéos drôles sont amusantes, mais aident-elles en maths?"}
+        },
+        {
+          "id": "silly",
+          "icon": "chat",
+          "text": {"en": "Sending silly faces to a friend while the teacher talks.", "fr": "Envoyer des grimaces à un ami pendant que l’enseignante parle."},
+          "bin": "nohelp",
+          "hint": {"en": "Can you and your friend listen at the same time?", "fr": "Ton ami et toi, pouvez-vous écouter en même temps?"}
+        }
+      ],
+      "success": {"en": "Yes, the tablet helps us learn when we use it for schoolwork.", "fr": "Oui, la tablette nous aide à apprendre quand on l’utilise pour le travail scolaire."},
+      "flag": "d1_learn_done",
+      "teacherNote": {"en": "Ask: what is your favourite way to learn with a tablet?", "fr": "Demandez : quelle est votre façon préférée d’apprendre avec une tablette?"}
+    },
+    {
+      "id": "d1_learn_c3",
+      "family": "d1_learn",
+      "tiers": ["E3"],
+      "element": "1a",
+      "type": "choice",
+      "application": {"en": "Determine whether or not various digital practices benefit their learning and their interactions with others in a school setting.", "fr": "Déterminer si des usages numériques ont un bénéfice ou non pour ses apprentissages et ses interactions avec les autres en contexte scolaire."},
+      "prompt": {"en": "Group 3 is making a slideshow about bees, but they can't agree on how to use the tablet. Which plan helps both their learning and their teamwork?", "fr": "L’équipe 3 prépare un diaporama sur les abeilles, mais elle n’arrive pas à s’entendre sur l’usage de la tablette. Quel plan aide à la fois l’apprentissage et le travail d’équipe?"},
+      "options": [
+        {
+          "icon": "person",
+          "text": {"en": "Take turns: one finds facts, one adds photos and one checks the spelling.", "fr": "Chacun son tour : un trouve des faits, un ajoute des photos et un vérifie l’orthographe."},
+          "correct": true
+        },
+        {
+          "icon": "star",
+          "text": {"en": "Let the fastest person do everything, so it's done sooner.", "fr": "Laisser la personne la plus rapide tout faire, pour finir plus vite."},
+          "hint": {"en": "It would be faster, but would everyone learn something? What about the others' ideas?", "fr": "Ce serait plus rapide, mais tout le monde apprendrait-il? Et les idées des autres?"}
+        },
+        {
+          "icon": "tablet",
+          "text": {"en": "Everyone taps on the tablet at the same time, so nobody waits.", "fr": "Tout le monde touche la tablette en même temps, pour que personne n’attende."},
+          "hint": {"en": "Four people can't all use one screen at once. Would this plan cause arguments?", "fr": "Quatre personnes ne peuvent pas utiliser un écran en même temps. Ce plan causerait-il des disputes?"}
+        },
+        {
+          "icon": "play",
+          "text": {"en": "Watch bee videos for the whole period, then decide.", "fr": "Regarder des vidéos d’abeilles toute la période, puis décider."},
+          "hint": {"en": "Videos can help, but would the slideshow ever get made?", "fr": "Les vidéos peuvent aider, mais le diaporama serait-il prêt un jour?"}
+        }
+      ],
+      "success": {"en": "Good thinking. A digital tool helps most when everyone has a role and the tool serves the task, not the other way around.", "fr": "Bien pensé. Un outil numérique aide le plus quand chacun a un rôle et que l’outil sert la tâche, et non le contraire."},
+      "flag": "d1_learn_done",
+      "teacherNote": {"en": "Ask: when did a device help your team work better? When did it get in the way?", "fr": "Demandez : quand un appareil a-t-il aidé votre équipe? Quand a-t-il nui?"}
+    },
+    {
+      "id": "d1_cycle_c2",
+      "family": "d1_cycle",
+      "tiers": ["E2"],
+      "element": "1b",
+      "type": "sequence",
+      "application": {"en": "Identify and explain the stages of the life cycle of a digital device, from design to the end of its useful life, as well as the environmental impact.", "fr": "Identifier et expliquer les étapes du cycle de vie d’un appareil numérique, de sa conception à sa fin de vie utile, ainsi que les répercussions sur l’environnement."},
+      "prompt": {"en": "Every tablet has a life. Put the steps of its life in order, from start to end.", "fr": "Chaque tablette a une vie. Place les étapes de sa vie en ordre, du début à la fin."},
+      "steps": [
+        {
+          "id": "dig",
+          "text": {"en": "Workers dig metals out of the ground.", "fr": "Des travailleurs sortent des métaux du sol."},
+          "hint": {"en": "First, we need materials to make it. Where do they come from?", "fr": "D’abord, il faut des matériaux pour la fabriquer. D’où viennent-ils?"}
+        },
+        {
+          "id": "factory",
+          "text": {"en": "A factory builds the tablet.", "fr": "Une usine fabrique la tablette."},
+          "hint": {"en": "Next, the metals go to a factory.", "fr": "Ensuite, les métaux vont à l’usine."}
+        },
+        {
+          "id": "use",
+          "text": {"en": "Our class uses it for many years.", "fr": "Notre classe l’utilise pendant des années."},
+          "hint": {"en": "After it is made, someone gets to use it.", "fr": "Une fois fabriquée, quelqu’un peut l’utiliser."}
+        },
+        {
+          "id": "end",
+          "text": {"en": "It is fixed, given away or recycled.", "fr": "On la répare, on la donne ou on la recycle."},
+          "hint": {"en": "This is the end of its life. What happens to it finally?", "fr": "C’est la fin de sa vie. Que lui arrive-t-il en dernier?"}
+        }
+      ],
+      "success": {"en": "Every step uses things from the earth. So the longer a tablet lives, the better!", "fr": "Chaque étape utilise des choses de la Terre. Alors plus une tablette vit longtemps, mieux c’est!"},
+      "flag": "d1_cycle_done",
+      "teacherNote": {"en": "Ask: what can we do so our class tablets live a long time?", "fr": "Demandez : que pouvons-nous faire pour que les tablettes de la classe vivent longtemps?"}
+    },
+    {
+      "id": "d1_cycle_c3",
+      "family": "d1_cycle",
+      "tiers": ["E3"],
+      "element": "1b",
+      "type": "predict",
+      "application": {"en": "Identify and explain the stages of the life cycle of a digital device, from design to the end of its useful life, as well as the environmental impact.", "fr": "Identifier et expliquer les étapes du cycle de vie d’un appareil numérique, de sa conception à sa fin de vie utile, ainsi que les répercussions sur l’environnement."},
+      "prompt": {"en": "Leo's phone has a cracked screen. Watch what Leo does, then predict the impact.", "fr": "Le téléphone de Léo a un écran fissuré. Regarde ce que fait Léo, puis prédis les répercussions."},
+      "scene": [
+        {
+          "icon": "phone",
+          "text": {"en": "Leo's phone still works perfectly, but its screen has a small crack.", "fr": "Le téléphone de Léo fonctionne encore parfaitement, mais son écran a une petite fissure."}
+        },
+        {
+          "icon": "trash",
+          "text": {"en": "He throws it in the garbage and immediately buys a brand-new phone.", "fr": "Il le jette à la poubelle et achète immédiatement un téléphone neuf."}
+        },
+        {
+          "icon": "factory",
+          "text": {"en": "A factory builds his new phone with freshly mined metals.", "fr": "Une usine fabrique son nouveau téléphone avec des métaux qu’on vient d’extraire."}
+        }
+      ],
+      "question": {"en": "What happens to the environment because of Leo's choice?", "fr": "Qu’arrive-t-il à l’environnement à cause du choix de Léo?"},
+      "options": [
+        {
+          "text": {"en": "More metals are mined, and the old phone's battery may leak in a landfill.", "fr": "On extrait plus de métaux, et la pile du vieux téléphone peut fuir dans un site d’enfouissement."},
+          "correct": true
+        },
+        {
+          "text": {"en": "Nothing, because phones decompose quickly in the ground.", "fr": "Rien, parce que les téléphones se décomposent rapidement dans le sol."},
+          "hint": {"en": "Metal, glass and batteries can last for hundreds of years. Do they really disappear?", "fr": "Le métal, le verre et les piles peuvent durer des centaines d’années. Disparaissent-ils vraiment?"}
+        },
+        {
+          "text": {"en": "The garbage truck delivers the phone back to the factory.", "fr": "Le camion à ordures renvoie le téléphone directement à l’usine."},
+          "hint": {"en": "Garbage usually travels to a landfill. Who would deliver the phone to a recycling centre?", "fr": "Les ordures vont habituellement au site d’enfouissement. Qui apporterait le téléphone à un centre de recyclage?"}
+        },
+        {
+          "text": {"en": "It helps the planet, because new phones need no energy.", "fr": "Ça aide la planète, parce que les téléphones neufs n’ont pas besoin d’énergie."},
+          "hint": {"en": "Every new phone needs mining, a factory and shipping. Does that use energy?", "fr": "Chaque téléphone neuf demande une mine, une usine et du transport. Est-ce que ça utilise de l’énergie?"}
+        }
+      ],
+      "success": {"en": "Right. A small repair would have avoided a new phone, and an electronics drop-off would have saved the old metals. Each stage of a device's life has an impact.", "fr": "C’est ça. Une petite réparation aurait évité un nouveau téléphone, et un écocentre aurait récupéré les vieux métaux. Chaque étape de la vie d’un appareil a des répercussions."},
+      "flag": "d1_cycle_done",
+      "teacherNote": {"en": "Ask: name the stages of a device's life. Where could Leo have made a different choice?", "fr": "Demandez : nommez les étapes de la vie d’un appareil. Où Léo aurait-il pu faire un autre choix?"}
+    },
+    {
+      "id": "d1_inside_c2",
+      "family": "d1_inside",
+      "tiers": ["E2"],
+      "element": "1b",
+      "type": "sort",
+      "application": {"en": "List the materials and forms of energy required to manufacture and use a digital device.", "fr": "Nommer des matériaux et des formes d’énergie nécessaires à la fabrication et à l’utilisation d’un appareil numérique."},
+      "prompt": {"en": "Ines melts old tablets to use the parts again. What do we need to make and use a tablet?", "fr": "Ines fait fondre les vieilles tablettes pour réutiliser les pièces. De quoi a-t-on besoin pour fabriquer et utiliser une tablette?"},
+      "bins": [
+        {"id": "need", "icon": "tablet", "text": {"en": "We need it", "fr": "On en a besoin"}},
+        {"id": "noneed", "icon": "question", "text": {"en": "We don't really need it", "fr": "On n’en a pas besoin"}}
+      ],
+      "items": [
+        {
+          "id": "metal",
+          "icon": "pickaxe",
+          "text": {"en": "Metal that is dug out of the ground", "fr": "Du métal qu’on sort du sol"},
+          "bin": "need",
+          "hint": {"en": "A tablet has metal parts inside it. Do we need metal?", "fr": "Une tablette a des pièces de métal. A-t-on besoin de métal?"}
+        },
+        {
+          "id": "glass",
+          "icon": "screen",
+          "text": {"en": "Glass to cover the screen", "fr": "Du verre pour couvrir l’écran"},
+          "bin": "need",
+          "hint": {"en": "You touch the screen every day. What material covers it?", "fr": "Tu touches l’écran chaque jour. Quelle matière le recouvre?"}
+        },
+        {
+          "id": "power",
+          "icon": "plug",
+          "text": {"en": "Electricity to charge the battery", "fr": "De l’électricité pour recharger la pile"},
+          "bin": "need",
+          "hint": {"en": "How does a tablet get its power?", "fr": "Comment une tablette reçoit-elle son énergie?"}
+        },
+        {
+          "id": "pasta",
+          "icon": "bread",
+          "text": {"en": "A big plate of spaghetti", "fr": "Une grosse assiette de spaghettis"},
+          "bin": "noneed",
+          "hint": {"en": "Yum, but does a tablet really run on pasta?", "fr": "Miam, mais est-ce qu’une tablette fonctionne vraiment aux pâtes?"}
+        }
+      ],
+      "success": {"en": "Yes, a tablet needs metal, glass and plastic from the earth. It needs electricity too.", "fr": "Oui, une tablette a besoin de métal, de verre et de plastique de la Terre. Elle a aussi besoin d’électricité."},
+      "flag": "d1_inside_done",
+      "teacherNote": {"en": "Ask: what else do you think is inside a tablet?", "fr": "Demandez : selon vous, qu’y a-t-il d’autre dans une tablette?"}
+    },
+    {
+      "id": "d1_inside_c3",
+      "family": "d1_inside",
+      "tiers": ["E3"],
+      "element": "1b",
+      "type": "match",
+      "application": {"en": "List the materials and forms of energy required to manufacture and use a digital device.", "fr": "Nommer des matériaux et des formes d’énergie nécessaires à la fabrication et à l’utilisation d’un appareil numérique."},
+      "prompt": {"en": "Every device needs materials from the earth and energy. Match each material or kind of energy with its job.", "fr": "Chaque appareil a besoin de matériaux de la Terre et d’énergie. Associe chaque matériau ou forme d’énergie à son rôle."},
+      "leftTitle": {"en": "Material or energy", "fr": "Matériau ou énergie"},
+      "rightTitle": {"en": "What it's for", "fr": "À quoi il sert"},
+      "pairs": [
+        {
+          "id": "lithium",
+          "left": {"icon": "pickaxe", "text": {"en": "Lithium, extracted from mines underground", "fr": "Le lithium, extrait de mines souterraines"}},
+          "right": {"text": {"en": "Stores power in the battery", "fr": "Garde l’énergie dans la pile"}},
+          "hint": {"en": "Batteries hold energy. Which material is used to make them?", "fr": "Les piles gardent l’énergie. Quel matériau sert à les fabriquer?"}
+        },
+        {
+          "id": "glass",
+          "left": {"icon": "screen", "text": {"en": "Glass, manufactured from melted sand", "fr": "Le verre, fabriqué avec du sable fondu"}},
+          "right": {"text": {"en": "Covers the touch screen", "fr": "Recouvre l’écran tactile"}},
+          "hint": {"en": "This material is transparent, and your fingers touch it constantly. Which part of the device is that?", "fr": "Ce matériau est transparent, et tes doigts le touchent constamment. Quelle partie de l’appareil est-ce?"}
+        },
+        {
+          "id": "copper",
+          "left": {"icon": "plug", "text": {"en": "Copper, a reddish metal", "fr": "Le cuivre, un métal rougeâtre"}},
+          "right": {"text": {"en": "Carries electricity through thin wires", "fr": "Transporte l’électricité dans de minces fils"}},
+          "hint": {"en": "This metal is excellent at carrying electricity. Where would it be useful?", "fr": "Ce métal transporte très bien l’électricité. Où serait-il utile?"}
+        },
+        {
+          "id": "oil",
+          "left": {"icon": "factory", "text": {"en": "Oil, pumped from deep underground", "fr": "Le pétrole, pompé profondément sous la terre"}},
+          "right": {"text": {"en": "Becomes the protective plastic case", "fr": "Devient le boîtier protecteur en plastique"}},
+          "hint": {"en": "Plastic is manufactured from oil. Which part of a device is usually plastic?", "fr": "Le plastique est fabriqué à partir du pétrole. Quelle partie d’un appareil est habituellement en plastique?"}
+        },
+        {
+          "id": "electricity",
+          "left": {"icon": "battery", "text": {"en": "Electricity, from dams or power plants", "fr": "L’électricité, des barrages ou des centrales"}},
+          "right": {"text": {"en": "Runs the factory and charges the device", "fr": "Fait marcher l’usine et recharge l’appareil"}},
+          "hint": {"en": "What does a factory need to run, and a device to charge?", "fr": "De quoi une usine a-t-elle besoin pour fonctionner, et un appareil pour se recharger?"}
+        }
+      ],
+      "success": {"en": "Exactly. Making and using a device takes mining, factories and electricity, which is why devices that last longer are better for the planet.", "fr": "Exactement. Fabriquer et utiliser un appareil demande des mines, des usines et de l’électricité. C’est pourquoi un appareil qui dure plus longtemps est meilleur pour la planète."},
+      "flag": "d1_inside_done",
+      "teacherNote": {"en": "Ask: which of these materials surprised you? Where in the world do you think it comes from?", "fr": "Demandez : quel matériau vous a surpris? D’où vient-il dans le monde, selon vous?"}
+    },
+    {
+      "id": "d1_habits_c2",
+      "family": "d1_habits",
+      "tiers": ["E2"],
+      "element": "1b",
+      "type": "choice",
+      "application": {"en": "Identify actions that reduce the environmental impact of their use of digital technology.", "fr": "Identifier des gestes qui diminuent les répercussions de son usage du numérique sur l’environnement."},
+      "prompt": {"en": "All the class tablets are fully charged. How can the class save energy now?", "fr": "Toutes les tablettes de la classe sont rechargées. Comment la classe peut-elle économiser l’énergie maintenant?"},
+      "options": [
+        {"icon": "plug", "text": {"en": "Unplug the chargers.", "fr": "Débrancher les chargeurs."}, "correct": true},
+        {
+          "icon": "play",
+          "text": {"en": "Leave the tablets playing videos.", "fr": "Laisser les tablettes jouer des vidéos."},
+          "hint": {"en": "Videos use energy, even when nobody is watching. Does that save energy?", "fr": "Les vidéos utilisent de l’énergie, même si personne ne regarde. Est-ce qu’on économise?"}
+        },
+        {
+          "icon": "screen",
+          "text": {"en": "Make the screens super bright.", "fr": "Mettre les écrans super lumineux."},
+          "hint": {"en": "A very bright screen uses more battery. Does that save energy?", "fr": "Un écran très lumineux use plus la pile. Est-ce qu’on économise?"}
+        }
+      ],
+      "success": {"en": "Yes, unplugged chargers don't waste energy, and small habits help the planet.", "fr": "Oui, un chargeur débranché ne gaspille pas d’énergie, et les petits gestes aident la planète."},
+      "flag": "d1_habits_done",
+      "teacherNote": {"en": "Ask: what is one way our class could save energy with our devices?", "fr": "Demandez : comment notre classe pourrait-elle économiser l’énergie avec nos appareils?"}
+    },
+    {
+      "id": "d1_habits_c3",
+      "family": "d1_habits",
+      "tiers": ["E3"],
+      "element": "1b",
+      "type": "sort",
+      "application": {"en": "Identify actions that reduce the environmental impact of their use of digital technology.", "fr": "Identifier des gestes qui diminuent les répercussions de son usage du numérique sur l’environnement."},
+      "prompt": {"en": "Videos, photos and files are stored in huge data centres that use electricity. Sort each habit: does it use more energy and resources, or less?", "fr": "Vidéos, photos et fichiers sont stockés dans d’immenses centres de données qui consomment de l’électricité. Classe chaque habitude : plus ou moins d’énergie et de ressources?"},
+      "bins": [
+        {"id": "more", "icon": "flame", "text": {"en": "Uses more", "fr": "Utilise plus"}},
+        {"id": "less", "icon": "leaf", "text": {"en": "Uses less", "fr": "Utilise moins"}}
+      ],
+      "items": [
+        {
+          "id": "autoplay",
+          "icon": "moon",
+          "text": {"en": "Letting autoplay run videos all night while you sleep.", "fr": "Laisser la lecture automatique jouer des vidéos toute la nuit."},
+          "bin": "more",
+          "hint": {"en": "Nobody is watching while you sleep. Is the electricity still being used?", "fr": "Personne ne regarde pendant que tu dors. L’électricité est-elle quand même utilisée?"}
+        },
+        {
+          "id": "offline",
+          "icon": "music",
+          "text": {"en": "Downloading a playlist once to listen to it offline.", "fr": "Télécharger une liste de lecture une fois pour l’écouter hors ligne."},
+          "bin": "less",
+          "hint": {"en": "Downloading once means the songs aren't sent again every time. Is that more or less?", "fr": "Télécharger une fois évite de renvoyer les chansons à chaque écoute. Plus ou moins?"}
+        },
+        {
+          "id": "blurry",
+          "icon": "photo",
+          "text": {"en": "Keeping thousands of blurry photos in cloud storage.", "fr": "Garder des milliers de photos floues dans le stockage infonuagique."},
+          "bin": "more",
+          "hint": {"en": "Cloud storage lives in data centres that run day and night. Do blurry photos need a spot?", "fr": "Le nuage, ce sont des centres de données ouverts jour et nuit. Les photos floues ont-elles besoin d’une place?"}
+        },
+        {
+          "id": "delete",
+          "icon": "trash",
+          "text": {"en": "Deleting old files you don't need anymore.", "fr": "Supprimer les vieux fichiers dont tu n’as plus besoin."},
+          "bin": "less",
+          "hint": {"en": "Fewer files means less information to store. Does that use more energy or less?", "fr": "Moins de fichiers, c’est moins d’information à stocker. Est-ce que ça utilise plus ou moins d’énergie?"}
+        },
+        {
+          "id": "link",
+          "icon": "email",
+          "text": {"en": "Sending a link instead of a huge video file to the whole class.", "fr": "Envoyer un lien au lieu d’un énorme fichier vidéo à toute la classe."},
+          "bin": "less",
+          "hint": {"en": "One shared copy, or thirty copies of a big file: which uses less?", "fr": "Une copie partagée, ou trente copies d’un gros fichier : lequel utilise moins?"}
+        },
+        {
+          "id": "new",
+          "icon": "tablet",
+          "text": {"en": "Replacing a working tablet every year to get the newest one.", "fr": "Remplacer chaque année une tablette qui fonctionne pour avoir la plus récente."},
+          "bin": "more",
+          "hint": {"en": "Each new tablet requires mining, a factory and shipping. Does that use more energy or less?", "fr": "Chaque nouvelle tablette demande une mine, une usine et du transport. Est-ce que ça utilise plus ou moins d’énergie?"}
+        }
+      ],
+      "success": {"en": "Well done. Storing, streaming and replacing all use energy and materials, so small changes in our habits really add up.", "fr": "Bravo. Stocker, diffuser en continu et remplacer, tout ça utilise de l’énergie et des matériaux, alors nos petits changements d’habitudes s’additionnent vraiment."},
+      "flag": "d1_habits_done",
+      "teacherNote": {"en": "Ask: which habit on this list would be easiest for you to change? Which would be hardest?", "fr": "Demandez : quelle habitude serait la plus facile à changer pour vous? La plus difficile?"}
+    },
+    {
+      "id": "d1_pull_c2",
+      "family": "d1_pull",
+      "tiers": ["E2"],
+      "element": "1c",
+      "type": "sort",
+      "application": {"en": "Describe their habits as a digital user and identify what influences them.", "fr": "Décrire ses habitudes en tant qu’utilisateur du numérique et identifier ce qui les influence."},
+      "prompt": {"en": "Why does Jade use the tablet so much? Sort each reason into a box.", "fr": "Pourquoi Jade utilise-t-elle autant la tablette? Place chaque raison dans une boîte."},
+      "bins": [
+        {"id": "choose", "icon": "heart", "text": {"en": "Jade chooses it", "fr": "Jade le choisit"}},
+        {"id": "pull", "icon": "bell", "text": {"en": "The app is pulling her in", "fr": "L’application l’attire"}}
+      ],
+      "items": [
+        {
+          "id": "draw",
+          "icon": "brush",
+          "text": {"en": "She loves to draw in the colouring app.", "fr": "Elle adore dessiner dans l’application de dessin."},
+          "bin": "choose",
+          "hint": {"en": "Drawing is something Jade loves to do. Who chose it?", "fr": "Jade adore dessiner. Qui a choisi de le faire?"}
+        },
+        {
+          "id": "cousin",
+          "icon": "game",
+          "text": {"en": "She plays a game with her cousin on Sundays.", "fr": "Elle joue à un jeu avec son cousin le dimanche."},
+          "bin": "choose",
+          "hint": {"en": "Jade picked this to have fun with her family. Who chose it?", "fr": "Jade a choisi ça pour s’amuser en famille. Qui l’a choisi?"}
+        },
+        {
+          "id": "prize",
+          "icon": "bell",
+          "text": {"en": "A sound says: Come back for a special prize!", "fr": "Un son dit : Reviens pour un prix!"},
+          "bin": "pull",
+          "hint": {"en": "The sound calls Jade back to the app. Who decided that?", "fr": "Le son rappelle Jade vers l’application. Qui a décidé ça?"}
+        },
+        {
+          "id": "next",
+          "icon": "play",
+          "text": {"en": "The next video starts by itself.", "fr": "La prochaine vidéo commence toute seule."},
+          "bin": "pull",
+          "hint": {"en": "Jade did not press play. Who started the video for her?", "fr": "Jade n’a pas appuyé sur Lecture. Qui a lancé la vidéo pour elle?"}
+        }
+      ],
+      "success": {"en": "Jade chooses some things, and other things pull her in. Now she can notice them!", "fr": "Jade choisit certaines choses, et d’autres l’attirent. Maintenant, elle peut les remarquer!"},
+      "flag": "d1_pull_done",
+      "teacherNote": {"en": "Ask: what makes you want to keep playing a game?", "fr": "Demandez : qu’est-ce qui vous donne envie de continuer à jouer à un jeu?"}
+    },
+    {
+      "id": "d1_pull_c3",
+      "family": "d1_pull",
+      "tiers": ["E3"],
+      "element": "1c",
+      "type": "match",
+      "application": {"en": "Identify digital platforms, tools or resources that they use regularly. Describe what interests them and what motivates them to use these platforms repeatedly or to consume their content continuously.", "fr": "Identifier des plateformes, des outils ou des ressources numériques qu’il consulte régulièrement. Nommer ce qui l’intéresse et ce qui l’incite à les consulter de façon récurrente ou à y consommer son contenu en continu."},
+      "prompt": {"en": "Many apps are designed to keep people online longer. Match each design trick with how it keeps Jade coming back.", "fr": "Beaucoup d’applications sont conçues pour garder les gens en ligne plus longtemps. Associe chaque astuce de conception à la façon dont elle ramène Jade."},
+      "leftTitle": {"en": "Design trick", "fr": "Astuce"},
+      "rightTitle": {"en": "How the design pulls her back", "fr": "Comment l’application la ramène"},
+      "pairs": [
+        {
+          "id": "autoplay",
+          "left": {"icon": "play", "text": {"en": "Autoplay", "fr": "La lecture automatique"}},
+          "right": {"text": {"en": "The next video begins before she decides to watch it.", "fr": "La prochaine vidéo commence avant qu’elle décide de la regarder."}},
+          "hint": {"en": "Which design trick starts another video without asking permission?", "fr": "Quelle astuce de conception lance une autre vidéo sans demander la permission?"}
+        },
+        {
+          "id": "streak",
+          "left": {"icon": "flame", "text": {"en": "A streak counter", "fr": "Un compteur de série"}},
+          "right": {"text": {"en": "She returns every day, so she won't lose her count.", "fr": "Elle revient chaque jour pour ne pas perdre son compte."}},
+          "hint": {"en": "A streak counts consecutive days of playing. What happens to the number if she skips a day?", "fr": "Une série compte les journées consécutives de jeu. Qu’arrive-t-il au nombre si elle saute une journée?"}
+        },
+        {
+          "id": "likes",
+          "left": {"icon": "like", "text": {"en": "Like counts", "fr": "Le nombre de « J’aime »"}},
+          "right": {"text": {"en": "She keeps checking to see whether more people reacted.", "fr": "Elle vérifie constamment si d’autres personnes ont réagi."}},
+          "hint": {"en": "Which number makes people check again and again?", "fr": "Quel nombre pousse les gens à vérifier encore et encore?"}
+        },
+        {
+          "id": "scroll",
+          "left": {"icon": "scroll", "text": {"en": "Endless scrolling", "fr": "Le défilement sans fin"}},
+          "right": {"text": {"en": "There's no bottom, so there's no natural place to stop.", "fr": "Il n’y a pas de fin, donc pas d’endroit naturel pour arrêter."}},
+          "hint": {"en": "Which design trick never runs out of new posts?", "fr": "Quelle astuce de conception ne manque jamais de nouvelles publications?"}
+        },
+        {
+          "id": "notify",
+          "left": {"icon": "bell", "text": {"en": "Push notifications", "fr": "Les notifications"}},
+          "right": {"text": {"en": "A message calls her back while she's busy with something else.", "fr": "Un message la rappelle pendant qu’elle fait autre chose."}},
+          "hint": {"en": "Which design trick reaches Jade even when the application is closed?", "fr": "Quelle astuce de conception rejoint Jade même quand l’application est fermée?"}
+        }
+      ],
+      "success": {"en": "Exactly. These tricks are designed on purpose. When Jade notices them, she can decide for herself when to stop.", "fr": "Exactement. Ces astuces sont conçues exprès. Quand Jade les remarque, elle peut décider elle-même quand arrêter."},
+      "flag": "d1_pull_done",
+      "teacherNote": {"en": "Ask: which of these tricks have you noticed in an app you use? How did it make you feel?", "fr": "Demandez : laquelle de ces astuces avez-vous remarquée dans une application? Comment vous êtes-vous sentis?"}
+    },
+    {
+      "id": "d1_feed_c2",
+      "family": "d1_feed",
+      "tiers": ["E2"],
+      "element": "1c",
+      "type": "predict",
+      "application": {"en": "Recognize the technological mechanisms that shape and guide their digital consumption, such as notifications and recommendation algorithms.", "fr": "Reconnaître des mécanismes technologiques façonnant et orientant sa consommation du numérique, comme des notifications et des algorithmes de recommandation."},
+      "prompt": {"en": "Watch what Jade does on the video app.", "fr": "Regarde ce que fait Jade dans l’application de vidéos."},
+      "scene": [
+        {"icon": "play", "text": {"en": "Jade watches a cat video.", "fr": "Jade regarde une vidéo de chat."}},
+        {"icon": "play", "text": {"en": "Then she watches another cat video.", "fr": "Puis elle regarde une autre vidéo de chat."}},
+        {"icon": "like", "text": {"en": "She taps Like on a third cat video.", "fr": "Elle aime une troisième vidéo de chat."}}
+      ],
+      "question": {"en": "Which video will the app show her next?", "fr": "Que va lui montrer l’application ensuite?"},
+      "options": [
+        {"icon": "pet", "text": {"en": "More cat videos!", "fr": "Encore des vidéos de chats!"}, "correct": true},
+        {
+          "icon": "truck",
+          "text": {"en": "Only videos about big trucks.", "fr": "Seulement des vidéos de camions."},
+          "hint": {"en": "The app looks at what Jade watched. Was she watching trucks?", "fr": "L’application regarde ce que Jade a vu. Est-ce qu’elle regardait des camions?"}
+        },
+        {
+          "icon": "question",
+          "text": {"en": "Nothing at all.", "fr": "Rien du tout."},
+          "hint": {"en": "The app wants Jade to keep watching. Would it show her nothing?", "fr": "L’application veut que Jade continue. Ne lui montrerait-elle rien du tout?"}
+        }
+      ],
+      "success": {"en": "Yes, the app remembers what Jade watches. Then it shows her more of the same videos.", "fr": "Oui, l’application apprend ce que Jade regarde. Puis elle lui en montre encore plus."},
+      "flag": "d1_feed_done",
+      "teacherNote": {"en": "Ask: have you noticed an app showing you more of the same thing? What was it?", "fr": "Demandez : avez-vous déjà vu une application vous montrer plus de la même chose? Quoi?"}
+    },
+    {
+      "id": "d1_feed_c3",
+      "family": "d1_feed",
+      "tiers": ["E3"],
+      "element": "1c",
+      "type": "predict",
+      "application": {"en": "Recognize the technological mechanisms that shape and guide their digital consumption, such as notifications and recommendation algorithms.", "fr": "Reconnaître des mécanismes technologiques façonnant et orientant sa consommation du numérique, comme des notifications et des algorithmes de recommandation."},
+      "prompt": {"en": "Watch how Jade's video feed learns about her, then predict what it will show.", "fr": "Regarde comment le fil de vidéos de Jade apprend à la connaître, puis prédis ce qu’il va lui montrer."},
+      "scene": [
+        {
+          "icon": "play",
+          "text": {"en": "Jade watches three skateboard videos to help her cousin pick a trick.", "fr": "Jade regarde trois vidéos de planche à roulettes pour aider son cousin à choisir une figure."}
+        },
+        {
+          "icon": "ai",
+          "text": {"en": "The feed's algorithm records what she watches, likes and skips.", "fr": "L’algorithme du fil enregistre ce qu’elle regarde, aime et passe."}
+        },
+        {
+          "icon": "book",
+          "text": {"en": "That evening, she opens the app to find a book report idea.", "fr": "Ce soir-là, elle ouvre l’application pour trouver une idée de compte rendu de lecture."}
+        }
+      ],
+      "question": {"en": "What will her feed most likely recommend to her next?", "fr": "Qu’est-ce que son fil va probablement lui recommander ensuite?"},
+      "options": [
+        {
+          "icon": "ad",
+          "text": {"en": "More skateboard videos and ads for skate shoes.", "fr": "D’autres vidéos de planche et des publicités de souliers de planche."},
+          "correct": true
+        },
+        {
+          "icon": "book",
+          "text": {"en": "Exactly the book recommendations she needs.", "fr": "Exactement les recommandations de livres dont elle a besoin."},
+          "hint": {"en": "The algorithm only knows what she did before. Did she watch anything about books?", "fr": "L’algorithme ne connaît que ce qu’elle a fait avant. A-t-elle regardé des livres?"}
+        },
+        {
+          "icon": "person",
+          "text": {"en": "A random mix picked by a person at the company.", "fr": "Un mélange au hasard choisi par une personne de l’entreprise."},
+          "hint": {"en": "Feeds are chosen automatically. What does the algorithm learn from?", "fr": "Les fils sont choisis automatiquement. À partir de quoi l’algorithme apprend-il?"}
+        },
+        {
+          "icon": "moon",
+          "text": {"en": "Nothing new, because algorithms forget everything at night.", "fr": "Rien de nouveau, car les algorithmes oublient tout la nuit."},
+          "hint": {"en": "The algorithm keeps learning from her history. Why would it forget?", "fr": "L’algorithme continue d’apprendre de son historique. Pourquoi oublierait-il?"}
+        }
+      ],
+      "success": {"en": "Right. A recommendation algorithm learns from data about what we do, and it can guess wrong: Jade doesn't even skateboard!", "fr": "C’est ça. Un algorithme de recommandation apprend à partir de données sur ce qu’on fait, et il peut se tromper : Jade ne fait même pas de planche à roulettes!"},
+      "flag": "d1_feed_done",
+      "teacherNote": {"en": "Ask: how could Jade tell the app what she really wants? Who decides what a feed shows?", "fr": "Demandez : comment Jade pourrait-elle montrer à l’application ce qu’elle veut vraiment? Qui décide de ce qu’un fil montre?"}
+    },
+    {
+      "id": "d1_balance_c2",
+      "family": "d1_balance",
+      "tiers": ["E2"],
+      "element": "1c",
+      "type": "choice",
+      "application": {"en": "Find non-digital alternatives based on their interests, such as replacing an online word game with a paper booklet.", "fr": "Trouver des solutions de rechange au numérique en fonction de ses champs d’intérêt, par exemple remplacer un jeu de mots en ligne par un livret papier."},
+      "prompt": {"en": "Jade loves word games on the tablet. Which screen-free game would she like?", "fr": "Jade adore les jeux de mots sur la tablette. Quel jeu sans écran aimerait-elle?"},
+      "options": [
+        {"icon": "book", "text": {"en": "A word search booklet on paper.", "fr": "Un cahier de mots cachés sur papier."}, "correct": true},
+        {
+          "icon": "tablet",
+          "text": {"en": "Another video game app.", "fr": "Une nouvelle application de jeux de mots."},
+          "hint": {"en": "That is still a screen. What could she do on paper?", "fr": "C’est encore un écran. Que pourrait-elle faire sur papier?"}
+        },
+        {
+          "icon": "play",
+          "text": {"en": "A video that teaches about words.", "fr": "Une vidéo qui parle des mots."},
+          "hint": {"en": "That is a screen too, so look at the shelf!", "fr": "C’est aussi un écran, alors regarde l’étagère!"}
+        }
+      ],
+      "success": {"en": "Yes, a word search is just like her game, but with no screen.", "fr": "Oui, les mots cachés, c’est comme son jeu, mais sans écran."},
+      "flag": "d1_balance_done",
+      "teacherNote": {"en": "Ask: what do you love to play on a screen? What could you play without one?", "fr": "Demandez : à quoi aimez-vous jouer sur un écran? À quoi pourriez-vous jouer sans écran?"}
+    },
+    {
+      "id": "d1_balance_c3",
+      "family": "d1_balance",
+      "tiers": ["E3"],
+      "element": "1c",
+      "type": "choice",
+      "application": {"en": "Set personal goals to achieve a balance between screen time and other activities.", "fr": "Identifier des objectifs personnels pour atteindre un équilibre entre le temps passé devant les écrans et ses autres activités."},
+      "prompt": {"en": "Jade wants a better balance between screens and her other activities. Which goal is the best one to set?", "fr": "Jade veut un meilleur équilibre entre les écrans et ses autres activités. Quel est le meilleur objectif à se fixer?"},
+      "options": [
+        {
+          "icon": "book",
+          "text": {"en": "On school nights, I'll stop playing at 7:30 and read a novel before bedtime.", "fr": "Les soirs d’école, j’arrête de jouer à 19 h 30 et je lis un roman avant d’aller au lit."},
+          "correct": true
+        },
+        {
+          "icon": "block",
+          "text": {"en": "I will never use a screen again, starting today.", "fr": "À partir d’aujourd’hui, je n’utilise plus jamais d’écran."},
+          "hint": {"en": "Is this goal realistic? Screens are also useful for school and family.", "fr": "Cet objectif est-il réaliste? Les écrans sont aussi utiles pour l’école et la famille."}
+        },
+        {
+          "icon": "question",
+          "text": {"en": "I'll try to play a little less this week, without any particular plan.", "fr": "Je vais essayer de jouer un peu moins cette semaine, sans plan particulier."},
+          "hint": {"en": "This might work, but it isn't precise. How will Jade know whether she reached it?", "fr": "Ça pourrait marcher, mais ce n’est pas précis. Comment Jade saura-t-elle si elle a réussi?"}
+        },
+        {
+          "icon": "battery",
+          "text": {"en": "I'll stop playing whenever the battery runs out.", "fr": "J’arrête de jouer chaque fois que la pile est vide."},
+          "hint": {"en": "With this plan, the battery decides instead of Jade. Who should be in charge of her time?", "fr": "Avec ce plan, c’est la pile qui décide à la place de Jade. Qui devrait contrôler son temps?"}
+        }
+      ],
+      "success": {"en": "That's a strong goal: it's specific and realistic, and it replaces screen time with something she enjoys.", "fr": "C’est un excellent objectif : il est précis et réaliste, et il remplace du temps d’écran par une activité qu’elle aime."},
+      "flag": "d1_balance_done",
+      "teacherNote": {"en": "Ask: what makes a balance goal easy to keep? Write one goal that would work for you.", "fr": "Demandez : qu’est-ce qui rend un objectif d’équilibre facile à tenir? Écrivez un objectif qui fonctionnerait pour vous."}
+    },
+    {
+      "id": "d1_boss1_c2",
+      "family": "d1_boss1",
+      "tiers": ["E2"],
+      "element": "1c",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Identify strategies to minimize influencing factors, such as turning off sound notifications.", "fr": "Identifier des stratégies qui lui permettent d’atténuer des facteurs d’influence, par exemple enlever les notifications sonores."},
+      "prompt": {"en": "The Baron shouts: Another video is starting in 3, 2, 1. Watch just one more! What do you do?", "fr": "Le baron crie : La prochaine vidéo commence dans 3, 2, 1. Regarde-en encore une! Que fais-tu?"},
+      "options": [
+        {
+          "icon": "block",
+          "text": {"en": "I press stop, and then I choose what to do next.", "fr": "J’appuie sur Arrêt, puis je choisis quoi faire ensuite."},
+          "correct": true
+        },
+        {
+          "icon": "play",
+          "text": {"en": "I watch it, because it's only one more!", "fr": "Je la regarde, parce que c’est juste une de plus!"},
+          "hint": {"en": "He says that every single time! Who should choose?", "fr": "Il dit ça chaque fois! Qui devrait choisir, alors?"}
+        },
+        {
+          "icon": "speaker",
+          "text": {"en": "I turn the sound up louder.", "fr": "Je monte le son plus fort."},
+          "hint": {"en": "That pulls you in even more. How can you stop the video?", "fr": "Ça t’attire encore plus. Comment peux-tu arrêter la vidéo?"}
+        }
+      ],
+      "success": {"en": "Yes, you can stop the next video, because you choose, not the Baron!", "fr": "Oui, tu peux arrêter la prochaine vidéo, parce que c’est toi qui choisis, pas le baron!"},
+      "flag": "d1_boss1_done",
+      "teacherNote": {"en": "Ask: how can you stop a video from starting by itself?", "fr": "Demandez : comment empêcher une vidéo de commencer toute seule?"}
+    },
+    {
+      "id": "d1_boss1_c3",
+      "family": "d1_boss1",
+      "tiers": ["E3"],
+      "element": "1c",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Recognize the technological mechanisms that shape and guide their digital consumption, such as notifications and recommendation algorithms.", "fr": "Reconnaître des mécanismes technologiques façonnant et orientant sa consommation du numérique, comme des notifications et des algorithmes de recommandation."},
+      "prompt": {"en": "The Baron sneers: Your 99-day streak ends at midnight! Don't you dare break it! What's the smartest way to think about it?", "fr": "Le baron ricane : Ta série de 99 jours finit à minuit! Ne la brise surtout pas! Quelle est la façon la plus sensée d’y penser?"},
+      "options": [
+        {
+          "icon": "flame",
+          "text": {"en": "A streak is designed to pull me back, but I decide when I play.", "fr": "Une série est conçue pour me ramener, mais c’est moi qui décide quand je joue."},
+          "correct": true
+        },
+        {
+          "icon": "star",
+          "text": {"en": "I absolutely have to keep it, or those 99 days were completely wasted.", "fr": "Je dois absolument la garder, sinon ces 99 journées seront complètement gaspillées."},
+          "hint": {"en": "Those days were enjoyable because of the game, not the number. Who invented the streak, and why?", "fr": "Ces journées étaient agréables grâce au jeu, pas au nombre. Qui a inventé la série, et pourquoi?"}
+        },
+        {
+          "icon": "moon",
+          "text": {"en": "I'll set an alarm for 11:59 p.m., just in case I forget.", "fr": "Je vais programmer une alarme à 23 h 59, au cas où j’oublierais."},
+          "hint": {"en": "You would lose precious sleep just for a number. Who actually benefits from that?", "fr": "Tu perdrais un sommeil précieux seulement pour un nombre. À qui est-ce que ça profite vraiment?"}
+        },
+        {
+          "icon": "key",
+          "text": {"en": "I'll ask a friend to play on my account while I'm sleeping.", "fr": "Je vais demander à un ami de jouer sur mon compte pendant que je dors."},
+          "hint": {"en": "That would mean sharing your password with someone. Is a streak really worth that risk?", "fr": "Il faudrait partager ton mot de passe avec quelqu’un. Une série vaut-elle vraiment ce risque?"}
+        }
+      ],
+      "success": {"en": "Exactly. A streak is a design trick to bring people back every day. Once you see it, you get to choose.", "fr": "Exactement. Une série est une astuce de conception pour ramener les gens chaque jour. Quand on la voit, on peut choisir."},
+      "flag": "d1_boss1_done",
+      "teacherNote": {"en": "Ask: who benefits when you keep a streak going? Who benefits when you take a break?", "fr": "Demandez : qui profite quand vous gardez une série? Qui profite quand vous prenez une pause?"}
+    },
+    {
+      "id": "d1_boss2_c2",
+      "family": "d1_boss2",
+      "tiers": ["E2"],
+      "element": "1a",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Compare examples of digital practices to identify which ones have beneficial effects on themselves and others.", "fr": "Comparer des exemples d’usages numériques pour identifier lesquels ont des effets bénéfiques sur lui et sur ses pairs."},
+      "prompt": {"en": "The Baron laughs: Look, Kofi fell asleep! Let's post this funny photo of him for everyone!", "fr": "Le baron rit : Regarde, Kofi s’est endormi! Publions cette photo drôle de lui pour tout le monde!"},
+      "options": [
+        {
+          "icon": "heart",
+          "text": {"en": "No, because Kofi might feel sad, so we ask him first.", "fr": "Non, parce que Kofi pourrait être triste, alors on lui demande d’abord."},
+          "correct": true
+        },
+        {
+          "icon": "like",
+          "text": {"en": "Yes, because everyone will laugh.", "fr": "Oui, parce que tout le monde va rire."},
+          "hint": {"en": "Would Kofi laugh too? How would you feel if it was you?", "fr": "Kofi rirait-il aussi? Comment te sentirais-tu à sa place?"}
+        },
+        {
+          "icon": "photo",
+          "text": {"en": "Post it, but only for a little while.", "fr": "La publier, mais juste un petit moment."},
+          "hint": {"en": "Once it is online, other people can save it. Is that kind?", "fr": "Une fois en ligne, d’autres personnes peuvent la garder. Est-ce gentil?"}
+        }
+      ],
+      "success": {"en": "Yes, we always ask before we post a photo of someone. Kindness comes first!", "fr": "Oui, on demande toujours avant de publier la photo de quelqu’un. La gentillesse passe en premier!"},
+      "flag": "d1_boss2_done",
+      "teacherNote": {"en": "Ask: how would you feel if someone posted a photo of you without asking?", "fr": "Demandez : comment vous sentiriez-vous si quelqu’un publiait une photo de vous sans demander?"}
+    },
+    {
+      "id": "d1_boss2_c3",
+      "family": "d1_boss2",
+      "tiers": ["E3"],
+      "element": "1a",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Examine and discuss an image produced by generative artificial intelligence (GenAI) provided by their teacher. Ask themselves, for example: Is this real? How might this image influence other people?", "fr": "Observer une image générée par l’intelligence artificielle générative (IAG) fournie par son enseignante ou son enseignant et en discuter. Se demander, par exemple : est-ce réel? Comment cette image peut-elle influencer les autres?"},
+      "prompt": {"en": "The Baron shows a picture of the principal riding a dinosaur to school. Thousands of people are sharing it. What should you do first?", "fr": "Le baron montre une image de la directrice qui arrive à l’école sur un dinosaure. Des milliers de personnes la partagent. Que devrais-tu faire d’abord?"},
+      "options": [
+        {
+          "icon": "search",
+          "text": {"en": "Ask myself whether it's real, then look for clues and compare it with a reliable source.", "fr": "Me demander si c’est réel, puis chercher des indices et comparer avec une source fiable."},
+          "correct": true
+        },
+        {
+          "icon": "like",
+          "text": {"en": "Share it right away, because it's hilarious.", "fr": "La partager tout de suite, parce qu’elle est hilarante."},
+          "hint": {"en": "A fake picture could embarrass the principal or fool other people. What should you verify first?", "fr": "Une fausse image pourrait embarrasser la directrice ou tromper d’autres personnes. Que devrais-tu vérifier d’abord?"}
+        },
+        {
+          "icon": "person",
+          "text": {"en": "It must be real, because so many people shared it.", "fr": "Elle doit être vraie, puisque tant de gens l’ont partagée."},
+          "hint": {"en": "A popular picture isn't automatically true. How could you verify it?", "fr": "Une image populaire n’est pas automatiquement vraie. Comment pourrais-tu la vérifier?"}
+        },
+        {
+          "icon": "post",
+          "text": {"en": "Add a hilarious caption and publish it on the class blog.", "fr": "Ajouter une légende hilarante et la publier sur le blogue de la classe."},
+          "hint": {"en": "Posting it spreads the picture even further. What if it was generated by AI?", "fr": "La publier la répand encore davantage. Et si elle avait été générée par l’IA?"}
+        }
+      ],
+      "success": {"en": "Right. Images can be edited or made by AI. Asking \"Is this real?\" and thinking about how it might influence others protects people from being fooled or hurt.", "fr": "C’est ça. Une image peut être modifiée ou créée par l’IA. Se demander « Est-ce réel? » et penser à son influence sur les autres évite que des gens soient trompés ou blessés."},
+      "flag": "d1_boss2_done",
+      "teacherNote": {"en": "Ask: how could a fake picture influence people? Who could be hurt by it?", "fr": "Demandez : comment une fausse image peut-elle influencer les gens? Qui pourrait en souffrir?"}
+    },
+    {
+      "id": "d1_boss3_c2",
+      "family": "d1_boss3",
+      "tiers": ["E2"],
+      "element": "1b",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Identify actions that reduce the environmental impact of their use of digital technology.", "fr": "Identifier des gestes qui diminuent les répercussions de son usage du numérique sur l’environnement."},
+      "prompt": {"en": "The Baron says: Your tablet is a bit slow. Throw it in the garbage and get a new one!", "fr": "Le baron dit : Ta tablette est un peu lente. Jette-la à la poubelle et achètes-en une neuve!"},
+      "options": [
+        {
+          "icon": "recycle",
+          "text": {"en": "No, we can fix it, give it away or recycle it.", "fr": "Non, on peut la réparer, la donner ou la recycler."},
+          "correct": true
+        },
+        {
+          "icon": "star",
+          "text": {"en": "Yes, because new things are always better.", "fr": "Oui, parce que les choses neuves sont toujours mieux."},
+          "hint": {"en": "A new tablet needs more metal from the earth. Is that good for the planet?", "fr": "Une tablette neuve demande plus de métal de la Terre. Est-ce bon pour la planète?"}
+        },
+        {
+          "icon": "trash",
+          "text": {"en": "Throw it in the lake instead of the garbage.", "fr": "La lancer dans le lac au lieu de la poubelle."},
+          "hint": {"en": "That would hurt the fish and the water! Where should old tablets go?", "fr": "Ça ferait du mal aux poissons et à l’eau! Où vont les vieilles tablettes?"}
+        }
+      ],
+      "success": {"en": "Yes, you can repair it, give it away, and then recycle it. The planet says thank you!", "fr": "Oui, tu peux la réparer, la donner, puis la recycler. La planète te dit merci!"},
+      "flag": "d1_boss3_done",
+      "teacherNote": {"en": "Ask: what can we do with an old tablet instead of throwing it away?", "fr": "Demandez : que peut-on faire avec une vieille tablette au lieu de la jeter?"}
+    },
+    {
+      "id": "d1_boss3_c3",
+      "family": "d1_boss3",
+      "tiers": ["E3"],
+      "element": "1b",
+      "type": "choice",
+      "finale": true,
+      "application": {"en": "Identify and explain the stages of the life cycle of a digital device, from design to the end of its useful life, as well as the environmental impact.", "fr": "Identifier et expliquer les étapes du cycle de vie d’un appareil numérique, de sa conception à sa fin de vie utile, ainsi que les répercussions sur l’environnement."},
+      "prompt": {"en": "The Baron cackles: When a device dies, just toss it in the garbage. Who cares where it ends up? What's the best answer?", "fr": "Le baron ricane : Quand un appareil meurt, jette-le à la poubelle. Qui se soucie de l’endroit où il finit? Quelle est la meilleure réponse?"},
+      "options": [
+        {
+          "icon": "recycle",
+          "text": {"en": "Bring it to an electronics drop-off, so its metals are reused and the battery can't pollute.", "fr": "L’apporter à un écocentre, pour réutiliser ses métaux et éviter que la pile pollue."},
+          "correct": true
+        },
+        {
+          "icon": "trash",
+          "text": {"en": "The garbage is fine, because devices are mostly plastic.", "fr": "La poubelle, c’est correct, car les appareils sont surtout en plastique."},
+          "hint": {"en": "Devices also contain metals and batteries. What happens to them in a landfill?", "fr": "Les appareils contiennent aussi des métaux et des piles. Qu’arrive-t-il dans un site d’enfouissement?"}
+        },
+        {
+          "icon": "lock",
+          "text": {"en": "Keep it in a drawer forever, just in case it's useful someday.", "fr": "Le garder dans un tiroir pour toujours, au cas où il serait utile un jour."},
+          "hint": {"en": "It won't pollute in a drawer, but its valuable materials are wasted. Could someone else use them?", "fr": "Il ne pollue pas dans un tiroir, mais ses matériaux précieux sont gaspillés. Quelqu’un d’autre pourrait-il s’en servir?"}
+        },
+        {
+          "icon": "flame",
+          "text": {"en": "Burn it in the backyard to make it disappear completely.", "fr": "Le brûler dans la cour pour le faire disparaître complètement."},
+          "hint": {"en": "Burning electronics releases toxic smoke. Is that safe for anyone?", "fr": "Brûler des appareils dégage une fumée toxique. Est-ce sécuritaire pour quelqu’un?"}
+        }
+      ],
+      "success": {"en": "Exactly. The end of a device's life matters too: recycling keeps toxic materials out of the soil and gives the metals a second life.", "fr": "Exactement. La fin de vie d’un appareil compte aussi : le recyclage garde les matières toxiques hors du sol et donne une deuxième vie aux métaux."},
+      "flag": "d1_boss3_done",
+      "teacherNote": {"en": "Ask: where can families bring old devices in our area?", "fr": "Demandez : où les familles peuvent-elles apporter leurs vieux appareils dans notre région?"}
+    }
+  ],
+  "items": {
+    "charm": {
+      "kind": "item",
+      "fx": 21,
+      "achievement": "charm_ready",
+      "name": {"en": "Quiet Charm", "fr": "Amulette du silence"},
+      "desc": {"en": "It turns off the sound of a ringing bell.", "fr": "Elle éteint le son d’une cloche qui sonne."}
+    },
+    "piece_echoes": {
+      "kind": "piece",
+      "fx": 22,
+      "achievement": "wing_echoes",
+      "wing": ["d1_echo", "d1_help", "d1_learn"],
+      "name": {"en": "Kindness Token", "fr": "Jeton de la bienveillance"},
+      "desc": {"en": "A pink token of the Balance Badge.", "fr": "Un jeton rose de l’insigne de l’équilibre."}
+    },
+    "piece_forge": {
+      "kind": "piece",
+      "fx": 23,
+      "achievement": "wing_forge",
+      "wing": ["d1_cycle", "d1_inside", "d1_habits"],
+      "name": {"en": "Planet Token", "fr": "Jeton de la planète"},
+      "desc": {"en": "A green token of the Balance Badge.", "fr": "Un jeton vert de l’insigne de l’équilibre."}
+    },
+    "piece_feed": {
+      "kind": "piece",
+      "fx": 24,
+      "achievement": "wing_feed",
+      "wing": ["d1_pull", "d1_feed", "d1_balance"],
+      "name": {"en": "Free Time Token", "fr": "Jeton du temps libre"},
+      "desc": {"en": "A blue token of the Balance Badge.", "fr": "Un jeton bleu de l’insigne de l’équilibre."}
+    },
+    "badge_1": {
+      "kind": "badge",
+      "fx": 25,
+      "achievement": "area1_badge",
+      "name": {"en": "Balance Badge", "fr": "Insigne de l’équilibre"},
+      "desc": {"en": "You were kind online, cared for the planet and chose when to stop.", "fr": "Tu as été bienveillant en ligne, tu as pris soin de la planète et tu as choisi quand arrêter."}
+    }
+  },
+  "teacher": {
+    "before": [
+      {"en": "After you play a game or watch videos, how do you feel?", "fr": "Après avoir joué à un jeu ou regardé des vidéos, comment vous sentez-vous?"},
+      {"en": "Where do you think a tablet comes from? Where does it go when it breaks?", "fr": "D’où vient une tablette, selon vous? Où va-t-elle quand elle brise?"}
+    ],
+    "after": [
+      {"en": "Who can you go to when something online makes you uncomfortable?", "fr": "Vers qui pouvez-vous vous tourner quand quelque chose en ligne vous rend mal à l’aise?"},
+      {"en": "What is one way our class could make our devices last longer?", "fr": "Comment notre classe pourrait-elle faire durer nos appareils plus longtemps?"},
+      {"en": "Which app tricks did you notice? What helps you stop when you want to?", "fr": "Quelles astuces d’applications avez-vous remarquées? Qu’est-ce qui vous aide à arrêter quand vous le voulez?"}
+    ],
+    "lookFors": {
+      "1a": [
+        {"en": "Names a trusted adult or resource to turn to when something online goes wrong.", "fr": "Nomme un adulte de confiance ou une ressource à consulter quand quelque chose va mal en ligne."},
+        {"en": "Adjusts behaviour to the place: school, home or an online game.", "fr": "Adapte son comportement au lieu : l’école, la maison ou un jeu en ligne."},
+        {"en": "Explains whether a use of technology helps learning and teamwork at school.", "fr": "Explique si un usage du numérique aide l’apprentissage et le travail d’équipe à l’école."},
+        {"en": "Describes what a helpful bystander can do: save evidence, report, block and tell an adult.", "fr": "Décrit ce que peut faire un témoin qui aide : garder des preuves, signaler, bloquer et en parler à un adulte."},
+        {"en": "Asks \"Is this real?\" before believing or sharing a surprising image.", "fr": "Se demande « Est-ce réel? » avant de croire ou de partager une image surprenante."}
+      ],
+      "1b": [
+        {"en": "Names materials and forms of energy needed to make and use a device.", "fr": "Nomme des matériaux et des formes d’énergie nécessaires pour fabriquer et utiliser un appareil."},
+        {"en": "Describes the stages of a device's life and an impact at each one.", "fr": "Décrit les étapes de la vie d’un appareil et des répercussions à chacune."},
+        {"en": "Suggests habits that save energy or make devices last longer.", "fr": "Propose des gestes qui économisent l’énergie ou font durer les appareils."}
+      ],
+      "1c": [
+        {"en": "Notices what pulls them back to a screen: sounds, prizes, autoplay, streaks.", "fr": "Remarque ce qui le ramène vers un écran : sons, prix, lecture automatique, séries."},
+        {"en": "Explains in their own words how a feed chooses what to show next.", "fr": "Explique dans ses mots comment un fil choisit ce qu’il montre ensuite."},
+        {"en": "Sets a specific, realistic balance goal or picks a screen-free activity they enjoy.", "fr": "Se fixe un objectif d’équilibre précis et réaliste, ou choisit une activité sans écran qu’il aime."}
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "id": "r_1_echoes_c2",
+      "family": "r_1_echoes",
+      "tiers": ["E2"],
+      "element": "1a",
+      "after": "got_piece_echoes",
+      "prompt": {"en": "Something online makes you feel bad. Who could you talk to?", "fr": "Quelque chose en ligne te fait sentir mal. À qui pourrais-tu en parler?"},
+      "options": [
+        {"id": "a", "text": {"en": "A parent or someone in my family.", "fr": "À un parent ou à quelqu’un de ma famille."}},
+        {"id": "b", "text": {"en": "My teacher or another adult at school.", "fr": "À mon enseignante, mon enseignant ou un autre adulte de l’école."}},
+        {"id": "c", "text": {"en": "A friend, and then an adult with my friend.", "fr": "À un ami, puis à un adulte avec mon ami."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_1_echoes_c3",
+      "family": "r_1_echoes",
+      "tiers": ["E3"],
+      "element": "1a",
+      "after": "got_piece_echoes",
+      "prompt": {"en": "Online or off, our actions echo back to other people. Which habit will you work on this month?", "fr": "En ligne ou non, nos actions ont un écho chez les autres. Sur quelle habitude vas-tu travailler ce mois-ci?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "Thinking carefully before I post, comment or share.", "fr": "Réfléchir attentivement avant de publier, de commenter ou de partager."}
+        },
+        {
+          "id": "b",
+          "text": {"en": "Speaking up or getting help when someone is treated badly.", "fr": "Réagir ou aller chercher de l’aide quand quelqu’un est maltraité."}
+        },
+        {
+          "id": "c",
+          "text": {"en": "Using tech at school in ways that help everyone learn.", "fr": "Utiliser le numérique à l’école d’une façon qui aide tout le monde à apprendre."}
+        },
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_1_forge_c2",
+      "family": "r_1_forge",
+      "tiers": ["E2"],
+      "element": "1b",
+      "after": "got_piece_forge",
+      "prompt": {"en": "Tablets come from the earth. How can you help them last longer?", "fr": "Les tablettes viennent de la Terre. Comment peux-tu les aider à durer plus longtemps?"},
+      "options": [
+        {"id": "a", "text": {"en": "Use a case and carry it with two hands.", "fr": "Utiliser un étui et la porter à deux mains."}},
+        {"id": "b", "text": {"en": "Tell an adult when it breaks, so it can be fixed.", "fr": "Le dire à un adulte quand elle brise, pour qu’on la répare."}},
+        {"id": "c", "text": {"en": "Unplug the charger when it's full.", "fr": "Débrancher le chargeur quand elle est pleine."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_1_forge_c3",
+      "family": "r_1_forge",
+      "tiers": ["E3"],
+      "element": "1b",
+      "after": "got_piece_forge",
+      "prompt": {"en": "Every device has a life cycle and an impact. Which action could your class try?", "fr": "Chaque appareil a un cycle de vie et des répercussions. Quel geste ta classe pourrait-elle essayer?"},
+      "options": [
+        {"id": "a", "text": {"en": "Repair devices before replacing them.", "fr": "Réparer les appareils avant de les remplacer."}},
+        {"id": "b", "text": {"en": "Collect old devices for an electronics drop-off.", "fr": "Ramasser les vieux appareils pour l’écocentre."}},
+        {"id": "c", "text": {"en": "Delete the files and videos we don't need anymore.", "fr": "Supprimer les fichiers et les vidéos dont on n’a plus besoin."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_1_feed_c2",
+      "family": "r_1_feed",
+      "tiers": ["E2"],
+      "element": "1c",
+      "after": "got_piece_feed",
+      "prompt": {"en": "What could you do after one game or one video?", "fr": "Que pourrais-tu faire après un jeu ou une vidéo?"},
+      "options": [
+        {"id": "a", "text": {"en": "Play outside or with a toy.", "fr": "Jouer dehors ou avec un jouet."}},
+        {"id": "b", "text": {"en": "Read a story or draw a picture.", "fr": "Lire une histoire ou dessiner une image."}},
+        {"id": "c", "text": {"en": "Help at home or talk with my family.", "fr": "Aider à la maison ou parler avec ma famille."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_1_feed_c3",
+      "family": "r_1_feed",
+      "tiers": ["E3"],
+      "element": "1c",
+      "after": "got_piece_feed",
+      "prompt": {"en": "Which goal could help you balance screens and your other activities?", "fr": "Quel objectif pourrait t’aider à équilibrer les écrans et tes autres activités?"},
+      "options": [
+        {
+          "id": "a",
+          "text": {"en": "Turn off sound notifications on the apps I use.", "fr": "Désactiver les notifications sonores des applications que j’utilise."}
+        },
+        {"id": "b", "text": {"en": "Choose a stopping time before I start playing.", "fr": "Choisir une heure pour arrêter avant de commencer à jouer."}},
+        {"id": "c", "text": {"en": "Keep a screen-free activity ready that I enjoy.", "fr": "Garder sous la main une activité sans écran que j’aime."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area1_c2",
+      "family": "r_area1",
+      "tiers": ["E2"],
+      "after": "area1_done",
+      "prompt": {"en": "You earned the Balance Badge! What will you remember most?", "fr": "Tu as gagné l’insigne de l’équilibre! De quoi vas-tu te souvenir le plus?"},
+      "options": [
+        {"id": "a", "text": {"en": "I can ask a grown-up I trust for help.", "fr": "Je peux demander de l’aide à un adulte de confiance."}},
+        {"id": "b", "text": {"en": "I take care of tablets and the earth.", "fr": "Je prends soin des tablettes et de la Terre."}},
+        {"id": "c", "text": {"en": "I can decide when to stop.", "fr": "Je peux décider quand arrêter."}},
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    },
+    {
+      "id": "r_area1_c3",
+      "family": "r_area1",
+      "tiers": ["E3"],
+      "after": "area1_done",
+      "prompt": {"en": "You earned the Balance Badge! Which idea will you use most in your digital life?", "fr": "Tu as gagné l’insigne de l’équilibre! Quelle idée vas-tu utiliser le plus dans ta vie numérique?"},
+      "options": [
+        {"id": "a", "text": {"en": "My actions online affect other people.", "fr": "Mes actions en ligne touchent les autres."}},
+        {
+          "id": "b",
+          "text": {"en": "Devices have an environmental cost at every stage.", "fr": "Les appareils ont un coût pour l’environnement à chaque étape."}
+        },
+        {
+          "id": "c",
+          "text": {"en": "Apps are designed to grab my attention, and I can push back.", "fr": "Les applications sont conçues pour capter mon attention, et je peux résister."}
+        },
+        {"id": "d", "text": {"en": "I'm still thinking about it.", "fr": "J’y réfléchis encore."}}
+      ]
+    }
+  ]
+}
