@@ -92,15 +92,33 @@
     "hub_welcome": [
       {
         "speaker": "guide",
+        "tiers": ["E2"],
         "text": {"en": "Hello, {name}! Welcome to the Digital Village. I'm Ada.", "fr": "Bonjour, {name}! Bienvenue au village numérique. Je m’appelle Ada."}
       },
       {
         "speaker": "guide",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to the Digital Village, {name}! My name is Ada, and I keep track of everything that happens around here.", "fr": "Bienvenue au village numérique, {name}! Je m’appelle Ada, et je garde un œil sur tout ce qui se passe ici."}
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E2"],
         "text": {"en": "Up north, there are seven gates. Each one leads to a new adventure.", "fr": "Au nord, il y a sept portes. Chacune mène à une nouvelle aventure."}
       },
       {
         "speaker": "guide",
+        "tiers": ["E3"],
+        "text": {"en": "North of the plaza stand seven mysterious gates, and each one leads to a different region of the digital world.", "fr": "Au nord de la place se dressent sept portes mystérieuses, et chacune mène à une région différente du monde numérique."}
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E2"],
         "text": {"en": "Only one gate is open for now. The others will open later.", "fr": "Pour l’instant, une seule porte est ouverte. Les autres s’ouvriront plus tard."}
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E3"],
+        "text": {"en": "Only one gate is unlocked for now, but the others will open as you demonstrate what you know.", "fr": "Une seule porte est déverrouillée pour l’instant, mais les autres s’ouvriront à mesure que tu montreras tes connaissances."}
       },
       {
         "speaker": "guide",
@@ -114,26 +132,55 @@
       },
       {
         "speaker": "guide",
+        "tiers": ["E2"],
         "text": {"en": "Théo, at the blue shop, needs a hand. Why not go say hello?", "fr": "Théo, à la boutique bleue, a besoin d’un coup de main. Va lui dire bonjour!"},
+        "action": "set:met_guide"
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E3"],
+        "text": {"en": "First, though, Théo at the blue shop has a technology problem, and something tells me you're exactly the right person to solve it.", "fr": "Mais d’abord, Théo, à la boutique bleue, a un problème technologique, et quelque chose me dit que tu es exactement la bonne personne pour le régler."},
         "action": "set:met_guide"
       }
     ],
     "guide_again": [
       {
         "speaker": "guide",
+        "tiers": ["E2"],
         "ifNot": "fixer_done",
         "text": {"en": "Théo's shop is the one with the blue roof, to the east.", "fr": "La boutique de Théo, c’est celle au toit bleu, à l’est."}
       },
       {
         "speaker": "guide",
+        "tiers": ["E3"],
+        "ifNot": "fixer_done",
+        "text": {"en": "Théo's shop is the building with the blue roof, on the eastern side of the plaza.", "fr": "La boutique de Théo, c’est le bâtiment au toit bleu, du côté est de la place."}
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E2"],
         "if": "fixer_done",
         "ifNot": "got_lantern",
         "text": {"en": "Théo says you fixed his tablet. Well done, {name}!", "fr": "Théo dit que tu as réparé sa tablette. Bravo, {name}!"}
       },
       {
         "speaker": "guide",
+        "tiers": ["E3"],
+        "if": "fixer_done",
+        "ifNot": "got_lantern",
+        "text": {"en": "Théo tells everyone that you solved his tablet problem without even breaking a sweat. Impressive work, {name}.", "fr": "Théo raconte à tout le monde que tu as réglé le problème de sa tablette sans même transpirer. Excellent travail, {name}."}
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E2"],
         "ifNot": "got_lantern",
         "text": {"en": "The purple gate to the north is open. Want to explore it?", "fr": "La porte mauve, au nord, est ouverte. Veux-tu l’explorer?"}
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E3"],
+        "ifNot": "got_lantern",
+        "text": {"en": "The purple gate to the north is finally open. Are you curious about what's waiting on the other side?", "fr": "La porte mauve, au nord, est enfin ouverte. Es-tu curieux ou curieuse de découvrir ce qui t’attend de l’autre côté?"}
       },
       {
         "speaker": "guide",
@@ -151,19 +198,39 @@
       },
       {
         "speaker": "guide",
+        "tiers": ["E2"],
         "if": "area2_done",
         "text": {"en": "The garden bloomed when you brought the badge home. The village is growing, thanks to you!", "fr": "Le jardin a fleuri quand tu as rapporté l’insigne. Le village grandit grâce à toi!"}
       },
       {
         "speaker": "guide",
+        "tiers": ["E3"],
+        "if": "area2_done",
+        "text": {"en": "The garden burst into bloom the moment you brought the badge home. This village grows because of you.", "fr": "Le jardin a fleuri dès que tu as rapporté l’insigne. Ce village grandit grâce à toi."}
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E2"],
         "if": "quests_open",
         "text": {"en": "Some neighbours could use a hand. Their notes are on the village board, at the top of the plaza.", "fr": "Des gens du village ont besoin d’un coup de main. Leurs notes sont sur le babillard, en haut de la place."}
+      },
+      {
+        "speaker": "guide",
+        "tiers": ["E3"],
+        "if": "quests_open",
+        "text": {"en": "A few neighbours are stuck on tech problems. They pin their notes on the village board, at the top of the plaza.", "fr": "Quelques personnes du village sont coincées avec des problèmes techno. Elles épinglent leurs notes sur le babillard, en haut de la place."}
       }
     ],
     "fixer_intro": [
       {
         "speaker": "fixer",
+        "tiers": ["E2"],
         "text": {"en": "Oh no! The app on my tablet is frozen. It won't respond at all.", "fr": "Oh non! L’application de ma tablette est gelée. Elle ne répond plus du tout."}
+      },
+      {
+        "speaker": "fixer",
+        "tiers": ["E3"],
+        "text": {"en": "Perfect timing! The app on my tablet is completely frozen, and tapping the screen does absolutely nothing.", "fr": "Tu tombes bien! L’application de ma tablette est complètement gelée, et toucher l’écran ne donne absolument rien."}
       },
       {
         "speaker": "fixer",
@@ -195,12 +262,26 @@
     "fixer_try": [
       {
         "speaker": "fixer",
+        "tiers": ["E2"],
         "text": {"en": "That's a great plan! Now let's use it on my frozen app.", "fr": "C’est un excellent plan! Maintenant, essayons-le sur mon application gelée."},
         "action": "puzzle:fixer_first_try"
       },
       {
         "speaker": "fixer",
+        "tiers": ["E3"],
+        "text": {"en": "That's a solid troubleshooting plan. Let's test it on my frozen application and see what happens.", "fr": "C’est un solide plan de dépannage. Testons-le sur mon application gelée pour voir ce qui se passe."},
+        "action": "puzzle:fixer_first_try"
+      },
+      {
+        "speaker": "fixer",
+        "tiers": ["E2"],
         "text": {"en": "It works again! Thank you, {name}.", "fr": "Ça fonctionne de nouveau! Merci, {name}."},
+        "action": "quest:q_fixit"
+      },
+      {
+        "speaker": "fixer",
+        "tiers": ["E3"],
+        "text": {"en": "It's responding again! You obviously know your way around a device, {name}.", "fr": "Elle répond de nouveau! Tu t’y connais vraiment en appareils, {name}."},
         "action": "quest:q_fixit"
       },
       {
@@ -217,21 +298,45 @@
     "fixer_thanks": [
       {
         "speaker": "fixer",
+        "tiers": ["E2"],
         "text": {"en": "My tablet works great now. Thanks again, {name}!", "fr": "Ma tablette fonctionne très bien maintenant. Merci encore, {name}!"}
       },
       {
         "speaker": "fixer",
+        "tiers": ["E3"],
+        "text": {"en": "My tablet has worked perfectly ever since you repaired it, without a single freeze.", "fr": "Ma tablette fonctionne parfaitement depuis que tu l’as réparée, sans un seul gel."}
+      },
+      {
+        "speaker": "fixer",
+        "tiers": ["E2"],
         "text": {"en": "When the village grows, my shop will open. They say it starts at the purple gate.", "fr": "Quand le village grandira, ma boutique ouvrira. Il paraît que tout commence à la porte mauve."}
+      },
+      {
+        "speaker": "fixer",
+        "tiers": ["E3"],
+        "text": {"en": "Once the village grows, I'll open my shop. Rumour says it all starts beyond the purple gate.", "fr": "Quand le village grandira, j’ouvrirai ma boutique. La rumeur dit que tout commence derrière la porte mauve."}
       }
     ],
     "kid_gates": [
       {
         "speaker": "kid",
+        "tiers": ["E2"],
         "text": {"en": "Did you see the gates? The purple one is open!", "fr": "As-tu vu les portes? La mauve est ouverte!"}
       },
       {
         "speaker": "kid",
+        "tiers": ["E3"],
+        "text": {"en": "Have you noticed the gates up north? The purple one finally opened!", "fr": "As-tu remarqué les portes, au nord? La mauve s’est enfin ouverte!"}
+      },
+      {
+        "speaker": "kid",
+        "tiers": ["E2"],
         "text": {"en": "They say there's a lantern inside that shows hidden traces. Spooky!", "fr": "Il paraît qu’il y a une lanterne à l’intérieur qui montre des traces cachées. Ça fait peur!"}
+      },
+      {
+        "speaker": "kid",
+        "tiers": ["E3"],
+        "text": {"en": "Everyone says there's a lantern inside that reveals hidden traces. That sounds creepy, but also incredibly cool.", "fr": "Tout le monde dit qu’il y a une lanterne à l’intérieur qui révèle des traces cachées. C’est inquiétant, mais aussi vraiment génial."}
       }
     ],
     "elder_pond": [
@@ -268,48 +373,96 @@
     ],
     "hub_welcome_sign": [
       {
+        "tiers": ["E2"],
         "text": {"en": "DIGITAL VILLAGE. Gates: north. Fix-it shop: east. Home: west. Pond: south-west.", "fr": "VILLAGE NUMÉRIQUE. Portes : au nord. Boutique de réparation : à l’est. Maison : à l’ouest. Étang : au sud-ouest."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "DIGITAL VILLAGE. Population: growing. Gates: north. Fix-it shop: east. Your house: west. Pond: south-west.", "fr": "VILLAGE NUMÉRIQUE. Population : en croissance. Portes : au nord. Boutique de réparation : à l’est. Ta maison : à l’ouest. Étang : au sud-ouest."}
       }
     ],
     "hub_home": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Your house. Nothing to do here yet.", "fr": "Ta maison. Rien à faire ici pour l’instant."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Your house is quiet for now, because the real adventure is happening outside.", "fr": "Ta maison est tranquille pour l’instant, parce que la vraie aventure se passe dehors."}
       }
     ],
     "hub_shop_sign": [
       {
+        "tiers": ["E2"],
         "text": {"en": "THÉO'S FIX-IT SHOP. Opening when the village grows!", "fr": "BOUTIQUE DE RÉPARATION DE THÉO. Ouverture quand le village grandira!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "THÉO'S FIX-IT SHOP. Closed until the village grows. Repairs by appointment only (no appointments available).", "fr": "BOUTIQUE DE RÉPARATION DE THÉO. Fermée jusqu’à ce que le village grandisse. Réparations sur rendez-vous seulement (aucun rendez-vous disponible)."}
       }
     ],
     "hub_well": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A wishing well. You see your reflection. Looking good!", "fr": "Un puits à souhaits. Tu vois ton reflet. Belle allure!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A wishing well. Your reflection looks back at you, clearly ready for whatever adventure comes next.", "fr": "Un puits à souhaits. Ton reflet te regarde, visiblement prêt pour la prochaine aventure."}
       }
     ],
     "gate_open": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The gate to: {area}. It's open.", "fr": "La porte vers : {area}. Elle est ouverte."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's unlocked, and it seems to be waiting patiently for you.", "fr": "La porte vers : {area}. Elle est déverrouillée, et elle semble t’attendre patiemment."}
       }
     ],
     "gate_closed": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The gate to: {area}. It's locked for now. It will open on another adventure.", "fr": "La porte vers : {area}. Elle est verrouillée pour l’instant. Elle s’ouvrira lors d’une autre aventure."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The gate to: {area}. It's sealed for now, but it will open during a future adventure.", "fr": "La porte vers : {area}. Elle est scellée pour l’instant, mais elle s’ouvrira lors d’une prochaine aventure."}
       }
     ],
     "fixer_open": [
       {
         "speaker": "fixer",
+        "tiers": ["E2"],
         "text": {"en": "Look, my shop is open! The village grew when you brought the badge home.", "fr": "Regarde, ma boutique est ouverte! Le village a grandi quand tu as rapporté l’insigne."}
       },
       {
         "speaker": "fixer",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to my shop! It opened the moment you brought the badge home, which is probably not a coincidence.", "fr": "Bienvenue dans ma boutique! Elle a ouvert dès que tu as rapporté l’insigne, ce qui n’est sûrement pas une coïncidence."}
+      },
+      {
+        "speaker": "fixer",
+        "tiers": ["E2"],
         "text": {"en": "I'll have new things to show you soon. Come back and visit!", "fr": "J’aurai bientôt de nouvelles choses à te montrer. Reviens me voir!"}
+      },
+      {
+        "speaker": "fixer",
+        "tiers": ["E3"],
+        "text": {"en": "I'm still unpacking boxes, but I'll have interesting new things to show you soon, so come back and visit!", "fr": "Je déballe encore mes boîtes, mais j’aurai bientôt de nouvelles choses intéressantes à te montrer, alors reviens me voir!"}
       }
     ],
     "kid_lantern": [
       {
         "speaker": "kid",
+        "tiers": ["E2"],
         "text": {"en": "You found the lantern! Did it show you hidden traces?", "fr": "Tu as trouvé la lanterne! Est-ce qu’elle t’a montré des traces cachées?"}
+      },
+      {
+        "speaker": "kid",
+        "tiers": ["E3"],
+        "text": {"en": "You actually found the lantern! What kinds of hidden traces did it reveal?", "fr": "Tu as vraiment trouvé la lanterne! Quelles sortes de traces cachées a-t-elle révélées?"}
       },
       {
         "speaker": "kid",
@@ -325,17 +478,35 @@
     "kid_badge": [
       {
         "speaker": "kid",
+        "tiers": ["E2"],
         "text": {"en": "Is that the Digital Identity Badge? So cool!", "fr": "C’est l’insigne de l’identité numérique? Trop cool!"}
       },
       {
         "speaker": "kid",
+        "tiers": ["E3"],
+        "text": {"en": "Wait, is that the Digital Identity Badge? You actually earned it?", "fr": "Attends, c’est l’insigne de l’identité numérique? Tu l’as vraiment mérité?"}
+      },
+      {
+        "speaker": "kid",
+        "tiers": ["E2"],
         "text": {"en": "I wonder what's behind the other six gates.", "fr": "Je me demande ce qu’il y a derrière les six autres portes."}
+      },
+      {
+        "speaker": "kid",
+        "tiers": ["E3"],
+        "text": {"en": "There are six gates left, and I bet each one is more complicated than the last.", "fr": "Il reste six portes, et je parie que chacune est plus compliquée que la précédente."}
       }
     ],
     "elder_photo": [
       {
         "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "Look at this duck photo I took. Can you see my house behind the ducks?", "fr": "Regarde la photo de canards que j’ai prise. Vois-tu ma maison derrière les canards?"}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "Look at this duck photo I took. Do you notice anything in the background, like my house and my address?", "fr": "Regarde la photo de canards que j’ai prise. Remarques-tu quelque chose à l’arrière-plan, comme ma maison et mon adresse?"}
       },
       {
         "speaker": "elder",
@@ -350,7 +521,20 @@
     ],
     "gate2_open": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The purple gate: {area}. It's open.", "fr": "La porte mauve : {area}. Elle est ouverte."},
+        "choices": [
+          {
+            "text": {"en": "Go in", "fr": "Entrer"},
+            "action": "travel:Dungeon2:from_village",
+            "next": null
+          },
+          {"text": {"en": "Not now", "fr": "Pas maintenant"}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The purple gate: {area}. It's open. Would you like to step through?", "fr": "La porte mauve : {area}. Elle est ouverte. Veux-tu la traverser?"},
         "choices": [
           {
             "text": {"en": "Go in", "fr": "Entrer"},
@@ -363,36 +547,76 @@
     ],
     "village_grew": [
       {
+        "tiers": ["E2"],
         "text": {"en": "As you walk back into the village, flowers bloom all around the plaza!", "fr": "Quand tu reviens au village, des fleurs éclosent tout autour de la place!"}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "As you return to the village, flowers burst open all around the plaza. Your badge seems to have that effect.", "fr": "Quand tu reviens au village, des fleurs s’ouvrent tout autour de la place. Ton insigne semble avoir cet effet."}
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "From the east, you hear Théo: \"My shop is open! Come and see!\"", "fr": "De l’est, tu entends Théo : « Ma boutique est ouverte! Viens voir! »"},
+        "action": "set:saw_village_grow"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "From the east, Théo calls out with excitement: \"My shop is finally open! Come and see!\"", "fr": "De l’est, Théo s’écrie avec enthousiasme : « Ma boutique est enfin ouverte! Viens voir! »"},
         "action": "set:saw_village_grow"
       }
     ],
     "hub_shop_open": [
       {
+        "tiers": ["E2"],
         "text": {"en": "THÉO'S FIX-IT SHOP. Open! Come in and say hello.", "fr": "BOUTIQUE DE RÉPARATION DE THÉO. Ouverte! Entre dire bonjour."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "THÉO'S FIX-IT SHOP. Now open! Frozen apps, silent speakers and mystery beeps welcome.", "fr": "BOUTIQUE DE RÉPARATION DE THÉO. Maintenant ouverte! Applications gelées, haut-parleurs muets et bips mystérieux bienvenus."}
       }
     ],
     "kid_drawing": [
       {
         "speaker": "kid",
+        "tiers": ["E2"],
         "text": {"en": "Did you see? People left comments on my drawing of the gates!", "fr": "As-tu vu? Des gens ont commenté mon dessin des portes!"}
       },
       {
         "speaker": "kid",
+        "tiers": ["E3"],
+        "text": {"en": "Did you notice? My drawing of the gates received a whole bunch of comments online!", "fr": "As-tu remarqué? Mon dessin des portes a reçu une tonne de commentaires en ligne!"}
+      },
+      {
+        "speaker": "kid",
+        "tiers": ["E2"],
         "text": {"en": "The kind ones made my whole day. I read them three times.", "fr": "Les commentaires gentils ont fait ma journée. Je les ai lus trois fois."}
+      },
+      {
+        "speaker": "kid",
+        "tiers": ["E3"],
+        "text": {"en": "The kind comments made my entire week. It's amazing how much a few respectful words can matter.", "fr": "Les commentaires gentils ont fait ma semaine. C’est fou comme quelques mots respectueux peuvent compter."}
       }
     ],
     "gus_intro": [
       {
         "speaker": "gus",
+        "tiers": ["E2"],
         "text": {"en": "HELLO? HELLO, COMPUTER? ...Oh! Hello, {name}. I was talking to my laptop.", "fr": "ALLÔ? ALLÔ, L’ORDINATEUR? ... Oh! Bonjour, {name}. Je parlais à mon portable."}
       },
       {
         "speaker": "gus",
+        "tiers": ["E3"],
+        "text": {"en": "HELLO? HELLO, COMPUTER? ...Oh! Hello, {name}. I was having a one-sided conversation with my laptop.", "fr": "ALLÔ? ALLÔ, L’ORDINATEUR? ... Oh! Bonjour, {name}. J’avais une conversation à sens unique avec mon portable."}
+      },
+      {
+        "speaker": "gus",
+        "tiers": ["E2"],
         "text": {"en": "My granddaughter sent me a video. I see her lips move, but I hear nothing at all.", "fr": "Ma petite-fille m’a envoyé une vidéo. Je vois ses lèvres bouger, mais je n’entends rien du tout."}
+      },
+      {
+        "speaker": "gus",
+        "tiers": ["E3"],
+        "text": {"en": "My granddaughter sent me a video message. Her lips are moving, but there's no sound at all. Can you figure out why?", "fr": "Ma petite-fille m’a envoyé un message vidéo. Ses lèvres bougent, mais il n’y a aucun son. Peux-tu trouver pourquoi?"}
       },
       {
         "speaker": "gus",
@@ -434,37 +658,81 @@
       },
       {
         "speaker": "gus",
+        "tiers": ["E2"],
         "text": {"en": "But the speaker is still silent. My cat Pixel took a walk on the keyboard this morning...", "fr": "Mais le haut-parleur est encore muet. Mon chat Pixel s’est promené sur le clavier ce matin..."},
         "action": "puzzle:gus_volume"
       },
       {
         "speaker": "gus",
+        "tiers": ["E3"],
+        "text": {"en": "But the speaker is still silent. My cat Pixel strolled across the keyboard this morning, which seems suspicious...", "fr": "Mais le haut-parleur est encore muet. Mon chat Pixel s’est promené sur le clavier ce matin. C’est louche..."},
+        "action": "puzzle:gus_volume"
+      },
+      {
+        "speaker": "gus",
+        "tiers": ["E2"],
         "text": {"en": "I can hear her! She says: \"Grandpa, stop shouting at the computer.\" Ha!", "fr": "Je l’entends! Elle dit : « Grand-papa, arrête de crier après l’ordinateur. » Ha!"}
       },
       {
         "speaker": "gus",
+        "tiers": ["E3"],
+        "text": {"en": "I can hear her! She says: \"Grandpa, please stop shouting at the computer.\" She makes an excellent point.", "fr": "Je l’entends! Elle dit : « Grand-papa, arrête de crier après l’ordinateur. » Elle n’a vraiment pas tort."}
+      },
+      {
+        "speaker": "gus",
+        "tiers": ["E2"],
         "text": {"en": "Thank you, {name}. From now on, I will check the sound icon first.", "fr": "Merci, {name}. À l’avenir, je vais d’abord regarder l’icône du son."},
+        "action": "quest:q_sound"
+      },
+      {
+        "speaker": "gus",
+        "tiers": ["E3"],
+        "text": {"en": "Thank you, {name}. Next time, I'll check the sound icon before I blame the computer.", "fr": "Merci, {name}. La prochaine fois, je vais vérifier l’icône du son avant d’accuser l’ordinateur."},
         "action": "quest:q_sound"
       }
     ],
     "gus_thanks": [
       {
         "speaker": "gus",
+        "tiers": ["E2"],
         "text": {"en": "I watched the video four times. With sound!", "fr": "J’ai regardé la vidéo quatre fois. Avec le son!"}
       },
       {
         "speaker": "gus",
+        "tiers": ["E3"],
+        "text": {"en": "I've watched the video four times now, with sound, and my granddaughter is a wonderful singer.", "fr": "J’ai regardé la vidéo quatre fois, avec le son, et ma petite-fille chante merveilleusement bien."}
+      },
+      {
+        "speaker": "gus",
+        "tiers": ["E2"],
         "text": {"en": "Pixel is not allowed on the keyboard anymore. Pixel does not agree.", "fr": "Pixel n’a plus le droit de marcher sur le clavier. Pixel n’est pas d’accord."}
+      },
+      {
+        "speaker": "gus",
+        "tiers": ["E3"],
+        "text": {"en": "Pixel is officially banned from the keyboard, and Pixel has already filed a complaint.", "fr": "Pixel est officiellement interdit de clavier, et Pixel a déjà déposé une plainte."}
       }
     ],
     "noor_intro": [
       {
         "speaker": "noor",
+        "tiers": ["E2"],
         "text": {"en": "Hi, {name}! I'm Noor. I look after the village board. The paper one here, and the online one too.", "fr": "Bonjour, {name}! Je m’appelle Noor. Je m’occupe du babillard du village. Celui en papier, ici, et celui en ligne aussi."}
       },
       {
         "speaker": "noor",
+        "tiers": ["E3"],
+        "text": {"en": "Hi, {name}! I'm Noor. I moderate the village board, both the paper one here and the online one.", "fr": "Bonjour, {name}! Je m’appelle Noor. Je modère le babillard du village, celui en papier ici et celui en ligne."}
+      },
+      {
+        "speaker": "noor",
+        "tiers": ["E2"],
         "text": {"en": "Mika posted her drawing of the seven gates online. Now the comments are pouring in.", "fr": "Mika a publié son dessin des sept portes en ligne. Maintenant, les commentaires arrivent de partout."}
+      },
+      {
+        "speaker": "noor",
+        "tiers": ["E3"],
+        "text": {"en": "Mika posted her drawing of the seven gates online, and the comments are flooding in. Not all of them are kind.", "fr": "Mika a publié son dessin des sept portes en ligne, et les commentaires arrivent en masse. Ils ne sont pas tous gentils."}
       },
       {
         "speaker": "noor",
@@ -496,7 +764,13 @@
     "noor_after": [
       {
         "speaker": "noor",
+        "tiers": ["E2"],
         "text": {"en": "Thank you! The kind comments stay up. I will talk to the others about their words.", "fr": "Merci! Les commentaires gentils restent affichés. Je vais parler aux autres de leurs mots."}
+      },
+      {
+        "speaker": "noor",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks for your help. The respectful comments stay up, and I'll talk to the others about how their words land.", "fr": "Merci de ton aide. Les commentaires respectueux restent affichés, et je vais parler aux autres de l’effet de leurs mots."}
       },
       {
         "speaker": "noor",
@@ -514,25 +788,55 @@
     "noor_thanks": [
       {
         "speaker": "noor",
+        "tiers": ["E2"],
         "text": {"en": "Mika read the kind comments. She is already drawing gate number eight. There is no gate number eight.", "fr": "Mika a lu les gentils commentaires. Elle dessine déjà la huitième porte. Il n’y a pas de huitième porte."}
       },
       {
         "speaker": "noor",
+        "tiers": ["E3"],
+        "text": {"en": "Mika read the kind comments and is already drawing gate number eight. There is no gate number eight. Yet.", "fr": "Mika a lu les commentaires gentils et dessine déjà la huitième porte. Il n’y a pas de huitième porte. Pas encore."}
+      },
+      {
+        "speaker": "noor",
+        "tiers": ["E2"],
         "text": {"en": "When someone needs a hand, they pin a note on this board. Take a look anytime.", "fr": "Quand quelqu’un a besoin d’un coup de main, il épingle une note sur ce babillard. Viens y jeter un coup d’œil quand tu veux."}
+      },
+      {
+        "speaker": "noor",
+        "tiers": ["E3"],
+        "text": {"en": "Whenever someone needs help, they pin a note to this board, so check it every time you pass by.", "fr": "Chaque fois que quelqu’un a besoin d’aide, il épingle une note sur ce babillard, alors jette un coup d’œil chaque fois que tu passes."}
       }
     ],
     "zoe_intro": [
       {
         "speaker": "zoe",
+        "tiers": ["E2"],
         "text": {"en": "Hi! I'm Zoé. I just moved in. I heard the purple gate opened, so I came to see!", "fr": "Salut! Moi, c’est Zoé. Je viens d’emménager. J’ai su que la porte mauve s’était ouverte, alors je suis venue voir!"}
       },
       {
         "speaker": "zoe",
+        "tiers": ["E3"],
+        "text": {"en": "Hi! I'm Zoé, and I just moved here. When I heard the purple gate had opened, I had to see it for myself!", "fr": "Salut! Moi, c’est Zoé, et je viens d’arriver. Quand j’ai su que la porte mauve s’était ouverte, il fallait que je voie ça!"}
+      },
+      {
+        "speaker": "zoe",
+        "tiers": ["E2"],
         "text": {"en": "I made a poster for the village fair. But I can't find the file anywhere on my tablet.", "fr": "J’ai fait une affiche pour la fête du village. Mais je ne trouve plus le fichier dans ma tablette."}
       },
       {
         "speaker": "zoe",
+        "tiers": ["E3"],
+        "text": {"en": "I designed a poster for the village fair, but I can't find the file anywhere on my tablet.", "fr": "J’ai conçu une affiche pour la fête du village, mais je ne trouve le fichier nulle part dans ma tablette."}
+      },
+      {
+        "speaker": "zoe",
+        "tiers": ["E2"],
         "text": {"en": "My files are called \"aaaa\", \"untitled 12\" and \"final_final_REAL_2\". Oops.", "fr": "Mes fichiers s’appellent « aaaa », « sans titre 12 » et « final_final_VRAI_2 ». Oups."}
+      },
+      {
+        "speaker": "zoe",
+        "tiers": ["E3"],
+        "text": {"en": "My files are named \"aaaa\", \"untitled 12\" and \"final_final_REAL_2\". In my defence, those names made sense at the time.", "fr": "Mes fichiers s’appellent « aaaa », « sans titre 12 » et « final_final_VRAI_2 ». Pour ma défense, ces noms avaient du sens sur le coup."}
       },
       {
         "speaker": "zoe",
@@ -574,32 +878,69 @@
       },
       {
         "speaker": "zoe",
+        "tiers": ["E2"],
         "text": {"en": "Thanks, {name}! I'm renaming \"aaaa\" right now. And \"aaaa2\". And \"aaaa3\"...", "fr": "Merci, {name}! Je renomme « aaaa » tout de suite. Et « aaaa2 ». Et « aaaa3 »..."},
+        "action": "quest:q_files"
+      },
+      {
+        "speaker": "zoe",
+        "tiers": ["E3"],
+        "text": {"en": "Thanks, {name}! I'm renaming \"aaaa\" right now, then \"aaaa2\" and \"aaaa3\". This could take a while.", "fr": "Merci, {name}! Je renomme « aaaa » tout de suite, puis « aaaa2 » et « aaaa3 ». Ça pourrait être long."},
         "action": "quest:q_files"
       }
     ],
     "zoe_thanks": [
       {
         "speaker": "zoe",
+        "tiers": ["E2"],
         "text": {"en": "Look! One folder for posters, one for photos, one for homework.", "fr": "Regarde! Un dossier pour les affiches, un pour les photos, un pour les devoirs."}
       },
       {
         "speaker": "zoe",
+        "tiers": ["E3"],
+        "text": {"en": "Look: one folder for posters, one for photos, one for homework. Now I can find anything in seconds.", "fr": "Regarde : un dossier pour les affiches, un pour les photos, un pour les devoirs. Maintenant, je trouve tout en quelques secondes."}
+      },
+      {
+        "speaker": "zoe",
+        "tiers": ["E2"],
         "text": {"en": "My cart is still a mess, though. One thing at a time.", "fr": "Ma charrette, par contre, est encore en désordre. Une chose à la fois."}
+      },
+      {
+        "speaker": "zoe",
+        "tiers": ["E3"],
+        "text": {"en": "My cart, on the other hand, is still total chaos. Unfortunately, it doesn't come with a search bar.", "fr": "Ma charrette, par contre, est encore un vrai fouillis. Malheureusement, elle n’a pas de barre de recherche."}
       }
     ],
     "fern_intro": [
       {
         "speaker": "fern",
+        "tiers": ["E2"],
         "text": {"en": "Hello there! I'm Fern. The village is growing, so I started a community garden.", "fr": "Bonjour! Je m’appelle Fern. Le village grandit, alors j’ai commencé un jardin communautaire."}
       },
       {
         "speaker": "fern",
+        "tiers": ["E3"],
+        "text": {"en": "Hello there! I'm Fern. Since the village is growing, I started a community garden.", "fr": "Bonjour! Je m’appelle Fern. Comme le village grandit, j’ai commencé un jardin communautaire."}
+      },
+      {
+        "speaker": "fern",
+        "tiers": ["E2"],
         "text": {"en": "Guess what I dug up this morning? An old tablet! Someone planted it.", "fr": "Devine ce que j’ai déterré ce matin? Une vieille tablette! Quelqu’un l’avait plantée."}
       },
       {
         "speaker": "fern",
+        "tiers": ["E3"],
+        "text": {"en": "Guess what I dug up this morning? An old tablet. Someone buried it here instead of recycling it.", "fr": "Devine ce que j’ai déterré ce matin? Une vieille tablette. Quelqu’un l’a enterrée ici au lieu de la recycler."}
+      },
+      {
+        "speaker": "fern",
+        "tiers": ["E2"],
         "text": {"en": "Tablets do not grow. I checked. I watered it and everything.", "fr": "Les tablettes ne poussent pas. J’ai vérifié. Je l’ai même arrosée."}
+      },
+      {
+        "speaker": "fern",
+        "tiers": ["E3"],
+        "text": {"en": "For the record, tablets do not grow. I tested it carefully, and I even watered it every morning.", "fr": "Pour ton information, les tablettes ne poussent pas. Je l’ai testé avec soin, et je l’ai même arrosée chaque matin."}
       },
       {
         "speaker": "fern",
@@ -641,38 +982,83 @@
       },
       {
         "speaker": "fern",
+        "tiers": ["E2"],
         "text": {"en": "I will bring the old tablet to the recycling depot. No more planting electronics!", "fr": "Je vais apporter la vieille tablette à l’écocentre. Fini, les appareils plantés au jardin!"},
+        "action": "quest:q_green"
+      },
+      {
+        "speaker": "fern",
+        "tiers": ["E3"],
+        "text": {"en": "I'll take the tablet to the recycling depot, where its metals can be reused. No more burying electronics!", "fr": "Je vais apporter la tablette à l’écocentre, où ses métaux pourront être réutilisés. Fini, les appareils enterrés!"},
         "action": "quest:q_green"
       }
     ],
     "fern_thanks": [
       {
         "speaker": "fern",
+        "tiers": ["E2"],
         "ifNot": "area2_done",
         "text": {"en": "The sprouts are coming up. Carrots, lettuce, and zero tablets.", "fr": "Les pousses sortent de terre. Des carottes, de la laitue et zéro tablette."}
       },
       {
         "speaker": "fern",
+        "tiers": ["E3"],
+        "ifNot": "area2_done",
+        "text": {"en": "The sprouts are coming up: carrots, lettuce and, exactly as predicted, zero tablets.", "fr": "Les pousses sortent de terre : des carottes, de la laitue et, exactement comme prévu, zéro tablette."}
+      },
+      {
+        "speaker": "fern",
+        "tiers": ["E2"],
         "if": "area2_done",
         "text": {"en": "Look at the garden now! Carrots, lettuce, pumpkins, and still zero tablets.", "fr": "Regarde le jardin maintenant! Des carottes, de la laitue, des citrouilles et toujours zéro tablette."}
       },
       {
         "speaker": "fern",
+        "tiers": ["E3"],
+        "if": "area2_done",
+        "text": {"en": "Look at the garden now! Carrots, lettuce, pumpkins, and still not a single tablet, which proves my theory.", "fr": "Regarde le jardin maintenant! Des carottes, de la laitue, des citrouilles, et toujours aucune tablette, ce qui prouve ma théorie."}
+      },
+      {
+        "speaker": "fern",
+        "tiers": ["E2"],
         "text": {"en": "I turn my screen off while I garden. The planet and my battery both say thanks.", "fr": "J’éteins mon écran pendant que je jardine. La planète et ma pile me disent merci."}
+      },
+      {
+        "speaker": "fern",
+        "tiers": ["E3"],
+        "text": {"en": "I turn my screen off while I garden. It saves energy, and my battery lasts longer too.", "fr": "J’éteins mon écran pendant que je jardine. Ça économise de l’énergie, et ma pile dure plus longtemps."}
       }
     ],
     "sami_intro": [
       {
         "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "{name}! Come quick! Look at this picture of our pond!", "fr": "{name}! Viens vite! Regarde cette image de notre étang!"}
       },
       {
         "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "{name}! You absolutely have to see this incredible picture of our pond!", "fr": "{name}! Il faut absolument que tu voies cette image incroyable de notre étang!"}
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "A GIANT DUCK. Taller than a house! Right here in the village!", "fr": "UN CANARD GÉANT. Plus grand qu’une maison! Ici, au village!"}
       },
       {
         "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "A GIANT DUCK, taller than a house, right here in our village! This is the biggest news ever.", "fr": "UN CANARD GÉANT, plus grand qu’une maison, ici même, dans notre village! C’est la plus grosse nouvelle de l’histoire."}
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "My teacher gave our class this picture. She asked: \"Is this real?\" I say YES. Obviously.", "fr": "Mon enseignante a donné cette image à la classe. Elle a demandé : « Est-ce réel? » Moi, je dis OUI. C’est évident."}
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "Our teacher showed us this picture and asked, \"Is this real?\" Obviously it's real, right?", "fr": "Notre enseignante nous a montré cette image et a demandé : « Est-ce réel? » C’est évident que c’est réel, non?"}
       },
       {
         "speaker": "sami",
@@ -704,7 +1090,13 @@
     "sami_mid": [
       {
         "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "Three legs. Two suns. OK... so maybe it is not a photo.", "fr": "Trois pattes. Deux soleils. Bon... ce n’est peut-être pas une photo."}
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "Three legs and two suns? OK, maybe this isn't exactly a regular photo.", "fr": "Trois pattes et deux soleils? Bon, ce n’est peut-être pas une photo ordinaire."}
       },
       {
         "speaker": "sami",
@@ -718,12 +1110,25 @@
       },
       {
         "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "But it looks SO cool. I was about to send it to the whole village...", "fr": "Mais elle est TELLEMENT cool. J’allais l’envoyer à tout le village..."},
         "action": "puzzle:sami_share"
       },
       {
         "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "But it looks SO convincing, and I was about to share it with the entire village...", "fr": "Mais elle a l’air TELLEMENT vraie, et j’allais la partager avec tout le village..."},
+        "action": "puzzle:sami_share"
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "Good call. I will tell people it was made by AI. Nobody needs to hide from a duck.", "fr": "Bonne idée. Je vais dire aux gens qu’elle a été créée par l’IA. Personne n’a besoin de se cacher d’un canard."}
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "You're right. I'll label it as made by AI, so nobody panics about a giant duck.", "fr": "Tu as raison. Je vais indiquer qu’elle a été créée par l’IA, pour que personne ne panique à cause d’un canard géant."}
       },
       {
         "speaker": "sami",
@@ -741,25 +1146,55 @@
     "sami_thanks": [
       {
         "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "I showed the picture to the real ducks. They were not impressed.", "fr": "J’ai montré l’image aux vrais canards. Ils n’ont pas été impressionnés."}
       },
       {
         "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "I showed the picture to the real ducks, and they were completely unimpressed.", "fr": "J’ai montré l’image aux vrais canards, et ils n’ont pas été impressionnés du tout."}
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E2"],
         "text": {"en": "My kite is still stuck in that tree, by the way. That part is real.", "fr": "Mon cerf-volant est encore pris dans cet arbre, en passant. Ça, c’est bien réel."}
+      },
+      {
+        "speaker": "sami",
+        "tiers": ["E3"],
+        "text": {"en": "By the way, my kite is still stuck in that tree, and that part is completely real.", "fr": "En passant, mon cerf-volant est encore pris dans cet arbre, et ça, c’est complètement réel."}
       }
     ],
     "pip_intro": [
       {
         "speaker": "pip",
+        "tiers": ["E2"],
         "text": {"en": "Mail call! I'm Pip. I carry every letter in this village. Rain, snow or angry goose.", "fr": "Courrier! Moi, c’est Pip. Je livre toutes les lettres du village. Pluie, neige ou outarde fâchée."}
       },
       {
         "speaker": "pip",
+        "tiers": ["E3"],
+        "text": {"en": "Mail call! I'm Pip. I deliver every letter in this village, through rain, snow and the occasional angry goose.", "fr": "Courrier! Moi, c’est Pip. Je livre toutes les lettres du village, sous la pluie, dans la neige et parfois devant une outarde fâchée."}
+      },
+      {
+        "speaker": "pip",
+        "tiers": ["E2"],
         "text": {"en": "But my own email will not go anywhere! I pressed Send an hour ago.", "fr": "Mais mon propre courriel ne part pas! J’ai appuyé sur « Envoyer » il y a une heure."}
       },
       {
         "speaker": "pip",
+        "tiers": ["E3"],
+        "text": {"en": "But my own email refuses to leave my laptop. I pressed Send an hour ago, and it's still waiting to go.", "fr": "Mais mon propre courriel refuse de quitter mon portable. J’ai appuyé sur « Envoyer » il y a une heure, et il attend encore de partir."}
+      },
+      {
+        "speaker": "pip",
+        "tiers": ["E2"],
         "text": {"en": "I may have to send it by pigeon. The pigeon is ready. I am not.", "fr": "Je vais peut-être devoir l’envoyer par pigeon. Le pigeon est prêt. Moi, non."}
+      },
+      {
+        "speaker": "pip",
+        "tiers": ["E3"],
+        "text": {"en": "I may have to send it by pigeon. The pigeon seems ready, but I'm not convinced.", "fr": "Je vais peut-être devoir l’envoyer par pigeon. Le pigeon semble prêt, mais moi, je ne suis pas convaincu."}
       },
       {
         "speaker": "pip",
@@ -801,32 +1236,69 @@
       },
       {
         "speaker": "pip",
+        "tiers": ["E2"],
         "text": {"en": "Whoosh! It's gone. Thank you, {name}. The pigeon can take the day off.", "fr": "Zoum! Il est parti. Merci, {name}. Le pigeon peut prendre congé."},
+        "action": "quest:q_wifi"
+      },
+      {
+        "speaker": "pip",
+        "tiers": ["E3"],
+        "text": {"en": "Whoosh, the message is finally on its way! Thank you, {name}, because now the pigeon can relax.", "fr": "Zoum, le message est enfin parti! Merci, {name}, parce que maintenant le pigeon peut se reposer."},
         "action": "quest:q_wifi"
       }
     ],
     "pip_thanks": [
       {
         "speaker": "pip",
-        "text": {"en": "Now, before I ask for help, I check the little icons at the top of the screen.", "fr": "Maintenant, avant de demander de l’aide, je regarde les petites icônes en haut de l’écran."}
+        "tiers": ["E2"],
+        "text": {"en": "Now I look at the little icons at the top of the screen first. Then I ask for help.", "fr": "Maintenant, je regarde d’abord les petites icônes en haut de l’écran. Ensuite, je demande de l’aide."}
       },
       {
         "speaker": "pip",
+        "tiers": ["E3"],
+        "text": {"en": "Now, before I ask for help, I check the status icons at the top of the screen, starting with Wi-Fi.", "fr": "Maintenant, avant de demander de l’aide, je vérifie les icônes d’état en haut de l’écran, à commencer par le Wi-Fi."}
+      },
+      {
+        "speaker": "pip",
+        "tiers": ["E2"],
         "text": {"en": "Paper mail still needs my legs, though. There is no icon for that.", "fr": "Le courrier en papier, lui, a encore besoin de mes jambes. Il n’y a pas d’icône pour ça."}
+      },
+      {
+        "speaker": "pip",
+        "tiers": ["E3"],
+        "text": {"en": "Paper mail still depends on my legs, though, and unfortunately there's no icon to check their battery.", "fr": "Le courrier en papier, lui, dépend encore de mes jambes, et malheureusement, il n’y a pas d’icône pour vérifier leur pile."}
       }
     ],
     "bruno_intro": [
       {
         "speaker": "bruno",
+        "tiers": ["E2"],
         "text": {"en": "Welcome to my new bakery, {name}! The village grew, so I moved in. Fresh bread every... DING!", "fr": "Bienvenue à ma nouvelle boulangerie, {name}! Le village a grandi, alors je m’y suis installé. Du pain frais tous les... DING!"}
       },
       {
         "speaker": "bruno",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome to my new bakery, {name}! The village grew, so I opened up shop. Fresh bread every... DING!", "fr": "Bienvenue à ma nouvelle boulangerie, {name}! Le village a grandi, alors j’ai ouvert boutique. Du pain frais tous les... DING!"}
+      },
+      {
+        "speaker": "bruno",
+        "tiers": ["E2"],
         "text": {"en": "Sorry. That's my tablet. A game called Bread Blast. DING! It says my streak is in danger.", "fr": "Désolé. C’est ma tablette. Un jeu qui s’appelle Pain Party. DING! Il dit que ma série est en danger."}
       },
       {
         "speaker": "bruno",
+        "tiers": ["E3"],
+        "text": {"en": "Sorry, that's my tablet. A game called Bread Blast. DING! Apparently my streak is \"in danger\".", "fr": "Désolé, c’est ma tablette. Un jeu qui s’appelle Pain Party. DING! Il paraît que ma série est « en danger »."}
+      },
+      {
+        "speaker": "bruno",
+        "tiers": ["E2"],
         "text": {"en": "Every time it dings, I look. Every time I look, I play. I have burned three trays of buns today.", "fr": "Chaque fois que ça sonne, je regarde. Chaque fois que je regarde, je joue. J’ai brûlé trois plaques de petits pains aujourd’hui."}
+      },
+      {
+        "speaker": "bruno",
+        "tiers": ["E3"],
+        "text": {"en": "Every ding pulls me back to the screen, and every time I look, I play. Three trays of buns burned today.", "fr": "Chaque DING me ramène vers l’écran, et chaque fois que je regarde, je joue. Trois plaques de petits pains brûlées aujourd’hui."}
       },
       {
         "speaker": "bruno",
@@ -868,36 +1340,79 @@
       },
       {
         "speaker": "bruno",
+        "tiers": ["E2"],
         "text": {"en": "I will play Bread Blast after closing time. For now, real bread!", "fr": "Je jouerai à Pain Party après la fermeture. Pour l’instant, du vrai pain!"}
       },
       {
         "speaker": "bruno",
+        "tiers": ["E3"],
+        "text": {"en": "I'll play Bread Blast after closing time, whenever I decide to. For now, it's time for real bread!", "fr": "Je jouerai à Pain Party après la fermeture, quand moi je le déciderai. Pour l’instant, place au vrai pain!"}
+      },
+      {
+        "speaker": "bruno",
+        "tiers": ["E2"],
         "text": {"en": "Here, smell this. Not burned! Thank you, {name}.", "fr": "Tiens, sens-moi ça. Pas brûlé! Merci, {name}."},
+        "action": "quest:q_ding"
+      },
+      {
+        "speaker": "bruno",
+        "tiers": ["E3"],
+        "text": {"en": "Here, smell this delicious loaf. It's golden brown and not burned! Thank you, {name}.", "fr": "Tiens, sens-moi ce délicieux pain. Il est bien doré et pas brûlé! Merci, {name}."},
         "action": "quest:q_ding"
       }
     ],
     "bruno_thanks": [
       {
         "speaker": "bruno",
+        "tiers": ["E2"],
         "text": {"en": "No burned buns today. A village record!", "fr": "Aucun petit pain brûlé aujourd’hui. Un record au village!"}
       },
       {
         "speaker": "bruno",
+        "tiers": ["E3"],
+        "text": {"en": "Zero burned buns today, which is officially a new village record!", "fr": "Zéro petit pain brûlé aujourd’hui, ce qui est officiellement un nouveau record au village!"}
+      },
+      {
+        "speaker": "bruno",
+        "tiers": ["E2"],
         "text": {"en": "I swapped one game break for a walk to the pond. The ducks are good company.", "fr": "J’ai remplacé une pause de jeu par une marche jusqu’à l’étang. Les canards sont de bonne compagnie."}
+      },
+      {
+        "speaker": "bruno",
+        "tiers": ["E3"],
+        "text": {"en": "I swapped one game break for a walk to the pond. The ducks don't send notifications.", "fr": "J’ai remplacé une pause de jeu par une marche jusqu’à l’étang. Les canards n’envoient pas de notifications."}
       }
     ],
     "rosa_voice_intro": [
       {
         "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "{name}! I cropped my duck photo. Now I want to send it to my grandson's class with a message.", "fr": "{name}! J’ai rogné ma photo de canards. Je veux maintenant l’envoyer à la classe de mon petit-fils avec un message."}
       },
       {
         "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "{name}! I cropped my duck photo so my house doesn't show anymore. Now I'd like to send it to my grandson's class with a message.", "fr": "{name}! J’ai rogné ma photo de canards pour qu’on ne voie plus ma maison. Maintenant, j’aimerais l’envoyer à la classe de mon petit-fils avec un message."}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "But the letters on this tablet are so small. And his teacher wrote back a long, long message.", "fr": "Mais les lettres de cette tablette sont si petites. Et son enseignante m’a répondu un long, long message."}
       },
       {
         "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "But the text on this tablet is tiny, and his teacher replied with a very, very long message.", "fr": "Mais le texte de cette tablette est minuscule, et son enseignante m’a répondu un très, très long message."}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "I held the tablet so close that my nose opened an app.", "fr": "J’ai tenu la tablette si près que mon nez a ouvert une application."}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "I held the tablet so close to my face that my nose opened an application. Twice.", "fr": "J’ai tenu la tablette si près de mon visage que mon nez a ouvert une application. Deux fois."}
       },
       {
         "speaker": "elder",
@@ -929,266 +1444,569 @@
     "rosa_voice_after": [
       {
         "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "Listen! The tablet is reading the message to me. And I can answer just by talking.", "fr": "Écoute! La tablette me lit le message. Et je peux répondre simplement en parlant."}
       },
       {
         "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "Listen! The tablet reads the message aloud, and I can reply just by speaking.", "fr": "Écoute! La tablette lit le message à voix haute, et je peux répondre simplement en parlant."}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "These helpers are for everyone, you know. Not just for grandmothers!", "fr": "Ces fonctions sont pour tout le monde, tu sais. Pas seulement pour les grands-mamans!"}
       },
       {
         "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "These accessibility tools help everyone, you know. Not just grandmothers with tired eyes!", "fr": "Ces outils d’accessibilité aident tout le monde, tu sais. Pas seulement les grands-mamans aux yeux fatigués!"}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "Thank you, {name}. My nose can retire.", "fr": "Merci, {name}. Mon nez peut prendre sa retraite."},
+        "action": "quest:q_voice"
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "Thank you, {name}. My nose can finally retire from technology.", "fr": "Merci, {name}. Mon nez peut enfin prendre sa retraite de la technologie."},
         "action": "quest:q_voice"
       }
     ],
     "rosa_voice_thanks": [
       {
         "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "I dictated a whole message about the ducks. The tablet wrote \"trucks\" instead of \"ducks\" once. We laughed.", "fr": "J’ai dicté tout un message sur les canards. La tablette a écrit « canapés » au lieu de « canards ». On a bien ri."}
       },
       {
         "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "I dictated a whole message about the ducks. Once, the tablet heard \"trucks\" instead of \"ducks\". Quite a different story.", "fr": "J’ai dicté tout un message sur les canards. Une fois, la tablette a entendu « canapés » au lieu de « canards ». Pas tout à fait la même histoire."}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "So I always read my message over before I send it.", "fr": "Alors, je relis toujours mon message avant de l’envoyer."}
       },
       {
         "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "So now I always proofread my message before I send it. Dictation is helpful, but it isn't perfect.", "fr": "Alors maintenant, je relis toujours mon message avant de l’envoyer. La dictée aide beaucoup, mais elle n’est pas parfaite."}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E2"],
         "text": {"en": "This game can read aloud too. Look for \"Read aloud\" in the Settings.", "fr": "Ce jeu peut lire à voix haute, lui aussi. Cherche « Lecture à voix haute » dans les réglages."}
+      },
+      {
+        "speaker": "elder",
+        "tiers": ["E3"],
+        "text": {"en": "Did you know this game can read aloud too? Try turning on \"Read aloud\" in the Settings.", "fr": "Savais-tu que ce jeu peut lire à voix haute, lui aussi? Essaie d’activer « Lecture à voix haute » dans les réglages."}
       }
     ],
     "hub_well_2": [
       {
+        "tiers": ["E2"],
         "text": {"en": "You make a wish. The well says nothing. It is a very good listener.", "fr": "Tu fais un vœu. Le puits ne dit rien. Il sait très bien écouter."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "You make a wish, and the well stays silent. It's an excellent listener that never interrupts.", "fr": "Tu fais un vœu, et le puits reste silencieux. Il écoute très bien et ne coupe jamais la parole."}
       }
     ],
     "hub_well_3": [
       {
+        "tiers": ["E2"],
         "text": {"en": "You say \"Hello!\" The well says \"Hello!\" back. The fastest reply in the village.", "fr": "Tu dis « Allô! » Le puits répond « Allô! » La réponse la plus rapide du village."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "You say \"Hello!\" and the well echoes it back instantly, faster than any Wi-Fi connection in the village.", "fr": "Tu dis « Allô! » et le puits le répète aussitôt, plus vite que n’importe quelle connexion Wi-Fi du village."}
       }
     ],
     "hub_well_4": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A note on the well: \"Please do not toss tablets in. They do not grant wishes.\"", "fr": "Une note sur le puits : « S’il vous plaît, ne lancez pas de tablettes. Elles n’exaucent pas les vœux. »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A note on the well: \"Please do not toss in tablets. They do not grant wishes, and they belong in recycling.\"", "fr": "Une note sur le puits : « Merci de ne pas y lancer de tablettes. Elles n’exaucent pas les vœux, et leur place est au recyclage. »"}
       }
     ],
     "hub_board": [
       {
+        "tiers": ["E2"],
         "text": {"en": "VILLAGE BOARD. Notes from neighbours who could use a hand.", "fr": "BABILLARD DU VILLAGE. Des notes de gens du village qui ont besoin d’un coup de main."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "VILLAGE BOARD. Notes from neighbours who are looking for someone with technology skills.", "fr": "BABILLARD DU VILLAGE. Des notes de gens du village qui cherchent quelqu’un d’habile avec la technologie."}
+      },
+      {
+        "tiers": ["E2"],
         "ifNot": "quests_open",
         "text": {"en": "No notes today. Everyone is doing fine!", "fr": "Aucune note aujourd’hui. Tout le monde va bien!"}
       },
       {
+        "tiers": ["E3"],
+        "ifNot": "quests_open",
+        "text": {"en": "No notes today. For once, every device in the village is behaving perfectly.", "fr": "Aucune note aujourd’hui. Pour une fois, tous les appareils du village fonctionnent parfaitement."}
+      },
+      {
+        "tiers": ["E2"],
         "ifNot": "fixer_done",
         "text": {"en": "\"My tablet is frozen. Come to the blue shop! - Théo\"", "fr": "« Ma tablette est gelée. Viens à la boutique bleue! - Théo »"}
       },
       {
+        "tiers": ["E3"],
+        "ifNot": "fixer_done",
+        "text": {"en": "\"My tablet application is frozen and won't respond to anything. Blue shop, eastern side. - Théo\"", "fr": "« L’application de ma tablette est gelée et ne répond plus à rien. Boutique bleue, côté est. - Théo »"}
+      },
+      {
+        "tiers": ["E2"],
         "ifNot": "q_sound_done",
         "text": {"en": "\"MY LAPTOP IS SILENT. I am at the table on the plaza. - Gus\"", "fr": "« MON PORTABLE EST MUET. Je suis à la table sur la place. - Gus »"}
       },
       {
+        "tiers": ["E3"],
+        "ifNot": "q_sound_done",
+        "text": {"en": "\"MY LAPTOP HAS NO SOUND, even after I tried shouting at it. Plaza table. - Gus\"", "fr": "« MON PORTABLE N’A PLUS DE SON, même après que j’ai crié après. Table de la place. - Gus »"}
+      },
+      {
+        "tiers": ["E2"],
         "ifNot": "q_kind_done",
         "text": {"en": "\"Help wanted to sort online comments. I am right beside this board. - Noor\"", "fr": "« Aide demandée pour trier des commentaires en ligne. Je suis juste à côté du babillard. - Noor »"}
       },
       {
+        "tiers": ["E3"],
+        "ifNot": "q_kind_done",
+        "text": {"en": "\"Moderator needs help sorting online comments. Right beside this board. - Noor\"", "fr": "« Modératrice cherche de l’aide pour trier des commentaires en ligne. Juste à côté du babillard. - Noor »"}
+      },
+      {
+        "tiers": ["E2"],
         "if": "saw_grow_1",
         "ifNot": "q_files_done",
         "text": {"en": "\"Lost: one poster. It is somewhere on my tablet. I am west of the plaza. - Zoé\"", "fr": "« Perdue : une affiche. Elle est quelque part dans ma tablette. Je suis à l’ouest de la place. - Zoé »"}
       },
       {
+        "tiers": ["E3"],
+        "if": "saw_grow_1",
+        "ifNot": "q_files_done",
+        "text": {"en": "\"Lost: one poster file, somewhere among a pile of files named 'aaaa'. West of the plaza. - Zoé\"", "fr": "« Perdu : un fichier d’affiche, quelque part parmi une pile de fichiers nommés “aaaa”. À l’ouest de la place. - Zoé »"}
+      },
+      {
+        "tiers": ["E2"],
         "if": "saw_grow_2",
         "ifNot": "q_green_done",
         "text": {"en": "\"Found in the garden: one tablet. It is not a vegetable. - Fern\"", "fr": "« Trouvée au jardin : une tablette. Ce n’est pas un légume. - Fern »"}
       },
       {
+        "tiers": ["E3"],
+        "if": "saw_grow_2",
+        "ifNot": "q_green_done",
+        "text": {"en": "\"Found in the garden: one tablet. Definitely not a vegetable. Who buried it? - Fern\"", "fr": "« Trouvée au jardin : une tablette. Certainement pas un légume. Qui l’a enterrée? - Fern »"}
+      },
+      {
+        "tiers": ["E2"],
         "if": "saw_grow_3",
         "ifNot": "q_real_done",
         "text": {"en": "\"GIANT DUCK!!! Come to the pond! - Sami\"", "fr": "« CANARD GÉANT!!! Viens à l’étang! - Sami »"}
       },
       {
+        "tiers": ["E3"],
+        "if": "saw_grow_3",
+        "ifNot": "q_real_done",
+        "text": {"en": "\"BREAKING NEWS: GIANT DUCK SPOTTED AT THE POND!!! Photographic evidence included! - Sami\"", "fr": "« DERNIÈRE HEURE : CANARD GÉANT APERÇU À L’ÉTANG!!! Preuve photographique à l’appui! - Sami »"}
+      },
+      {
+        "tiers": ["E2"],
         "if": "saw_grow_4",
         "ifNot": "q_wifi_done",
         "text": {"en": "\"A mail carrier whose email is stuck! Mail stand, east road. - Pip\"", "fr": "« Un facteur dont le courriel est coincé! Kiosque postal, chemin de l’est. - Pip »"}
       },
       {
+        "tiers": ["E3"],
+        "if": "saw_grow_4",
+        "ifNot": "q_wifi_done",
+        "text": {"en": "\"Mail carrier needs technical help, because my email refuses to send. Mail stand, east road. - Pip\"", "fr": "« Facteur cherche de l’aide technique, parce que mon courriel refuse de partir. Kiosque postal, chemin de l’est. - Pip »"}
+      },
+      {
+        "tiers": ["E2"],
         "if": "saw_grow_5",
         "ifNot": "q_ding_done",
         "text": {"en": "\"DING! Sorry. Help. DING! The bakery, south road. - Bruno\"", "fr": "« DING! Désolé. À l’aide. DING! La boulangerie, chemin du sud. - Bruno »"}
       },
       {
+        "tiers": ["E3"],
+        "if": "saw_grow_5",
+        "ifNot": "q_ding_done",
+        "text": {"en": "\"DING! Sorry, my game keeps interrupting me. DING! Bakery, south road. - Bruno\"", "fr": "« DING! Désolé, mon jeu n’arrête pas de m’interrompre. DING! Boulangerie, chemin du sud. - Bruno »"}
+      },
+      {
+        "tiers": ["E2"],
         "if": "saw_grow_6",
         "ifNot": "q_voice_done",
         "text": {"en": "\"The letters on my tablet are too small. I am by the pond. - Rosa\"", "fr": "« Les lettres de ma tablette sont trop petites. Je suis près de l’étang. - Rosa »"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "saw_grow_6",
+        "ifNot": "q_voice_done",
+        "text": {"en": "\"The text on my tablet is too small to read, even with my glasses on. Near the pond. - Rosa\"", "fr": "« Le texte de ma tablette est trop petit, même avec mes lunettes. Près de l’étang. - Rosa »"}
       }
     ],
     "hub_statue": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A statue of a very old object: the floppy disk. Long ago, people saved their work on it.", "fr": "Une statue d’un objet très ancien : la disquette. Il y a longtemps, on y enregistrait son travail."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "A statue of the floppy disk, a storage device from long ago. It held less than one photo from a phone today.", "fr": "Une statue de la disquette, un support de stockage d’autrefois. Elle contenait moins qu’une seule photo prise avec un téléphone d’aujourd’hui."}
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "Today it lives on as the Save icon. Remember to save your work!", "fr": "Aujourd’hui, elle survit comme icône « Enregistrer ». N’oublie pas d’enregistrer ton travail!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "It lives on as the Save icon, even though most people your age have never touched one. Save your work often!", "fr": "Elle survit comme icône « Enregistrer », même si la plupart des jeunes de ton âge n’en ont jamais touché une. Enregistre ton travail souvent!"}
       }
     ],
     "hub_bench": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A bench. Gus says it is the best seat in the village for video calls.", "fr": "Un banc. Gus dit que c’est la meilleure place du village pour les appels vidéo."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A bench. Gus claims it's the best seat in the village for video calls: good light, strong Wi-Fi, few ducks.", "fr": "Un banc. Gus affirme que c’est la meilleure place du village pour les appels vidéo : bonne lumière, bon Wi-Fi, peu de canards."}
       }
     ],
     "hub_mailbox": [
       {
+        "tiers": ["E2"],
         "ifNot": "q_wifi_done",
         "text": {"en": "Your mailbox. It is empty. Even the spiders moved out.", "fr": "Ta boîte aux lettres. Elle est vide. Même les araignées ont déménagé."}
       },
       {
+        "tiers": ["E3"],
+        "ifNot": "q_wifi_done",
+        "text": {"en": "Your mailbox is completely empty. Even the spiders have moved somewhere more exciting.", "fr": "Ta boîte aux lettres est complètement vide. Même les araignées ont déménagé dans un endroit plus excitant."}
+      },
+      {
+        "tiers": ["E2"],
         "if": "q_wifi_done",
         "text": {"en": "A postcard from Pip: \"Thank you! Delivered by me, not by pigeon.\"", "fr": "Une carte postale de Pip : « Merci! Livrée par moi, pas par pigeon. »"}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "q_wifi_done",
+        "text": {"en": "A postcard from Pip: \"Thanks for the tech support! Delivered by me, not by pigeon.\"", "fr": "Une carte postale de Pip : « Merci pour le soutien technique! Livrée par moi, pas par pigeon. »"}
       }
     ],
     "hub_stump": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A tree stump. Count the rings: this tree was older than the internet.", "fr": "Une souche. Compte les cernes : cet arbre était plus vieux qu’Internet."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A tree stump. Judging by the rings, this tree was growing long before the internet existed.", "fr": "Une souche. D’après ses cernes, cet arbre poussait bien avant l’invention d’Internet."}
       }
     ],
     "hub_garden_lot": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A sunny patch of tall grass. A good spot for a garden, maybe?", "fr": "Un coin d’herbes hautes au soleil. Un bon endroit pour un jardin, peut-être?"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A sunny patch of tall grass. With some effort and imagination, it could become a beautiful garden.", "fr": "Un coin d’herbes hautes au soleil. Avec un peu d’effort et d’imagination, ça pourrait devenir un beau jardin."}
       }
     ],
     "hub_garden_sign": [
       {
+        "tiers": ["E2"],
         "text": {"en": "COMMUNITY GARDEN. Everyone is welcome.", "fr": "JARDIN COMMUNAUTAIRE. Bienvenue à tout le monde."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "COMMUNITY GARDEN. Everyone is welcome to grow something here.", "fr": "JARDIN COMMUNAUTAIRE. Tout le monde est bienvenu pour faire pousser quelque chose ici."}
+      },
+      {
+        "tiers": ["E2"],
         "if": "q_green_done",
         "text": {"en": "Good habits for the planet: turn it off, make it last, recycle it.", "fr": "De bons gestes pour la planète : éteindre, faire durer, recycler."}
       },
       {
+        "tiers": ["E3"],
+        "if": "q_green_done",
+        "text": {"en": "Three habits for the planet: switch devices off, make them last, and recycle them when they're done.", "fr": "Trois gestes pour la planète : éteindre ses appareils, les faire durer et les recycler quand ils sont finis."}
+      },
+      {
+        "tiers": ["E2"],
         "if": "q_green_done",
         "text": {"en": "PS: Please do not plant tablets.", "fr": "P.-S. : Merci de ne pas planter de tablettes."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "q_green_done",
+        "text": {"en": "PS: Tablets are not seeds, so please stop planting them in the vegetable beds.", "fr": "P.-S. : Les tablettes ne sont pas des graines, alors merci d’arrêter de les planter dans le potager."}
       }
     ],
     "hub_scarecrow": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A scarecrow in sunglasses. It is outstanding in its field.", "fr": "Un épouvantail à lunettes de soleil. Il a l’air très cool. Même les corneilles sont d’accord."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A scarecrow wearing sunglasses. It's outstanding in its field, and it definitely knows it.", "fr": "Un épouvantail à lunettes de soleil. Il se prend pour une vedette, et les corneilles n’osent pas le contredire."}
       }
     ],
     "hub_scarecrow_2": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The scarecrow has no phone. It never misses a sunset.", "fr": "L’épouvantail n’a pas de téléphone. Il ne manque jamais un coucher de soleil."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The scarecrow has no phone, no notifications and no streaks. It has never missed a sunset.", "fr": "L’épouvantail n’a ni téléphone, ni notifications, ni séries à garder. Il n’a jamais manqué un coucher de soleil."}
       }
     ],
     "hub_mail_lot": [
       {
+        "tiers": ["E2"],
         "text": {"en": "An empty lot. A note says: \"Saved for someone who delivers.\"", "fr": "Un terrain vide. Une note dit : « Réservé à quelqu’un qui livre. »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "An empty lot. A note says: \"Reserved for someone who delivers. Pigeons need not apply.\"", "fr": "Un terrain vide. Une note dit : « Réservé à quelqu’un qui livre. Les pigeons sont priés de s’abstenir. »"}
       }
     ],
     "hub_mail_sign": [
       {
+        "tiers": ["E2"],
         "text": {"en": "PIP'S MAIL STAND. Letters, parcels and postcards. No pigeons were hired.", "fr": "KIOSQUE POSTAL DE PIP. Lettres, colis et cartes postales. Aucun pigeon n’a été engagé."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "PIP'S MAIL STAND. Letters, parcels and postcards. Email help available. No pigeons were hired.", "fr": "KIOSQUE POSTAL DE PIP. Lettres, colis et cartes postales. Aide pour les courriels. Aucun pigeon n’a été engagé."}
       }
     ],
     "hub_kite": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A kite is stuck in the tree. It looks quite happy up there.", "fr": "Un cerf-volant est pris dans l’arbre. Il a l’air bien content là-haut."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A kite is tangled in the tree, but honestly, it seems to be enjoying the view.", "fr": "Un cerf-volant est emmêlé dans l’arbre, mais honnêtement, il a l’air d’apprécier la vue."}
       }
     ],
     "hub_bakery_lot": [
       {
+        "tiers": ["E2"],
         "text": {"en": "An empty lot. A note says: \"Coming one day: something that smells very good.\"", "fr": "Un terrain vide. Une note dit : « Un jour, ici : quelque chose qui sent très bon. »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "An empty lot. A note says: \"Coming soon: something that will smell incredible.\"", "fr": "Un terrain vide. Une note dit : « Bientôt ici : quelque chose qui sentira incroyablement bon. »"}
       }
     ],
     "hub_bakery_site": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Someone is building here! The frame is up. It already smells a little like bread.", "fr": "Quelqu’un construit ici! La charpente est montée. Ça sent déjà un peu le pain."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Construction has started! The wooden frame is up, and there's already a delicious smell of bread.", "fr": "La construction a commencé! La charpente de bois est montée, et ça sent déjà le bon pain."}
       }
     ],
     "hub_bakery_sign": [
       {
+        "tiers": ["E2"],
         "text": {"en": "BRUNO'S BAKERY. Fresh bread. Not burned. (Usually.)", "fr": "BOULANGERIE DE BRUNO. Pain frais. Pas brûlé. (D’habitude.)"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "BRUNO'S BAKERY. Fresh bread daily. Not burned. (Usually.)", "fr": "BOULANGERIE DE BRUNO. Pain frais tous les jours. Pas brûlé. (D’habitude.)"}
       }
     ],
     "hub_bakery_door": [
       {
+        "tiers": ["E2"],
         "text": {"en": "It smells of warm bread. Bruno is just outside.", "fr": "Ça sent le pain chaud. Bruno est juste devant."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The delicious smell of warm bread drifts through the door, and Bruno is standing right outside.", "fr": "La délicieuse odeur de pain chaud s’échappe par la porte, et Bruno se tient juste devant."}
       }
     ],
     "duck_1": [
-      {"text": {"en": "Quack.", "fr": "Coin."}}
+      {"tiers": ["E2"], "text": {"en": "Quack.", "fr": "Coin."}},
+      {"tiers": ["E3"], "text": {"en": "Quack. The duck sounds extremely confident about something important.", "fr": "Coin. Le canard a l’air extrêmement sûr de quelque chose d’important."}}
     ],
     "duck_2": [
-      {"text": {"en": "Quack quack.", "fr": "Coin coin."}}
+      {"tiers": ["E2"], "text": {"en": "Quack quack.", "fr": "Coin coin."}},
+      {"tiers": ["E3"], "text": {"en": "Quack quack. Two quacks in a row, which is possibly a reply-all.", "fr": "Coin coin. Deux coins de suite, c’est sans doute une réponse à tous."}}
     ],
     "duck_3": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The duck looks at you. You look at the duck. You are friends now.", "fr": "Le canard te regarde. Tu regardes le canard. Vous êtes maintenant amis."},
+        "action": "achieve:duck_friend"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The duck stares at you, and you stare back. A friendship has officially been established.", "fr": "Le canard te fixe, et tu le fixes aussi. Une amitié vient officiellement de naître."},
         "action": "achieve:duck_friend"
       }
     ],
     "cat_awake": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Pixel the cat. Pixel is looking for a warm keyboard to sit on.", "fr": "Pixel le chat. Pixel cherche un clavier bien chaud pour s’y coucher."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Pixel the cat is searching for a warm keyboard to sleep on, so laptops should beware.", "fr": "Pixel le chat cherche un clavier bien chaud pour dormir, alors avis aux ordinateurs portables."}
       }
     ],
     "cat_asleep": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Pixel is asleep on your doorstep. No keyboards were harmed.", "fr": "Pixel dort sur le pas de ta porte. Aucun clavier n’a été maltraité."},
+        "action": "achieve:cat_nap"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Pixel is asleep on your doorstep. No keyboards were harmed during this nap.", "fr": "Pixel dort sur le pas de ta porte. Aucun clavier n’a été maltraité pendant cette sieste."},
         "action": "achieve:cat_nap"
       }
     ],
     "chicken": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Cluck. The chicken pecks at the ground. It is not interested in tablets.", "fr": "Cot cot. La poule picore le sol. Les tablettes ne l’intéressent pas."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Cluck. The chicken pecks at the ground, completely uninterested in technology.", "fr": "Cot cot. La poule picore le sol. La technologie ne l’intéresse pas du tout."}
       }
     ],
     "pigeon": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Coo. The pigeon looks ready to deliver a message. Nobody asked.", "fr": "Rou rou. Le pigeon a l’air prêt à livrer un message. Personne ne lui a rien demandé."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Coo. The pigeon seems ready to deliver a message. Unfortunately, everyone uses email now.", "fr": "Rou rou. Le pigeon semble prêt à livrer un message. Malheureusement, tout le monde utilise le courriel maintenant."}
       }
     ],
     "hub_secret": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A chest, hidden in the grove! Inside, on a bed of moss: a golden feather.", "fr": "Un coffre, caché dans le bosquet! À l’intérieur, sur un lit de mousse : une plume dorée."},
         "action": "give:golden_feather"
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "A chest, hidden deep in the grove! Inside, on a bed of moss, lies a golden feather.", "fr": "Un coffre, caché au fond du bosquet! À l’intérieur, sur un lit de mousse, repose une plume dorée."},
+        "action": "give:golden_feather"
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "A note says: \"For a curious explorer. - The ducks\"", "fr": "Une note dit : « Pour une personne curieuse. - Les canards »"},
+        "action": "achieve:lantern_secret"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A note says: \"For a curious explorer who notices what others miss. - The ducks\"", "fr": "Une note dit : « Pour une personne curieuse qui remarque ce que les autres ne voient pas. - Les canards »"},
         "action": "achieve:lantern_secret"
       }
     ],
     "grow_1": [
       {
-        "text": {"en": "Word of your lantern is spreading. Someone new has moved in west of the plaza, with a cart full of folders.", "fr": "La nouvelle de ta lanterne se répand. Quelqu’un vient d’emménager à l’ouest de la place, avec une charrette pleine de dossiers."}
+        "tiers": ["E2"],
+        "text": {"en": "Word of your lantern is spreading. Someone new lives west of the plaza now. She has a cart full of folders.", "fr": "La nouvelle de ta lanterne se répand. Quelqu’un de nouveau habite à l’ouest de la place. Elle a une charrette pleine de dossiers."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "News of your lantern is spreading. A newcomer has moved in west of the plaza, with a cart full of folders.", "fr": "La nouvelle de ta lanterne se répand. Une nouvelle voisine s’est installée à l’ouest de la place, avec une charrette pleine de dossiers."}
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "And on the south road, someone has started to build.", "fr": "Et sur le chemin du sud, quelqu’un a commencé à construire."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Meanwhile, on the south road, someone has started constructing a mysterious building.", "fr": "Pendant ce temps, sur le chemin du sud, quelqu’un a commencé à construire un mystérieux bâtiment."}
       }
     ],
     "grow_2": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The village is growing! Someone has dug a garden beside the south road.", "fr": "Le village grandit! Quelqu’un a creusé un jardin à côté du chemin du sud."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The village continues to grow, and someone has dug a garden beside the south road.", "fr": "Le village continue de grandir, et quelqu’un a creusé un jardin à côté du chemin du sud."}
       }
     ],
     "grow_3": [
       {
+        "tiers": ["E2"],
         "text": {"en": "You hear shouting from the pond: \"GIANT DUCK!\" A new kid is in the village.", "fr": "Tu entends crier près de l’étang : « CANARD GÉANT! » Un nouvel enfant est arrivé au village."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Someone is shouting by the pond: \"GIANT DUCK!\" Sounds like a new kid has arrived, with very big news.", "fr": "Quelqu’un crie près de l’étang : « CANARD GÉANT! » On dirait qu’un nouvel enfant est arrivé, avec une très grosse nouvelle."}
       }
     ],
     "grow_4": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A mail stand has opened on the east road. A pigeon is watching it closely.", "fr": "Un kiosque postal a ouvert sur le chemin de l’est. Un pigeon le surveille de près."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A mail stand has opened on the east road. A pigeon is watching it closely, clearly worried about its job.", "fr": "Un kiosque postal a ouvert sur le chemin de l’est. Un pigeon le surveille de près, visiblement inquiet pour son emploi."}
       }
     ],
     "grow_5": [
       {
+        "tiers": ["E2"],
         "text": {"en": "What is that smell? Fresh bread! The bakery on the south road is open.", "fr": "Quelle est cette odeur? Du pain frais! La boulangerie du chemin du sud est ouverte."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "What's that wonderful smell? Fresh bread, because the bakery on the south road has opened!", "fr": "Quelle est cette merveilleuse odeur? Du pain frais, parce que la boulangerie du chemin du sud a ouvert!"}
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "From inside, you hear: DING! ... DING! ... \"Oh no, my buns!\"", "fr": "De l’intérieur, tu entends : DING! ... DING! ... « Oh non, mes brioches! »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "From inside comes an unusual sound: DING! ... DING! ... \"Oh no, not again, my buns!\"", "fr": "De l’intérieur vient un son inhabituel : DING! ... DING! ... « Oh non, pas encore, mes brioches! »"}
       }
     ],
     "grow_6": [
       {
+        "tiers": ["E2"],
         "text": {"en": "By the pond, Rosa holds her tablet far away. Then very close. Then far away again.", "fr": "Près de l’étang, Rosa tient sa tablette très loin. Puis tout près. Puis très loin encore."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "By the pond, Rosa holds her tablet at arm's length, then right up to her nose, then far away again.", "fr": "Près de l’étang, Rosa tient sa tablette à bout de bras, puis sous son nez, puis très loin encore."}
       }
     ]
   },

@@ -68,7 +68,13 @@
     "lumi_intro": [
       {
         "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "Welcome, {name}! I'm Lumi. I look after the Temple of Traces.", "fr": "Bienvenue, {name}! Je m’appelle Lumi. Je veille sur le temple des traces."}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "Welcome, {name}! My name is Lumi, and I'm the guardian of the Temple of Traces.", "fr": "Bienvenue, {name}! Je m’appelle Lumi, et je suis la gardienne du temple des traces."}
       },
       {
         "speaker": "lumi",
@@ -92,76 +98,161 @@
       },
       {
         "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "Here, take this lantern. Its light shows traces that are hard to see.", "fr": "Tiens, prends cette lanterne. Sa lumière montre les traces difficiles à voir."},
         "action": "give:lantern"
       },
       {
         "speaker": "lumi",
-        "text": {"en": "My friend Juno is in the Hall of Traces, through the passage on the left. She needs help!", "fr": "Mon amie Juno est dans la salle des traces, par le passage à gauche. Elle a besoin d’aide!"},
+        "tiers": ["E3"],
+        "text": {"en": "Here, take this lantern. Its light reveals the digital traces that people usually overlook.", "fr": "Tiens, prends cette lanterne. Sa lumière révèle les traces numériques que les gens remarquent rarement."},
+        "action": "give:lantern"
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E2"],
+        "text": {"en": "My friend Juno is in the Hall of Traces. Take the passage on the left. She needs help!", "fr": "Mon amie Juno est dans la salle des traces. Prends le passage à gauche. Elle a besoin d’aide!"},
+        "action": "set:met_lumi"
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "My friend Juno is in the Hall of Traces, through the passage on the left, and she could really use an expert.", "fr": "Mon amie Juno est dans la salle des traces, par le passage à gauche, et elle aurait bien besoin d’une personne experte."},
         "action": "set:met_lumi"
       }
     ],
     "lumi_to_hall": [
       {
         "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "Juno is in the Hall of Traces, through the passage on the left. Keep your lantern close!", "fr": "Juno est dans la salle des traces, par le passage à gauche. Garde ta lanterne près de toi!"}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "Juno is waiting in the Hall of Traces, through the passage on the left. Keep your lantern close, because traces hide everywhere.", "fr": "Juno t’attend dans la salle des traces, par le passage à gauche. Garde ta lanterne près de toi, parce que les traces se cachent partout."}
       }
     ],
     "lumi_to_vault": [
       {
         "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "The pink piece opened the north door. Kai is waiting in the Vault of Keys.", "fr": "Le morceau rose a ouvert la porte du nord. Kai t’attend dans la chambre forte des clés."}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "The pink piece unlocked the north door, and Kai is waiting for you in the Vault of Keys.", "fr": "Le morceau rose a déverrouillé la porte du nord, et Kai t’attend dans la chambre forte des clés."}
       }
     ],
     "lumi_to_gallery": [
       {
         "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "Two pieces! The east door is open now. Nova is in the Window Gallery.", "fr": "Deux morceaux! La porte de l’est est ouverte. Nova est dans la galerie des fenêtres."}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "Two pieces already! The east door is open now, and Nova needs your advice in the Window Gallery.", "fr": "Déjà deux morceaux! La porte de l’est est maintenant ouverte, et Nova a besoin de tes conseils dans la galerie des fenêtres."}
       }
     ],
     "lumi_final": [
       {
         "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "All three pieces! The big door at the top of the gallery is open.", "fr": "Les trois morceaux! La grande porte en haut de la galerie est ouverte."}
       },
       {
         "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "All three pieces! The enormous door at the top of the gallery has finally opened.", "fr": "Les trois morceaux! L’immense porte en haut de la galerie s’est enfin ouverte."}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "Someone with a mask lives behind it. Be ready for some tricks!", "fr": "Quelqu’un avec un masque vit derrière. Prépare-toi à des ruses!"}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "Someone who hides behind masks lives back there. Expect clever tricks, and trust what you've learned.", "fr": "Quelqu’un qui se cache derrière des masques vit là-bas. Attends-toi à des ruses habiles, et fais confiance à ce que tu as appris."}
       }
     ],
     "lumi_done": [
       {
         "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "You did it, {name}! Step on a glowing circle when you're ready to go home.", "fr": "Tu as réussi, {name}! Marche sur un cercle lumineux quand tu veux rentrer au village."}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "You did it, {name}! Whenever you're ready to return to the village, step on a glowing circle.", "fr": "Tu as réussi, {name}! Quand tu voudras retourner au village, marche sur un cercle lumineux."}
       }
     ],
     "atrium_plaque": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A stone plaque: \"Three wings, three pieces. Bring them together to open the Mask Hall.\"", "fr": "Une plaque de pierre : « Trois ailes, trois morceaux. Réunis-les pour ouvrir la salle des masques. »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A stone plaque reads: \"Three wings hold three pieces. Unite them, and the Mask Hall will open.\"", "fr": "Une plaque de pierre indique : « Trois ailes cachent trois morceaux. Réunis-les, et la salle des masques s’ouvrira. »"}
       }
     ],
     "door_vault_closed": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The north door is sealed. A pink gem shape glows in the middle.", "fr": "La porte du nord est scellée. Une forme de pierre rose brille au milieu."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "The north door is sealed, and a pink gem shape glows in its centre.", "fr": "La porte du nord est scellée, et une forme de pierre rose brille en son centre."}
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "Maybe a piece from the Hall of Traces fits here.", "fr": "Un morceau de la salle des traces pourrait peut-être aller ici."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Perhaps a piece from the Hall of Traces would fit here.", "fr": "Un morceau de la salle des traces irait peut-être ici."}
       }
     ],
     "door_gallery_closed": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The east door is sealed. A blue gem shape glows in the middle.", "fr": "La porte de l’est est scellée. Une forme de pierre bleue brille au milieu."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "The east door is sealed, and a blue gem shape glows in its centre.", "fr": "La porte de l’est est scellée, et une forme de pierre bleue brille en son centre."}
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "Maybe a piece from the Vault of Keys fits here.", "fr": "Un morceau de la chambre forte des clés pourrait peut-être aller ici."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Perhaps a piece from the Vault of Keys would fit here.", "fr": "Un morceau de la chambre forte des clés irait peut-être ici."}
       }
     ],
     "door_final_closed": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A huge door with three gem shapes: pink, blue and gold.", "fr": "Une immense porte avec trois formes de pierres : rose, bleue et dorée."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "An enormous door decorated with three gem shapes: pink, blue and gold.", "fr": "Une immense porte décorée de trois formes de pierres : rose, bleue et dorée."}
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "Behind it, someone is laughing. Only all three pieces will open it.", "fr": "Derrière, quelqu’un rit. Seuls les trois morceaux réunis l’ouvriront."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Someone is laughing on the other side. Only all three pieces together will open it.", "fr": "Quelqu’un rit de l’autre côté. Seuls les trois morceaux réunis pourront l’ouvrir."}
       }
     ],
     "juno_intro": [
@@ -187,7 +278,21 @@
       },
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "text": {"en": "Can you help me find what each trace shows about me?", "fr": "Peux-tu m’aider à trouver ce que chaque trace montre sur moi?"},
+        "choices": [
+          {
+            "text": {"en": "Yes, let's look!", "fr": "Oui, regardons!"},
+            "action": "puzzle:d2_traces",
+            "next": "juno_traces_after"
+          },
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "text": {"en": "Could you help me figure out what each of these traces reveals about me?", "fr": "Pourrais-tu m’aider à comprendre ce que chacune de ces traces révèle sur moi?"},
         "choices": [
           {
             "text": {"en": "Yes, let's look!", "fr": "Oui, regardons!"},
@@ -211,18 +316,36 @@
       },
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "text": {"en": "Hey, look! Your lantern shows footprints going right into that wall.", "fr": "Hé, regarde! Ta lanterne montre des empreintes qui vont droit dans ce mur."}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "text": {"en": "Hey, look! Your lantern is revealing footprints that lead straight into that wall.", "fr": "Hé, regarde! Ta lanterne révèle des empreintes qui mènent tout droit dans ce mur."}
       }
     ],
     "juno_wall": [
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "text": {"en": "The footprints stop at the wall. Hold your lantern close to it!", "fr": "Les empreintes s’arrêtent au mur. Approche ta lanterne!"}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "text": {"en": "The footprints disappear at the wall. Try holding your lantern closer to it!", "fr": "Les empreintes disparaissent au mur. Essaie d’approcher ta lanterne!"}
       }
     ],
     "hidden_door": [
       {
+        "tiers": ["E2"],
         "text": {"en": "In the lantern light, a crack shaped like a door glows in the wall. You push... and it opens!", "fr": "Dans la lumière de la lanterne, une fente en forme de porte brille dans le mur. Tu pousses... et elle s’ouvre!"},
+        "action": "set:hall_door_open"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "In the lantern light, the outline of a hidden door glows in the wall. You push gently... and it swings open!", "fr": "Dans la lumière de la lanterne, le contour d’une porte cachée brille dans le mur. Tu pousses doucement... et elle s’ouvre!"},
         "action": "set:hall_door_open"
       },
       {
@@ -240,7 +363,12 @@
     ],
     "hall_wall_note": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Words are carved in the floor: \"Traces stay longer than you think.\"", "fr": "Des mots sont gravés dans le sol : « Les traces restent plus longtemps qu’on pense. »"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Words are carved into the floor: \"Digital traces last much longer than most people expect.\"", "fr": "Des mots sont gravés dans le sol : « Les traces numériques durent bien plus longtemps qu’on le croit. »"}
       }
     ],
     "juno_board": [
@@ -256,12 +384,31 @@
       },
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "text": {"en": "That board shows what happened to my post. Can you check it?", "fr": "Ce babillard montre ce qui est arrivé à ma publication. Peux-tu aller voir?"}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "text": {"en": "That board shows what happened to my post after I deleted it. Could you investigate?", "fr": "Ce babillard montre ce qui est arrivé à ma publication après que je l’ai supprimée. Pourrais-tu enquêter?"}
       }
     ],
     "board_vanishing": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The board shows Juno's post. Next to it, there is a little trash can.", "fr": "Le babillard montre la publication de Juno. À côté, il y a une petite poubelle."},
+        "choices": [
+          {
+            "text": {"en": "Watch what happens", "fr": "Regarder ce qui se passe"},
+            "action": "puzzle:d2_vanishing",
+            "next": "board_after"
+          },
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The board displays Juno's post, with a small trash can right beside it.", "fr": "Le babillard affiche la publication de Juno, avec une petite poubelle juste à côté."},
         "choices": [
           {
             "text": {"en": "Watch what happens", "fr": "Regarder ce qui se passe"},
@@ -285,13 +432,27 @@
       },
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "ifNot": "d2_profile_done",
         "text": {"en": "Now I need a profile picture. Can you help me at the mirror?", "fr": "Maintenant, j’ai besoin d’une photo de profil. Peux-tu m’aider au miroir?"}
       },
       {
         "speaker": "juno",
+        "tiers": ["E3"],
+        "ifNot": "d2_profile_done",
+        "text": {"en": "Next, I need a profile picture. Could you help me choose one at the mirror?", "fr": "Ensuite, j’ai besoin d’une photo de profil. Pourrais-tu m’aider à en choisir une au miroir?"}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E2"],
         "if": "d2_profile_done",
         "text": {"en": "Look! A chest just appeared by the wall.", "fr": "Regarde! Un coffre vient d’apparaître près du mur."}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "if": "d2_profile_done",
+        "text": {"en": "Look! A treasure chest just appeared beside the wall.", "fr": "Regarde! Un coffre au trésor vient d’apparaître à côté du mur."}
       }
     ],
     "juno_mirror": [
@@ -308,7 +469,20 @@
     ],
     "mirror_profile": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A tall mirror. It shows the pictures Juno could use for her profile.", "fr": "Un grand miroir. Il montre les images que Juno pourrait utiliser pour son profil."},
+        "choices": [
+          {
+            "text": {"en": "Help Juno choose", "fr": "Aider Juno à choisir"},
+            "action": "puzzle:d2_profile",
+            "next": "mirror_after"
+          },
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "A tall mirror displays the pictures Juno is considering for her profile.", "fr": "Un grand miroir affiche les images que Juno envisage pour son profil."},
         "choices": [
           {
             "text": {"en": "Help Juno choose", "fr": "Aider Juno à choisir"},
@@ -332,19 +506,39 @@
       },
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "ifNot": "d2_vanishing_done",
         "text": {"en": "Now, can you check the board? I want to know what happened to my post.", "fr": "Maintenant, peux-tu regarder le babillard? Je veux savoir ce qui est arrivé à ma publication."}
       },
       {
         "speaker": "juno",
+        "tiers": ["E3"],
+        "ifNot": "d2_vanishing_done",
+        "text": {"en": "Now, could you investigate the board? I want to understand what happened to my post.", "fr": "Maintenant, pourrais-tu enquêter au babillard? Je veux comprendre ce qui est arrivé à ma publication."}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E2"],
         "if": "d2_vanishing_done",
         "text": {"en": "Look! A chest just appeared by the wall.", "fr": "Regarde! Un coffre vient d’apparaître près du mur."}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "if": "d2_vanishing_done",
+        "text": {"en": "Look! A treasure chest just appeared beside the wall.", "fr": "Regarde! Un coffre au trésor vient d’apparaître à côté du mur."}
       }
     ],
     "juno_chest": [
       {
         "speaker": "juno",
+        "tiers": ["E2"],
         "text": {"en": "That chest appeared when we finished. Go on, open it!", "fr": "Ce coffre est apparu quand on a fini. Vas-y, ouvre-le!"}
+      },
+      {
+        "speaker": "juno",
+        "tiers": ["E3"],
+        "text": {"en": "That chest appeared the moment we finished. Go ahead, you've earned it!", "fr": "Ce coffre est apparu dès qu’on a fini. Vas-y, tu l’as mérité!"}
       }
     ],
     "juno_bye": [
@@ -361,11 +555,22 @@
     ],
     "chest_traces": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Inside the chest: the pink Piece of Traces!", "fr": "Dans le coffre : le morceau rose des traces!"},
         "action": "give:piece_traces"
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you discover the pink Piece of Traces!", "fr": "Dans le coffre, tu découvres le morceau rose des traces!"},
+        "action": "give:piece_traces"
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "It hums softly. The north door, back where Lumi is, should open now.", "fr": "Il vibre doucement. La porte du nord, là où se trouve Lumi, devrait s’ouvrir maintenant."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "It hums quietly in your hand. The north door, back where Lumi is waiting, should open now.", "fr": "Il vibre doucement dans ta main. La porte du nord, là où Lumi t’attend, devrait maintenant s’ouvrir."}
       }
     ],
     "kai_intro": [
@@ -391,7 +596,21 @@
       },
       {
         "speaker": "kai",
+        "tiers": ["E2"],
         "text": {"en": "Can you help me sort it out?", "fr": "Peux-tu m’aider à faire le tri?"},
+        "choices": [
+          {
+            "text": {"en": "Sure!", "fr": "Bien sûr!"},
+            "action": "puzzle:d2_personal",
+            "next": "kai_request"
+          },
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "kai",
+        "tiers": ["E3"],
+        "text": {"en": "Could you help me figure out which information is safe to share?", "fr": "Pourrais-tu m’aider à déterminer quelles informations je peux partager sans danger?"},
         "choices": [
           {
             "text": {"en": "Sure!", "fr": "Bien sûr!"},
@@ -415,7 +634,21 @@
       },
       {
         "speaker": "kai",
+        "tiers": ["E2"],
         "text": {"en": "What should I do?", "fr": "Qu’est-ce que je devrais faire?"},
+        "choices": [
+          {
+            "text": {"en": "Let me see", "fr": "Montre-moi"},
+            "action": "puzzle:d2_request",
+            "next": "kai_password"
+          },
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "kai",
+        "tiers": ["E3"],
+        "text": {"en": "What would you recommend I do?", "fr": "Que me recommandes-tu de faire?"},
         "choices": [
           {
             "text": {"en": "Let me see", "fr": "Montre-moi"},
@@ -439,7 +672,21 @@
       },
       {
         "speaker": "kai",
+        "tiers": ["E2"],
         "text": {"en": "Will you help me pick?", "fr": "Veux-tu m’aider à choisir?"},
+        "choices": [
+          {
+            "text": {"en": "Let's do it", "fr": "Allons-y"},
+            "action": "puzzle:d2_password",
+            "next": "kai_after_password"
+          },
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "kai",
+        "tiers": ["E3"],
+        "text": {"en": "Would you help me choose the strongest one?", "fr": "M’aiderais-tu à choisir le plus solide?"},
         "choices": [
           {
             "text": {"en": "Let's do it", "fr": "Allons-y"},
@@ -453,11 +700,23 @@
     "kai_after_password": [
       {
         "speaker": "kai",
+        "tiers": ["E2"],
         "text": {"en": "My account is safe now. Thanks, {name}!", "fr": "Mon compte est en sécurité maintenant. Merci, {name}!"}
       },
       {
         "speaker": "kai",
+        "tiers": ["E3"],
+        "text": {"en": "My account is protected now. Thanks for the expert advice, {name}!", "fr": "Mon compte est maintenant protégé. Merci pour tes conseils d’expert, {name}!"}
+      },
+      {
+        "speaker": "kai",
+        "tiers": ["E2"],
         "text": {"en": "See the key stones on the floor? They open the vault. But which one goes first?", "fr": "Vois-tu les pierres-clés sur le sol? Elles ouvrent le coffre-fort. Mais laquelle va en premier?"}
+      },
+      {
+        "speaker": "kai",
+        "tiers": ["E3"],
+        "text": {"en": "Do you see the key stones on the floor? They unlock the vault, but which one comes first?", "fr": "Vois-tu les pierres-clés sur le sol? Elles déverrouillent le coffre-fort, mais laquelle vient en premier?"}
       },
       {
         "speaker": "kai",
@@ -484,31 +743,64 @@
     ],
     "stones_reset": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Click! The stones pop back up. Look at the traces again.", "fr": "Clic! Les pierres remontent. Regarde encore les traces."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Click! The stones pop back up. Study the traces again before you try another order.", "fr": "Clic! Les pierres remontent. Observe encore les traces avant d’essayer un autre ordre."}
       }
     ],
     "stones_done": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Rumble... The vault door slides open!", "fr": "Grondement... La porte du coffre-fort s’ouvre!"}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "Rumble... The heavy vault door slowly slides open!", "fr": "Grondement... La lourde porte du coffre-fort s’ouvre lentement!"}
       }
     ],
     "vault_door_closed": [
       {
+        "tiers": ["E2"],
         "text": {"en": "A heavy vault door. There is no keyhole.", "fr": "Une lourde porte de coffre-fort. Il n’y a pas de serrure."}
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "A heavy vault door, and strangely, there's no keyhole anywhere.", "fr": "Une lourde porte de coffre-fort, et curieusement, il n’y a aucune serrure."}
+      },
+      {
+        "tiers": ["E2"],
         "ifNot": "d2_password_done",
         "text": {"en": "Maybe Kai knows how it opens.", "fr": "Kai sait peut-être comment l’ouvrir."}
       },
       {
+        "tiers": ["E3"],
+        "ifNot": "d2_password_done",
+        "text": {"en": "Perhaps Kai knows how to open it.", "fr": "Kai sait peut-être comment l’ouvrir."}
+      },
+      {
+        "tiers": ["E2"],
         "if": "d2_password_done",
         "text": {"en": "The key stones on the floor might open it.", "fr": "Les pierres-clés sur le sol pourraient l’ouvrir."}
+      },
+      {
+        "tiers": ["E3"],
+        "if": "d2_password_done",
+        "text": {"en": "The key stones on the floor might be the solution.", "fr": "Les pierres-clés sur le sol pourraient être la solution."}
       }
     ],
     "kai_vault_open": [
       {
         "speaker": "kai",
+        "tiers": ["E2"],
         "text": {"en": "The vault is open! Go see what's inside.", "fr": "Le coffre-fort est ouvert! Va voir ce qu’il y a dedans."}
+      },
+      {
+        "speaker": "kai",
+        "tiers": ["E3"],
+        "text": {"en": "The vault is open! Go and discover what's inside.", "fr": "Le coffre-fort est ouvert! Va découvrir ce qu’il y a dedans."}
       }
     ],
     "kai_bye": [
@@ -525,11 +817,22 @@
     ],
     "chest_keys": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Inside the vault: the blue Piece of Keys!", "fr": "Dans le coffre-fort : le morceau bleu des clés!"},
         "action": "give:piece_keys"
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the vault, you discover the blue Piece of Keys!", "fr": "Dans le coffre-fort, tu découvres le morceau bleu des clés!"},
+        "action": "give:piece_keys"
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "It hums softly. The east door, back where Lumi is, should open now.", "fr": "Il vibre doucement. La porte de l’est, là où se trouve Lumi, devrait s’ouvrir maintenant."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "It hums quietly in your hand. The east door, back where Lumi is waiting, should open now.", "fr": "Il vibre doucement dans ta main. La porte de l’est, là où Lumi t’attend, devrait maintenant s’ouvrir."}
       }
     ],
     "nova_intro": [
@@ -593,8 +896,15 @@
       },
       {
         "speaker": "nova",
+        "tiers": ["E2"],
         "ifNot": "d2_access_done",
         "text": {"en": "Can you help me with my new photo app too? Come talk to me.", "fr": "Peux-tu aussi m’aider avec ma nouvelle application photo? Viens me parler."}
+      },
+      {
+        "speaker": "nova",
+        "tiers": ["E3"],
+        "ifNot": "d2_access_done",
+        "text": {"en": "Could you also give me some advice about my new photo app? Come and talk to me.", "fr": "Pourrais-tu aussi me conseiller pour ma nouvelle application photo? Viens me parler."}
       }
     ],
     "nova_app": [
@@ -610,7 +920,21 @@
       },
       {
         "speaker": "nova",
+        "tiers": ["E2"],
         "text": {"en": "Can you help me decide?", "fr": "Peux-tu m’aider à décider?"},
+        "choices": [
+          {
+            "text": {"en": "Let's look", "fr": "Regardons"},
+            "action": "puzzle:d2_access",
+            "next": "nova_after_access"
+          },
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "nova",
+        "tiers": ["E3"],
+        "text": {"en": "Could you help me make a responsible decision?", "fr": "Pourrais-tu m’aider à prendre une décision responsable?"},
         "choices": [
           {
             "text": {"en": "Let's look", "fr": "Regardons"},
@@ -634,18 +958,43 @@
       },
       {
         "speaker": "nova",
+        "tiers": ["E2"],
         "text": {"en": "Oh! Our class video call just ended. Can you check the laptop over there?", "fr": "Oh! L’appel vidéo de notre classe vient de finir. Peux-tu vérifier l’ordinateur portable, là-bas?"}
+      },
+      {
+        "speaker": "nova",
+        "tiers": ["E3"],
+        "text": {"en": "Oh! Our class video call just ended. Could you inspect the laptop over there?", "fr": "Oh! L’appel vidéo de notre classe vient de finir. Pourrais-tu inspecter l’ordinateur portable, là-bas?"}
       }
     ],
     "nova_call": [
       {
         "speaker": "nova",
+        "tiers": ["E2"],
         "text": {"en": "Our class video call just ended. Can you check the laptop by the wall?", "fr": "L’appel vidéo de notre classe vient de finir. Peux-tu vérifier l’ordinateur portable près du mur?"}
+      },
+      {
+        "speaker": "nova",
+        "tiers": ["E3"],
+        "text": {"en": "Our class video call just ended. Could you inspect the laptop beside the wall?", "fr": "L’appel vidéo de notre classe vient de finir. Pourrais-tu inspecter l’ordinateur portable près du mur?"}
       }
     ],
     "laptop_call": [
       {
+        "tiers": ["E2"],
         "text": {"en": "The class laptop. The video call just ended.", "fr": "L’ordinateur portable de la classe. L’appel vidéo vient de finir."},
+        "choices": [
+          {
+            "text": {"en": "Look closely", "fr": "Regarder de près"},
+            "action": "puzzle:d2_camera",
+            "next": "laptop_after"
+          },
+          {"text": {"en": "Not now.", "fr": "Pas maintenant."}, "next": null}
+        ]
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The class laptop. The video call has just ended, but is the camera really off?", "fr": "L’ordinateur portable de la classe. L’appel vidéo vient de finir, mais la caméra est-elle vraiment éteinte?"},
         "choices": [
           {
             "text": {"en": "Look closely", "fr": "Regarder de près"},
@@ -669,14 +1018,27 @@
       },
       {
         "speaker": "nova",
+        "tiers": ["E2"],
         "if": "d2_photo_done",
         "text": {"en": "Look! A chest just appeared in the corner.", "fr": "Regarde! Un coffre vient d’apparaître dans le coin."}
+      },
+      {
+        "speaker": "nova",
+        "tiers": ["E3"],
+        "if": "d2_photo_done",
+        "text": {"en": "Look! A treasure chest just appeared in the corner.", "fr": "Regarde! Un coffre au trésor vient d’apparaître dans le coin."}
       }
     ],
     "nova_chest": [
       {
         "speaker": "nova",
+        "tiers": ["E2"],
         "text": {"en": "The chest in the corner appeared when we finished. Open it!", "fr": "Le coffre dans le coin est apparu quand on a fini. Ouvre-le!"}
+      },
+      {
+        "speaker": "nova",
+        "tiers": ["E3"],
+        "text": {"en": "The chest in the corner appeared the moment we finished. Open it, you've earned it!", "fr": "Le coffre dans le coin est apparu dès qu’on a fini. Ouvre-le, tu l’as mérité!"}
       }
     ],
     "nova_bye": [
@@ -693,11 +1055,22 @@
     ],
     "chest_gallery": [
       {
+        "tiers": ["E2"],
         "text": {"en": "Inside the chest: the gold Piece of Windows!", "fr": "Dans le coffre : le morceau doré des fenêtres!"},
         "action": "give:piece_gallery"
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "Inside the chest, you discover the gold Piece of Windows!", "fr": "Dans le coffre, tu découvres le morceau doré des fenêtres!"},
+        "action": "give:piece_gallery"
+      },
+      {
+        "tiers": ["E2"],
         "text": {"en": "All three pieces glow together. Far away, a big door rumbles open.", "fr": "Les trois morceaux brillent ensemble. Au loin, une grande porte s’ouvre en grondant."}
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "All three pieces glow together, and somewhere far away, an enormous door rumbles open.", "fr": "Les trois morceaux brillent ensemble, et quelque part au loin, une immense porte s’ouvre en grondant."}
       }
     ],
     "merchant_intro": [
@@ -725,7 +1098,21 @@
       },
       {
         "speaker": "merchant",
+        "tiers": ["E2"],
         "text": {"en": "Ready?", "fr": "Prêt ou prête?"},
+        "choices": [
+          {
+            "text": {"en": "Bring it on!", "fr": "Allons-y!"},
+            "action": "puzzle:d2_boss1",
+            "next": "merchant_round2"
+          },
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "merchant",
+        "tiers": ["E3"],
+        "text": {"en": "Do you really think you can see through my disguises? Let's find out.", "fr": "Crois-tu vraiment pouvoir voir à travers mes déguisements? On va bien voir."},
         "choices": [
           {
             "text": {"en": "Bring it on!", "fr": "Allons-y!"},
@@ -739,7 +1126,21 @@
     "merchant_again": [
       {
         "speaker": "merchant",
+        "tiers": ["E2"],
         "text": {"en": "Back for my game of tricks? Here comes my first mask!", "fr": "Tu reviens pour mon jeu de ruses? Voici mon premier masque!"},
+        "choices": [
+          {
+            "text": {"en": "Bring it on!", "fr": "Allons-y!"},
+            "action": "puzzle:d2_boss1",
+            "next": "merchant_round2"
+          },
+          {"text": {"en": "Not yet.", "fr": "Pas encore."}, "next": null}
+        ]
+      },
+      {
+        "speaker": "merchant",
+        "tiers": ["E3"],
+        "text": {"en": "Back for another round of tricks? Excellent, because my first mask is ready!", "fr": "Tu reviens pour une autre partie de ruses? Excellent, parce que mon premier masque est prêt!"},
         "choices": [
           {
             "text": {"en": "Bring it on!", "fr": "Allons-y!"},
@@ -809,7 +1210,13 @@
     "merchant_end": [
       {
         "speaker": "merchant",
+        "tiers": ["E2"],
         "text": {"en": "Ha! You saw through every mask!", "fr": "Ha! Tu as vu à travers tous mes masques!"}
+      },
+      {
+        "speaker": "merchant",
+        "tiers": ["E3"],
+        "text": {"en": "Impossible! You saw through every single one of my masks!", "fr": "Impossible! Tu as vu à travers chacun de mes masques!"}
       },
       {
         "speaker": "merchant",
@@ -822,7 +1229,13 @@
         "text": {"en": "You protected your traces, your personal information and your privacy. Impressive, and extremely annoying.", "fr": "Tu as protégé tes traces, tes renseignements personnels et ta vie privée. Impressionnant, et extrêmement agaçant."}
       },
       {
+        "tiers": ["E2"],
         "text": {"en": "The Mask Merchant gives you a shining badge.", "fr": "Le marchand de masques te remet un insigne brillant."},
+        "action": "give:badge_2"
+      },
+      {
+        "tiers": ["E3"],
+        "text": {"en": "The Mask Merchant reluctantly hands you a shining badge.", "fr": "Le marchand de masques te remet un insigne brillant, à contrecœur."},
         "action": "give:badge_2"
       },
       {
@@ -836,16 +1249,34 @@
         "text": {"en": "Remember: think before you post, protect personal information, and ask for help whenever you're unsure.", "fr": "Souviens-toi : réfléchis avant de publier, protège tes renseignements personnels et demande de l’aide chaque fois que tu hésites."}
       },
       {
+        "tiers": ["E2"],
         "text": {"en": "Poof! The Mask Merchant vanishes in a puff of glitter.", "fr": "Pouf! Le marchand de masques disparaît dans un nuage de brillants."},
         "action": "set:area2_done"
       },
       {
+        "tiers": ["E3"],
+        "text": {"en": "Poof! The Mask Merchant vanishes in a dramatic puff of glitter.", "fr": "Pouf! Le marchand de masques disparaît dans un spectaculaire nuage de brillants."},
+        "action": "set:area2_done"
+      },
+      {
         "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "You did it, {name}! A glowing circle appeared. Step on it to go home.", "fr": "Tu as réussi, {name}! Un cercle lumineux est apparu. Marche dessus pour rentrer au village."}
       },
       {
         "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "You did it, {name}! A glowing circle has appeared, and it will take you back to the village.", "fr": "Tu as réussi, {name}! Un cercle lumineux est apparu, et il te ramènera au village."}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E2"],
         "text": {"en": "I think the village has a surprise for you.", "fr": "Je pense que le village te réserve une surprise."}
+      },
+      {
+        "speaker": "lumi",
+        "tiers": ["E3"],
+        "text": {"en": "I have a feeling the village has prepared a surprise for you.", "fr": "J’ai l’impression que le village t’a préparé une surprise."}
       }
     ]
   },

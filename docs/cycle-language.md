@@ -26,9 +26,9 @@ The numbers live in `src/systems/language.js` (`LANGUAGE_TARGETS`) and can be tu
 
 ## Rules for both cycles
 
-1. **Write learning lines twice.** Lines with no `tiers` are seen by both cycles, so they end up written for
-   the youngest player. Keep shared lines for interface words, names and short greetings. Any line that teaches,
-   gives a hint or reacts to a choice gets a Cycle 2 version and a Cycle 3 version.
+1. **Write every sentence twice.** Lines with no `tiers` are seen by both cycles, so they end up written for
+   the youngest player. Keep shared lines for labels only: names, quest and item titles, button words. Every
+   sentence a player reads, story and jokes included, gets a Cycle 2 version and a Cycle 3 version.
 2. **Different situations, not just different words.** A Cycle 3 puzzle is not the Cycle 2 puzzle with longer
    sentences. Give it a harder setting or one more step of reasoning.
 3. **Cards still fit one screen.** Cycle 3 lines are denser, not longer: richer words and joined ideas within
@@ -69,12 +69,12 @@ English reading grade and French LIX for each area, from `node tools/language.mj
 
 | Area | Who sees it | Before the language pass (14 Dec 2026) | After |
 | --- | --- | --- | --- |
-| Dungeon 2 | Cycle 2 only | Grade 1.8, LIX 29.5 | Grade 1.8, LIX 29.9 |
-| Dungeon 2 | Cycle 3 only | Grade 2.7, LIX 32.4 | Grade 4.5, LIX 35.8 |
-| Dungeon 2 | Both | Grade 1.1, LIX 32.8 | Grade 1.0, LIX 32.5 |
-| Village | Cycle 2 only | Grade 1.7, LIX 31.6 | Grade 1.6, LIX 31.4 |
-| Village | Cycle 3 only | Grade 2.9, LIX 34.4 | Grade 4.1, LIX 36.8 |
-| Village | Both | Grade 1.3, LIX 28.1 | Grade 1.4, LIX 27.6 |
+| Dungeon 2 | Cycle 2 only | Grade 1.8, LIX 29.5 | Grade 1.5, LIX 30.2 |
+| Dungeon 2 | Cycle 3 only | Grade 2.7, LIX 32.4 | Grade 4.2, LIX 35.8 |
+| Dungeon 2 | Both (labels and names only) | Grade 1.1, LIX 32.8 | 19 labels |
+| Village | Cycle 2 only | Grade 1.7, LIX 31.6 | Grade 1.4, LIX 29.5 |
+| Village | Cycle 3 only | Grade 2.9, LIX 34.4 | Grade 4.0, LIX 34.9 |
+| Village | Both (labels and names only) | Grade 1.3, LIX 28.1 | 36 labels |
 
 What changed in Dungeon 2 for Cycle 3: richer words (reveal, identify, reputation, permission, reasonable),
 hints that give a reason before the question ("The comment mentions a street and a routine. What could a stranger
@@ -85,4 +85,13 @@ What changed in the village: every Cycle 3 task (prompts, answers, hints, succes
 same approach. The eight thinking-time questions after the village tasks, which both cycles shared, now have a
 Cycle 3 version each (same family and answer ids, so saved answers and progress codes still match). Théo's
 help steps, Gus's speaker line and Sami's two questions also got a Cycle 3 version. Three Cycle 2 sentences that
-ran past 14 words were split. Story lines (greetings, jokes, notice board) stay shared and short.
+ran past 14 words were split. Then every story line got its own Cycle 3 version too (see below).
+
+Story lines (15 Dec 2026): greetings, jokes, signs, the notice board, animals and the growing-village scenes
+were shared by both cycles. Each one now has a Cycle 3 version in both files (139 in the village, 60 in
+Dungeon 2). Cycle 2 keeps the original short lines. Cycle 3 lines join ideas into fuller sentences, use
+richer words, and lean on dry humour and irony ("Two quacks in a row, which is possibly a reply-all";
+"BREAKING NEWS: GIANT DUCK SPOTTED AT THE POND!!! Photographic evidence included!"). The few lines still shared
+are labels: names, quest titles, item names and button words. Because short story lines read lower than
+puzzle text, the whole-file Cycle 3 grade dropped a little (village 4.0, Dungeon 2 4.2); both stay inside
+the Grade 4 to 5 target.
